@@ -1,0 +1,49 @@
+diff --git a/core/arch/arm/plat-zynqmp/conf.mk b/core/arch/arm/plat-zynqmp/conf.mk
+index d6d55ae68..b50714ead 100644
+--- a/core/arch/arm/plat-zynqmp/conf.mk
++++ b/core/arch/arm/plat-zynqmp/conf.mk
+@@ -46,6 +46,19 @@ CFG_UART_CLK_HZ ?= UART1_CLK_IN_HZ
+ CFG_DDR_SIZE ?= 0x80000000
+ endif
+ 
++ifneq (,$(filter $(PLATFORM_FLAVOR),axu3eg))
++
++CFG_UART_BASE ?= UART0_BASE
++CFG_UART_IT ?= IT_UART0
++CFG_UART_CLK_HZ ?= UART0_CLK_IN_HZ
++ifeq ($(CFG_ARM64_core),y)
++CFG_DDR_SIZE ?= 0x100000000
++else
++CFG_DDR_SIZE ?= 0x80000000
++endif
++
++endif
++
+ # By default use DT address as specified by Xilinx
+ CFG_DT_ADDR ?= 0x100000
+ 
+diff --git a/core/arch/arm/plat-zynqmp/platform_config.h b/core/arch/arm/plat-zynqmp/platform_config.h
+index d17e3e7a4..07193f239 100644
+--- a/core/arch/arm/plat-zynqmp/platform_config.h
++++ b/core/arch/arm/plat-zynqmp/platform_config.h
+@@ -85,6 +85,20 @@
+ #define GICD_OFFSET		0
+ #define GICC_OFFSET		0x20000
+ 
++#elif defined(PLATFORM_FLAVOR_axu3eg)
++#define GIC_BASE                0xF9010000
++#define UART0_BASE              0xFF000000
++#define UART1_BASE              0xFF010000
++
++#define IT_UART0                53
++#define IT_UART1                54
++
++#define UART0_CLK_IN_HZ         100000000
++#define UART1_CLK_IN_HZ         100000000
++
++#define GICD_OFFSET             0
++#define GICC_OFFSET             0x20000
++
+ #else
+ #error "Unknown platform flavor"
+ #endif

@@ -1,0 +1,5 @@
+Distro: petalinux
+Distro Version: 2024.2+snapshot-559ddcca5b8a9e9ed806666d62beab4e8cf4fc2d
+Metadata Revision: 559ddcca5b8a9e9ed806666d62beab4e8cf4fc2d
+Timestamp: 20241107033414
+PETALINUX_BASE_VER="2024.2"

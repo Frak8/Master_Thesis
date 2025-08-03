@@ -1,0 +1,229 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0x1124F07ACF703DD0",
+      "device": "xczu3eg-sfvc784-1-i",
+      "gen_directory": "../../../../First_Test.gen/sources_1/bd/First_Test",
+      "name": "First_Test",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "Hierarchical",
+      "tool_version": "2024.1",
+      "validated": "true"
+    },
+    "design_tree": {
+      "fan_control_0": "",
+      "clk_wiz_0": "",
+      "system_management_wiz_0": "",
+      "vio_0": ""
+    },
+    "interface_ports": {
+      "CLK_IN1_D_0": {
+        "mode": "Slave",
+        "vlnv_bus_definition": "xilinx.com:interface:diff_clock:1.0",
+        "vlnv": "xilinx.com:interface:diff_clock_rtl:1.0",
+        "parameters": {
+          "CAN_DEBUG": {
+            "value": "false",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "200000000"
+          }
+        },
+        "port_maps": {
+          "CLK_N": {
+            "physical_name": "CLK_IN1_D_0_clk_n",
+            "direction": "I"
+          },
+          "CLK_P": {
+            "physical_name": "CLK_IN1_D_0_clk_p",
+            "direction": "I"
+          }
+        }
+      }
+    },
+    "ports": {
+      "fan_pin_0": {
+        "direction": "O"
+      },
+      "led_0": {
+        "direction": "O"
+      }
+    },
+    "components": {
+      "fan_control_0": {
+        "vlnv": "xilinx.com:module_ref:fan_control:1.0",
+        "ip_revision": "1",
+        "xci_name": "First_Test_fan_control_0_0",
+        "xci_path": "ip/First_Test_fan_control_0_0/First_Test_fan_control_0_0.xci",
+        "inst_hier_path": "fan_control_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "fan_control",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "fan_pin": {
+            "direction": "O"
+          },
+          "input_temprature": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "clock": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "First_Test_clk_wiz_0_0_clk_out1",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "led": {
+            "direction": "O"
+          }
+        }
+      },
+      "clk_wiz_0": {
+        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
+        "ip_revision": "14",
+        "xci_name": "First_Test_clk_wiz_0_0",
+        "xci_path": "ip/First_Test_clk_wiz_0_0/First_Test_clk_wiz_0_0.xci",
+        "inst_hier_path": "clk_wiz_0",
+        "parameters": {
+          "CLKIN1_JITTER_PS": {
+            "value": "50.0"
+          },
+          "CLKOUT1_JITTER": {
+            "value": "106.024"
+          },
+          "CLKOUT1_PHASE_ERROR": {
+            "value": "82.655"
+          },
+          "MMCM_CLKFBOUT_MULT_F": {
+            "value": "6.000"
+          },
+          "MMCM_CLKIN1_PERIOD": {
+            "value": "5.000"
+          },
+          "MMCM_CLKIN2_PERIOD": {
+            "value": "10.0"
+          },
+          "PRIM_IN_FREQ": {
+            "value": "200"
+          },
+          "PRIM_SOURCE": {
+            "value": "Differential_clock_capable_pin"
+          },
+          "USE_LOCKED": {
+            "value": "false"
+          },
+          "USE_RESET": {
+            "value": "false"
+          }
+        }
+      },
+      "system_management_wiz_0": {
+        "vlnv": "xilinx.com:ip:system_management_wiz:1.3",
+        "ip_revision": "20",
+        "xci_name": "First_Test_system_management_wiz_0_0",
+        "xci_path": "ip/First_Test_system_management_wiz_0_0/First_Test_system_management_wiz_0_0.xci",
+        "inst_hier_path": "system_management_wiz_0",
+        "parameters": {
+          "CHANNEL_ENABLE_VBRAM": {
+            "value": "false"
+          },
+          "CHANNEL_ENABLE_VCCAUX": {
+            "value": "false"
+          },
+          "CHANNEL_ENABLE_VCCINT": {
+            "value": "false"
+          },
+          "ENABLE_TEMP_BUS": {
+            "value": "true"
+          },
+          "ENABLE_VCCPSAUX_ALARM": {
+            "value": "false"
+          },
+          "ENABLE_VCCPSINTFP_ALARM": {
+            "value": "false"
+          },
+          "ENABLE_VCCPSINTLP_ALARM": {
+            "value": "false"
+          },
+          "INTERFACE_SELECTION": {
+            "value": "Enable_AXI"
+          },
+          "SYSMONE1_STARUP_SELECTION": {
+            "value": "single_channel"
+          },
+          "VCCAUX_ALARM": {
+            "value": "false"
+          },
+          "VCCINT_ALARM": {
+            "value": "false"
+          }
+        }
+      },
+      "vio_0": {
+        "vlnv": "xilinx.com:ip:vio:3.0",
+        "ip_revision": "25",
+        "xci_name": "First_Test_vio_0_0",
+        "xci_path": "ip/First_Test_vio_0_0/First_Test_vio_0_0.xci",
+        "inst_hier_path": "vio_0",
+        "parameters": {
+          "C_NUM_PROBE_OUT": {
+            "value": "0"
+          }
+        }
+      }
+    },
+    "interface_nets": {
+      "CLK_IN1_D_0_1": {
+        "interface_ports": [
+          "CLK_IN1_D_0",
+          "clk_wiz_0/CLK_IN1_D"
+        ]
+      }
+    },
+    "nets": {
+      "clk_wiz_0_clk_out1": {
+        "ports": [
+          "clk_wiz_0/clk_out1",
+          "system_management_wiz_0/s_axi_aclk",
+          "vio_0/clk",
+          "fan_control_0/clock"
+        ]
+      },
+      "fan_control_0_fan_pin": {
+        "ports": [
+          "fan_control_0/fan_pin",
+          "fan_pin_0"
+        ]
+      },
+      "fan_control_0_led": {
+        "ports": [
+          "fan_control_0/led",
+          "led_0"
+        ]
+      },
+      "system_management_wiz_0_temp_out": {
+        "ports": [
+          "system_management_wiz_0/temp_out",
+          "vio_0/probe_in0",
+          "fan_control_0/input_temprature"
+        ]
+      }
+    }
+  }
+}

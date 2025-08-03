@@ -1,0 +1,15 @@
+
+PetaLinux CMD tools installer version 2024.2
+============================================
+[WARNING] This is not a supported OS
+[INFO] Checking free disk space
+[INFO] Checking installed tools
+[INFO] Checking installed development libraries
+[INFO] Checking network and other services
+
+[INFO] Installing PetaLinux SDK...done
+
+[INFO] Setting it up...
+[INFO] Extracting xsct tarball...done
+
+[INFO] PetaLinux SDK has been successfully set up and is ready to be used.

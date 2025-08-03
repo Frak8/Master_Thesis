@@ -1,0 +1,14 @@
+verilog xil_defaultlib --include "/home/amir/Install_Xilinx/2024/Vivado/2024.1/data/xilinx_vip/include" --include "../../../../Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/3242" --include "../../../../Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/814a/hdl/verilog" --include "../../../../Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/1017/hdl/verilog" --include "../../../../Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/406c/hdl" --include "../../../../Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/ec67/hdl" --include "../../../../Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/a317/hdl" \
+"../../../bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0_clk_wiz.v" \
+"../../../bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0.v" \
+"../../../bd/design_1/ip/design_1_fan_control_0_0/sim/design_1_fan_control_0_0.v" \
+"../../../bd/design_1/ip/design_1_vio_0_0/sim/design_1_vio_0_0.v" \
+"../../../bd/design_1/ip/design_1_system_management_wiz_0_1/design_1_system_management_wiz_0_1_sysmon.v" \
+"../../../bd/design_1/ip/design_1_system_management_wiz_0_1/design_1_system_management_wiz_0_1.v" \
+"../../../bd/design_1/ip/design_1_zynq_ultra_ps_e_0_0/sim/design_1_zynq_ultra_ps_e_0_0_vip_wrapper.v" \
+"../../../bd/design_1/sim/design_1.v" \
+
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

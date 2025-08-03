@@ -1,0 +1,8 @@
+verilog xil_defaultlib --include "/home/amir/Install_Xilinx/2024/Vivado/2024.1/data/xilinx_vip/include" --include "../../../../First_Test.gen/sources_1/bd/First_Test/ipshared/ec67/hdl" --include "../../../../First_Test.gen/sources_1/bd/First_Test/ipshared/a317/hdl" \
+"../../../../First_Test.gen/sources_1/bd/First_Test/ip/First_Test_zynq_ultra_ps_e_0_0/sim/First_Test_zynq_ultra_ps_e_0_0_vip_wrapper.v" \
+"../../../../First_Test.gen/sources_1/bd/First_Test/sim/First_Test.v" \
+
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

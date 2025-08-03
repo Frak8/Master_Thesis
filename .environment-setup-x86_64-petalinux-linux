@@ -1,0 +1,17 @@
+export PATH="/home/amir/Project/Master_Thei/sysroots/x86_64-petalinux-linux/usr/bin:/home/amir/Project/Master_Thei/sysroots/x86_64-petalinux-linux/usr/sbin:/home/amir/Project/Master_Thei/sysroots/x86_64-petalinux-linux/bin:/home/amir/Project/Master_Thei/sysroots/x86_64-petalinux-linux/sbin:$PATH"
+export OECORE_NATIVE_SYSROOT="/home/amir/Project/Master_Thei/sysroots/x86_64-petalinux-linux"
+export GIT_SSL_CAINFO="/home/amir/Project/Master_Thei/sysroots/x86_64-petalinux-linux/etc/ssl/certs/ca-certificates.crt"
+export SSL_CERT_FILE="/home/amir/Project/Master_Thei/sysroots/x86_64-petalinux-linux/etc/ssl/certs/ca-certificates.crt"
+export REQUESTS_CA_BUNDLE="/home/amir/Project/Master_Thei/sysroots/x86_64-petalinux-linux/etc/ssl/certs/ca-certificates.crt"
+export CURL_CA_BUNDLE="/home/amir/Project/Master_Thei/sysroots/x86_64-petalinux-linux/etc/ssl/certs/ca-certificates.crt"
+HOST_PKG_PATH=$(command -p pkg-config --variable=pc_path pkg-config 2>/dev/null)
+export PKG_CONFIG_LIBDIR=/home/amir/Project/Master_Thei/sysroots/x86_64-petalinux-linux//usr/lib/pkgconfig:/home/amir/Project/Master_Thei/sysroots/x86_64-petalinux-linux//usr/share/pkgconfig:${HOST_PKG_PATH:-/usr/lib/pkgconfig:/usr/share/pkgconfig}
+if [ -d "$OECORE_NATIVE_SYSROOT/environment-setup.d" ]; then
+	for envfile in $OECORE_NATIVE_SYSROOT/environment-setup.d/*.sh; do
+		. $envfile
+	done
+fi
+# We have to unset this else it can confuse oe-selftest and other tools
+# which may also use the overlapping namespace.
+unset OECORE_NATIVE_SYSROOT
+export PETALINUX_NATIVE_SYSROOT="/home/amir/Project/Master_Thei/sysroots/x86_64-petalinux-linux"

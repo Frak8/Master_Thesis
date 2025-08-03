@@ -1,0 +1,96 @@
+the_ROM_image:
+{
+  /**** --- general authentication settings --- ****/
+
+  /* Use first primary public key:
+   * use spk-efuse register to check if secondary public key has been revoked:
+   * use SPK ID = 0, since no secondary public key has been revoked yet */
+  [auth_params] ppk_select=0; spk_select=spk-efuse; spk_id=0x00000000
+
+  /* path to primary secret file. only the public key will be included in the resulting image. */
+  [pskfile] keys/primary.pem
+
+  /* path to secondary secret file. this will be used to sign and verify the boot header.
+   * only the public key will be included in the resulting image. for some reason, the boot
+   * header must use the same key pair as the FSBL. */
+  [sskfile] keys/secondary_fsbl.pem
+
+  /* enable authentication, but do not check the PPK with the hash stored in the eFuse, this
+   * makes it possible to test authentication without having to blow the RSA_EN fuse. */
+  [fsbl_config] bh_auth_enable
+
+  /**** --- first stage bootloader settings --- ****/
+  [
+    bootloader,                /* mark this as the FSBL */
+    destination_cpu = a53-0,   /* shall be executed on the Cortex-A53 CPU */
+    exception_level = el-3,    /* exception level 3 == secure monitor mode */
+
+    authentication = rsa,      /* must be verified using RSA */
+    spk_select = spk-efuse,    /* use spk-efuse register to check for SPK revocation */
+    spk_id = 0x00000000,       /* same SPK ID used for all SPKs, so all can be revoked at once */
+    sskfile = keys/secondary_fsbl.pem  /* FSBL must use the same key pair as the boot header */
+    
+  ]  images/linux/zynqmp_fsbl.elf       /* path to the FSBL executable */
+  
+
+  /**** --- PMU firmware settings --- ****/
+  [
+    pmufw_image               /* mark this as the PMU firmware */
+
+    /* pmufw_image does not support authentication. however, it will be signed along with
+     * the FSBL, if authentication is enabled for the FSBL. */
+
+  ]  images/linux/pmufw.elf     /* path to the PMU firmware executable */
+  
+
+  /**** --- FPGA bitstream settings --- ****/
+  [
+    destination_device = pl,   /* shall be applied to the FPGA */
+
+    authentication = rsa,      /* must be verified using RSA */
+    spk_select = spk-efuse,    /* use spk-efuse register to check for SPK revocation */
+    spk_id = 0x00000000,       /* same SPK ID used for all SPKs, so all can be revoked at once */
+    sskfile = keys/secondary_bit.pem   /* use unique key pair for the FPGA bitstream */
+
+  ]  images/linux/system.bit    /* path to the FPGA bitstream */
+  
+
+  /**** --- Arm Trusted Firmware settings --- ****/
+  [
+    /* ATF is an implementation of a secure monitor, which manages the TrustZone. */
+
+    trustzone = secure,        /* must only be executed in secure mode */
+    destination_cpu = a53-0,   /* shall be executed on the Cortex-A53 CPU */
+    exception_level = el-3,    /* exception level 3 == secure monitor mode */
+
+    authentication = rsa,      /* must be verified using RSA */
+    spk_select = spk-efuse,    /* use spk-efuse register to check for SPK revocation */
+    spk_id = 0x00000000,       /* same SPK ID used for all SPKs, so all can be revoked at once */
+    sskfile = keys/secondary_atf.pem   /* use unique key pair for the ATF */
+
+  ]  images/linux/bl31.elf      /* path to the ATF executable */
+  
+
+  /**** --- device tree blob settings --- ****/
+  [
+    destination_cpu = a53-0,   /* shall be available on the Cortex-A53 CPU */
+    load = 0x00100000,         /* load partition to this memory address */
+
+    authentication = rsa,      /* must be verified using RSA */
+    spk_select = spk-efuse,    /* use spk-efuse register to check for SPK revocation */
+    spk_id = 0x00000000,       /* same SPK ID used for all SPKs, so all can be revoked at once */
+    sskfile = keys/secondary_dtb.pem   /* use unique key pair for device tree blob */
+
+  ]  images/linux/system.dtb    /* path to the dtb file */
+
+
+
+[
+  destination_cpu = a53-0,
+  exception_level = el-2,
+  authentication = rsa,
+  spk_select = spk-efuse,
+  spk_id = 0x00000000,
+  sskfile = keys/secondary_ub.pem
+] images/linux/u-boot.elf  
+}
