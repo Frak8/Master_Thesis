@@ -5,3 +5,4 @@ CONFIG_gpio-demo
 CONFIG_peekpoke
 CONFIG_optee-test
 CONFIG_optee-examples
+CONFIG_hello-world-Linux
