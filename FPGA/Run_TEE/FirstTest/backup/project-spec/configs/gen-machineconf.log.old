@@ -281,9 +281,6 @@ user layer 0 (USER_LAYER_0) []
 #
 # configuration written to /home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/config
 #
-[INFO] Generating kconfig for rootfs
-[DEBUG] Running CMD: python3 /home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/backup/components/yocto/layers/meta-xilinx/meta-xilinx-core/gen-machine-conf/gen-machine-scripts/rootfsconfigs/rootfs_config.py --generate_kconfig /home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/backup/project-spec/meta-user/conf/user-rootfsconfig /home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/rootfsconfigs
-[DEBUG] 
 [INFO] Silentconfig rootfs
 [DEBUG] Running CMD: yes "" | env KCONFIG_CONFIG=/home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/rootfs_config conf /home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/rootfsconfigs/Kconfig
 [DEBUG] *
@@ -3829,9 +3826,10 @@ choice[1-2]: *
 * user packages 
 *
 gpio-demo (gpio-demo) [N/y/?] 
-hello-world-Linux (hello-world-Linux) [Y/n/?] 
+hello-world-Linux (hello-world-Linux) [N/y/?] 
 optee-examples (optee-examples) [Y/n/?] 
-optee-test (optee-test) [Y/n/?] 
+optee-ta1 (optee-ta1) [N/y/?] 
+optee-test (optee-test) [N/y/?] 
 peekpoke (peekpoke) [N/y/?] 
 *
 * PetaLinux RootFS Settings
@@ -3843,8 +3841,3 @@ Add Users to Sudo users (ADD_USERS_TO_SUDOERS) [petalinux]
 #
 # configuration written to /home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/rootfs_config
 #
-[INFO] Generating plnxtool conf file
-[DEBUG] Running CMD: nslookup -timeout=10 gitenterprise.xilinx.com | grep "Address" |                 awk '{print $2}' | sed -n 2p
-[DEBUG] 
-[DEBUG] Running CMD: python3 /home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/backup/components/yocto/layers/meta-xilinx/meta-xilinx-core/gen-machine-conf/gen-machine-scripts/rootfsconfigs/rootfs_config.py --update_cfg /home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/rootfs_config /home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/plnxtool.conf zynqmp
-[DEBUG] 

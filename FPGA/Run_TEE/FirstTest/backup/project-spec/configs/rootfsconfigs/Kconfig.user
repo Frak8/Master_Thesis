@@ -11,6 +11,10 @@ config optee-examples
 	 bool "optee-examples"
 	 help
 	
+config optee-ta1  
+	 bool "optee-ta1"
+	 help
+	
 config optee-test  
 	 bool "optee-test"
 	 help
