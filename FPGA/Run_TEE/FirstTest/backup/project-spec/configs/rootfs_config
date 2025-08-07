@@ -4082,7 +4082,7 @@ CONFIG_Init-manager-systemd=y
 # CONFIG_gpio-demo is not set
 # CONFIG_hello-world-Linux is not set
 CONFIG_optee-examples=y
-# CONFIG_optee-ta1 is not set
+CONFIG_optee-ta1=y
 # CONFIG_optee-test is not set
 # CONFIG_peekpoke is not set
 

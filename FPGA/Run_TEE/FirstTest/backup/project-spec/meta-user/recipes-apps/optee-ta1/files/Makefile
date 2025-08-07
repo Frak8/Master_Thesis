@@ -1,6 +1,6 @@
 export V ?= 0
 
-APP = optee-ta1
+APP = optee-ta1-host
 OUTPUT_DIR := $(CURDIR)/out
 
 HOST_CROSS_COMPILE ?= $(CROSS_COMPILE)
@@ -11,6 +11,7 @@ all: build prepare-for-rootfs
 
 .PHONY: build
 build:
+	@echo "Building in $(OUTPUT_DIR)"
 	$(MAKE) -C host CROSS_COMPILE="$(HOST_CROSS_COMPILE)" --no-builtin-variables
 	$(MAKE) -C ta CROSS_COMPILE="$(TA_CROSS_COMPILE)" LDFLAGS=""
 

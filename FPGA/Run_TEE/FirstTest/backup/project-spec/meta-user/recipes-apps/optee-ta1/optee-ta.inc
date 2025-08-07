@@ -42,12 +42,14 @@ do_compile() {
 do_compile[cleandirs] = "${B}"
 
 do_install () {
+    echo "Namosan: D is ${D}"
+
     mkdir -p ${D}${nonarch_base_libdir}/optee_armtz
     mkdir -p ${D}${bindir}
     mkdir -p ${D}${libdir}/tee-supplicant/plugins
     install -D -p -m0755 ${B}/ca/* ${D}${bindir}
     install -D -p -m0444 ${B}/ta/* ${D}${nonarch_base_libdir}/optee_armtz
-    install -D -p -m0444 ${B}/plugins/* ${D}${libdir}/tee-supplicant/plugins
+    
 }
 
 FILES:${PN} += "${nonarch_base_libdir}/optee_armtz/ \
