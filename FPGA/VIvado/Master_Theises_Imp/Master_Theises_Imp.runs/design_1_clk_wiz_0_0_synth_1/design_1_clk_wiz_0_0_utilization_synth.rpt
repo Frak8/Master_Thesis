@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-| Date         : Tue Jul  8 23:59:14 2025
+| Date         : Fri Aug 15 00:09:13 2025
 | Host         : amir running 64-bit Ubuntu 22.04.5 LTS
 | Command      : report_utilization -file design_1_clk_wiz_0_0_utilization_synth.rpt -pb design_1_clk_wiz_0_0_utilization_synth.pb
 | Design       : design_1_clk_wiz_0_0
@@ -106,7 +106,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +------------+------+-------+------------+-----------+-------+
 |  Site Type | Used | Fixed | Prohibited | Available | Util% |
 +------------+------+-------+------------+-----------+-------+
-| BUFGCE     |    1 |     0 |          0 |        88 |  1.14 |
+| BUFGCE     |    3 |     0 |          0 |        88 |  3.41 |
 | BUFGCE_DIV |    0 |     0 |          0 |        12 |  0.00 |
 | BUFG_PS    |    0 |     0 |          0 |        72 |  0.00 |
 | BUFGCTRL*  |    0 |     0 |          0 |        24 |  0.00 |
@@ -149,10 +149,10 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +------------+------+---------------------+
 |  Ref Name  | Used | Functional Category |
 +------------+------+---------------------+
+| BUFGCE     |    3 |               Clock |
 | MMCME4_ADV |    1 |               Clock |
 | IBUFCTRL   |    1 |              Others |
 | DIFFINBUF  |    1 |                 I/O |
-| BUFGCE     |    1 |               Clock |
 +------------+------+---------------------+
 
 
