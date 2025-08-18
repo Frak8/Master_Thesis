@@ -3,8 +3,8 @@
 # SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
 # IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
 # SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-# Start of session at: Fri Aug 15 00:24:22 2025
-# Process ID: 212264
+# Start of session at: Fri Aug 15 22:50:49 2025
+# Process ID: 363493
 # Current directory: /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1
 # Command line: vivado -log design_1_axi_ethernet_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_axi_ethernet_0_0.tcl
 # Log file: /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/design_1_axi_ethernet_0_0.vds
@@ -13,16 +13,16 @@
 # Platform          :Ubuntu
 # Operating System  :Ubuntu 22.04.5 LTS
 # Processor Detail  :Intel(R) Core(TM) i7-8565U CPU @ 1.80GHz
-# CPU Frequency     :3698.671 MHz
+# CPU Frequency     :4100.011 MHz
 # CPU Physical cores:4
 # CPU Logical cores :8
 # Host memory       :33295 MB
 # Swap memory       :2147 MB
 # Total Virtual     :35443 MB
-# Available Virtual :20849 MB
+# Available Virtual :23046 MB
 #-----------------------------------------------------------
 source design_1_axi_ethernet_0_0.tcl -notrace
-create_project: Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 1447.738 ; gain = 19.867 ; free physical = 9896 ; free virtual = 19503
+create_project: Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 1446.984 ; gain = 57.836 ; free physical = 5752 ; free virtual = 21592
 INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_axi_ethernet_0_0
 Command: synth_design -top design_1_axi_ethernet_0_0 -part xczu3eg-sfvc784-1-i -incremental_mode off -mode out_of_context
 Starting synth_design
@@ -31,20 +31,20 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu3eg
 INFO: [Device 21-403] Loading part xczu3eg-sfvc784-1-i
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 212317
+INFO: [Synth 8-7075] Helper process launched with PID 363531
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2674.000 ; gain = 296.777 ; free physical = 8397 ; free virtual = 18005
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2674.426 ; gain = 304.777 ; free physical = 4300 ; free virtual = 20139
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'design_1_axi_ethernet_0_0' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/synth/design_1_axi_ethernet_0_0.v:53]
 INFO: [Synth 8-6157] synthesizing module 'bd_929b' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/synth/bd_929b.v:10]
-INFO: [Synth 8-6157] synthesizing module 'bd_929b_c_counter_binary_0_0' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-212264-amir/realtime/bd_929b_c_counter_binary_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'bd_929b_c_counter_binary_0_0' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-212264-amir/realtime/bd_929b_c_counter_binary_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'bd_929b_c_counter_binary_0_0' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-363493-amir/realtime/bd_929b_c_counter_binary_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'bd_929b_c_counter_binary_0_0' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-363493-amir/realtime/bd_929b_c_counter_binary_0_0_stub.v:6]
 WARNING: [Synth 8-7071] port 'Q' of module 'bd_929b_c_counter_binary_0_0' is unconnected for instance 'c_counter_binary_0' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/synth/bd_929b.v:290]
 WARNING: [Synth 8-7023] instance 'c_counter_binary_0' of module 'bd_929b_c_counter_binary_0_0' has 4 connections declared, but only 3 given [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/synth/bd_929b.v:290]
-INFO: [Synth 8-6157] synthesizing module 'bd_929b_c_shift_ram_0_0' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-212264-amir/realtime/bd_929b_c_shift_ram_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'bd_929b_c_shift_ram_0_0' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-212264-amir/realtime/bd_929b_c_shift_ram_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'bd_929b_eth_buf_0' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-212264-amir/realtime/bd_929b_eth_buf_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'bd_929b_eth_buf_0' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-212264-amir/realtime/bd_929b_eth_buf_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'bd_929b_c_shift_ram_0_0' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-363493-amir/realtime/bd_929b_c_shift_ram_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'bd_929b_c_shift_ram_0_0' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-363493-amir/realtime/bd_929b_c_shift_ram_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'bd_929b_eth_buf_0' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-363493-amir/realtime/bd_929b_eth_buf_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'bd_929b_eth_buf_0' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-363493-amir/realtime/bd_929b_eth_buf_0_stub.v:6]
 WARNING: [Synth 8-7071] port 'RESET2PCSPMA' of module 'bd_929b_eth_buf_0' is unconnected for instance 'eth_buf' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/synth/bd_929b.v:300]
 WARNING: [Synth 8-7071] port 'PHY_RST_N' of module 'bd_929b_eth_buf_0' is unconnected for instance 'eth_buf' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/synth/bd_929b.v:300]
 WARNING: [Synth 8-7071] port 'mdio_o_top' of module 'bd_929b_eth_buf_0' is unconnected for instance 'eth_buf' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/synth/bd_929b.v:300]
@@ -52,8 +52,8 @@ WARNING: [Synth 8-7071] port 'mdio_t_top' of module 'bd_929b_eth_buf_0' is uncon
 WARNING: [Synth 8-7071] port 'mdc_top' of module 'bd_929b_eth_buf_0' is unconnected for instance 'eth_buf' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/synth/bd_929b.v:300]
 WARNING: [Synth 8-7071] port 'mdio_i_temac' of module 'bd_929b_eth_buf_0' is unconnected for instance 'eth_buf' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/synth/bd_929b.v:300]
 WARNING: [Synth 8-7023] instance 'eth_buf' of module 'bd_929b_eth_buf_0' has 102 connections declared, but only 96 given [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/synth/bd_929b.v:300]
-INFO: [Synth 8-6157] synthesizing module 'bd_929b_mac_0' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-212264-amir/realtime/bd_929b_mac_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'bd_929b_mac_0' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-212264-amir/realtime/bd_929b_mac_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'bd_929b_mac_0' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-363493-amir/realtime/bd_929b_mac_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'bd_929b_mac_0' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-363493-amir/realtime/bd_929b_mac_0_stub.v:6]
 WARNING: [Synth 8-7071] port 'rx_axis_filter_tuser' of module 'bd_929b_mac_0' is unconnected for instance 'mac' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/synth/bd_929b.v:397]
 WARNING: [Synth 8-7071] port 'tx_enable' of module 'bd_929b_mac_0' is unconnected for instance 'mac' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/synth/bd_929b.v:397]
 WARNING: [Synth 8-7071] port 'tx_statistics_vector' of module 'bd_929b_mac_0' is unconnected for instance 'mac' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/synth/bd_929b.v:397]
@@ -63,8 +63,8 @@ WARNING: [Synth 8-7071] port 'inband_link_status' of module 'bd_929b_mac_0' is u
 WARNING: [Synth 8-7071] port 'inband_clock_speed' of module 'bd_929b_mac_0' is unconnected for instance 'mac' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/synth/bd_929b.v:397]
 WARNING: [Synth 8-7071] port 'inband_duplex_status' of module 'bd_929b_mac_0' is unconnected for instance 'mac' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/synth/bd_929b.v:397]
 WARNING: [Synth 8-7023] instance 'mac' of module 'bd_929b_mac_0' has 62 connections declared, but only 54 given [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/synth/bd_929b.v:397]
-INFO: [Synth 8-6157] synthesizing module 'bd_929b_util_vector_logic_0_0' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-212264-amir/realtime/bd_929b_util_vector_logic_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'bd_929b_util_vector_logic_0_0' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-212264-amir/realtime/bd_929b_util_vector_logic_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'bd_929b_util_vector_logic_0_0' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-363493-amir/realtime/bd_929b_util_vector_logic_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'bd_929b_util_vector_logic_0_0' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/.Xil/Vivado-363493-amir/realtime/bd_929b_util_vector_logic_0_0_stub.v:6]
 INFO: [Synth 8-6157] synthesizing module 'bd_929b_xlconstant_0_0' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/ip/ip_4/synth/bd_929b_xlconstant_0_0.v:53]
 INFO: [Synth 8-6157] synthesizing module 'xlconstant_v1_1_9_xlconstant' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/e2d2/hdl/xlconstant_v1_1_vl_rfs.v:68]
 INFO: [Synth 8-6155] done synthesizing module 'xlconstant_v1_1_9_xlconstant' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/e2d2/hdl/xlconstant_v1_1_vl_rfs.v:68]
@@ -72,18 +72,18 @@ INFO: [Synth 8-6155] done synthesizing module 'bd_929b_xlconstant_0_0' (0#1) [/h
 INFO: [Synth 8-6155] done synthesizing module 'bd_929b' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/synth/bd_929b.v:10]
 INFO: [Synth 8-6155] done synthesizing module 'design_1_axi_ethernet_0_0' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/synth/design_1_axi_ethernet_0_0.v:53]
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2755.969 ; gain = 378.746 ; free physical = 8301 ; free virtual = 17910
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2756.395 ; gain = 386.746 ; free physical = 4190 ; free virtual = 20030
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2761.906 ; gain = 384.684 ; free physical = 8301 ; free virtual = 17910
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2762.332 ; gain = 392.684 ; free physical = 4190 ; free virtual = 20030
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2761.906 ; gain = 384.684 ; free physical = 8301 ; free virtual = 17910
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2762.332 ; gain = 392.684 ; free physical = 4190 ; free virtual = 20030
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2761.906 ; gain = 0.000 ; free physical = 8301 ; free virtual = 17910
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2762.332 ; gain = 0.000 ; free physical = 4190 ; free virtual = 20030
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
@@ -91,7 +91,6 @@ Initializing timing engine
 Parsing XDC File [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/ip/ip_0/bd_929b_eth_buf_0/bd_929b_eth_buf_0_in_context.xdc] for cell 'inst/eth_buf'
 Finished Parsing XDC File [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/ip/ip_0/bd_929b_eth_buf_0/bd_929b_eth_buf_0_in_context.xdc] for cell 'inst/eth_buf'
 Parsing XDC File [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/ip/ip_1/bd_929b_mac_0/bd_929b_mac_0_in_context.xdc] for cell 'inst/mac'
-create_clock: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2833.570 ; gain = 0.000 ; free physical = 8286 ; free virtual = 17895
 Finished Parsing XDC File [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/ip/ip_1/bd_929b_mac_0/bd_929b_mac_0_in_context.xdc] for cell 'inst/mac'
 Parsing XDC File [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/ip/ip_2/bd_929b_c_shift_ram_0_0/bd_929b_c_shift_ram_0_0_in_context.xdc] for cell 'inst/c_shift_ram_0'
 Finished Parsing XDC File [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/ip/ip_2/bd_929b_c_shift_ram_0_0/bd_929b_c_shift_ram_0_0_in_context.xdc] for cell 'inst/c_shift_ram_0'
@@ -112,14 +111,14 @@ Parsing XDC File [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/
 Finished Parsing XDC File [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/dont_touch.xdc]
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2833.570 ; gain = 0.000 ; free physical = 8285 ; free virtual = 17894
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2833.996 ; gain = 0.000 ; free physical = 4195 ; free virtual = 20035
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.02 . Memory (MB): peak = 2833.570 ; gain = 0.000 ; free physical = 8285 ; free virtual = 17894
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2833.996 ; gain = 0.000 ; free physical = 4195 ; free virtual = 20035
 INFO: [Designutils 20-5008] Incremental synthesis strategy off
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:21 ; elapsed = 00:00:21 . Memory (MB): peak = 2833.570 ; gain = 456.348 ; free physical = 8283 ; free virtual = 17892
+Finished Constraint Validation : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 2833.996 ; gain = 464.348 ; free physical = 4197 ; free virtual = 20038
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
@@ -127,7 +126,7 @@ Start Loading Part and Timing Information
 Loading part: xczu3eg-sfvc784-1-i
 INFO: [Synth 8-6742] Reading net delay rules and data
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:21 ; elapsed = 00:00:21 . Memory (MB): peak = 2841.574 ; gain = 464.352 ; free physical = 8283 ; free virtual = 17892
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 2842.000 ; gain = 472.352 ; free physical = 4197 ; free virtual = 20038
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
@@ -164,10 +163,10 @@ Applied set_property KEEP_HIERARCHY = SOFT for inst/c_counter_binary_0. (constra
 Applied set_property KEEP_HIERARCHY = SOFT for inst/xlconstant_0. (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for inst/util_vector_logic_0. (constraint file  auto generated constraint).
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:21 ; elapsed = 00:00:21 . Memory (MB): peak = 2841.574 ; gain = 464.352 ; free physical = 8283 ; free virtual = 17892
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 2842.000 ; gain = 472.352 ; free physical = 4197 ; free virtual = 20038
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:21 ; elapsed = 00:00:21 . Memory (MB): peak = 2841.574 ; gain = 464.352 ; free physical = 8283 ; free virtual = 17892
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 2842.000 ; gain = 472.352 ; free physical = 4196 ; free virtual = 20039
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -190,26 +189,26 @@ Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 2841.574 ; gain = 464.352 ; free physical = 8284 ; free virtual = 17893
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 2842.000 ; gain = 472.352 ; free physical = 4196 ; free virtual = 20038
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-565] redefining clock 'rgmii_rxc'
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:33 ; elapsed = 00:00:33 . Memory (MB): peak = 3298.730 ; gain = 921.508 ; free physical = 7908 ; free virtual = 17518
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 3299.156 ; gain = 929.508 ; free physical = 3807 ; free virtual = 19649
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:33 ; elapsed = 00:00:33 . Memory (MB): peak = 3298.730 ; gain = 921.508 ; free physical = 7908 ; free virtual = 17518
+Finished Timing Optimization : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 3299.156 ; gain = 929.508 ; free physical = 3807 ; free virtual = 19649
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:33 ; elapsed = 00:00:33 . Memory (MB): peak = 3308.746 ; gain = 931.523 ; free physical = 7900 ; free virtual = 17510
+Finished Technology Mapping : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 3309.172 ; gain = 939.523 ; free physical = 3799 ; free virtual = 19642
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -227,37 +226,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:38 ; elapsed = 00:00:38 . Memory (MB): peak = 3322.621 ; gain = 945.398 ; free physical = 7899 ; free virtual = 17509
+Finished IO Insertion : Time (s): cpu = 00:00:29 ; elapsed = 00:00:29 . Memory (MB): peak = 3323.047 ; gain = 953.398 ; free physical = 3799 ; free virtual = 19642
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:38 ; elapsed = 00:00:38 . Memory (MB): peak = 3322.621 ; gain = 945.398 ; free physical = 7899 ; free virtual = 17509
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:29 ; elapsed = 00:00:29 . Memory (MB): peak = 3323.047 ; gain = 953.398 ; free physical = 3799 ; free virtual = 19642
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:38 ; elapsed = 00:00:38 . Memory (MB): peak = 3322.621 ; gain = 945.398 ; free physical = 7899 ; free virtual = 17509
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:29 ; elapsed = 00:00:29 . Memory (MB): peak = 3323.047 ; gain = 953.398 ; free physical = 3799 ; free virtual = 19642
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:38 ; elapsed = 00:00:38 . Memory (MB): peak = 3322.621 ; gain = 945.398 ; free physical = 7899 ; free virtual = 17509
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:29 ; elapsed = 00:00:29 . Memory (MB): peak = 3323.047 ; gain = 953.398 ; free physical = 3799 ; free virtual = 19642
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:38 ; elapsed = 00:00:38 . Memory (MB): peak = 3322.621 ; gain = 945.398 ; free physical = 7899 ; free virtual = 17509
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:29 ; elapsed = 00:00:29 . Memory (MB): peak = 3323.047 ; gain = 953.398 ; free physical = 3799 ; free virtual = 19642
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:38 ; elapsed = 00:00:38 . Memory (MB): peak = 3322.621 ; gain = 945.398 ; free physical = 7899 ; free virtual = 17509
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:29 ; elapsed = 00:00:29 . Memory (MB): peak = 3323.047 ; gain = 953.398 ; free physical = 3799 ; free virtual = 19642
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -285,16 +284,16 @@ Report Cell Usage:
 |5     |bd_929b_util_vector_logic_0 |     1|
 +------+----------------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:38 ; elapsed = 00:00:38 . Memory (MB): peak = 3322.621 ; gain = 945.398 ; free physical = 7899 ; free virtual = 17509
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:29 ; elapsed = 00:00:29 . Memory (MB): peak = 3323.047 ; gain = 953.398 ; free physical = 3799 ; free virtual = 19642
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 2 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:30 ; elapsed = 00:00:30 . Memory (MB): peak = 3322.621 ; gain = 873.734 ; free physical = 7899 ; free virtual = 17509
-Synthesis Optimization Complete : Time (s): cpu = 00:00:38 ; elapsed = 00:00:39 . Memory (MB): peak = 3322.621 ; gain = 945.398 ; free physical = 7899 ; free virtual = 17509
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:23 ; elapsed = 00:00:23 . Memory (MB): peak = 3323.047 ; gain = 881.734 ; free physical = 3799 ; free virtual = 19642
+Synthesis Optimization Complete : Time (s): cpu = 00:00:29 ; elapsed = 00:00:29 . Memory (MB): peak = 3323.047 ; gain = 953.398 ; free physical = 3799 ; free virtual = 19642
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3322.621 ; gain = 0.000 ; free physical = 7899 ; free virtual = 17509
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3323.047 ; gain = 0.000 ; free physical = 3799 ; free virtual = 19642
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3322.621 ; gain = 0.000 ; free physical = 8198 ; free virtual = 17807
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3323.047 ; gain = 0.000 ; free physical = 4080 ; free virtual = 19926
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
@@ -302,12 +301,12 @@ Synth Design complete | Checksum: 6424faa9
 INFO: [Common 17-83] Releasing license: Synthesis
 34 Infos, 21 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:49 ; elapsed = 00:00:46 . Memory (MB): peak = 3322.621 ; gain = 1807.484 ; free physical = 8198 ; free virtual = 17807
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2583.335; main = 2427.996; forked = 386.935
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4139.676; main = 3248.922; forked = 1033.262
+synth_design: Time (s): cpu = 00:00:37 ; elapsed = 00:00:35 . Memory (MB): peak = 3323.047 ; gain = 1807.484 ; free physical = 4064 ; free virtual = 19926
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2446.084; main = 2446.084; forked = 386.184
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3965.965; main = 3249.348; forked = 1033.258
 INFO: [Common 17-1381] The checkpoint '/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/design_1_axi_ethernet_0_0.dcp' has been generated.
-INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_axi_ethernet_0_0, cache-ID = 5078779c7b5eafc4
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_axi_ethernet_0_0, cache-ID = d8dbc3a71ae6388e
 INFO: [Coretcl 2-1174] Renamed 6 cell refs.
 INFO: [Common 17-1381] The checkpoint '/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_axi_ethernet_0_0_synth_1/design_1_axi_ethernet_0_0.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_axi_ethernet_0_0_utilization_synth.rpt -pb design_1_axi_ethernet_0_0_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Fri Aug 15 00:25:25 2025...
+INFO: [Common 17-206] Exiting Vivado at Fri Aug 15 22:51:37 2025...

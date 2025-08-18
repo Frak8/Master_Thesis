@@ -2,10 +2,10 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Fri Aug 15 00:24:09 2025
+-- Date        : Thu Aug 14 22:46:03 2025
 -- Host        : amir running 64-bit Ubuntu 22.04.5 LTS
--- Command     : write_vhdl -force -mode synth_stub
---               /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/ip/ip_0/bd_929b_eth_buf_0_stub.vhdl
+-- Command     : write_vhdl -force -mode synth_stub -rename_top bd_929b_eth_buf_0 -prefix
+--               bd_929b_eth_buf_0_ bd_929b_eth_buf_0_stub.vhdl
 -- Design      : bd_929b_eth_buf_0
 -- Purpose     : Stub declaration of top-level module interface
 -- Device      : xczu3eg-sfvc784-1-i

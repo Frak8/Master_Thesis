@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xE3B98E89F9A5F2BB",
+      "boundary_crc": "0xE3B98E891BF1335A",
       "design_src": "SBD",
       "device": "xczu3eg-sfvc784-1-i",
       "name": "bd_929b",
@@ -41,7 +41,7 @@
             "value_src": "constant"
           },
           "CLK_DOMAIN": {
-            "value": "design_1_clk_wiz_0_0_clk_out1",
+            "value": "design_1_zynq_ultra_ps_e_0_0_pl_clk0",
             "value_src": "ip"
           },
           "DATA_WIDTH": {
@@ -49,8 +49,8 @@
             "value_src": "constant"
           },
           "FREQ_HZ": {
-            "value": "100000000",
-            "value_src": "ip"
+            "value": "99999001",
+            "value_src": "user_prop"
           },
           "HAS_BRESP": {
             "value": "1",
@@ -161,12 +161,12 @@
         "vlnv": "xilinx.com:interface:axis_rtl:1.0",
         "parameters": {
           "CLK_DOMAIN": {
-            "value": "design_1_clk_wiz_0_0_clk_out1",
+            "value": "design_1_zynq_ultra_ps_e_0_0_pl_clk0",
             "value_src": "ip"
           },
           "FREQ_HZ": {
-            "value": "100000000",
-            "value_src": "ip"
+            "value": "99999001",
+            "value_src": "user_prop"
           },
           "HAS_TKEEP": {
             "value": "1",
@@ -220,12 +220,12 @@
         "vlnv": "xilinx.com:interface:axis_rtl:1.0",
         "parameters": {
           "CLK_DOMAIN": {
-            "value": "design_1_clk_wiz_0_0_clk_out1",
+            "value": "design_1_zynq_ultra_ps_e_0_0_pl_clk0",
             "value_src": "ip"
           },
           "FREQ_HZ": {
-            "value": "100000000",
-            "value_src": "ip"
+            "value": "99999001",
+            "value_src": "user_prop"
           },
           "HAS_TKEEP": {
             "value": "1",
@@ -279,12 +279,12 @@
         "vlnv": "xilinx.com:interface:axis_rtl:1.0",
         "parameters": {
           "CLK_DOMAIN": {
-            "value": "design_1_clk_wiz_0_0_clk_out1",
+            "value": "design_1_zynq_ultra_ps_e_0_0_pl_clk0",
             "value_src": "ip"
           },
           "FREQ_HZ": {
-            "value": "100000000",
-            "value_src": "ip"
+            "value": "99999001",
+            "value_src": "user_prop"
           },
           "HAS_TKEEP": {
             "value": "1",
@@ -338,12 +338,12 @@
         "vlnv": "xilinx.com:interface:axis_rtl:1.0",
         "parameters": {
           "CLK_DOMAIN": {
-            "value": "design_1_clk_wiz_0_0_clk_out1",
+            "value": "design_1_zynq_ultra_ps_e_0_0_pl_clk0",
             "value_src": "ip"
           },
           "FREQ_HZ": {
-            "value": "100000000",
-            "value_src": "ip"
+            "value": "99999001",
+            "value_src": "user_prop"
           },
           "HAS_TKEEP": {
             "value": "1",
@@ -437,12 +437,12 @@
             "value": "s_axi_lite_resetn"
           },
           "CLK_DOMAIN": {
-            "value": "design_1_clk_wiz_0_0_clk_out1",
+            "value": "design_1_zynq_ultra_ps_e_0_0_pl_clk0",
             "value_src": "default_prop"
           },
           "FREQ_HZ": {
-            "value": "100000000",
-            "value_src": "ip_prop"
+            "value": "99999001",
+            "value_src": "user_prop"
           },
           "FREQ_TOLERANCE_HZ": {
             "value": "0",
@@ -454,7 +454,7 @@
           },
           "PHASE": {
             "value": "0.0",
-            "value_src": "ip_prop"
+            "value_src": "default"
           }
         }
       },
@@ -482,12 +482,12 @@
             "value": "axi_rxd_arstn:axi_rxs_arstn:axi_txc_arstn:axi_txd_arstn"
           },
           "CLK_DOMAIN": {
-            "value": "design_1_clk_wiz_0_0_clk_out1",
+            "value": "design_1_zynq_ultra_ps_e_0_0_pl_clk0",
             "value_src": "default_prop"
           },
           "FREQ_HZ": {
-            "value": "100000000",
-            "value_src": "ip_prop"
+            "value": "99999001",
+            "value_src": "user_prop"
           },
           "FREQ_TOLERANCE_HZ": {
             "value": "0",
@@ -499,7 +499,7 @@
           },
           "PHASE": {
             "value": "0.0",
-            "value_src": "ip_prop"
+            "value_src": "default"
           }
         }
       },

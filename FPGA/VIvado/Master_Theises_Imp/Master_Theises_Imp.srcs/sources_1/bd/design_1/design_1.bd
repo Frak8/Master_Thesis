@@ -15,8 +15,7 @@
       "zynq_ultra_ps_e_0": "",
       "rst_ps8_0_99M": "",
       "axi_ethernet_0": "",
-      "xlconstant_0": "",
-      "xlconstant_1": ""
+      "xlconstant_0": ""
     },
     "interface_ports": {
       "CLK_IN1_D_0": {
@@ -1203,13 +1202,6 @@
             "value": "1"
           }
         }
-      },
-      "xlconstant_1": {
-        "vlnv": "xilinx.com:ip:xlconstant:1.1",
-        "ip_revision": "9",
-        "xci_name": "design_1_xlconstant_1_0",
-        "xci_path": "ip/design_1_xlconstant_1_0/design_1_xlconstant_1_0.xci",
-        "inst_hier_path": "xlconstant_1"
       }
     },
     "interface_nets": {
@@ -1233,13 +1225,6 @@
       }
     },
     "nets": {
-      "Net": {
-        "ports": [
-          "clk_wiz_0/clk_out1",
-          "axi_ethernet_0/axis_clk",
-          "axi_ethernet_0/s_axi_lite_clk"
-        ]
-      },
       "axi_ethernet_0_phy_rst_n": {
         "ports": [
           "axi_ethernet_0/phy_rst_n",
@@ -1260,7 +1245,7 @@
       },
       "rst_ps8_0_99M_peripheral_aresetn": {
         "ports": [
-          "xlconstant_1/dout",
+          "rst_ps8_0_99M/peripheral_aresetn",
           "axi_ethernet_0/axi_txd_arstn",
           "axi_ethernet_0/axi_txc_arstn",
           "axi_ethernet_0/axi_rxd_arstn",
@@ -1279,7 +1264,9 @@
           "zynq_ultra_ps_e_0/pl_clk0",
           "zynq_ultra_ps_e_0/maxihpm0_lpd_aclk",
           "rst_ps8_0_99M/slowest_sync_clk",
-          "zynq_ultra_ps_e_0/saxihpc0_fpd_aclk"
+          "zynq_ultra_ps_e_0/saxihpc0_fpd_aclk",
+          "axi_ethernet_0/axis_clk",
+          "axi_ethernet_0/s_axi_lite_clk"
         ]
       },
       "zynq_ultra_ps_e_0_pl_resetn0": {

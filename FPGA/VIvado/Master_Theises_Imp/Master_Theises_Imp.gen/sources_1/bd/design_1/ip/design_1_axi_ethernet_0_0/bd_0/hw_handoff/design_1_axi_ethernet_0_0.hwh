@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Fri Aug 15 00:35:58 2025" VIVADOVERSION="2024.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Fri Aug 15 22:50:37 2025" VIVADOVERSION="2024.1">
 
   <SYSTEMINFO ARCH="zynquplus" DEVICE="xczu3eg" NAME="bd_929b" PACKAGE="sfvc784" SPEEDGRADE="-1"/>
 
@@ -24,7 +24,7 @@
         <CONNECTION INSTANCE="eth_buf" PORT="AXI_STR_TXD_ARESETN"/>
       </CONNECTIONS>
     </PORT>
-    <PORT CLKFREQUENCY="100000000" DIR="I" NAME="axis_clk" SIGIS="clk" SIGNAME="External_Ports_axis_clk">
+    <PORT CLKFREQUENCY="99999001" DIR="I" NAME="axis_clk" SIGIS="clk" SIGNAME="External_Ports_axis_clk">
       <CONNECTIONS>
         <CONNECTION INSTANCE="eth_buf" PORT="AXI_STR_RXS_ACLK"/>
         <CONNECTION INSTANCE="eth_buf" PORT="AXI_STR_RXD_ACLK"/>
@@ -203,7 +203,7 @@
         <CONNECTION INSTANCE="eth_buf" PORT="S_AXI_BVALID"/>
       </CONNECTIONS>
     </PORT>
-    <PORT CLKFREQUENCY="100000000" DIR="I" NAME="s_axi_lite_clk" SIGIS="clk" SIGNAME="External_Ports_s_axi_lite_clk">
+    <PORT CLKFREQUENCY="99999001" DIR="I" NAME="s_axi_lite_clk" SIGIS="clk" SIGNAME="External_Ports_s_axi_lite_clk">
       <CONNECTIONS>
         <CONNECTION INSTANCE="c_shift_ram_0" PORT="CLK"/>
         <CONNECTION INSTANCE="c_counter_binary_0" PORT="CLK"/>
@@ -316,9 +316,9 @@
       <PARAMETER NAME="ARUSER_WIDTH" VALUE="0"/>
       <PARAMETER NAME="AWUSER_WIDTH" VALUE="0"/>
       <PARAMETER NAME="BUSER_WIDTH" VALUE="0"/>
-      <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_clk_wiz_0_0_clk_out1"/>
+      <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_zynq_ultra_ps_e_0_0_pl_clk0"/>
       <PARAMETER NAME="DATA_WIDTH" VALUE="32"/>
-      <PARAMETER NAME="FREQ_HZ" VALUE="100000000"/>
+      <PARAMETER NAME="FREQ_HZ" VALUE="99999001"/>
       <PARAMETER NAME="HAS_BRESP" VALUE="1"/>
       <PARAMETER NAME="HAS_BURST" VALUE="0"/>
       <PARAMETER NAME="HAS_CACHE" VALUE="0"/>
@@ -370,8 +370,8 @@
       </PERIPHERALS>
     </BUSINTERFACE>
     <BUSINTERFACE BUSNAME="External_Interface_s_axis_txd" NAME="s_axis_txd" TYPE="TARGET">
-      <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_clk_wiz_0_0_clk_out1"/>
-      <PARAMETER NAME="FREQ_HZ" VALUE="100000000"/>
+      <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_zynq_ultra_ps_e_0_0_pl_clk0"/>
+      <PARAMETER NAME="FREQ_HZ" VALUE="99999001"/>
       <PARAMETER NAME="HAS_TKEEP" VALUE="1"/>
       <PARAMETER NAME="HAS_TLAST" VALUE="1"/>
       <PARAMETER NAME="HAS_TREADY" VALUE="1"/>
@@ -392,8 +392,8 @@
       </PORTMAPS>
     </BUSINTERFACE>
     <BUSINTERFACE BUSNAME="External_Interface_s_axis_txc" NAME="s_axis_txc" TYPE="TARGET">
-      <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_clk_wiz_0_0_clk_out1"/>
-      <PARAMETER NAME="FREQ_HZ" VALUE="100000000"/>
+      <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_zynq_ultra_ps_e_0_0_pl_clk0"/>
+      <PARAMETER NAME="FREQ_HZ" VALUE="99999001"/>
       <PARAMETER NAME="HAS_TKEEP" VALUE="1"/>
       <PARAMETER NAME="HAS_TLAST" VALUE="1"/>
       <PARAMETER NAME="HAS_TREADY" VALUE="1"/>
@@ -414,8 +414,8 @@
       </PORTMAPS>
     </BUSINTERFACE>
     <BUSINTERFACE BUSNAME="eth_buf_AXI_STR_RXD" NAME="m_axis_rxd" TYPE="INITIATOR">
-      <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_clk_wiz_0_0_clk_out1"/>
-      <PARAMETER NAME="FREQ_HZ" VALUE="100000000"/>
+      <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_zynq_ultra_ps_e_0_0_pl_clk0"/>
+      <PARAMETER NAME="FREQ_HZ" VALUE="99999001"/>
       <PARAMETER NAME="HAS_TKEEP" VALUE="1"/>
       <PARAMETER NAME="HAS_TLAST" VALUE="1"/>
       <PARAMETER NAME="HAS_TREADY" VALUE="1"/>
@@ -436,8 +436,8 @@
       </PORTMAPS>
     </BUSINTERFACE>
     <BUSINTERFACE BUSNAME="eth_buf_AXI_STR_RXS" NAME="m_axis_rxs" TYPE="INITIATOR">
-      <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_clk_wiz_0_0_clk_out1"/>
-      <PARAMETER NAME="FREQ_HZ" VALUE="100000000"/>
+      <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_zynq_ultra_ps_e_0_0_pl_clk0"/>
+      <PARAMETER NAME="FREQ_HZ" VALUE="99999001"/>
       <PARAMETER NAME="HAS_TKEEP" VALUE="1"/>
       <PARAMETER NAME="HAS_TLAST" VALUE="1"/>
       <PARAMETER NAME="HAS_TREADY" VALUE="1"/>
@@ -532,7 +532,7 @@
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
       </PARAMETERS>
       <PORTS>
-        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="CLK" SIGIS="clk" SIGNAME="External_Ports_s_axi_lite_clk">
+        <PORT CLKFREQUENCY="99999001" DIR="I" NAME="CLK" SIGIS="clk" SIGNAME="External_Ports_s_axi_lite_clk">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="s_axi_lite_clk"/>
           </CONNECTIONS>
@@ -606,7 +606,7 @@
             <CONNECTION INSTANCE="c_counter_binary_0" PORT="THRESH0"/>
           </CONNECTIONS>
         </PORT>
-        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="CLK" SIGIS="clk" SIGNAME="External_Ports_s_axi_lite_clk">
+        <PORT CLKFREQUENCY="99999001" DIR="I" NAME="CLK" SIGIS="clk" SIGNAME="External_Ports_s_axi_lite_clk">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="s_axi_lite_clk"/>
           </CONNECTIONS>
@@ -640,7 +640,7 @@
         <PARAMETER NAME="C_FAMILY" VALUE="zynquplus"/>
         <PARAMETER NAME="C_MCAST_EXTEND" VALUE="0"/>
         <PARAMETER NAME="C_PHYADDR" VALUE="1"/>
-        <PARAMETER NAME="C_PHY_RST_COUNT" VALUE="500"/>
+        <PARAMETER NAME="C_PHY_RST_COUNT" VALUE="499"/>
         <PARAMETER NAME="C_PHY_TYPE" VALUE="3"/>
         <PARAMETER NAME="C_RXCSUM" VALUE="0"/>
         <PARAMETER NAME="C_RXMEM" VALUE="4096"/>
@@ -677,13 +677,13 @@
         <PARAMETER NAME="TXVLAN_TRAN" VALUE="false"/>
         <PARAMETER NAME="USE_BOARD_FLOW" VALUE="false"/>
         <PARAMETER NAME="enable_1588" VALUE="0"/>
-        <PARAMETER NAME="phy_rst_count" VALUE="500"/>
+        <PARAMETER NAME="phy_rst_count" VALUE="499"/>
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
         <PARAMETER NAME="C_BASEADDR" VALUE="0x00000000"/>
         <PARAMETER NAME="C_HIGHADDR" VALUE="0x0003FFFF"/>
       </PARAMETERS>
       <PORTS>
-        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="AXI_STR_RXD_ACLK" SIGIS="clk" SIGNAME="External_Ports_axis_clk">
+        <PORT CLKFREQUENCY="99999001" DIR="I" NAME="AXI_STR_RXD_ACLK" SIGIS="clk" SIGNAME="External_Ports_axis_clk">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="axis_clk"/>
           </CONNECTIONS>
@@ -718,7 +718,7 @@
             <CONNECTION INSTANCE="bd_929b_imp" PORT="m_axis_rxd_tvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="AXI_STR_RXS_ACLK" SIGIS="clk" SIGNAME="External_Ports_axis_clk">
+        <PORT CLKFREQUENCY="99999001" DIR="I" NAME="AXI_STR_RXS_ACLK" SIGIS="clk" SIGNAME="External_Ports_axis_clk">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="axis_clk"/>
           </CONNECTIONS>
@@ -753,7 +753,7 @@
             <CONNECTION INSTANCE="bd_929b_imp" PORT="m_axis_rxs_tvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="AXI_STR_TXC_ACLK" SIGIS="clk" SIGNAME="External_Ports_axis_clk">
+        <PORT CLKFREQUENCY="99999001" DIR="I" NAME="AXI_STR_TXC_ACLK" SIGIS="clk" SIGNAME="External_Ports_axis_clk">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="axis_clk"/>
           </CONNECTIONS>
@@ -788,7 +788,7 @@
             <CONNECTION INSTANCE="bd_929b_imp" PORT="s_axis_txc_tvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="AXI_STR_TXD_ACLK" SIGIS="clk" SIGNAME="External_Ports_axis_clk">
+        <PORT CLKFREQUENCY="99999001" DIR="I" NAME="AXI_STR_TXD_ACLK" SIGIS="clk" SIGNAME="External_Ports_axis_clk">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="axis_clk"/>
           </CONNECTIONS>
@@ -931,7 +931,7 @@
             <CONNECTION INSTANCE="mac" PORT="s_axi_wvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="S_AXI_ACLK" SIGIS="clk" SIGNAME="External_Ports_s_axi_lite_clk">
+        <PORT CLKFREQUENCY="99999001" DIR="I" NAME="S_AXI_ACLK" SIGIS="clk" SIGNAME="External_Ports_s_axi_lite_clk">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="s_axi_lite_clk"/>
           </CONNECTIONS>
@@ -1138,9 +1138,9 @@
           <PARAMETER NAME="ARUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="AWUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="BUSER_WIDTH" VALUE="0"/>
-          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_clk_wiz_0_0_clk_out1"/>
+          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_zynq_ultra_ps_e_0_0_pl_clk0"/>
           <PARAMETER NAME="DATA_WIDTH" VALUE="32"/>
-          <PARAMETER NAME="FREQ_HZ" VALUE="100000000"/>
+          <PARAMETER NAME="FREQ_HZ" VALUE="99999001"/>
           <PARAMETER NAME="HAS_BRESP" VALUE="1"/>
           <PARAMETER NAME="HAS_BURST" VALUE="0"/>
           <PARAMETER NAME="HAS_CACHE" VALUE="0"/>
@@ -1190,9 +1190,9 @@
           <PARAMETER NAME="ARUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="AWUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="BUSER_WIDTH" VALUE="0"/>
-          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_clk_wiz_0_0_clk_out1"/>
+          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_zynq_ultra_ps_e_0_0_pl_clk0"/>
           <PARAMETER NAME="DATA_WIDTH" VALUE="32"/>
-          <PARAMETER NAME="FREQ_HZ" VALUE="100000000"/>
+          <PARAMETER NAME="FREQ_HZ" VALUE="99999001"/>
           <PARAMETER NAME="HAS_BRESP" VALUE="1"/>
           <PARAMETER NAME="HAS_BURST" VALUE="0"/>
           <PARAMETER NAME="HAS_CACHE" VALUE="0"/>
@@ -1237,8 +1237,8 @@
           </PORTMAPS>
         </BUSINTERFACE>
         <BUSINTERFACE BUSNAME="External_Interface_s_axis_txc" NAME="AXI_STR_TXC" TYPE="TARGET" VLNV="xilinx.com:interface:axis:1.0">
-          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_clk_wiz_0_0_clk_out1"/>
-          <PARAMETER NAME="FREQ_HZ" VALUE="100000000"/>
+          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_zynq_ultra_ps_e_0_0_pl_clk0"/>
+          <PARAMETER NAME="FREQ_HZ" VALUE="99999001"/>
           <PARAMETER NAME="HAS_TKEEP" VALUE="1"/>
           <PARAMETER NAME="HAS_TLAST" VALUE="1"/>
           <PARAMETER NAME="HAS_TREADY" VALUE="1"/>
@@ -1259,8 +1259,8 @@
           </PORTMAPS>
         </BUSINTERFACE>
         <BUSINTERFACE BUSNAME="External_Interface_s_axis_txd" NAME="AXI_STR_TXD" TYPE="TARGET" VLNV="xilinx.com:interface:axis:1.0">
-          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_clk_wiz_0_0_clk_out1"/>
-          <PARAMETER NAME="FREQ_HZ" VALUE="100000000"/>
+          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_zynq_ultra_ps_e_0_0_pl_clk0"/>
+          <PARAMETER NAME="FREQ_HZ" VALUE="99999001"/>
           <PARAMETER NAME="HAS_TKEEP" VALUE="1"/>
           <PARAMETER NAME="HAS_TLAST" VALUE="1"/>
           <PARAMETER NAME="HAS_TREADY" VALUE="1"/>
@@ -1324,8 +1324,8 @@
           </PORTMAPS>
         </BUSINTERFACE>
         <BUSINTERFACE BUSNAME="eth_buf_AXI_STR_RXD" NAME="AXI_STR_RXD" TYPE="INITIATOR" VLNV="xilinx.com:interface:axis:1.0">
-          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_clk_wiz_0_0_clk_out1"/>
-          <PARAMETER NAME="FREQ_HZ" VALUE="100000000"/>
+          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_zynq_ultra_ps_e_0_0_pl_clk0"/>
+          <PARAMETER NAME="FREQ_HZ" VALUE="99999001"/>
           <PARAMETER NAME="HAS_TKEEP" VALUE="1"/>
           <PARAMETER NAME="HAS_TLAST" VALUE="1"/>
           <PARAMETER NAME="HAS_TREADY" VALUE="1"/>
@@ -1346,8 +1346,8 @@
           </PORTMAPS>
         </BUSINTERFACE>
         <BUSINTERFACE BUSNAME="eth_buf_AXI_STR_RXS" NAME="AXI_STR_RXS" TYPE="INITIATOR" VLNV="xilinx.com:interface:axis:1.0">
-          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_clk_wiz_0_0_clk_out1"/>
-          <PARAMETER NAME="FREQ_HZ" VALUE="100000000"/>
+          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_zynq_ultra_ps_e_0_0_pl_clk0"/>
+          <PARAMETER NAME="FREQ_HZ" VALUE="99999001"/>
           <PARAMETER NAME="HAS_TKEEP" VALUE="1"/>
           <PARAMETER NAME="HAS_TLAST" VALUE="1"/>
           <PARAMETER NAME="HAS_TREADY" VALUE="1"/>
@@ -1593,7 +1593,7 @@
             <CONNECTION INSTANCE="eth_buf" PORT="rx_statistics_vector"/>
           </CONNECTIONS>
         </PORT>
-        <PORT CLKFREQUENCY="100000000" DIR="I" NAME="s_axi_aclk" SIGIS="clk" SIGNAME="External_Ports_s_axi_lite_clk">
+        <PORT CLKFREQUENCY="99999001" DIR="I" NAME="s_axi_aclk" SIGIS="clk" SIGNAME="External_Ports_s_axi_lite_clk">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="s_axi_lite_clk"/>
           </CONNECTIONS>
@@ -1832,9 +1832,9 @@
           <PARAMETER NAME="ARUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="AWUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="BUSER_WIDTH" VALUE="0"/>
-          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_clk_wiz_0_0_clk_out1"/>
+          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_zynq_ultra_ps_e_0_0_pl_clk0"/>
           <PARAMETER NAME="DATA_WIDTH" VALUE="32"/>
-          <PARAMETER NAME="FREQ_HZ" VALUE="100000000"/>
+          <PARAMETER NAME="FREQ_HZ" VALUE="99999001"/>
           <PARAMETER NAME="HAS_BRESP" VALUE="1"/>
           <PARAMETER NAME="HAS_BURST" VALUE="0"/>
           <PARAMETER NAME="HAS_CACHE" VALUE="0"/>

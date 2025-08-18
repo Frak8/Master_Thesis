@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-| Date             : Fri Aug 15 00:40:50 2025
+| Date             : Fri Aug 15 22:54:33 2025
 | Host             : amir running 64-bit Ubuntu 22.04.5 LTS
 | Command          : report_power -file design_1_wrapper_power_routed.rpt -pb design_1_wrapper_power_summary_routed.pb -rpx design_1_wrapper_power_routed.rpx
 | Design           : design_1_wrapper
@@ -30,10 +30,10 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 3.294        |
+| Total On-Chip Power (W)  | 3.292        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 2.948        |
+| Dynamic (W)              | 2.947        |
 | Device Static (W)        | 0.345        |
 | Effective TJA (C/W)      | 2.4          |
 | Max Ambient (C)          | 92.2         |
@@ -52,24 +52,24 @@ Table of Contents
 +--------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
-| Clocks                   |     0.014 |       10 |       --- |             --- |
-| CLB Logic                |     0.004 |     4015 |       --- |             --- |
-|   LUT as Logic           |     0.003 |     1123 |     70560 |            1.59 |
+| Clocks                   |     0.014 |        9 |       --- |             --- |
+| CLB Logic                |     0.004 |     4090 |       --- |             --- |
+|   LUT as Logic           |     0.003 |     1147 |     70560 |            1.63 |
 |   LUT as Distributed RAM |     0.001 |      176 |     28800 |            0.61 |
-|   Register               |    <0.001 |     2165 |    141120 |            1.53 |
-|   LUT as Shift Register  |    <0.001 |       16 |     28800 |            0.06 |
+|   Register               |    <0.001 |     2199 |    141120 |            1.56 |
+|   LUT as Shift Register  |    <0.001 |       17 |     28800 |            0.06 |
 |   CARRY8                 |    <0.001 |        8 |      8820 |            0.09 |
-|   Others                 |     0.000 |      232 |       --- |             --- |
+|   Others                 |     0.000 |      240 |       --- |             --- |
 |   F7/F8 Muxes            |     0.000 |       10 |     70560 |            0.01 |
-| Signals                  |     0.004 |     2990 |       --- |             --- |
+| Signals                  |     0.004 |     3041 |       --- |             --- |
 | Block RAM                |     0.002 |        2 |       216 |            0.93 |
-| MMCM                     |     0.089 |        0 |       --- |             --- |
+| MMCM                     |     0.088 |        0 |       --- |             --- |
 | I/O                      |     0.014 |       18 |       252 |            7.14 |
 | PS8                      |     2.821 |        1 |       --- |             --- |
 | Static Power             |     0.345 |          |           |                 |
 |   PS Static              |     0.104 |          |           |                 |
 |   PL Static              |     0.242 |          |           |                 |
-| Total                    |     3.294 |          |           |                 |
+| Total                    |     3.292 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -82,7 +82,7 @@ Table of Contents
 | Vccint          |       0.850 |     0.088 |       0.029 |      0.059 |       NA    | Unspecified | NA         |
 | Vccint_io       |       0.850 |     0.034 |       0.006 |      0.028 |       NA    | Unspecified | NA         |
 | Vccbram         |       0.850 |     0.001 |       0.000 |      0.001 |       NA    | Unspecified | NA         |
-| Vccaux          |       1.800 |     0.096 |       0.049 |      0.047 |       NA    | Unspecified | NA         |
+| Vccaux          |       1.800 |     0.096 |       0.048 |      0.047 |       NA    | Unspecified | NA         |
 | Vccaux_io       |       1.800 |     0.029 |       0.003 |      0.025 |       NA    | Unspecified | NA         |
 | Vcco33          |       3.300 |     0.007 |       0.000 |      0.007 |       NA    | Unspecified | NA         |
 | Vcco25          |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -151,7 +151,6 @@ Table of Contents
 | Clock                         | Domain                                                  | Constraint (ns) |
 +-------------------------------+---------------------------------------------------------+-----------------+
 | CLK_IN1_D_0_clk_p             | CLK_IN1_D_0_clk_p                                       |             5.0 |
-| clk_out1_design_1_clk_wiz_0_0 | design_1_i/clk_wiz_0/inst/clk_out1_design_1_clk_wiz_0_0 |            10.0 |
 | clk_out2_design_1_clk_wiz_0_0 | design_1_i/clk_wiz_0/inst/clk_out2_design_1_clk_wiz_0_0 |             8.0 |
 | clk_out3_design_1_clk_wiz_0_0 | design_1_i/clk_wiz_0/inst/clk_out3_design_1_clk_wiz_0_0 |             5.0 |
 | clk_pl_0                      | design_1_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]  |            10.0 |
@@ -168,14 +167,14 @@ Table of Contents
 +-----------------------+-----------+
 | Name                  | Power (W) |
 +-----------------------+-----------+
-| design_1_wrapper      |     2.948 |
-|   design_1_i          |     2.948 |
-|     axi_ethernet_0    |     0.033 |
-|       inst            |     0.033 |
-|     clk_wiz_0         |     0.092 |
-|       inst            |     0.092 |
-|     zynq_ultra_ps_e_0 |     2.822 |
-|       inst            |     2.822 |
+| design_1_wrapper      |     2.947 |
+|   design_1_i          |     2.946 |
+|     axi_ethernet_0    |     0.034 |
+|       inst            |     0.034 |
+|     clk_wiz_0         |     0.091 |
+|       inst            |     0.091 |
+|     zynq_ultra_ps_e_0 |     2.821 |
+|       inst            |     2.821 |
 +-----------------------+-----------+
 
 

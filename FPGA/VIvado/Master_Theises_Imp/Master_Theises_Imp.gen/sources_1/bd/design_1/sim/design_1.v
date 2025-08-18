@@ -2,7 +2,7 @@
 //Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-//Date        : Fri Aug 15 00:35:58 2025
+//Date        : Fri Aug 15 22:50:36 2025
 //Host        : amir running 64-bit Ubuntu 22.04.5 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -10,7 +10,7 @@
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=6,numReposBlks=6,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=1,da_clkrst_cnt=5,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=5,numReposBlks=5,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=1,da_clkrst_cnt=5,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (CLK_IN1_D_0_clk_n,
     CLK_IN1_D_0_clk_p,
@@ -43,7 +43,6 @@ module design_1
 
   wire CLK_IN1_D_0_1_CLK_N;
   wire CLK_IN1_D_0_1_CLK_P;
-  wire Net;
   wire axi_ethernet_0_mdio_MDC;
   wire axi_ethernet_0_mdio_MDIO_I;
   wire axi_ethernet_0_mdio_MDIO_O;
@@ -81,7 +80,7 @@ module design_1
         .axi_rxs_arstn(rst_ps8_0_99M_peripheral_aresetn),
         .axi_txc_arstn(rst_ps8_0_99M_peripheral_aresetn),
         .axi_txd_arstn(rst_ps8_0_99M_peripheral_aresetn),
-        .axis_clk(Net),
+        .axis_clk(zynq_ultra_ps_e_0_pl_clk0),
         .gtx_clk(clk_wiz_0_clk_out2),
         .m_axis_rxd_tready(1'b1),
         .m_axis_rxs_tready(1'b1),
@@ -102,7 +101,7 @@ module design_1
         .s_axi_awaddr({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
         .s_axi_awvalid(1'b0),
         .s_axi_bready(1'b0),
-        .s_axi_lite_clk(Net),
+        .s_axi_lite_clk(zynq_ultra_ps_e_0_pl_clk0),
         .s_axi_lite_resetn(rst_ps8_0_99M_peripheral_aresetn),
         .s_axi_rready(1'b0),
         .s_axi_wdata({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
@@ -119,7 +118,6 @@ module design_1
   design_1_clk_wiz_0_0 clk_wiz_0
        (.clk_in1_n(CLK_IN1_D_0_1_CLK_N),
         .clk_in1_p(CLK_IN1_D_0_1_CLK_P),
-        .clk_out1(Net),
         .clk_out2(clk_wiz_0_clk_out2),
         .clk_out3(clk_wiz_0_clk_out3));
   design_1_rst_ps8_0_99M_0 rst_ps8_0_99M
@@ -127,11 +125,10 @@ module design_1
         .dcm_locked(1'b1),
         .ext_reset_in(zynq_ultra_ps_e_0_pl_resetn0),
         .mb_debug_sys_rst(1'b0),
+        .peripheral_aresetn(rst_ps8_0_99M_peripheral_aresetn),
         .slowest_sync_clk(zynq_ultra_ps_e_0_pl_clk0));
   design_1_xlconstant_0_0 xlconstant_0
        (.dout(xlconstant_0_dout));
-  design_1_xlconstant_1_0 xlconstant_1
-       (.dout(rst_ps8_0_99M_peripheral_aresetn));
   design_1_zynq_ultra_ps_e_0_0 zynq_ultra_ps_e_0
        (.maxigp2_arready(1'b0),
         .maxigp2_awready(1'b0),
