@@ -2,7 +2,7 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Fri Aug 15 22:51:37 2025
+-- Date        : Wed Aug 27 23:08:07 2025
 -- Host        : amir running 64-bit Ubuntu 22.04.5 LTS
 -- Command     : write_vhdl -force -mode funcsim
 --               /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/design_1_axi_ethernet_0_0_sim_netlist.vhdl
@@ -223,7 +223,6 @@ architecture STRUCTURE of design_1_axi_ethernet_0_0_bd_929b is
     rx_axis_mac_tvalid : out STD_LOGIC;
     rx_axis_mac_tlast : out STD_LOGIC;
     rx_axis_mac_tuser : out STD_LOGIC;
-    rx_axis_filter_tuser : out STD_LOGIC_VECTOR ( 4 downto 0 );
     tx_enable : out STD_LOGIC;
     tx_ifg_delay : in STD_LOGIC_VECTOR ( 7 downto 0 );
     tx_statistics_vector : out STD_LOGIC_VECTOR ( 31 downto 0 );
@@ -331,7 +330,6 @@ architecture STRUCTURE of design_1_axi_ethernet_0_0_bd_929b is
   signal NLW_mac_tx_enable_UNCONNECTED : STD_LOGIC;
   signal NLW_mac_tx_statistics_valid_UNCONNECTED : STD_LOGIC;
   signal NLW_mac_inband_clock_speed_UNCONNECTED : STD_LOGIC_VECTOR ( 1 downto 0 );
-  signal NLW_mac_rx_axis_filter_tuser_UNCONNECTED : STD_LOGIC_VECTOR ( 4 downto 0 );
   signal NLW_mac_tx_statistics_vector_UNCONNECTED : STD_LOGIC_VECTOR ( 31 downto 0 );
   attribute x_core_info : string;
   attribute x_core_info of c_counter_binary_0 : label is "c_counter_binary_v12_0_19,Vivado 2024.1";
@@ -369,7 +367,7 @@ architecture STRUCTURE of design_1_axi_ethernet_0_0_bd_929b is
   attribute X_INTERFACE_INFO of mdio_mdio_o : signal is "xilinx.com:interface:mdio:1.0 mdio MDIO_O";
   attribute X_INTERFACE_INFO of mdio_mdio_t : signal is "xilinx.com:interface:mdio:1.0 mdio MDIO_T";
   attribute X_INTERFACE_INFO of ref_clk : signal is "xilinx.com:signal:clock:1.0 CLK.REF_CLK CLK";
-  attribute X_INTERFACE_PARAMETER of ref_clk : signal is "XIL_INTERFACENAME CLK.REF_CLK, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, FREQ_HZ 99999001, FREQ_TOLERANCE_HZ 0, INSERT_VIP 0, PHASE 0.0";
+  attribute X_INTERFACE_PARAMETER of ref_clk : signal is "XIL_INTERFACENAME CLK.REF_CLK, CLK_DOMAIN design_1_clk_wiz_0_0_clk_out1, FREQ_HZ 200000000, FREQ_TOLERANCE_HZ 0, INSERT_VIP 0, PHASE 0.0";
   attribute X_INTERFACE_INFO of rgmii_rx_ctl : signal is "xilinx.com:interface:rgmii:1.0 rgmii RX_CTL";
   attribute X_INTERFACE_INFO of rgmii_rxc : signal is "xilinx.com:interface:rgmii:1.0 rgmii RXC";
   attribute X_INTERFACE_INFO of rgmii_tx_ctl : signal is "xilinx.com:interface:rgmii:1.0 rgmii TX_CTL";
@@ -405,7 +403,7 @@ architecture STRUCTURE of design_1_axi_ethernet_0_0_bd_929b is
   attribute X_INTERFACE_INFO of rgmii_rd : signal is "xilinx.com:interface:rgmii:1.0 rgmii RD";
   attribute X_INTERFACE_INFO of rgmii_td : signal is "xilinx.com:interface:rgmii:1.0 rgmii TD";
   attribute X_INTERFACE_INFO of s_axi_araddr : signal is "xilinx.com:interface:aximm:1.0 s_axi ARADDR";
-  attribute X_INTERFACE_PARAMETER of s_axi_araddr : signal is "XIL_INTERFACENAME s_axi, ADDR_WIDTH 18, ARUSER_WIDTH 0, AWUSER_WIDTH 0, BUSER_WIDTH 0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, DATA_WIDTH 32, FREQ_HZ 99999001, HAS_BRESP 1, HAS_BURST 0, HAS_CACHE 0, HAS_LOCK 0, HAS_PROT 0, HAS_QOS 0, HAS_REGION 0, HAS_RRESP 1, HAS_WSTRB 1, ID_WIDTH 0, INSERT_VIP 0, MAX_BURST_LENGTH 1, NUM_READ_OUTSTANDING 1, NUM_READ_THREADS 1, NUM_WRITE_OUTSTANDING 1, NUM_WRITE_THREADS 1, PHASE 0.0, PROTOCOL AXI4LITE, READ_WRITE_MODE READ_WRITE, RUSER_BITS_PER_BYTE 0, RUSER_WIDTH 0, SUPPORTS_NARROW_BURST 0, WUSER_BITS_PER_BYTE 0, WUSER_WIDTH 0";
+  attribute X_INTERFACE_PARAMETER of s_axi_araddr : signal is "XIL_INTERFACENAME s_axi, ADDR_WIDTH 18, ARUSER_WIDTH 0, AWUSER_WIDTH 0, BUSER_WIDTH 0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, DATA_WIDTH 32, FREQ_HZ 99999001, HAS_BRESP 1, HAS_BURST 0, HAS_CACHE 0, HAS_LOCK 0, HAS_PROT 0, HAS_QOS 0, HAS_REGION 0, HAS_RRESP 1, HAS_WSTRB 1, ID_WIDTH 0, INSERT_VIP 0, MAX_BURST_LENGTH 1, NUM_READ_OUTSTANDING 2, NUM_READ_THREADS 1, NUM_WRITE_OUTSTANDING 2, NUM_WRITE_THREADS 1, PHASE 0.0, PROTOCOL AXI4LITE, READ_WRITE_MODE READ_WRITE, RUSER_BITS_PER_BYTE 0, RUSER_WIDTH 0, SUPPORTS_NARROW_BURST 0, WUSER_BITS_PER_BYTE 0, WUSER_WIDTH 0";
   attribute X_INTERFACE_INFO of s_axi_awaddr : signal is "xilinx.com:interface:aximm:1.0 s_axi AWADDR";
   attribute X_INTERFACE_INFO of s_axi_bresp : signal is "xilinx.com:interface:aximm:1.0 s_axi BRESP";
   attribute X_INTERFACE_INFO of s_axi_rdata : signal is "xilinx.com:interface:aximm:1.0 s_axi RDATA";
@@ -576,7 +574,6 @@ mac: component design_1_axi_ethernet_0_0_bd_929b_mac_0
       rgmii_txc => rgmii_txc,
       rgmii_txd(3 downto 0) => rgmii_td(3 downto 0),
       rx_axi_rstn => eth_buf_RESET2TEMACn,
-      rx_axis_filter_tuser(4 downto 0) => NLW_mac_rx_axis_filter_tuser_UNCONNECTED(4 downto 0),
       rx_axis_mac_tdata(7 downto 0) => mac_m_axis_rx_TDATA(7 downto 0),
       rx_axis_mac_tlast => mac_m_axis_rx_TLAST,
       rx_axis_mac_tuser => mac_m_axis_rx_TUSER,
@@ -743,7 +740,7 @@ architecture STRUCTURE of design_1_axi_ethernet_0_0 is
   attribute X_INTERFACE_INFO of mdio_mdio_t : signal is "xilinx.com:interface:mdio:1.0 mdio MDIO_T";
   attribute X_INTERFACE_PARAMETER of mdio_mdio_t : signal is "XIL_INTERFACENAME mdio, CAN_DEBUG false, BOARD.ASSOCIATED_PARAM MDIO_BOARD_INTERFACE";
   attribute X_INTERFACE_INFO of ref_clk : signal is "xilinx.com:signal:clock:1.0 CLK.ref_clk CLK";
-  attribute X_INTERFACE_PARAMETER of ref_clk : signal is "XIL_INTERFACENAME CLK.ref_clk, FREQ_HZ 99999001, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, INSERT_VIP 0";
+  attribute X_INTERFACE_PARAMETER of ref_clk : signal is "XIL_INTERFACENAME CLK.ref_clk, FREQ_HZ 200000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_out1, INSERT_VIP 0";
   attribute X_INTERFACE_INFO of rgmii_rx_ctl : signal is "xilinx.com:interface:rgmii:1.0 rgmii RX_CTL";
   attribute X_INTERFACE_INFO of rgmii_rxc : signal is "xilinx.com:interface:rgmii:1.0 rgmii RXC";
   attribute X_INTERFACE_INFO of rgmii_tx_ctl : signal is "xilinx.com:interface:rgmii:1.0 rgmii TX_CTL";
@@ -763,7 +760,7 @@ architecture STRUCTURE of design_1_axi_ethernet_0_0 is
   attribute X_INTERFACE_INFO of s_axi_rvalid : signal is "xilinx.com:interface:aximm:1.0 s_axi RVALID";
   attribute X_INTERFACE_INFO of s_axi_wready : signal is "xilinx.com:interface:aximm:1.0 s_axi WREADY";
   attribute X_INTERFACE_INFO of s_axi_wvalid : signal is "xilinx.com:interface:aximm:1.0 s_axi WVALID";
-  attribute X_INTERFACE_PARAMETER of s_axi_wvalid : signal is "XIL_INTERFACENAME s_axi, DATA_WIDTH 32, PROTOCOL AXI4LITE, FREQ_HZ 99999001, ID_WIDTH 0, ADDR_WIDTH 18, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 0, HAS_CACHE 0, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 1, NUM_WRITE_OUTSTANDING 1, MAX_BURST_LENGTH 1, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0";
+  attribute X_INTERFACE_PARAMETER of s_axi_wvalid : signal is "XIL_INTERFACENAME s_axi, DATA_WIDTH 32, PROTOCOL AXI4LITE, FREQ_HZ 99999001, ID_WIDTH 0, ADDR_WIDTH 18, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 0, HAS_CACHE 0, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 2, NUM_WRITE_OUTSTANDING 2, MAX_BURST_LENGTH 1, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0";
   attribute X_INTERFACE_INFO of s_axis_txc_tlast : signal is "xilinx.com:interface:axis:1.0 s_axis_txc TLAST";
   attribute X_INTERFACE_INFO of s_axis_txc_tready : signal is "xilinx.com:interface:axis:1.0 s_axis_txc TREADY";
   attribute X_INTERFACE_INFO of s_axis_txc_tvalid : signal is "xilinx.com:interface:axis:1.0 s_axis_txc TVALID";

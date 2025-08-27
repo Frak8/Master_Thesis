@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xE3B98E891BF1335A",
+      "boundary_crc": "0xE3B98E896AD93A49",
       "design_src": "SBD",
       "device": "xczu3eg-sfvc784-1-i",
       "name": "bd_929b",
@@ -98,19 +98,19 @@
           },
           "MAX_BURST_LENGTH": {
             "value": "1",
-            "value_src": "default"
+            "value_src": "ip_prop"
           },
           "NUM_READ_OUTSTANDING": {
-            "value": "1",
-            "value_src": "default"
+            "value": "2",
+            "value_src": "default_prop"
           },
           "NUM_READ_THREADS": {
             "value": "1",
             "value_src": "default"
           },
           "NUM_WRITE_OUTSTANDING": {
-            "value": "1",
-            "value_src": "default"
+            "value": "2",
+            "value_src": "default_prop"
           },
           "NUM_WRITE_THREADS": {
             "value": "1",
@@ -137,7 +137,7 @@
           },
           "SUPPORTS_NARROW_BURST": {
             "value": "0",
-            "value_src": "default"
+            "value_src": "ip_prop"
           },
           "WUSER_BITS_PER_BYTE": {
             "value": "0",
@@ -561,7 +561,7 @@
         "parameters": {
           "PortWidth": {
             "value": "1",
-            "value_src": "default"
+            "value_src": "default_prop"
           },
           "SENSITIVITY": {
             "value": "LEVEL_HIGH"
@@ -760,7 +760,7 @@
             "value": "false"
           },
           "Frame_Filter": {
-            "value": "true"
+            "value": "false"
           },
           "Half_Duplex": {
             "value": "false"
@@ -779,9 +779,6 @@
           },
           "Management_Interface": {
             "value": "true"
-          },
-          "Number_of_Table_Entries": {
-            "value": "4"
           },
           "Physical_Interface": {
             "value": "RGMII"

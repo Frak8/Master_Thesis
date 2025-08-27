@@ -45,3 +45,5 @@ set_property src_info {type:XDC file:1 line:41 export:INPUT save:INPUT read:READ
 set_property PACKAGE_PIN D9 [get_ports {rgmii_0_td[1]}]
 set_property src_info {type:XDC file:1 line:42 export:INPUT save:INPUT read:READ} [current_design]
 set_property PACKAGE_PIN E9 [get_ports {rgmii_0_td[0]}]
+set_property src_info {type:XDC file:1 line:48 export:INPUT save:INPUT read:READ} [current_design]
+///////MDIO Not time critical

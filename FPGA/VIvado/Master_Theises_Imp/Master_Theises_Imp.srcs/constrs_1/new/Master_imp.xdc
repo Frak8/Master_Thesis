@@ -40,3 +40,16 @@ set_property PACKAGE_PIN A8 [get_ports {rgmii_0_td[3]}]
 set_property PACKAGE_PIN A9 [get_ports {rgmii_0_td[2]}]
 set_property PACKAGE_PIN D9 [get_ports {rgmii_0_td[1]}]
 set_property PACKAGE_PIN E9 [get_ports {rgmii_0_td[0]}]
+
+
+
+
+
+///////MDIO Not time critical 
+
+
+set_property UNAVAILABLE_DURING_CALIBRATION TRUE [get_ports mdio_0_mdio_io]
+set_property PULLUP true [get_ports mdio_0_mdio_io]
+
+set_property DRIVE 8 [get_ports mdio_0_mdc]
+set_property DRIVE 8 [get_ports mdio_0_mdio_io]

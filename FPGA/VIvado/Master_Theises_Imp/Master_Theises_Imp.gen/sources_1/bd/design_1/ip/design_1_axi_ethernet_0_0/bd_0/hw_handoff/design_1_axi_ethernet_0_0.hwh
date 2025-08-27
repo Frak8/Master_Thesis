@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Fri Aug 15 22:50:37 2025" VIVADOVERSION="2024.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Wed Aug 27 23:36:01 2025" VIVADOVERSION="2024.1">
 
   <SYSTEMINFO ARCH="zynquplus" DEVICE="xczu3eg" NAME="bd_929b" PACKAGE="sfvc784" SPEEDGRADE="-1"/>
 
@@ -331,9 +331,9 @@
       <PARAMETER NAME="ID_WIDTH" VALUE="0"/>
       <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
       <PARAMETER NAME="MAX_BURST_LENGTH" VALUE="1"/>
-      <PARAMETER NAME="NUM_READ_OUTSTANDING" VALUE="1"/>
+      <PARAMETER NAME="NUM_READ_OUTSTANDING" VALUE="2"/>
       <PARAMETER NAME="NUM_READ_THREADS" VALUE="1"/>
-      <PARAMETER NAME="NUM_WRITE_OUTSTANDING" VALUE="1"/>
+      <PARAMETER NAME="NUM_WRITE_OUTSTANDING" VALUE="2"/>
       <PARAMETER NAME="NUM_WRITE_THREADS" VALUE="1"/>
       <PARAMETER NAME="PHASE" VALUE="0.0"/>
       <PARAMETER NAME="PROTOCOL" VALUE="AXI4LITE"/>
@@ -1153,9 +1153,9 @@
           <PARAMETER NAME="ID_WIDTH" VALUE="0"/>
           <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
           <PARAMETER NAME="MAX_BURST_LENGTH" VALUE="1"/>
-          <PARAMETER NAME="NUM_READ_OUTSTANDING" VALUE="1"/>
+          <PARAMETER NAME="NUM_READ_OUTSTANDING" VALUE="2"/>
           <PARAMETER NAME="NUM_READ_THREADS" VALUE="1"/>
-          <PARAMETER NAME="NUM_WRITE_OUTSTANDING" VALUE="1"/>
+          <PARAMETER NAME="NUM_WRITE_OUTSTANDING" VALUE="2"/>
           <PARAMETER NAME="NUM_WRITE_THREADS" VALUE="1"/>
           <PARAMETER NAME="PHASE" VALUE="0.0"/>
           <PARAMETER NAME="PROTOCOL" VALUE="AXI4LITE"/>
@@ -1399,9 +1399,9 @@
       </DOCUMENTS>
       <PARAMETERS>
         <PARAMETER NAME="c_1588" VALUE="0"/>
-        <PARAMETER NAME="c_add_filter" VALUE="true"/>
+        <PARAMETER NAME="c_add_filter" VALUE="false"/>
         <PARAMETER NAME="c_addr_width" VALUE="12"/>
-        <PARAMETER NAME="c_at_entries" VALUE="4"/>
+        <PARAMETER NAME="c_at_entries" VALUE="0"/>
         <PARAMETER NAME="c_avb" VALUE="false"/>
         <PARAMETER NAME="c_axilite_freq" VALUE="150.00"/>
         <PARAMETER NAME="c_cntr_rst" VALUE="false"/>
@@ -1434,7 +1434,7 @@
         <PARAMETER NAME="Enable_AVB" VALUE="false"/>
         <PARAMETER NAME="Enable_MDIO" VALUE="true"/>
         <PARAMETER NAME="Enable_Priority_Flow_Control" VALUE="false"/>
-        <PARAMETER NAME="Frame_Filter" VALUE="true"/>
+        <PARAMETER NAME="Frame_Filter" VALUE="false"/>
         <PARAMETER NAME="Half_Duplex" VALUE="false"/>
         <PARAMETER NAME="Int_Clk_Src" VALUE="user_clk2"/>
         <PARAMETER NAME="Int_Mode_Type" VALUE="BASEX"/>
@@ -1444,7 +1444,7 @@
         <PARAMETER NAME="Make_MDIO_External" VALUE="false"/>
         <PARAMETER NAME="Management_Frequency" VALUE="150.00"/>
         <PARAMETER NAME="Management_Interface" VALUE="true"/>
-        <PARAMETER NAME="Number_of_Table_Entries" VALUE="4"/>
+        <PARAMETER NAME="Number_of_Table_Entries" VALUE="0"/>
         <PARAMETER NAME="Physical_Interface" VALUE="RGMII"/>
         <PARAMETER NAME="RX_Inband_TS_Enable" VALUE="false"/>
         <PARAMETER NAME="Statistics_Counters" VALUE="true"/>
@@ -1547,7 +1547,6 @@
             <CONNECTION INSTANCE="eth_buf" PORT="RESET2TEMACn"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="4" NAME="rx_axis_filter_tuser" RIGHT="0" SIGIS="undef"/>
         <PORT DIR="O" LEFT="7" NAME="rx_axis_mac_tdata" RIGHT="0" SIGIS="undef" SIGNAME="eth_buf_rx_axis_mac_tdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="eth_buf" PORT="rx_axis_mac_tdata"/>
