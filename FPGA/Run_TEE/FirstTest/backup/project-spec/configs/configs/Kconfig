@@ -9,7 +9,7 @@ config SYSTEM_ZYNQMP
         bool "ZYNQMP Configuration"
         help
           ZYNQMP Configuration for petalinux project.
-          All these config options will be in /home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/config
+          All these config options will be in /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/config
 
 
 config SUBSYSTEM_VARIANT_ZYNQMPEG
@@ -432,7 +432,7 @@ config SUBSYSTEM_AUTOCONFIG_U__BOOT
 endif
 endmenu
 
-source /home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/configs/Kconfig.syshw
+source /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/configs/Kconfig.syshw
 
 choice
 	prompt "Subsystem Architecture"

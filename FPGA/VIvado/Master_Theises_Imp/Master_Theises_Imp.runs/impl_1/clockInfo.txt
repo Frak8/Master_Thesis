@@ -1,7 +1,7 @@
 -------------------------------------
 | Tool Version : Vivado v.2024.1
-| Date         : Wed Aug 27 23:39:22 2025
-| Host         : amir
+| Date         : Thu Aug 28 11:14:46 2025
+| Host         : xilinx-vm-2
 | Design       : design_1
 | Device       : xczu3eg-sfvc784-1-I-
 -------------------------------------
@@ -20,7 +20,7 @@ Number of global clocks: 5
 	Number of BUFG_PS: 1
 	Number of BUFG_FABRIC: 0
 	Running suboptimal placement checker for 4 clocks (and their loads) which do not have the CLOCK_LOW_FANOUT property but have a fanout less than 2000...
-Pre-CRP Checker took 0 secs
+Pre-CRP Checker took 0.01 secs
 
 ********************************
 Clock Net Route Info (CRP Input)
