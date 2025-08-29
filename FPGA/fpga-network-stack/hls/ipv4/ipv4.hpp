@@ -363,6 +363,44 @@ void ip_handler_compute_ipv4_checksum(	hls::stream<net_axis<512> >&	dataIn,
 							hls::stream<net_axis<512> >&	dataOut,
 							hls::stream<subSums<32> >&		subSumFiFoOut,
 							const bool						skipChecksum=false);
+// adede here 
+void ip_handler_compute_ipv4_checksum(	hls::stream<net_axis<64> >&	dataIn,
+							hls::stream<net_axis<64> >&	dataOut,
+							hls::stream<subSums<4> >&	subSumFiFoOut,
+							const bool					skipChecksum=false);
+
+void ip_handler_compute_ipv4_checksum(	hls::stream<net_axis<128> >&	dataIn,
+							hls::stream<net_axis<128> >&	dataOut,
+							hls::stream<subSums<8> >&	subSumFiFoOut,
+							const bool					skipChecksum=false);
+
+void ip_handler_compute_ipv4_checksum(	hls::stream<net_axis<256> >&	dataIn,
+							hls::stream<net_axis<256> >&	dataOut,
+							hls::stream<subSums<16> >&	subSumFiFoOut,
+							const bool					skipChecksum=false);
+
+
+
+
+
+//mac 
+void mac_compute_ipv4_checksum(	hls::stream<net_axis<64> >&	dataIn,
+							hls::stream<net_axis<64> >&	dataOut,
+							hls::stream<subSums<4> >&	subSumFiFoOut,
+							const bool					skipChecksum=false);
+
+void mac_compute_ipv4_checksum(	hls::stream<net_axis<128> >&	dataIn,
+							hls::stream<net_axis<128> >&	dataOut,
+							hls::stream<subSums<8> >&	subSumFiFoOut,
+							const bool					skipChecksum=false);
+
+void mac_compute_ipv4_checksum(	hls::stream<net_axis<256> >&	dataIn,
+							hls::stream<net_axis<256> >&	dataOut,
+							hls::stream<subSums<16> >&	subSumFiFoOut,
+							const bool					skipChecksum=false);
+
+
+
 
 //A hack to Vitis working flow
 //In vitis, module with same name used in different ips generates compile errors
