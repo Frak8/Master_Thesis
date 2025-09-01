@@ -1,0 +1,93 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
+| Date         : Mon Jun 30 02:25:35 2025
+| Host         : amir running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_utilization -hierarchical -file fpga_utilization_hierarchical.rpt
+| Design       : fpga
+| Device       : xc7a35tcsg324-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++------------------------------------+----------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|              Instance              |                    Module                    | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++------------------------------------+----------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| fpga                               |                                        (top) |       2244 |       2173 |      64 |    7 | 1996 |     14 |      6 |          0 |
+|   (fpga)                           |                                        (top) |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   core_inst                        |                                    fpga_core |       2203 |       2132 |      64 |    7 | 1932 |     14 |      6 |          0 |
+|     (core_inst)                    |                                    fpga_core |          4 |          4 |       0 |    0 |    0 |      0 |      0 |          0 |
+|     eth_mac_inst                   |                        taxi_eth_mac_mii_fifo |       1038 |        967 |      64 |    7 | 1158 |      8 |      2 |          0 |
+|       eth_mac_mii_inst             |                             taxi_eth_mac_mii |        870 |        799 |      64 |    7 |  817 |      0 |      0 |          0 |
+|         eth_mac_1g_inst            |                              taxi_eth_mac_1g |        863 |        792 |      64 |    7 |  809 |      0 |      0 |          0 |
+|           axis_gmii_rx_inst        |                            taxi_axis_gmii_rx |        132 |        127 |       0 |    5 |  126 |      0 |      0 |          0 |
+|           axis_gmii_tx_inst        |                            taxi_axis_gmii_tx |        154 |        154 |       0 |    0 |  127 |      0 |      0 |          0 |
+|           stats.mac_stats_inst     |                           taxi_eth_mac_stats |        577 |        511 |      64 |    2 |  556 |      0 |      0 |          0 |
+|             (stats.mac_stats_inst) |                           taxi_eth_mac_stats |          8 |          8 |       0 |    0 |    0 |      0 |      0 |          0 |
+|             rx_stat_fifo           |         taxi_axis_async_fifo__parameterized0 |         37 |         21 |      16 |    0 |   78 |      0 |      0 |          0 |
+|               (rx_stat_fifo)       |         taxi_axis_async_fifo__parameterized0 |         33 |         17 |      16 |    0 |   70 |      0 |      0 |          0 |
+|               m_reset_sync_inst    |                           taxi_sync_reset_10 |          1 |          1 |       0 |    0 |    4 |      0 |      0 |          0 |
+|               s_reset_sync_inst    |                           taxi_sync_reset_11 |          3 |          3 |       0 |    0 |    4 |      0 |      0 |          0 |
+|             rx_stats_inst          |           taxi_stats_collect__parameterized0 |        223 |        206 |      16 |    1 |  158 |      0 |      0 |          0 |
+|             stat_mux_inst          |                            taxi_axis_arb_mux |         61 |         61 |       0 |    0 |   99 |      0 |      0 |          0 |
+|               (stat_mux_inst)      |                            taxi_axis_arb_mux |         25 |         25 |       0 |    0 |   95 |      0 |      0 |          0 |
+|               arb_inst             |                 taxi_arbiter__parameterized1 |         36 |         36 |       0 |    0 |    4 |      0 |      0 |          0 |
+|             tx_stat_fifo           |                         taxi_axis_async_fifo |         38 |         22 |      16 |    0 |   76 |      0 |      0 |          0 |
+|               (tx_stat_fifo)       |                         taxi_axis_async_fifo |         35 |         19 |      16 |    0 |   68 |      0 |      0 |          0 |
+|               m_reset_sync_inst    |                            taxi_sync_reset_8 |          1 |          1 |       0 |    0 |    4 |      0 |      0 |          0 |
+|               s_reset_sync_inst    |                            taxi_sync_reset_9 |          2 |          2 |       0 |    0 |    4 |      0 |      0 |          0 |
+|             tx_stats_inst          |                           taxi_stats_collect |        210 |        193 |      16 |    1 |  145 |      0 |      0 |          0 |
+|         mii_phy_if_inst            |                              taxi_mii_phy_if |          9 |          9 |       0 |    0 |    8 |      0 |      0 |          0 |
+|           (mii_phy_if_inst)        |                              taxi_mii_phy_if |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|           rx_reset_sync_inst       |                            taxi_sync_reset_6 |          2 |          2 |       0 |    0 |    4 |      0 |      0 |          0 |
+|           rx_ssio_sdr_inst         |                             taxi_ssio_sdr_in |          3 |          3 |       0 |    0 |    0 |      0 |      0 |          0 |
+|           tx_reset_sync_inst       |                            taxi_sync_reset_7 |          4 |          4 |       0 |    0 |    4 |      0 |      0 |          0 |
+|       rx_fifo                      | taxi_axis_async_fifo_adapter__parameterized0 |         78 |         78 |       0 |    0 |  171 |      4 |      1 |          0 |
+|         fifo_inst                  |         taxi_axis_async_fifo__parameterized3 |         78 |         78 |       0 |    0 |  171 |      4 |      1 |          0 |
+|           (fifo_inst)              |         taxi_axis_async_fifo__parameterized3 |         73 |         73 |       0 |    0 |  163 |      4 |      1 |          0 |
+|           m_reset_sync_inst        |                            taxi_sync_reset_4 |          2 |          2 |       0 |    0 |    4 |      0 |      0 |          0 |
+|           s_reset_sync_inst        |                            taxi_sync_reset_5 |          3 |          3 |       0 |    0 |    4 |      0 |      0 |          0 |
+|       tx_fifo                      |                 taxi_axis_async_fifo_adapter |         92 |         92 |       0 |    0 |  170 |      4 |      1 |          0 |
+|         fifo_inst                  |         taxi_axis_async_fifo__parameterized1 |         92 |         92 |       0 |    0 |  170 |      4 |      1 |          0 |
+|           (fifo_inst)              |         taxi_axis_async_fifo__parameterized1 |         68 |         68 |       0 |    0 |  162 |      4 |      1 |          0 |
+|           m_reset_sync_inst        |                            taxi_sync_reset_0 |          1 |          1 |       0 |    0 |    4 |      0 |      0 |          0 |
+|           s_reset_sync_inst        |                            taxi_sync_reset_1 |         23 |         23 |       0 |    0 |    4 |      0 |      0 |          0 |
+|     xfcp_if_uart_inst              |                            taxi_xfcp_if_uart |        304 |        304 |       0 |    0 |  238 |      0 |      4 |          0 |
+|       cobs_decode_inst             |                        taxi_axis_cobs_decode |         25 |         25 |       0 |    0 |   33 |      0 |      0 |          0 |
+|       cobs_encode_inst             |                        taxi_axis_cobs_encode |        122 |        122 |       0 |    0 |   79 |      0 |      2 |          0 |
+|         (cobs_encode_inst)         |                        taxi_axis_cobs_encode |          9 |          9 |       0 |    0 |   39 |      0 |      0 |          0 |
+|         code_fifo_inst             |                               taxi_axis_fifo |         63 |         63 |       0 |    0 |   20 |      0 |      1 |          0 |
+|         data_fifo_inst             |               taxi_axis_fifo__parameterized0 |         54 |         54 |       0 |    0 |   20 |      0 |      1 |          0 |
+|       rx_fifo_inst                 |               taxi_axis_fifo__parameterized2 |         52 |         52 |       0 |    0 |   33 |      0 |      1 |          0 |
+|       tx_fifo_inst                 |               taxi_axis_fifo__parameterized1 |         51 |         51 |       0 |    0 |   33 |      0 |      1 |          0 |
+|       uart_inst                    |                                    taxi_uart |         55 |         55 |       0 |    0 |   60 |      0 |      0 |          0 |
+|         uart_brg_inst              |                                taxi_uart_brg |         20 |         20 |       0 |    0 |   18 |      0 |      0 |          0 |
+|         uart_rx_inst               |                                 taxi_uart_rx |         15 |         15 |       0 |    0 |   24 |      0 |      0 |          0 |
+|         uart_tx_inst               |                                 taxi_uart_tx |         20 |         20 |       0 |    0 |   18 |      0 |      0 |          0 |
+|     xfcp_stats_inst                |                          taxi_xfcp_mod_stats |        755 |        755 |       0 |    0 |  458 |      6 |      0 |          0 |
+|       stats_counter_inst           |                           taxi_stats_counter |        108 |        108 |       0 |    0 |  106 |      2 |      0 |          0 |
+|       stats_strings_inst           |                      taxi_stats_strings_full |         52 |         52 |       0 |    0 |   52 |      4 |      0 |          0 |
+|       xfcp_mod_axil_inst           |                           taxi_xfcp_mod_axil |        227 |        227 |       0 |    0 |  110 |      0 |      0 |          0 |
+|       xfcp_mod_axil_inst__0        |           taxi_xfcp_mod_axil__parameterized0 |        244 |        244 |       0 |    0 |  109 |      0 |      0 |          0 |
+|       xfcp_sw_inst                 |             taxi_xfcp_switch__parameterized0 |        128 |        128 |       0 |    0 |   81 |      0 |      0 |          0 |
+|         (xfcp_sw_inst)             |             taxi_xfcp_switch__parameterized0 |         79 |         79 |       0 |    0 |   75 |      0 |      0 |          0 |
+|         arb_inst                   |                 taxi_arbiter__parameterized0 |         49 |         49 |       0 |    0 |    6 |      0 |      0 |          0 |
+|     xfcp_sw_inst                   |                             taxi_xfcp_switch |        103 |        103 |       0 |    0 |   78 |      0 |      0 |          0 |
+|       (xfcp_sw_inst)               |                             taxi_xfcp_switch |         65 |         65 |       0 |    0 |   74 |      0 |      0 |          0 |
+|       arb_inst                     |                                 taxi_arbiter |         38 |         38 |       0 |    0 |    4 |      0 |      0 |          0 |
+|   debounce_switch_inst             |                         taxi_debounce_switch |         39 |         39 |       0 |    0 |   58 |      0 |      0 |          0 |
+|   sync_reset_inst                  |                              taxi_sync_reset |          5 |          5 |       0 |    0 |    4 |      0 |      0 |          0 |
+|   sync_signal_inst                 |                             taxi_sync_signal |          0 |          0 |       0 |    0 |    2 |      0 |      0 |          0 |
++------------------------------------+----------------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

@@ -1,0 +1,901 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
+| Date         : Mon Jun 30 02:25:11 2025
+| Host         : amir running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_bus_skew -warn_on_violation -file fpga_bus_skew_routed.rpt -pb fpga_bus_skew_routed.pb -rpx fpga_bus_skew_routed.rpx
+| Design       : fpga
+| Device       : 7a35t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Bus Skew Report
+
+Table of Contents
+-----------------
+1. Bus Skew Report Summary
+2. Bus Skew Report Per Constraint
+
+1. Bus Skew Report Summary
+--------------------------
+
+Id  Position  From                            To                              Corner  Requirement(ns)  Actual(ns)  Slack(ns)
+--  --------  ------------------------------  ------------------------------  ------  ---------------  ----------  ---------
+1   19        [get_cells {{core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_reg_reg[*]} {core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_reg_reg[*]}}]
+                                              [get_cells {core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_sync1_reg_reg[*]}]
+                                                                              Slow             40.000       0.931     39.069
+2   21        [get_cells -quiet {{core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_reg_reg[*]} {core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_reg_reg[*]}}]
+                                              [get_cells {core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_sync1_reg_reg[*]}]
+                                                                              Slow              8.000       1.026      6.974
+3   24        [get_cells {{core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_reg_reg[*]} {core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_reg_reg[*]}}]
+                                              [get_cells {core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_sync1_reg_reg[*]}]
+                                                                              Slow             40.000       1.276     38.724
+4   26        [get_cells -quiet {{core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_reg_reg[*]} {core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_reg_reg[*]}}]
+                                              [get_cells {core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_sync1_reg_reg[*]}]
+                                                                              Slow              8.000       1.019      6.981
+5   29        [get_cells {{core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_reg_reg[*]} {core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_reg_reg[*]}}]
+                                              [get_cells {core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[*]}]
+                                                                              Slow             40.000       0.987     39.013
+6   31        [get_cells -quiet {core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_sync_commit_reg_reg[*]}]
+                                              [get_cells {core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[*]}]
+                                                                              Slow              8.000       1.033      6.967
+7   35        [get_cells {{core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_reg_reg[*]} {core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_reg_reg[*]}}]
+                                              [get_cells {core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[*]}]
+                                                                              Slow              8.000       1.108      6.892
+8   37        [get_cells -quiet {core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_sync_commit_reg_reg[*]}]
+                                              [get_cells {core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[*]}]
+                                                                              Slow             40.000       0.861     39.139
+
+
+2. Bus Skew Report Per Constraint
+---------------------------------
+
+Id: 1
+set_bus_skew -from [get_cells {{core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_reg_reg[*]} {core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_reg_reg[*]}}] -to [get_cells {core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_sync1_reg_reg[*]}] 40.000
+Requirement: 40.000ns
+Endpoints: 6
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+clk_mmcm_out          phy_rx_clk            core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_sync1_reg_reg[1]/D
+                                                                            core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_sync1_reg_reg[3]/D
+                                                                                                            Slow         0.931     39.069
+
+
+Slack (MET) :             39.069ns  (requirement - actual skew)
+  Endpoint Source:        core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_reg_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_mmcm_out)
+  Endpoint Destination:   core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_sync1_reg_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by phy_rx_clk)
+  Reference Source:       core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_reg_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_mmcm_out)
+  Reference Destination:  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_sync1_reg_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by phy_rx_clk)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            40.000ns
+  Endpoint Relative Delay:    4.435ns
+  Reference Relative Delay:   3.030ns
+  Relative CRPR:              0.474ns
+  Actual Bus Skew:            0.931ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_mmcm_out rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    E3                   IBUF (Prop_ibuf_I_O)         1.489     1.489 r  clk_ibufg_inst/O
+                         net (fo=1, routed)           1.233     2.722    clk_ibufg
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.088     2.810 r  clk_mmcm_inst/CLKOUT0
+                         net (fo=1, routed)           1.661     4.471    clk_mmcm_out
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.096     4.567 r  clk_bufg_inst/O
+                         net (fo=1237, routed)        1.535     6.102    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/clk_int
+    SLICE_X14Y75         FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_reg_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X14Y75         FDRE (Prop_fdre_C_Q)         0.518     6.620 r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_reg_reg[1]/Q
+                         net (fo=2, routed)           0.829     7.449    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_reg_reg_n_0_[1]
+    SLICE_X13Y74         FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_sync1_reg_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock phy_rx_clk rise edge)
+                                                      0.000     0.000 r  
+    F15                                               0.000     0.000 r  phy_rx_clk (IN)
+                         net (fo=0)                   0.000     0.000    phy_rx_clk
+    F15                  IBUF (Prop_ibuf_I_O)         1.412     1.412 r  phy_rx_clk_IBUF_inst/O
+                         net (fo=2, routed)           0.459     1.871    core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/rx_ssio_sdr_inst/phy_mii_rx_clk
+    BUFR_X0Y5            BUFR (Prop_bufr_I_O)         0.486     2.356 r  core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/rx_ssio_sdr_inst/clk_bufr/O
+                         net (fo=478, routed)         0.751     3.107    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/mac_mii_rx_clk
+    SLICE_X13Y74         FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_sync1_reg_reg[1]/C
+                         clock pessimism              0.000     3.107    
+    SLICE_X13Y74         FDRE (Setup_fdre_C_D)       -0.093     3.014    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_sync1_reg_reg[1]
+  -------------------------------------------------------------------
+                         data arrival                           7.449    
+                         clock arrival                          3.014    
+  -------------------------------------------------------------------
+                         relative delay                         4.435    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_mmcm_out rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    E3                   IBUF (Prop_ibuf_I_O)         1.418     1.418 r  clk_ibufg_inst/O
+                         net (fo=1, routed)           1.162     2.580    clk_ibufg
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.083     2.663 r  clk_mmcm_inst/CLKOUT0
+                         net (fo=1, routed)           1.581     4.244    clk_mmcm_out
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091     4.335 r  clk_bufg_inst/O
+                         net (fo=1237, routed)        1.420     5.755    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/clk_int
+    SLICE_X15Y75         FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_reg_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X15Y75         FDRE (Prop_fdre_C_Q)         0.367     6.122 r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_reg_reg[3]/Q
+                         net (fo=2, routed)           0.416     6.538    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_reg_reg_n_0_[3]
+    SLICE_X14Y74         FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_sync1_reg_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock phy_rx_clk rise edge)
+                                                      0.000     0.000 r  
+    F15                                               0.000     0.000 r  phy_rx_clk (IN)
+                         net (fo=0)                   0.000     0.000    phy_rx_clk
+    F15                  IBUF (Prop_ibuf_I_O)         1.482     1.482 r  phy_rx_clk_IBUF_inst/O
+                         net (fo=2, routed)           0.500     1.982    core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/rx_ssio_sdr_inst/phy_mii_rx_clk
+    BUFR_X0Y5            BUFR (Prop_bufr_I_O)         0.511     2.493 r  core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/rx_ssio_sdr_inst/clk_bufr/O
+                         net (fo=478, routed)         0.785     3.278    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/mac_mii_rx_clk
+    SLICE_X14Y74         FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_sync1_reg_reg[3]/C
+                         clock pessimism              0.000     3.278    
+    SLICE_X14Y74         FDRE (Hold_fdre_C_D)         0.230     3.508    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/rd_ptr_gray_sync1_reg_reg[3]
+  -------------------------------------------------------------------
+                         data arrival                           6.538    
+                         clock arrival                          3.508    
+  -------------------------------------------------------------------
+                         relative delay                         3.030    
+
+
+
+Id: 2
+set_bus_skew -from [get_cells -quiet {{core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_reg_reg[*]} {core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_reg_reg[*]}}] -to [get_cells {core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_sync1_reg_reg[*]}] 8.000
+Requirement: 8.000ns
+Endpoints: 6
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+phy_rx_clk            clk_mmcm_out          core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_sync1_reg_reg[3]/D
+                                                                            core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_sync1_reg_reg[0]/D
+                                                                                                            Slow         1.026      6.974
+
+
+Slack (MET) :             6.974ns  (requirement - actual skew)
+  Endpoint Source:        core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_reg_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by phy_rx_clk)
+  Endpoint Destination:   core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_sync1_reg_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by clk_mmcm_out)
+  Reference Source:       core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_reg_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by phy_rx_clk)
+  Reference Destination:  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_sync1_reg_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by clk_mmcm_out)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            8.000ns
+  Endpoint Relative Delay:   -0.843ns
+  Reference Relative Delay:  -2.331ns
+  Relative CRPR:              0.462ns
+  Actual Bus Skew:            1.026ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock phy_rx_clk rise edge)
+                                                      0.000     0.000 r  
+    F15                                               0.000     0.000 r  phy_rx_clk (IN)
+                         net (fo=0)                   0.000     0.000    phy_rx_clk
+    F15                  IBUF (Prop_ibuf_I_O)         1.482     1.482 r  phy_rx_clk_IBUF_inst/O
+                         net (fo=2, routed)           0.500     1.982    core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/rx_ssio_sdr_inst/phy_mii_rx_clk
+    BUFR_X0Y5            BUFR (Prop_bufr_I_O)         0.511     2.493 r  core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/rx_ssio_sdr_inst/clk_bufr/O
+                         net (fo=478, routed)         0.785     3.278    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/mac_mii_rx_clk
+    SLICE_X12Y75         FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_reg_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y75         FDRE (Prop_fdre_C_Q)         0.518     3.796 r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_reg_reg[3]/Q
+                         net (fo=2, routed)           1.071     4.867    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_reg_reg_n_0_[3]
+    SLICE_X12Y76         FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_sync1_reg_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_mmcm_out rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    E3                   IBUF (Prop_ibuf_I_O)         1.418     1.418 r  clk_ibufg_inst/O
+                         net (fo=1, routed)           1.162     2.580    clk_ibufg
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.083     2.663 r  clk_mmcm_inst/CLKOUT0
+                         net (fo=1, routed)           1.581     4.244    clk_mmcm_out
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091     4.335 r  clk_bufg_inst/O
+                         net (fo=1237, routed)        1.422     5.757    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/clk_int
+    SLICE_X12Y76         FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_sync1_reg_reg[3]/C
+                         clock pessimism              0.000     5.757    
+    SLICE_X12Y76         FDRE (Setup_fdre_C_D)       -0.047     5.710    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_sync1_reg_reg[3]
+  -------------------------------------------------------------------
+                         data arrival                           4.867    
+                         clock arrival                          5.710    
+  -------------------------------------------------------------------
+                         relative delay                        -0.843    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock phy_rx_clk rise edge)
+                                                      0.000     0.000 r  
+    F15                                               0.000     0.000 r  phy_rx_clk (IN)
+                         net (fo=0)                   0.000     0.000    phy_rx_clk
+    F15                  IBUF (Prop_ibuf_I_O)         1.412     1.412 r  phy_rx_clk_IBUF_inst/O
+                         net (fo=2, routed)           0.459     1.871    core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/rx_ssio_sdr_inst/phy_mii_rx_clk
+    BUFR_X0Y5            BUFR (Prop_bufr_I_O)         0.486     2.356 r  core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/rx_ssio_sdr_inst/clk_bufr/O
+                         net (fo=478, routed)         0.751     3.107    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/mac_mii_rx_clk
+    SLICE_X12Y74         FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_reg_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X12Y74         FDRE (Prop_fdre_C_Q)         0.418     3.525 r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_reg_reg[0]/Q
+                         net (fo=2, routed)           0.415     3.940    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_reg_reg_n_0_[0]
+    SLICE_X13Y75         FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_sync1_reg_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_mmcm_out rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    E3                   IBUF (Prop_ibuf_I_O)         1.489     1.489 r  clk_ibufg_inst/O
+                         net (fo=1, routed)           1.233     2.722    clk_ibufg
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.088     2.810 r  clk_mmcm_inst/CLKOUT0
+                         net (fo=1, routed)           1.661     4.471    clk_mmcm_out
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.096     4.567 r  clk_bufg_inst/O
+                         net (fo=1237, routed)        1.535     6.102    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/clk_int
+    SLICE_X13Y75         FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_sync1_reg_reg[0]/C
+                         clock pessimism              0.000     6.102    
+    SLICE_X13Y75         FDRE (Hold_fdre_C_D)         0.169     6.271    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/rx_stat_fifo/wr_ptr_gray_sync1_reg_reg[0]
+  -------------------------------------------------------------------
+                         data arrival                           3.940    
+                         clock arrival                          6.271    
+  -------------------------------------------------------------------
+                         relative delay                        -2.331    
+
+
+
+Id: 3
+set_bus_skew -from [get_cells {{core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_reg_reg[*]} {core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_reg_reg[*]}}] -to [get_cells {core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_sync1_reg_reg[*]}] 40.000
+Requirement: 40.000ns
+Endpoints: 6
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+clk_mmcm_out          phy_tx_clk            core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_sync1_reg_reg[4]/D
+                                                                            core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_sync1_reg_reg[0]/D
+                                                                                                            Slow         1.276     38.724
+
+
+Slack (MET) :             38.724ns  (requirement - actual skew)
+  Endpoint Source:        core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_reg_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk_mmcm_out)
+  Endpoint Destination:   core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_sync1_reg_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by phy_tx_clk)
+  Reference Source:       core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_reg_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by clk_mmcm_out)
+  Reference Destination:  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_sync1_reg_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by phy_tx_clk)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            40.000ns
+  Endpoint Relative Delay:    3.077ns
+  Reference Relative Delay:   1.202ns
+  Relative CRPR:              0.599ns
+  Actual Bus Skew:            1.276ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_mmcm_out rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    E3                   IBUF (Prop_ibuf_I_O)         1.489     1.489 r  clk_ibufg_inst/O
+                         net (fo=1, routed)           1.233     2.722    clk_ibufg
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.088     2.810 r  clk_mmcm_inst/CLKOUT0
+                         net (fo=1, routed)           1.661     4.471    clk_mmcm_out
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.096     4.567 r  clk_bufg_inst/O
+                         net (fo=1237, routed)        1.613     6.180    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/clk_int
+    SLICE_X5Y83          FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_reg_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X5Y83          FDRE (Prop_fdre_C_Q)         0.456     6.636 r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_reg_reg[4]/Q
+                         net (fo=2, routed)           1.251     7.888    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_reg_0[4]
+    SLICE_X2Y82          FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_sync1_reg_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock phy_tx_clk rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  phy_tx_clk (IN)
+                         net (fo=0)                   0.000     0.000    phy_tx_clk
+    H16                  IBUF (Prop_ibuf_I_O)         1.408     1.408 r  phy_tx_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.868     3.276    core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/phy_mii_tx_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.367 r  core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/mii_bufg_inst/O
+                         net (fo=433, routed)         1.498     4.865    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/mac_mii_tx_clk
+    SLICE_X2Y82          FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_sync1_reg_reg[4]/C
+                         clock pessimism              0.000     4.865    
+    SLICE_X2Y82          FDRE (Setup_fdre_C_D)       -0.054     4.811    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_sync1_reg_reg[4]
+  -------------------------------------------------------------------
+                         data arrival                           7.888    
+                         clock arrival                          4.811    
+  -------------------------------------------------------------------
+                         relative delay                         3.077    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_mmcm_out rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    E3                   IBUF (Prop_ibuf_I_O)         1.418     1.418 r  clk_ibufg_inst/O
+                         net (fo=1, routed)           1.162     2.580    clk_ibufg
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.083     2.663 r  clk_mmcm_inst/CLKOUT0
+                         net (fo=1, routed)           1.581     4.244    clk_mmcm_out
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091     4.335 r  clk_bufg_inst/O
+                         net (fo=1237, routed)        1.497     5.832    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/clk_int
+    SLICE_X4Y83          FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_reg_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X4Y83          FDRE (Prop_fdre_C_Q)         0.367     6.199 r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_reg_reg[0]/Q
+                         net (fo=2, routed)           0.396     6.595    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_reg_0[0]
+    SLICE_X2Y84          FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_sync1_reg_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock phy_tx_clk rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  phy_tx_clk (IN)
+                         net (fo=0)                   0.000     0.000    phy_tx_clk
+    H16                  IBUF (Prop_ibuf_I_O)         1.479     1.479 r  phy_tx_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.972     3.450    core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/phy_mii_tx_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.546 r  core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/mii_bufg_inst/O
+                         net (fo=433, routed)         1.617     5.163    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/mac_mii_tx_clk
+    SLICE_X2Y84          FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_sync1_reg_reg[0]/C
+                         clock pessimism              0.000     5.163    
+    SLICE_X2Y84          FDRE (Hold_fdre_C_D)         0.230     5.393    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/rd_ptr_gray_sync1_reg_reg[0]
+  -------------------------------------------------------------------
+                         data arrival                           6.595    
+                         clock arrival                          5.393    
+  -------------------------------------------------------------------
+                         relative delay                         1.202    
+
+
+
+Id: 4
+set_bus_skew -from [get_cells -quiet {{core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_reg_reg[*]} {core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_reg_reg[*]}}] -to [get_cells {core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_sync1_reg_reg[*]}] 8.000
+Requirement: 8.000ns
+Endpoints: 6
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+phy_tx_clk            clk_mmcm_out          core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_sync1_reg_reg[4]/D
+                                                                            core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_sync1_reg_reg[2]/D
+                                                                                                            Slow         1.019      6.981
+
+
+Slack (MET) :             6.981ns  (requirement - actual skew)
+  Endpoint Source:        core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_reg_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by phy_tx_clk)
+  Endpoint Destination:   core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_sync1_reg_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by clk_mmcm_out)
+  Reference Source:       core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_reg_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by phy_tx_clk)
+  Reference Destination:  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_sync1_reg_reg[2]/D
+                            (rising edge-triggered cell FDRE clocked by clk_mmcm_out)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            8.000ns
+  Endpoint Relative Delay:    0.876ns
+  Reference Relative Delay:  -0.742ns
+  Relative CRPR:              0.599ns
+  Actual Bus Skew:            1.019ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock phy_tx_clk rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  phy_tx_clk (IN)
+                         net (fo=0)                   0.000     0.000    phy_tx_clk
+    H16                  IBUF (Prop_ibuf_I_O)         1.479     1.479 r  phy_tx_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.972     3.450    core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/phy_mii_tx_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.546 r  core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/mii_bufg_inst/O
+                         net (fo=433, routed)         1.612     5.158    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/mac_mii_tx_clk
+    SLICE_X4Y82          FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_reg_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X4Y82          FDRE (Prop_fdre_C_Q)         0.456     5.614 r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_reg_reg[4]/Q
+                         net (fo=2, routed)           1.003     6.617    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_reg[4]
+    SLICE_X3Y83          FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_sync1_reg_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_mmcm_out rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    E3                   IBUF (Prop_ibuf_I_O)         1.418     1.418 r  clk_ibufg_inst/O
+                         net (fo=1, routed)           1.162     2.580    clk_ibufg
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.083     2.663 r  clk_mmcm_inst/CLKOUT0
+                         net (fo=1, routed)           1.581     4.244    clk_mmcm_out
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091     4.335 r  clk_bufg_inst/O
+                         net (fo=1237, routed)        1.499     5.834    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/clk_int
+    SLICE_X3Y83          FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_sync1_reg_reg[4]/C
+                         clock pessimism              0.000     5.834    
+    SLICE_X3Y83          FDRE (Setup_fdre_C_D)       -0.093     5.741    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_sync1_reg_reg[4]
+  -------------------------------------------------------------------
+                         data arrival                           6.617    
+                         clock arrival                          5.741    
+  -------------------------------------------------------------------
+                         relative delay                         0.876    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock phy_tx_clk rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  phy_tx_clk (IN)
+                         net (fo=0)                   0.000     0.000    phy_tx_clk
+    H16                  IBUF (Prop_ibuf_I_O)         1.408     1.408 r  phy_tx_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.868     3.276    core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/phy_mii_tx_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.367 r  core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/mii_bufg_inst/O
+                         net (fo=433, routed)         1.496     4.863    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/mac_mii_tx_clk
+    SLICE_X5Y82          FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_reg_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X5Y82          FDRE (Prop_fdre_C_Q)         0.367     5.230 r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_reg_reg[2]/Q
+                         net (fo=2, routed)           0.383     5.613    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_reg[2]
+    SLICE_X3Y84          FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_sync1_reg_reg[2]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_mmcm_out rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    E3                   IBUF (Prop_ibuf_I_O)         1.489     1.489 r  clk_ibufg_inst/O
+                         net (fo=1, routed)           1.233     2.722    clk_ibufg
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.088     2.810 r  clk_mmcm_inst/CLKOUT0
+                         net (fo=1, routed)           1.661     4.471    clk_mmcm_out
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.096     4.567 r  clk_bufg_inst/O
+                         net (fo=1237, routed)        1.617     6.184    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/clk_int
+    SLICE_X3Y84          FDRE                                         r  core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_sync1_reg_reg[2]/C
+                         clock pessimism              0.000     6.184    
+    SLICE_X3Y84          FDRE (Hold_fdre_C_D)         0.170     6.354    core_inst/eth_mac_inst/eth_mac_mii_inst/eth_mac_1g_inst/stats.mac_stats_inst/tx_stat_fifo/wr_ptr_gray_sync1_reg_reg[2]
+  -------------------------------------------------------------------
+                         data arrival                           5.613    
+                         clock arrival                          6.354    
+  -------------------------------------------------------------------
+                         relative delay                        -0.742    
+
+
+
+Id: 5
+set_bus_skew -from [get_cells {{core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_reg_reg[*]} {core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_reg_reg[*]}}] -to [get_cells {core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[*]}] 40.000
+Requirement: 40.000ns
+Endpoints: 15
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+clk_mmcm_out          phy_rx_clk            core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[4]/D
+                                                                            core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[3]/D
+                                                                                                            Slow         0.987     39.013
+
+
+Slack (MET) :             39.013ns  (requirement - actual skew)
+  Endpoint Source:        core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_reg_reg[4]/C
+                            (rising edge-triggered cell FDRE clocked by clk_mmcm_out)
+  Endpoint Destination:   core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[4]/D
+                            (rising edge-triggered cell FDRE clocked by phy_rx_clk)
+  Reference Source:       core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_reg_reg[3]/C
+                            (rising edge-triggered cell FDRE clocked by clk_mmcm_out)
+  Reference Destination:  core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by phy_rx_clk)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            40.000ns
+  Endpoint Relative Delay:    4.665ns
+  Reference Relative Delay:   3.191ns
+  Relative CRPR:              0.486ns
+  Actual Bus Skew:            0.987ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_mmcm_out rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    E3                   IBUF (Prop_ibuf_I_O)         1.489     1.489 r  clk_ibufg_inst/O
+                         net (fo=1, routed)           1.233     2.722    clk_ibufg
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.088     2.810 r  clk_mmcm_inst/CLKOUT0
+                         net (fo=1, routed)           1.661     4.471    clk_mmcm_out
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.096     4.567 r  clk_bufg_inst/O
+                         net (fo=1237, routed)        1.620     6.187    core_inst/eth_mac_inst/rx_fifo/fifo_inst/clk_int
+    SLICE_X7Y57          FDRE                                         r  core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_reg_reg[4]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y57          FDRE (Prop_fdre_C_Q)         0.419     6.606 r  core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_reg_reg[4]/Q
+                         net (fo=1, routed)           0.860     7.466    core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_reg_reg_n_0_[4]
+    SLICE_X7Y58          FDRE                                         r  core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock phy_rx_clk rise edge)
+                                                      0.000     0.000 r  
+    F15                                               0.000     0.000 r  phy_rx_clk (IN)
+                         net (fo=0)                   0.000     0.000    phy_rx_clk
+    F15                  IBUF (Prop_ibuf_I_O)         1.412     1.412 r  phy_rx_clk_IBUF_inst/O
+                         net (fo=2, routed)           0.459     1.871    core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/rx_ssio_sdr_inst/phy_mii_rx_clk
+    BUFR_X0Y5            BUFR (Prop_bufr_I_O)         0.486     2.356 r  core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/rx_ssio_sdr_inst/clk_bufr/O
+                         net (fo=478, routed)         0.711     3.067    core_inst/eth_mac_inst/rx_fifo/fifo_inst/mac_mii_rx_clk
+    SLICE_X7Y58          FDRE                                         r  core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[4]/C
+                         clock pessimism              0.000     3.067    
+    SLICE_X7Y58          FDRE (Setup_fdre_C_D)       -0.266     2.801    core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[4]
+  -------------------------------------------------------------------
+                         data arrival                           7.466    
+                         clock arrival                          2.801    
+  -------------------------------------------------------------------
+                         relative delay                         4.665    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_mmcm_out rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    E3                   IBUF (Prop_ibuf_I_O)         1.418     1.418 r  clk_ibufg_inst/O
+                         net (fo=1, routed)           1.162     2.580    clk_ibufg
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.083     2.663 r  clk_mmcm_inst/CLKOUT0
+                         net (fo=1, routed)           1.581     4.244    clk_mmcm_out
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091     4.335 r  clk_bufg_inst/O
+                         net (fo=1237, routed)        1.503     5.838    core_inst/eth_mac_inst/rx_fifo/fifo_inst/clk_int
+    SLICE_X7Y57          FDRE                                         r  core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_reg_reg[3]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y57          FDRE (Prop_fdre_C_Q)         0.367     6.205 r  core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_reg_reg[3]/Q
+                         net (fo=1, routed)           0.450     6.655    core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_reg_reg_n_0_[3]
+    SLICE_X9Y57          FDRE                                         r  core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock phy_rx_clk rise edge)
+                                                      0.000     0.000 r  
+    F15                                               0.000     0.000 r  phy_rx_clk (IN)
+                         net (fo=0)                   0.000     0.000    phy_rx_clk
+    F15                  IBUF (Prop_ibuf_I_O)         1.482     1.482 r  phy_rx_clk_IBUF_inst/O
+                         net (fo=2, routed)           0.500     1.982    core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/rx_ssio_sdr_inst/phy_mii_rx_clk
+    BUFR_X0Y5            BUFR (Prop_bufr_I_O)         0.511     2.493 r  core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/rx_ssio_sdr_inst/clk_bufr/O
+                         net (fo=478, routed)         0.802     3.295    core_inst/eth_mac_inst/rx_fifo/fifo_inst/mac_mii_rx_clk
+    SLICE_X9Y57          FDRE                                         r  core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[3]/C
+                         clock pessimism              0.000     3.295    
+    SLICE_X9Y57          FDRE (Hold_fdre_C_D)         0.169     3.464    core_inst/eth_mac_inst/rx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[3]
+  -------------------------------------------------------------------
+                         data arrival                           6.655    
+                         clock arrival                          3.464    
+  -------------------------------------------------------------------
+                         relative delay                         3.191    
+
+
+
+Id: 6
+set_bus_skew -from [get_cells -quiet {core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_sync_commit_reg_reg[*]}] -to [get_cells {core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[*]}] 8.000
+Requirement: 8.000ns
+Endpoints: 15
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+phy_rx_clk            clk_mmcm_out          core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[1]/D
+                                                                            core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[6]/D
+                                                                                                            Slow         1.033      6.967
+
+
+Slack (MET) :             6.967ns  (requirement - actual skew)
+  Endpoint Source:        core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_sync_commit_reg_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by phy_rx_clk)
+  Endpoint Destination:   core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by clk_mmcm_out)
+  Reference Source:       core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_sync_commit_reg_reg[6]/C
+                            (rising edge-triggered cell FDRE clocked by phy_rx_clk)
+  Reference Destination:  core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[6]/D
+                            (rising edge-triggered cell FDRE clocked by clk_mmcm_out)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            8.000ns
+  Endpoint Relative Delay:   -0.854ns
+  Reference Relative Delay:  -2.410ns
+  Relative CRPR:              0.523ns
+  Actual Bus Skew:            1.033ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock phy_rx_clk rise edge)
+                                                      0.000     0.000 r  
+    F15                                               0.000     0.000 r  phy_rx_clk (IN)
+                         net (fo=0)                   0.000     0.000    phy_rx_clk
+    F15                  IBUF (Prop_ibuf_I_O)         1.482     1.482 r  phy_rx_clk_IBUF_inst/O
+                         net (fo=2, routed)           0.500     1.982    core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/rx_ssio_sdr_inst/phy_mii_rx_clk
+    BUFR_X0Y5            BUFR (Prop_bufr_I_O)         0.511     2.493 r  core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/rx_ssio_sdr_inst/clk_bufr/O
+                         net (fo=478, routed)         0.801     3.294    core_inst/eth_mac_inst/rx_fifo/fifo_inst/mac_mii_rx_clk
+    SLICE_X9Y60          FDRE                                         r  core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_sync_commit_reg_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y60          FDRE (Prop_fdre_C_Q)         0.419     3.713 r  core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_sync_commit_reg_reg[1]/Q
+                         net (fo=1, routed)           1.002     4.715    core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_sync_commit_reg_reg_n_0_[1]
+    SLICE_X5Y60          FDRE                                         r  core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_mmcm_out rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    E3                   IBUF (Prop_ibuf_I_O)         1.418     1.418 r  clk_ibufg_inst/O
+                         net (fo=1, routed)           1.162     2.580    clk_ibufg
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.083     2.663 r  clk_mmcm_inst/CLKOUT0
+                         net (fo=1, routed)           1.581     4.244    clk_mmcm_out
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091     4.335 r  clk_bufg_inst/O
+                         net (fo=1237, routed)        1.502     5.837    core_inst/eth_mac_inst/rx_fifo/fifo_inst/clk_int
+    SLICE_X5Y60          FDRE                                         r  core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[1]/C
+                         clock pessimism              0.000     5.837    
+    SLICE_X5Y60          FDRE (Setup_fdre_C_D)       -0.268     5.569    core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[1]
+  -------------------------------------------------------------------
+                         data arrival                           4.715    
+                         clock arrival                          5.569    
+  -------------------------------------------------------------------
+                         relative delay                        -0.854    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock phy_rx_clk rise edge)
+                                                      0.000     0.000 r  
+    F15                                               0.000     0.000 r  phy_rx_clk (IN)
+                         net (fo=0)                   0.000     0.000    phy_rx_clk
+    F15                  IBUF (Prop_ibuf_I_O)         1.412     1.412 r  phy_rx_clk_IBUF_inst/O
+                         net (fo=2, routed)           0.459     1.871    core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/rx_ssio_sdr_inst/phy_mii_rx_clk
+    BUFR_X0Y5            BUFR (Prop_bufr_I_O)         0.486     2.356 r  core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/rx_ssio_sdr_inst/clk_bufr/O
+                         net (fo=478, routed)         0.764     3.120    core_inst/eth_mac_inst/rx_fifo/fifo_inst/mac_mii_rx_clk
+    SLICE_X9Y60          FDRE                                         r  core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_sync_commit_reg_reg[6]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y60          FDRE (Prop_fdre_C_Q)         0.367     3.487 r  core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_sync_commit_reg_reg[6]/Q
+                         net (fo=1, routed)           0.483     3.970    core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_sync_commit_reg_reg_n_0_[6]
+    SLICE_X5Y60          FDRE                                         r  core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[6]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_mmcm_out rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    E3                   IBUF (Prop_ibuf_I_O)         1.489     1.489 r  clk_ibufg_inst/O
+                         net (fo=1, routed)           1.233     2.722    clk_ibufg
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.088     2.810 r  clk_mmcm_inst/CLKOUT0
+                         net (fo=1, routed)           1.661     4.471    clk_mmcm_out
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.096     4.567 r  clk_bufg_inst/O
+                         net (fo=1237, routed)        1.619     6.186    core_inst/eth_mac_inst/rx_fifo/fifo_inst/clk_int
+    SLICE_X5Y60          FDRE                                         r  core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[6]/C
+                         clock pessimism              0.000     6.186    
+    SLICE_X5Y60          FDRE (Hold_fdre_C_D)         0.194     6.380    core_inst/eth_mac_inst/rx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[6]
+  -------------------------------------------------------------------
+                         data arrival                           3.970    
+                         clock arrival                          6.380    
+  -------------------------------------------------------------------
+                         relative delay                        -2.410    
+
+
+
+Id: 7
+set_bus_skew -from [get_cells {{core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_reg_reg[*]} {core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_reg_reg[*]}}] -to [get_cells {core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[*]}] 8.000
+Requirement: 8.000ns
+Endpoints: 15
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+phy_tx_clk            clk_mmcm_out          core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[8]/D
+                                                                            core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[12]/D
+                                                                                                            Slow         1.108      6.892
+
+
+Slack (MET) :             6.892ns  (requirement - actual skew)
+  Endpoint Source:        core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_reg_reg[8]/C
+                            (rising edge-triggered cell FDRE clocked by phy_tx_clk)
+  Endpoint Destination:   core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[8]/D
+                            (rising edge-triggered cell FDRE clocked by clk_mmcm_out)
+  Reference Source:       core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_reg_reg[12]/C
+                            (rising edge-triggered cell FDRE clocked by phy_tx_clk)
+  Reference Destination:  core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[12]/D
+                            (rising edge-triggered cell FDRE clocked by clk_mmcm_out)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            8.000ns
+  Endpoint Relative Delay:    0.818ns
+  Reference Relative Delay:  -0.794ns
+  Relative CRPR:              0.504ns
+  Actual Bus Skew:            1.108ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock phy_tx_clk rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  phy_tx_clk (IN)
+                         net (fo=0)                   0.000     0.000    phy_tx_clk
+    H16                  IBUF (Prop_ibuf_I_O)         1.479     1.479 r  phy_tx_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.972     3.450    core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/phy_mii_tx_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.546 r  core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/mii_bufg_inst/O
+                         net (fo=433, routed)         1.641     5.188    core_inst/eth_mac_inst/tx_fifo/fifo_inst/clk
+    SLICE_X3Y47          FDRE                                         r  core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_reg_reg[8]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X3Y47          FDRE (Prop_fdre_C_Q)         0.419     5.607 r  core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_reg_reg[8]/Q
+                         net (fo=1, routed)           0.788     6.395    core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_reg_1[8]
+    SLICE_X1Y50          FDRE                                         r  core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[8]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_mmcm_out rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    E3                   IBUF (Prop_ibuf_I_O)         1.418     1.418 r  clk_ibufg_inst/O
+                         net (fo=1, routed)           1.162     2.580    clk_ibufg
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.083     2.663 r  clk_mmcm_inst/CLKOUT0
+                         net (fo=1, routed)           1.581     4.244    clk_mmcm_out
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091     4.335 r  clk_bufg_inst/O
+                         net (fo=1237, routed)        1.507     5.842    core_inst/eth_mac_inst/tx_fifo/fifo_inst/clk_int
+    SLICE_X1Y50          FDRE                                         r  core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[8]/C
+                         clock pessimism              0.000     5.842    
+    SLICE_X1Y50          FDRE (Setup_fdre_C_D)       -0.265     5.577    core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[8]
+  -------------------------------------------------------------------
+                         data arrival                           6.395    
+                         clock arrival                          5.577    
+  -------------------------------------------------------------------
+                         relative delay                         0.818    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock phy_tx_clk rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  phy_tx_clk (IN)
+                         net (fo=0)                   0.000     0.000    phy_tx_clk
+    H16                  IBUF (Prop_ibuf_I_O)         1.408     1.408 r  phy_tx_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.868     3.276    core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/phy_mii_tx_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.367 r  core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/mii_bufg_inst/O
+                         net (fo=433, routed)         1.505     4.872    core_inst/eth_mac_inst/tx_fifo/fifo_inst/clk
+    SLICE_X4Y52          FDRE                                         r  core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_reg_reg[12]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X4Y52          FDRE (Prop_fdre_C_Q)         0.367     5.239 r  core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_reg_reg[12]/Q
+                         net (fo=1, routed)           0.389     5.628    core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_reg_1[12]
+    SLICE_X2Y51          FDRE                                         r  core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[12]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_mmcm_out rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    E3                   IBUF (Prop_ibuf_I_O)         1.489     1.489 r  clk_ibufg_inst/O
+                         net (fo=1, routed)           1.233     2.722    clk_ibufg
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.088     2.810 r  clk_mmcm_inst/CLKOUT0
+                         net (fo=1, routed)           1.661     4.471    clk_mmcm_out
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.096     4.567 r  clk_bufg_inst/O
+                         net (fo=1237, routed)        1.625     6.192    core_inst/eth_mac_inst/tx_fifo/fifo_inst/clk_int
+    SLICE_X2Y51          FDRE                                         r  core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[12]/C
+                         clock pessimism              0.000     6.192    
+    SLICE_X2Y51          FDRE (Hold_fdre_C_D)         0.230     6.422    core_inst/eth_mac_inst/tx_fifo/fifo_inst/rd_ptr_gray_sync1_reg_reg[12]
+  -------------------------------------------------------------------
+                         data arrival                           5.628    
+                         clock arrival                          6.422    
+  -------------------------------------------------------------------
+                         relative delay                        -0.794    
+
+
+
+Id: 8
+set_bus_skew -from [get_cells -quiet {core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_sync_commit_reg_reg[*]}] -to [get_cells {core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[*]}] 40.000
+Requirement: 40.000ns
+Endpoints: 15
+
+From Clock            To Clock              Endpoint Pin                    Reference Pin                   Corner  Actual(ns)  Slack(ns)
+--------------------  --------------------  ------------------------------  ------------------------------  ------  ----------  ---------
+clk_mmcm_out          phy_tx_clk            core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[14]/D
+                                                                            core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[1]/D
+                                                                                                            Slow         0.861     39.139
+
+
+Slack (MET) :             39.139ns  (requirement - actual skew)
+  Endpoint Source:        core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_sync_commit_reg_reg[14]/C
+                            (rising edge-triggered cell FDRE clocked by clk_mmcm_out)
+  Endpoint Destination:   core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[14]/D
+                            (rising edge-triggered cell FDRE clocked by phy_tx_clk)
+  Reference Source:       core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_sync_commit_reg_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by clk_mmcm_out)
+  Reference Destination:  core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by phy_tx_clk)
+  Path Type:              Bus Skew (Max at Slow Process Corner)
+  Requirement:            40.000ns
+  Endpoint Relative Delay:    2.606ns
+  Reference Relative Delay:   1.255ns
+  Relative CRPR:              0.490ns
+  Actual Bus Skew:            0.861ns  (Endpoint Relative Delay - Reference Relative Delay - Relative CRPR)
+
+Endpoint path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_mmcm_out rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    E3                   IBUF (Prop_ibuf_I_O)         1.489     1.489 r  clk_ibufg_inst/O
+                         net (fo=1, routed)           1.233     2.722    clk_ibufg
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.088     2.810 r  clk_mmcm_inst/CLKOUT0
+                         net (fo=1, routed)           1.661     4.471    clk_mmcm_out
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.096     4.567 r  clk_bufg_inst/O
+                         net (fo=1237, routed)        1.556     6.123    core_inst/eth_mac_inst/tx_fifo/fifo_inst/clk_int
+    SLICE_X9Y50          FDRE                                         r  core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_sync_commit_reg_reg[14]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X9Y50          FDRE (Prop_fdre_C_Q)         0.456     6.579 r  core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_sync_commit_reg_reg[14]/Q
+                         net (fo=1, routed)           0.767     7.346    core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_sync_commit_reg[14]
+    SLICE_X9Y48          FDRE                                         r  core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock phy_tx_clk rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  phy_tx_clk (IN)
+                         net (fo=0)                   0.000     0.000    phy_tx_clk
+    H16                  IBUF (Prop_ibuf_I_O)         1.408     1.408 r  phy_tx_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.868     3.276    core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/phy_mii_tx_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.091     3.367 r  core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/mii_bufg_inst/O
+                         net (fo=433, routed)         1.454     4.822    core_inst/eth_mac_inst/tx_fifo/fifo_inst/clk
+    SLICE_X9Y48          FDRE                                         r  core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[14]/C
+                         clock pessimism              0.000     4.822    
+    SLICE_X9Y48          FDRE (Setup_fdre_C_D)       -0.081     4.741    core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[14]
+  -------------------------------------------------------------------
+                         data arrival                           7.346    
+                         clock arrival                          4.741    
+  -------------------------------------------------------------------
+                         relative delay                         2.606    
+
+Reference path:
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_mmcm_out rise edge)
+                                                      0.000     0.000 r  
+    E3                                                0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+    E3                   IBUF (Prop_ibuf_I_O)         1.418     1.418 r  clk_ibufg_inst/O
+                         net (fo=1, routed)           1.162     2.580    clk_ibufg
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                      0.083     2.663 r  clk_mmcm_inst/CLKOUT0
+                         net (fo=1, routed)           1.581     4.244    clk_mmcm_out
+    BUFGCTRL_X0Y18       BUFG (Prop_bufg_I_O)         0.091     4.335 r  clk_bufg_inst/O
+                         net (fo=1237, routed)        1.523     5.859    core_inst/eth_mac_inst/tx_fifo/fifo_inst/clk_int
+    SLICE_X1Y49          FDRE                                         r  core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_sync_commit_reg_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X1Y49          FDRE (Prop_fdre_C_Q)         0.367     6.226 r  core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_sync_commit_reg_reg[1]/Q
+                         net (fo=1, routed)           0.404     6.630    core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_sync_commit_reg[1]
+    SLICE_X4Y49          FDRE                                         r  core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock phy_tx_clk rise edge)
+                                                      0.000     0.000 r  
+    H16                                               0.000     0.000 r  phy_tx_clk (IN)
+                         net (fo=0)                   0.000     0.000    phy_tx_clk
+    H16                  IBUF (Prop_ibuf_I_O)         1.479     1.479 r  phy_tx_clk_IBUF_inst/O
+                         net (fo=1, routed)           1.972     3.450    core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/phy_mii_tx_clk
+    BUFGCTRL_X0Y16       BUFG (Prop_bufg_I_O)         0.096     3.546 r  core_inst/eth_mac_inst/eth_mac_mii_inst/mii_phy_if_inst/mii_bufg_inst/O
+                         net (fo=433, routed)         1.638     5.185    core_inst/eth_mac_inst/tx_fifo/fifo_inst/clk
+    SLICE_X4Y49          FDRE                                         r  core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[1]/C
+                         clock pessimism              0.000     5.185    
+    SLICE_X4Y49          FDRE (Hold_fdre_C_D)         0.191     5.376    core_inst/eth_mac_inst/tx_fifo/fifo_inst/wr_ptr_commit_sync_reg_reg[1]
+  -------------------------------------------------------------------
+                         data arrival                           6.630    
+                         clock arrival                          5.376    
+  -------------------------------------------------------------------
+                         relative delay                         1.255    
+
+
+

@@ -1,0 +1,294 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
+| Date         : Mon Jun 30 02:25:10 2025
+| Host         : amir running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_methodology -file fpga_methodology_drc_routed.rpt -pb fpga_methodology_drc_routed.pb -rpx fpga_methodology_drc_routed.rpx
+| Design       : fpga
+| Device       : xc7a35tcsg324-1
+| Speed File   : -1
+| Design State : Fully Routed
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Methodology
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: design_1
+      Design limits: <entire design considered>
+             Max violations: <unlimited>
+             Violations found: 40
++-----------+----------+------------------------------------------+------------+
+| Rule      | Severity | Description                              | Violations |
++-----------+----------+------------------------------------------+------------+
+| TIMING-18 | Warning  | Missing input or output delay            | 11         |
+| XDCH-2    | Warning  | Same min and max delay values on IO port | 29         |
++-----------+----------+------------------------------------------+------------+
+
+2. REPORT DETAILS
+-----------------
+TIMING-18#1 Warning
+Missing input or output delay  
+An input delay is missing on phy_rx_dv relative to the rising and/or falling clock edge(s) of phy_rx_clk.
+Related violations: <none>
+
+TIMING-18#2 Warning
+Missing input or output delay  
+An input delay is missing on phy_rx_er relative to the rising and/or falling clock edge(s) of phy_rx_clk.
+Related violations: <none>
+
+TIMING-18#3 Warning
+Missing input or output delay  
+An input delay is missing on phy_rxd[0] relative to the rising and/or falling clock edge(s) of phy_rx_clk.
+Related violations: <none>
+
+TIMING-18#4 Warning
+Missing input or output delay  
+An input delay is missing on phy_rxd[1] relative to the rising and/or falling clock edge(s) of phy_rx_clk.
+Related violations: <none>
+
+TIMING-18#5 Warning
+Missing input or output delay  
+An input delay is missing on phy_rxd[2] relative to the rising and/or falling clock edge(s) of phy_rx_clk.
+Related violations: <none>
+
+TIMING-18#6 Warning
+Missing input or output delay  
+An input delay is missing on phy_rxd[3] relative to the rising and/or falling clock edge(s) of phy_rx_clk.
+Related violations: <none>
+
+TIMING-18#7 Warning
+Missing input or output delay  
+An output delay is missing on phy_tx_en relative to the rising and/or falling clock edge(s) of phy_tx_clk.
+Related violations: <none>
+
+TIMING-18#8 Warning
+Missing input or output delay  
+An output delay is missing on phy_txd[0] relative to the rising and/or falling clock edge(s) of phy_tx_clk.
+Related violations: <none>
+
+TIMING-18#9 Warning
+Missing input or output delay  
+An output delay is missing on phy_txd[1] relative to the rising and/or falling clock edge(s) of phy_tx_clk.
+Related violations: <none>
+
+TIMING-18#10 Warning
+Missing input or output delay  
+An output delay is missing on phy_txd[2] relative to the rising and/or falling clock edge(s) of phy_tx_clk.
+Related violations: <none>
+
+TIMING-18#11 Warning
+Missing input or output delay  
+An output delay is missing on phy_txd[3] relative to the rising and/or falling clock edge(s) of phy_tx_clk.
+Related violations: <none>
+
+XDCH-2#1 Warning
+Same min and max delay values on IO port  
+The same input delay of 0.000 ns has been defined on port 'btn[0]' for both max and min. Make sure this reflects the design intent.
+set_input_delay 0.000 [get_ports {btn[*]}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 58)
+Related violations: <none>
+
+XDCH-2#2 Warning
+Same min and max delay values on IO port  
+The same input delay of 0.000 ns has been defined on port 'btn[1]' for both max and min. Make sure this reflects the design intent.
+set_input_delay 0.000 [get_ports {btn[*]}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 58)
+Related violations: <none>
+
+XDCH-2#3 Warning
+Same min and max delay values on IO port  
+The same input delay of 0.000 ns has been defined on port 'btn[2]' for both max and min. Make sure this reflects the design intent.
+set_input_delay 0.000 [get_ports {btn[*]}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 58)
+Related violations: <none>
+
+XDCH-2#4 Warning
+Same min and max delay values on IO port  
+The same input delay of 0.000 ns has been defined on port 'btn[3]' for both max and min. Make sure this reflects the design intent.
+set_input_delay 0.000 [get_ports {btn[*]}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 58)
+Related violations: <none>
+
+XDCH-2#5 Warning
+Same min and max delay values on IO port  
+The same input delay of 0.000 ns has been defined on port 'reset_n' for both max and min. Make sure this reflects the design intent.
+set_input_delay 0.000 [get_ports reset_n]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 49)
+Related violations: <none>
+
+XDCH-2#6 Warning
+Same min and max delay values on IO port  
+The same input delay of 0.000 ns has been defined on port 'sw[0]' for both max and min. Make sure this reflects the design intent.
+set_input_delay 0.000 [get_ports {sw[*]}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 67)
+Related violations: <none>
+
+XDCH-2#7 Warning
+Same min and max delay values on IO port  
+The same input delay of 0.000 ns has been defined on port 'sw[1]' for both max and min. Make sure this reflects the design intent.
+set_input_delay 0.000 [get_ports {sw[*]}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 67)
+Related violations: <none>
+
+XDCH-2#8 Warning
+Same min and max delay values on IO port  
+The same input delay of 0.000 ns has been defined on port 'sw[2]' for both max and min. Make sure this reflects the design intent.
+set_input_delay 0.000 [get_ports {sw[*]}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 67)
+Related violations: <none>
+
+XDCH-2#9 Warning
+Same min and max delay values on IO port  
+The same input delay of 0.000 ns has been defined on port 'sw[3]' for both max and min. Make sure this reflects the design intent.
+set_input_delay 0.000 [get_ports {sw[*]}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 67)
+Related violations: <none>
+
+XDCH-2#10 Warning
+Same min and max delay values on IO port  
+The same input delay of 0.000 ns has been defined on port 'uart_rxd' for both max and min. Make sure this reflects the design intent.
+set_input_delay 0.000 [get_ports uart_rxd]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 115)
+Related violations: <none>
+
+XDCH-2#11 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'led0_b' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports {led0_r led0_g led0_b led1_r led1_g led1_b led2_r led2_g led2_b led3_r led3_g led3_b led4 led5 led6 led7}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 42)
+Related violations: <none>
+
+XDCH-2#12 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'led0_g' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports {led0_r led0_g led0_b led1_r led1_g led1_b led2_r led2_g led2_b led3_r led3_g led3_b led4 led5 led6 led7}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 42)
+Related violations: <none>
+
+XDCH-2#13 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'led0_r' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports {led0_r led0_g led0_b led1_r led1_g led1_b led2_r led2_g led2_b led3_r led3_g led3_b led4 led5 led6 led7}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 42)
+Related violations: <none>
+
+XDCH-2#14 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'led1_b' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports {led0_r led0_g led0_b led1_r led1_g led1_b led2_r led2_g led2_b led3_r led3_g led3_b led4 led5 led6 led7}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 42)
+Related violations: <none>
+
+XDCH-2#15 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'led1_g' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports {led0_r led0_g led0_b led1_r led1_g led1_b led2_r led2_g led2_b led3_r led3_g led3_b led4 led5 led6 led7}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 42)
+Related violations: <none>
+
+XDCH-2#16 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'led1_r' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports {led0_r led0_g led0_b led1_r led1_g led1_b led2_r led2_g led2_b led3_r led3_g led3_b led4 led5 led6 led7}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 42)
+Related violations: <none>
+
+XDCH-2#17 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'led2_b' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports {led0_r led0_g led0_b led1_r led1_g led1_b led2_r led2_g led2_b led3_r led3_g led3_b led4 led5 led6 led7}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 42)
+Related violations: <none>
+
+XDCH-2#18 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'led2_g' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports {led0_r led0_g led0_b led1_r led1_g led1_b led2_r led2_g led2_b led3_r led3_g led3_b led4 led5 led6 led7}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 42)
+Related violations: <none>
+
+XDCH-2#19 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'led2_r' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports {led0_r led0_g led0_b led1_r led1_g led1_b led2_r led2_g led2_b led3_r led3_g led3_b led4 led5 led6 led7}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 42)
+Related violations: <none>
+
+XDCH-2#20 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'led3_b' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports {led0_r led0_g led0_b led1_r led1_g led1_b led2_r led2_g led2_b led3_r led3_g led3_b led4 led5 led6 led7}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 42)
+Related violations: <none>
+
+XDCH-2#21 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'led3_g' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports {led0_r led0_g led0_b led1_r led1_g led1_b led2_r led2_g led2_b led3_r led3_g led3_b led4 led5 led6 led7}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 42)
+Related violations: <none>
+
+XDCH-2#22 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'led3_r' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports {led0_r led0_g led0_b led1_r led1_g led1_b led2_r led2_g led2_b led3_r led3_g led3_b led4 led5 led6 led7}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 42)
+Related violations: <none>
+
+XDCH-2#23 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'led4' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports {led0_r led0_g led0_b led1_r led1_g led1_b led2_r led2_g led2_b led3_r led3_g led3_b led4 led5 led6 led7}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 42)
+Related violations: <none>
+
+XDCH-2#24 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'led5' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports {led0_r led0_g led0_b led1_r led1_g led1_b led2_r led2_g led2_b led3_r led3_g led3_b led4 led5 led6 led7}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 42)
+Related violations: <none>
+
+XDCH-2#25 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'led6' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports {led0_r led0_g led0_b led1_r led1_g led1_b led2_r led2_g led2_b led3_r led3_g led3_b led4 led5 led6 led7}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 42)
+Related violations: <none>
+
+XDCH-2#26 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'led7' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports {led0_r led0_g led0_b led1_r led1_g led1_b led2_r led2_g led2_b led3_r led3_g led3_b led4 led5 led6 led7}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 42)
+Related violations: <none>
+
+XDCH-2#27 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'phy_ref_clk' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports {phy_ref_clk phy_reset_n}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 142)
+Related violations: <none>
+
+XDCH-2#28 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'phy_reset_n' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports {phy_ref_clk phy_reset_n}]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 142)
+Related violations: <none>
+
+XDCH-2#29 Warning
+Same min and max delay values on IO port  
+The same output delay of 0.000 ns has been defined on port 'uart_txd' for both max and min. Make sure this reflects the design intent.
+set_output_delay 0.000 [get_ports uart_txd]
+/home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga.xdc (Line: 113)
+Related violations: <none>
+
+
