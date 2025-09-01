@@ -3,22 +3,22 @@
 # SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
 # IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
 # SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-# Start of session at: Thu Aug 28 11:13:41 2025
-# Process ID: 484070
-# Current directory: /home/user/Project/Master_Thesis/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/impl_1
+# Start of session at: Mon Sep  1 14:26:44 2025
+# Process ID: 234849
+# Current directory: /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/impl_1
 # Command line: vivado -log design_1_wrapper.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source design_1_wrapper.tcl -notrace
-# Log file: /home/user/Project/Master_Thesis/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/impl_1/design_1_wrapper.vdi
-# Journal file: /home/user/Project/Master_Thesis/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/impl_1/vivado.jou
-# Running On        :xilinx-vm-2
+# Log file: /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/impl_1/design_1_wrapper.vdi
+# Journal file: /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/impl_1/vivado.jou
+# Running On        :amir
 # Platform          :Ubuntu
-# Operating System  :Ubuntu 22.04.4 LTS
-# Processor Detail  :AMD Ryzen Threadripper PRO 5995WX 64-Cores
-# CPU Frequency     :2694.940 MHz
-# CPU Physical cores:32
-# CPU Logical cores :32
-# Host memory       :33049 MB
-# Swap memory       :8589 MB
-# Total Virtual     :41639 MB
-# Available Virtual :35933 MB
+# Operating System  :Ubuntu 22.04.5 LTS
+# Processor Detail  :Intel(R) Core(TM) i7-8565U CPU @ 1.80GHz
+# CPU Frequency     :4097.254 MHz
+# CPU Physical cores:4
+# CPU Logical cores :8
+# Host memory       :33295 MB
+# Swap memory       :2147 MB
+# Total Virtual     :35443 MB
+# Available Virtual :26000 MB
 #-----------------------------------------------------------
 source design_1_wrapper.tcl -notrace

@@ -2,7 +2,7 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Fri Aug 15 00:09:14 2025
+-- Date        : Fri Aug 29 23:47:38 2025
 -- Host        : amir running 64-bit Ubuntu 22.04.5 LTS
 -- Command     : write_vhdl -force -mode funcsim
 --               /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0_sim_netlist.vhdl
@@ -17,19 +17,19 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity design_1_clk_wiz_0_0_clk_wiz is
   port (
-    clk_out1 : out STD_LOGIC;
-    clk_out2 : out STD_LOGIC;
-    clk_out3 : out STD_LOGIC;
+    clk_100MHZ : out STD_LOGIC;
+    clk_125MHZ : out STD_LOGIC;
+    clk_200MHZ : out STD_LOGIC;
     clk_in1_p : in STD_LOGIC;
     clk_in1_n : in STD_LOGIC
   );
 end design_1_clk_wiz_0_0_clk_wiz;
 
 architecture STRUCTURE of design_1_clk_wiz_0_0_clk_wiz is
+  signal clk_100MHZ_design_1_clk_wiz_0_0 : STD_LOGIC;
+  signal clk_125MHZ_design_1_clk_wiz_0_0 : STD_LOGIC;
+  signal clk_200MHZ_design_1_clk_wiz_0_0 : STD_LOGIC;
   signal clk_in1_design_1_clk_wiz_0_0 : STD_LOGIC;
-  signal clk_out1_design_1_clk_wiz_0_0 : STD_LOGIC;
-  signal clk_out2_design_1_clk_wiz_0_0 : STD_LOGIC;
-  signal clk_out3_design_1_clk_wiz_0_0 : STD_LOGIC;
   signal NLW_mmcme4_adv_inst_CDDCDONE_UNCONNECTED : STD_LOGIC;
   signal NLW_mmcme4_adv_inst_CLKFBIN_UNCONNECTED : STD_LOGIC;
   signal NLW_mmcme4_adv_inst_CLKFBOUT_UNCONNECTED : STD_LOGIC;
@@ -88,8 +88,8 @@ clkout1_buf: unisim.vcomponents.BUFGCE
     )
         port map (
       CE => '1',
-      I => clk_out1_design_1_clk_wiz_0_0,
-      O => clk_out1
+      I => clk_100MHZ_design_1_clk_wiz_0_0,
+      O => clk_100MHZ
     );
 clkout2_buf: unisim.vcomponents.BUFGCE
     generic map(
@@ -98,8 +98,8 @@ clkout2_buf: unisim.vcomponents.BUFGCE
     )
         port map (
       CE => '1',
-      I => clk_out2_design_1_clk_wiz_0_0,
-      O => clk_out2
+      I => clk_125MHZ_design_1_clk_wiz_0_0,
+      O => clk_125MHZ
     );
 clkout3_buf: unisim.vcomponents.BUFGCE
     generic map(
@@ -108,22 +108,22 @@ clkout3_buf: unisim.vcomponents.BUFGCE
     )
         port map (
       CE => '1',
-      I => clk_out3_design_1_clk_wiz_0_0,
-      O => clk_out3
+      I => clk_200MHZ_design_1_clk_wiz_0_0,
+      O => clk_200MHZ
     );
 mmcme4_adv_inst: unisim.vcomponents.MMCME4_ADV
     generic map(
       BANDWIDTH => "OPTIMIZED",
-      CLKFBOUT_MULT_F => 5.000000,
+      CLKFBOUT_MULT_F => 7.500000,
       CLKFBOUT_PHASE => 0.000000,
       CLKFBOUT_USE_FINE_PS => "FALSE",
       CLKIN1_PERIOD => 5.000000,
       CLKIN2_PERIOD => 0.000000,
-      CLKOUT0_DIVIDE_F => 10.000000,
+      CLKOUT0_DIVIDE_F => 15.000000,
       CLKOUT0_DUTY_CYCLE => 0.500000,
       CLKOUT0_PHASE => 0.000000,
       CLKOUT0_USE_FINE_PS => "FALSE",
-      CLKOUT1_DIVIDE => 8,
+      CLKOUT1_DIVIDE => 12,
       CLKOUT1_DUTY_CYCLE => 0.500000,
       CLKOUT1_PHASE => 0.000000,
       CLKOUT1_USE_FINE_PS => "FALSE",
@@ -176,11 +176,11 @@ mmcme4_adv_inst: unisim.vcomponents.MMCME4_ADV
       CLKIN2 => '0',
       CLKINSEL => '1',
       CLKINSTOPPED => NLW_mmcme4_adv_inst_CLKINSTOPPED_UNCONNECTED,
-      CLKOUT0 => clk_out1_design_1_clk_wiz_0_0,
+      CLKOUT0 => clk_100MHZ_design_1_clk_wiz_0_0,
       CLKOUT0B => NLW_mmcme4_adv_inst_CLKOUT0B_UNCONNECTED,
-      CLKOUT1 => clk_out2_design_1_clk_wiz_0_0,
+      CLKOUT1 => clk_125MHZ_design_1_clk_wiz_0_0,
       CLKOUT1B => NLW_mmcme4_adv_inst_CLKOUT1B_UNCONNECTED,
-      CLKOUT2 => clk_out3_design_1_clk_wiz_0_0,
+      CLKOUT2 => clk_200MHZ_design_1_clk_wiz_0_0,
       CLKOUT2B => NLW_mmcme4_adv_inst_CLKOUT2B_UNCONNECTED,
       CLKOUT3 => NLW_mmcme4_adv_inst_CLKOUT3_UNCONNECTED,
       CLKOUT3B => NLW_mmcme4_adv_inst_CLKOUT3B_UNCONNECTED,
@@ -209,9 +209,9 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity design_1_clk_wiz_0_0 is
   port (
-    clk_out1 : out STD_LOGIC;
-    clk_out2 : out STD_LOGIC;
-    clk_out3 : out STD_LOGIC;
+    clk_100MHZ : out STD_LOGIC;
+    clk_125MHZ : out STD_LOGIC;
+    clk_200MHZ : out STD_LOGIC;
     clk_in1_p : in STD_LOGIC;
     clk_in1_n : in STD_LOGIC
   );
@@ -223,10 +223,10 @@ architecture STRUCTURE of design_1_clk_wiz_0_0 is
 begin
 inst: entity work.design_1_clk_wiz_0_0_clk_wiz
      port map (
+      clk_100MHZ => clk_100MHZ,
+      clk_125MHZ => clk_125MHZ,
+      clk_200MHZ => clk_200MHZ,
       clk_in1_n => clk_in1_n,
-      clk_in1_p => clk_in1_p,
-      clk_out1 => clk_out1,
-      clk_out2 => clk_out2,
-      clk_out3 => clk_out3
+      clk_in1_p => clk_in1_p
     );
 end STRUCTURE;

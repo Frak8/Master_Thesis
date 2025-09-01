@@ -53,9 +53,9 @@
 //  Output     Output      Phase    Duty Cycle   Pk-to-Pk     Phase
 //   Clock     Freq (MHz)  (degrees)    (%)     Jitter (ps)  Error (ps)
 //----------------------------------------------------------------------------
-// clk_out1__100.00000______0.000______50.0______112.316_____89.971
-// clk_out2__125.00000______0.000______50.0______107.523_____89.971
-// clk_out3__200.00000______0.000______50.0_______98.146_____89.971
+// clk_100MHZ__100.00000______0.000______50.0_______95.390_____73.186
+// clk_125MHZ__125.00000______0.000______50.0_______91.406_____73.186
+// clk_200MHZ__300.00000______0.000______50.0_______77.345_____73.186
 //
 //----------------------------------------------------------------------------
 // Input Clock   Freq (MHz)    Input Jitter (UI)
@@ -69,9 +69,9 @@
 module design_1_clk_wiz_0_0 
  (
   // Clock out ports
-  output        clk_out1,
-  output        clk_out2,
-  output        clk_out3,
+  output        clk_100MHZ,
+  output        clk_125MHZ,
+  output        clk_200MHZ,
  // Clock in ports
   input         clk_in1_p,
   input         clk_in1_n
@@ -80,9 +80,9 @@ module design_1_clk_wiz_0_0
   design_1_clk_wiz_0_0_clk_wiz inst
   (
   // Clock out ports  
-  .clk_out1(clk_out1),
-  .clk_out2(clk_out2),
-  .clk_out3(clk_out3),
+  .clk_100MHZ(clk_100MHZ),
+  .clk_125MHZ(clk_125MHZ),
+  .clk_200MHZ(clk_200MHZ),
  // Clock in ports
   .clk_in1_p(clk_in1_p),
   .clk_in1_n(clk_in1_n)

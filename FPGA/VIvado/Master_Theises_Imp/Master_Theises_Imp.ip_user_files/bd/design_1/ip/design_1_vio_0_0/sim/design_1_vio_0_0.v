@@ -48,14 +48,15 @@
 `timescale 1ns / 1ps
 module design_1_vio_0_0 (
 clk,
-probe_in0,probe_in1
 
+probe_out0,
+probe_out1
 );
 
 input clk;
-input [9 : 0] probe_in0;
-input [0 : 0] probe_in1;
 
+output reg [31 : 0] probe_out0 = 'hc863a8c0 ;
+output reg [47 : 0] probe_out1 = 'hE59D02350A00 ;
 
 
 endmodule

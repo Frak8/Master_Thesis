@@ -58,89 +58,89 @@
 `timescale 1ns/1ps
 
 module design_1_zynq_ultra_ps_e_0_0 (
-maxihpm0_lpd_aclk, 
-maxigp2_awid, 
-maxigp2_awaddr, 
-maxigp2_awlen, 
-maxigp2_awsize, 
-maxigp2_awburst, 
-maxigp2_awlock, 
-maxigp2_awcache, 
-maxigp2_awprot, 
-maxigp2_awvalid, 
-maxigp2_awuser, 
-maxigp2_awready, 
-maxigp2_wdata, 
-maxigp2_wstrb, 
-maxigp2_wlast, 
-maxigp2_wvalid, 
-maxigp2_wready, 
-maxigp2_bid, 
-maxigp2_bresp, 
-maxigp2_bvalid, 
-maxigp2_bready, 
-maxigp2_arid, 
-maxigp2_araddr, 
-maxigp2_arlen, 
-maxigp2_arsize, 
-maxigp2_arburst, 
-maxigp2_arlock, 
-maxigp2_arcache, 
-maxigp2_arprot, 
-maxigp2_arvalid, 
-maxigp2_aruser, 
-maxigp2_arready, 
-maxigp2_rid, 
-maxigp2_rdata, 
-maxigp2_rresp, 
-maxigp2_rlast, 
-maxigp2_rvalid, 
-maxigp2_rready, 
-maxigp2_awqos, 
-maxigp2_arqos, 
+saxihpc1_fpd_aclk, 
+saxigp1_aruser, 
+saxigp1_awuser, 
+saxigp1_awid, 
+saxigp1_awaddr, 
+saxigp1_awlen, 
+saxigp1_awsize, 
+saxigp1_awburst, 
+saxigp1_awlock, 
+saxigp1_awcache, 
+saxigp1_awprot, 
+saxigp1_awvalid, 
+saxigp1_awready, 
+saxigp1_wdata, 
+saxigp1_wstrb, 
+saxigp1_wlast, 
+saxigp1_wvalid, 
+saxigp1_wready, 
+saxigp1_bid, 
+saxigp1_bresp, 
+saxigp1_bvalid, 
+saxigp1_bready, 
+saxigp1_arid, 
+saxigp1_araddr, 
+saxigp1_arlen, 
+saxigp1_arsize, 
+saxigp1_arburst, 
+saxigp1_arlock, 
+saxigp1_arcache, 
+saxigp1_arprot, 
+saxigp1_arvalid, 
+saxigp1_arready, 
+saxigp1_rid, 
+saxigp1_rdata, 
+saxigp1_rresp, 
+saxigp1_rlast, 
+saxigp1_rvalid, 
+saxigp1_rready, 
+saxigp1_awqos, 
+saxigp1_arqos, 
 pl_resetn0, 
 pl_clk0 
 );
-input maxihpm0_lpd_aclk;
-output [15 : 0] maxigp2_awid;
-output [39 : 0] maxigp2_awaddr;
-output [7 : 0] maxigp2_awlen;
-output [2 : 0] maxigp2_awsize;
-output [1 : 0] maxigp2_awburst;
-output maxigp2_awlock;
-output [3 : 0] maxigp2_awcache;
-output [2 : 0] maxigp2_awprot;
-output maxigp2_awvalid;
-output [15 : 0] maxigp2_awuser;
-input maxigp2_awready;
-output [31 : 0] maxigp2_wdata;
-output [3 : 0] maxigp2_wstrb;
-output maxigp2_wlast;
-output maxigp2_wvalid;
-input maxigp2_wready;
-input [15 : 0] maxigp2_bid;
-input [1 : 0] maxigp2_bresp;
-input maxigp2_bvalid;
-output maxigp2_bready;
-output [15 : 0] maxigp2_arid;
-output [39 : 0] maxigp2_araddr;
-output [7 : 0] maxigp2_arlen;
-output [2 : 0] maxigp2_arsize;
-output [1 : 0] maxigp2_arburst;
-output maxigp2_arlock;
-output [3 : 0] maxigp2_arcache;
-output [2 : 0] maxigp2_arprot;
-output maxigp2_arvalid;
-output [15 : 0] maxigp2_aruser;
-input maxigp2_arready;
-input [15 : 0] maxigp2_rid;
-input [31 : 0] maxigp2_rdata;
-input [1 : 0] maxigp2_rresp;
-input maxigp2_rlast;
-input maxigp2_rvalid;
-output maxigp2_rready;
-output [3 : 0] maxigp2_awqos;
-output [3 : 0] maxigp2_arqos;
+input saxihpc1_fpd_aclk;
+input saxigp1_aruser;
+input saxigp1_awuser;
+input [5 : 0] saxigp1_awid;
+input [48 : 0] saxigp1_awaddr;
+input [7 : 0] saxigp1_awlen;
+input [2 : 0] saxigp1_awsize;
+input [1 : 0] saxigp1_awburst;
+input saxigp1_awlock;
+input [3 : 0] saxigp1_awcache;
+input [2 : 0] saxigp1_awprot;
+input saxigp1_awvalid;
+output saxigp1_awready;
+input [127 : 0] saxigp1_wdata;
+input [15 : 0] saxigp1_wstrb;
+input saxigp1_wlast;
+input saxigp1_wvalid;
+output saxigp1_wready;
+output [5 : 0] saxigp1_bid;
+output [1 : 0] saxigp1_bresp;
+output saxigp1_bvalid;
+input saxigp1_bready;
+input [5 : 0] saxigp1_arid;
+input [48 : 0] saxigp1_araddr;
+input [7 : 0] saxigp1_arlen;
+input [2 : 0] saxigp1_arsize;
+input [1 : 0] saxigp1_arburst;
+input saxigp1_arlock;
+input [3 : 0] saxigp1_arcache;
+input [2 : 0] saxigp1_arprot;
+input saxigp1_arvalid;
+output saxigp1_arready;
+output [5 : 0] saxigp1_rid;
+output [127 : 0] saxigp1_rdata;
+output [1 : 0] saxigp1_rresp;
+output saxigp1_rlast;
+output saxigp1_rvalid;
+input saxigp1_rready;
+input [3 : 0] saxigp1_awqos;
+input [3 : 0] saxigp1_arqos;
 output pl_resetn0;
 output pl_clk0;
 wire pl_clk_t[3:0] ;
@@ -170,6 +170,8 @@ assign pl_clk0 = pl_clk_t[0] ;
  assign  pl_clk3 = 1'b0 ;
 
   
+    assign saxihpc1_fpd_rclk_temp  =  saxihpc1_fpd_aclk ;
+	assign saxihpc1_fpd_wclk_temp  =  saxihpc1_fpd_aclk ;
    
    
    
@@ -183,9 +185,9 @@ assign pl_clk0 = pl_clk_t[0] ;
   zynq_ultra_ps_e_vip_v1_0_17 #(
     .C_USE_M_AXI_GP0(0),
     .C_USE_M_AXI_GP1(0),
-    .C_USE_M_AXI_GP2(1),
+    .C_USE_M_AXI_GP2(0),
     .C_USE_S_AXI_GP0(0),
-    .C_USE_S_AXI_GP1(0),
+    .C_USE_S_AXI_GP1(1),
     .C_USE_S_AXI_GP2(0),
     .C_USE_S_AXI_GP3(0),
     .C_USE_S_AXI_GP4(0),
@@ -196,7 +198,7 @@ assign pl_clk0 = pl_clk_t[0] ;
     .C_M_AXI_GP0_DATA_WIDTH(128),
     .C_M_AXI_GP1_DATA_WIDTH(128),
     .C_M_AXI_GP2_DATA_WIDTH(32),
-    .C_S_AXI_GP0_DATA_WIDTH(128),
+    .C_S_AXI_GP0_DATA_WIDTH(32),
     .C_S_AXI_GP1_DATA_WIDTH(128),
     .C_S_AXI_GP2_DATA_WIDTH(128),
     .C_S_AXI_GP3_DATA_WIDTH(128),
@@ -289,47 +291,46 @@ assign pl_clk0 = pl_clk_t[0] ;
     .MAXIGP1RRESP(2'B0),
     .MAXIGP1RDATA(32'B0),
 
-    .MAXIGP2ARVALID(maxigp2_arvalid),
-    .MAXIGP2AWVALID(maxigp2_awvalid),
-    .MAXIGP2BREADY(maxigp2_bready),
-    .MAXIGP2RREADY(maxigp2_rready),
-    .MAXIGP2WLAST(maxigp2_wlast),
-    .MAXIGP2WVALID(maxigp2_wvalid),
-    .MAXIGP2ARID(maxigp2_arid),
-    .MAXIGP2ARUSER(maxigp2_aruser),
-    .MAXIGP2AWID(maxigp2_awid),
-    .MAXIGP2ARBURST(maxigp2_arburst),
-    .MAXIGP2ARLOCK(maxigp2_arlock),
-    .MAXIGP2ARSIZE(maxigp2_arsize),
-    .MAXIGP2AWBURST(maxigp2_awburst),
-    .MAXIGP2AWLOCK(maxigp2_awlock),
-    .MAXIGP2AWSIZE(maxigp2_awsize),
-    .MAXIGP2ARPROT(maxigp2_arprot),
-    .MAXIGP2AWPROT(maxigp2_awprot),
-    .MAXIGP2ARADDR(maxigp2_araddr),
-    .MAXIGP2AWADDR(maxigp2_awaddr),
-    .MAXIGP2WDATA(maxigp2_wdata),
-    .MAXIGP2AWUSER(maxigp2_awuser),
-    .MAXIGP2ARCACHE(maxigp2_arcache),
-    .MAXIGP2ARLEN(maxigp2_arlen),
-    .MAXIGP2ARQOS(maxigp2_arqos),
-    .MAXIGP2AWCACHE(maxigp2_awcache),
-    .MAXIGP2AWLEN(maxigp2_awlen),
-    .MAXIGP2AWQOS(maxigp2_awqos),
-    .MAXIGP2WSTRB(maxigp2_wstrb),
-    .MAXIGP2ACLK(maxihpm0_lpd_aclk),
-    .MAXIGP2ARREADY(maxigp2_arready),
-    .MAXIGP2AWREADY(maxigp2_awready),
-    .MAXIGP2BVALID(maxigp2_bvalid),
-    .MAXIGP2RLAST(maxigp2_rlast),
-    .MAXIGP2RVALID(maxigp2_rvalid),
-    .MAXIGP2WREADY(maxigp2_wready),
-    .MAXIGP2BID(maxigp2_bid),
-    .MAXIGP2RID(maxigp2_rid),
-    .MAXIGP2BRESP(maxigp2_bresp),
-    .MAXIGP2RRESP(maxigp2_rresp),
-    .MAXIGP2RDATA(maxigp2_rdata),
-
+    .MAXIGP2ARVALID(),
+    .MAXIGP2AWVALID(),
+    .MAXIGP2BREADY(),
+    .MAXIGP2RREADY(),
+    .MAXIGP2WLAST(),
+    .MAXIGP2WVALID(),
+    .MAXIGP2ARID(),
+    .MAXIGP2ARUSER(),
+    .MAXIGP2AWID(),
+    .MAXIGP2ARBURST(),
+    .MAXIGP2ARLOCK(),
+    .MAXIGP2ARSIZE(),
+    .MAXIGP2AWBURST(),
+    .MAXIGP2AWLOCK(),
+    .MAXIGP2AWSIZE(),
+    .MAXIGP2ARPROT(),
+    .MAXIGP2AWPROT(),
+    .MAXIGP2ARADDR(),
+    .MAXIGP2AWADDR(),
+    .MAXIGP2WDATA(),
+    .MAXIGP2AWUSER(),
+    .MAXIGP2ARCACHE(),
+    .MAXIGP2ARLEN(),
+    .MAXIGP2ARQOS(),
+    .MAXIGP2AWCACHE(),
+    .MAXIGP2AWLEN(),
+    .MAXIGP2AWQOS(),
+    .MAXIGP2WSTRB(),
+    .MAXIGP2ACLK(),
+    .MAXIGP2ARREADY(1'B0),
+    .MAXIGP2AWREADY(1'B0),
+    .MAXIGP2BVALID(1'B0),
+    .MAXIGP2RLAST(1'B0),
+    .MAXIGP2RVALID(1'B0),
+    .MAXIGP2WREADY(1'B0),
+    .MAXIGP2BID(12'B0),
+    .MAXIGP2RID(12'B0),
+    .MAXIGP2BRESP(2'B0),
+    .MAXIGP2RRESP(2'B0),
+    .MAXIGP2RDATA(32'B0),
     .SAXIGP0RCLK(),
     .SAXIGP0WCLK(),
     .SAXIGP0ARUSER(),
@@ -375,51 +376,51 @@ assign pl_clk0 = pl_clk_t[0] ;
     .SAXIGP0WSTRB(4'B0),
     .SAXIGP0ARID(6'B0),
     .SAXIGP0AWID(6'B0),
-    .SAXIGP1RCLK(),
-    .SAXIGP1WCLK(),
-    .SAXIGP1ARUSER(),
-    .SAXIGP1AWUSER(),
-    .SAXIGP1RACOUNT(),
-    .SAXIGP1WACOUNT(),
-    .SAXIGP1RCOUNT(),
-    .SAXIGP1WCOUNT(),
-    .SAXIGP1ARREADY(),
-    .SAXIGP1AWREADY(),
-    .SAXIGP1BVALID(),
-    .SAXIGP1RLAST(),
-    .SAXIGP1RVALID(),
-    .SAXIGP1WREADY(),
-    .SAXIGP1BRESP(),
-    .SAXIGP1RRESP(),
-    .SAXIGP1RDATA(),
-    .SAXIGP1BID(),
-    .SAXIGP1RID(),
-    .SAXIGP1ARVALID(1'B0),
-    .SAXIGP1AWVALID(1'B0),
-    .SAXIGP1BREADY(1'B0),
-    .SAXIGP1RREADY(1'B0),
-    .SAXIGP1WLAST(1'B0),
-    .SAXIGP1WVALID(1'B0),
-    .SAXIGP1ARBURST(2'B0),
-    .SAXIGP1ARLOCK(2'B0),
-    .SAXIGP1ARSIZE(3'B0),
-    .SAXIGP1AWBURST(2'B0),
-    .SAXIGP1AWLOCK(2'B0),
-    .SAXIGP1AWSIZE(3'B0),
-    .SAXIGP1ARPROT(3'B0),
-    .SAXIGP1AWPROT(3'B0),
-    .SAXIGP1ARADDR(32'B0),
-    .SAXIGP1AWADDR(32'B0),
-    .SAXIGP1WDATA(32'B0),
-    .SAXIGP1ARCACHE(4'B0),
-    .SAXIGP1ARLEN(4'B0),
-    .SAXIGP1ARQOS(4'B0),
-    .SAXIGP1AWCACHE(4'B0),
-    .SAXIGP1AWLEN(4'B0),
-    .SAXIGP1AWQOS(4'B0),
-    .SAXIGP1WSTRB(4'B0),
-    .SAXIGP1ARID(6'B0),
-    .SAXIGP1AWID(6'B0),
+    .SAXIGP1RCLK(saxihpc1_fpd_rclk_temp),
+    .SAXIGP1WCLK(saxihpc1_fpd_wclk_temp),
+    .SAXIGP1ARUSER(saxigp1_aruser),
+    .SAXIGP1AWUSER(saxigp1_awuser),
+    .SAXIGP1RACOUNT(saxigp1_racount),
+    .SAXIGP1WACOUNT(saxigp1_wacount),
+    .SAXIGP1RCOUNT(saxigp1_rcount),
+    .SAXIGP1WCOUNT(saxigp1_wcount),
+    .SAXIGP1ARREADY(saxigp1_arready),
+    .SAXIGP1AWREADY(saxigp1_awready),
+    .SAXIGP1BVALID(saxigp1_bvalid),
+    .SAXIGP1RLAST(saxigp1_rlast),
+    .SAXIGP1RVALID(saxigp1_rvalid),
+    .SAXIGP1WREADY(saxigp1_wready),
+    .SAXIGP1BRESP(saxigp1_bresp),
+    .SAXIGP1RRESP(saxigp1_rresp),
+    .SAXIGP1RDATA(saxigp1_rdata),
+    .SAXIGP1BID(saxigp1_bid),
+    .SAXIGP1RID(saxigp1_rid),
+    .SAXIGP1ARVALID(saxigp1_arvalid),
+    .SAXIGP1AWVALID(saxigp1_awvalid),
+    .SAXIGP1BREADY(saxigp1_bready),
+    .SAXIGP1RREADY(saxigp1_rready),
+    .SAXIGP1WLAST(saxigp1_wlast),
+    .SAXIGP1WVALID(saxigp1_wvalid),
+    .SAXIGP1ARBURST(saxigp1_arburst),
+    .SAXIGP1ARLOCK(saxigp1_arlock),
+    .SAXIGP1ARSIZE(saxigp1_arsize),
+    .SAXIGP1AWBURST(saxigp1_awburst),
+    .SAXIGP1AWLOCK(saxigp1_awlock),
+    .SAXIGP1AWSIZE(saxigp1_awsize),
+    .SAXIGP1ARPROT(saxigp1_arprot),
+    .SAXIGP1AWPROT(saxigp1_awprot),
+    .SAXIGP1ARADDR(saxigp1_araddr),
+    .SAXIGP1AWADDR(saxigp1_awaddr),
+    .SAXIGP1WDATA(saxigp1_wdata),
+    .SAXIGP1ARCACHE(saxigp1_arcache),
+    .SAXIGP1ARLEN(saxigp1_arlen),
+    .SAXIGP1ARQOS(saxigp1_arqos),
+    .SAXIGP1AWCACHE(saxigp1_awcache),
+    .SAXIGP1AWLEN(saxigp1_awlen),
+    .SAXIGP1AWQOS(saxigp1_awqos),
+    .SAXIGP1WSTRB(saxigp1_wstrb),
+    .SAXIGP1ARID(saxigp1_arid),
+    .SAXIGP1AWID(saxigp1_awid),
     .SAXIGP2RCLK(),
     .SAXIGP2WCLK(),
     .SAXIGP2ARUSER(),

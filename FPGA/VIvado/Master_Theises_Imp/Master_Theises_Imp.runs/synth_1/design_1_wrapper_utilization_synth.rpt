@@ -1,8 +1,8 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-| Date         : Thu Aug 28 11:13:29 2025
-| Host         : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
+| Date         : Mon Sep  1 14:26:42 2025
+| Host         : amir running 64-bit Ubuntu 22.04.5 LTS
 | Command      : report_utilization -file design_1_wrapper_utilization_synth.rpt -pb design_1_wrapper_utilization_synth.pb
 | Design       : design_1_wrapper
 | Device       : xczu3eg-sfvc784-1-i
@@ -96,7 +96,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +------------+------+-------+------------+-----------+-------+
 |  Site Type | Used | Fixed | Prohibited | Available | Util% |
 +------------+------+-------+------------+-----------+-------+
-| Bonded IOB |    4 |     0 |          0 |       252 |  1.59 |
+| Bonded IOB |    2 |     0 |          0 |       252 |  0.79 |
 +------------+------+-------+------------+-----------+-------+
 
 
@@ -149,30 +149,41 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| OBUF     |    3 |                 I/O |
 | OBUFT    |    1 |                 I/O |
-| INBUF    |    1 |                 I/O |
-| IBUFCTRL |    1 |              Others |
+| OBUF     |    1 |                 I/O |
 +----------+------+---------------------+
 
 
 9. Black Boxes
 --------------
 
-+------------------------------+------+
-|           Ref Name           | Used |
-+------------------------------+------+
-| design_1_zynq_ultra_ps_e_0_0 |    1 |
-| design_1_xbar_1              |    1 |
-| design_1_xbar_0              |    1 |
-| design_1_rst_ps8_0_99M_0     |    1 |
-| design_1_clk_wiz_0_0         |    1 |
-| design_1_axi_ethernet_0_0    |    1 |
-| design_1_axi_dma_0_0         |    1 |
-| design_1_auto_us_1           |    1 |
-| design_1_auto_us_0           |    1 |
-| design_1_auto_pc_0           |    1 |
-+------------------------------+------+
++------------------------------------+------+
+|              Ref Name              | Used |
++------------------------------------+------+
+| design_1_zynq_ultra_ps_e_0_0       |    1 |
+| design_1_xbar_2                    |    1 |
+| design_1_vio_0_1                   |    1 |
+| design_1_vio_0_0                   |    1 |
+| design_1_tri_mode_ethernet_mac_0_0 |    1 |
+| design_1_s01_regslice_0            |    1 |
+| design_1_s00_regslice_0            |    1 |
+| design_1_proc_sys_reset_0_0        |    1 |
+| design_1_mac_ip_encode_0_0         |    1 |
+| design_1_ip_handler_0_0            |    1 |
+| design_1_icmp_server_0_0           |    1 |
+| design_1_fifo_generator_0_0        |    1 |
+| design_1_clk_wiz_0_0               |    1 |
+| design_1_axis_register_slice_2_0   |    1 |
+| design_1_axis_register_slice_0_5   |    1 |
+| design_1_axis_register_slice_0_4   |    1 |
+| design_1_axis_register_slice_0_3   |    1 |
+| design_1_axis_register_slice_0_1   |    1 |
+| design_1_axis_register_slice_0_0   |    1 |
+| design_1_axis_dwidth_converter_0_1 |    1 |
+| design_1_axis_dwidth_converter_0_0 |    1 |
+| design_1_auto_ss_slidr_0           |    1 |
+| design_1_arp_server_subnet_0_0     |    1 |
++------------------------------------+------+
 
 
 10. Instantiated Netlists

@@ -2,7 +2,7 @@
 // Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-// Date        : Tue Jul  8 23:59:14 2025
+// Date        : Fri Aug 29 18:55:58 2025
 // Host        : amir running 64-bit Ubuntu 22.04.5 LTS
 // Command     : write_verilog -force -mode funcsim
 //               /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0_sim_netlist.v
@@ -15,36 +15,52 @@
 
 (* NotValidForBitStream *)
 module design_1_clk_wiz_0_0
-   (clk_out1,
+   (clk_100MHZ,
+    clk_125MHZ,
+    clk_200MHZ,
     clk_in1_p,
     clk_in1_n);
-  output clk_out1;
+  output clk_100MHZ;
+  output clk_125MHZ;
+  output clk_200MHZ;
   input clk_in1_p;
   input clk_in1_n;
 
+  wire clk_100MHZ;
+  wire clk_125MHZ;
+  wire clk_200MHZ;
   (* IBUF_LOW_PWR *) wire clk_in1_n;
   (* IBUF_LOW_PWR *) wire clk_in1_p;
-  wire clk_out1;
 
   design_1_clk_wiz_0_0_clk_wiz inst
-       (.clk_in1_n(clk_in1_n),
-        .clk_in1_p(clk_in1_p),
-        .clk_out1(clk_out1));
+       (.clk_100MHZ(clk_100MHZ),
+        .clk_125MHZ(clk_125MHZ),
+        .clk_200MHZ(clk_200MHZ),
+        .clk_in1_n(clk_in1_n),
+        .clk_in1_p(clk_in1_p));
 endmodule
 
 module design_1_clk_wiz_0_0_clk_wiz
-   (clk_out1,
+   (clk_100MHZ,
+    clk_125MHZ,
+    clk_200MHZ,
     clk_in1_p,
     clk_in1_n);
-  output clk_out1;
+  output clk_100MHZ;
+  output clk_125MHZ;
+  output clk_200MHZ;
   input clk_in1_p;
   input clk_in1_n;
 
+  wire clk_100MHZ;
+  wire clk_100MHZ_design_1_clk_wiz_0_0;
+  wire clk_125MHZ;
+  wire clk_125MHZ_design_1_clk_wiz_0_0;
+  wire clk_200MHZ;
+  wire clk_200MHZ_design_1_clk_wiz_0_0;
   wire clk_in1_design_1_clk_wiz_0_0;
   wire clk_in1_n;
   wire clk_in1_p;
-  wire clk_out1;
-  wire clk_out1_design_1_clk_wiz_0_0;
   wire NLW_mmcme4_adv_inst_CDDCDONE_UNCONNECTED;
   wire NLW_mmcme4_adv_inst_CLKFBIN_UNCONNECTED;
   wire NLW_mmcme4_adv_inst_CLKFBOUT_UNCONNECTED;
@@ -52,9 +68,7 @@ module design_1_clk_wiz_0_0_clk_wiz
   wire NLW_mmcme4_adv_inst_CLKFBSTOPPED_UNCONNECTED;
   wire NLW_mmcme4_adv_inst_CLKINSTOPPED_UNCONNECTED;
   wire NLW_mmcme4_adv_inst_CLKOUT0B_UNCONNECTED;
-  wire NLW_mmcme4_adv_inst_CLKOUT1_UNCONNECTED;
   wire NLW_mmcme4_adv_inst_CLKOUT1B_UNCONNECTED;
-  wire NLW_mmcme4_adv_inst_CLKOUT2_UNCONNECTED;
   wire NLW_mmcme4_adv_inst_CLKOUT2B_UNCONNECTED;
   wire NLW_mmcme4_adv_inst_CLKOUT3_UNCONNECTED;
   wire NLW_mmcme4_adv_inst_CLKOUT3B_UNCONNECTED;
@@ -85,26 +99,46 @@ module design_1_clk_wiz_0_0_clk_wiz
     .SIM_DEVICE("ULTRASCALE_PLUS")) 
     clkout1_buf
        (.CE(1'b1),
-        .I(clk_out1_design_1_clk_wiz_0_0),
-        .O(clk_out1));
+        .I(clk_100MHZ_design_1_clk_wiz_0_0),
+        .O(clk_100MHZ));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* XILINX_LEGACY_PRIM = "BUFG" *) 
+  (* XILINX_TRANSFORM_PINMAP = "VCC:CE" *) 
+  BUFGCE #(
+    .CE_TYPE("ASYNC"),
+    .SIM_DEVICE("ULTRASCALE_PLUS")) 
+    clkout2_buf
+       (.CE(1'b1),
+        .I(clk_125MHZ_design_1_clk_wiz_0_0),
+        .O(clk_125MHZ));
+  (* BOX_TYPE = "PRIMITIVE" *) 
+  (* XILINX_LEGACY_PRIM = "BUFG" *) 
+  (* XILINX_TRANSFORM_PINMAP = "VCC:CE" *) 
+  BUFGCE #(
+    .CE_TYPE("ASYNC"),
+    .SIM_DEVICE("ULTRASCALE_PLUS")) 
+    clkout3_buf
+       (.CE(1'b1),
+        .I(clk_200MHZ_design_1_clk_wiz_0_0),
+        .O(clk_200MHZ));
   (* BOX_TYPE = "PRIMITIVE" *) 
   (* OPT_MODIFIED = "MLO" *) 
   MMCME4_ADV #(
     .BANDWIDTH("OPTIMIZED"),
-    .CLKFBOUT_MULT_F(6.000000),
+    .CLKFBOUT_MULT_F(5.000000),
     .CLKFBOUT_PHASE(0.000000),
     .CLKFBOUT_USE_FINE_PS("FALSE"),
     .CLKIN1_PERIOD(5.000000),
     .CLKIN2_PERIOD(0.000000),
-    .CLKOUT0_DIVIDE_F(12.000000),
+    .CLKOUT0_DIVIDE_F(10.000000),
     .CLKOUT0_DUTY_CYCLE(0.500000),
     .CLKOUT0_PHASE(0.000000),
     .CLKOUT0_USE_FINE_PS("FALSE"),
-    .CLKOUT1_DIVIDE(1),
+    .CLKOUT1_DIVIDE(8),
     .CLKOUT1_DUTY_CYCLE(0.500000),
     .CLKOUT1_PHASE(0.000000),
     .CLKOUT1_USE_FINE_PS("FALSE"),
-    .CLKOUT2_DIVIDE(1),
+    .CLKOUT2_DIVIDE(5),
     .CLKOUT2_DUTY_CYCLE(0.500000),
     .CLKOUT2_PHASE(0.000000),
     .CLKOUT2_USE_FINE_PS("FALSE"),
@@ -152,11 +186,11 @@ module design_1_clk_wiz_0_0_clk_wiz
         .CLKIN2(1'b0),
         .CLKINSEL(1'b1),
         .CLKINSTOPPED(NLW_mmcme4_adv_inst_CLKINSTOPPED_UNCONNECTED),
-        .CLKOUT0(clk_out1_design_1_clk_wiz_0_0),
+        .CLKOUT0(clk_100MHZ_design_1_clk_wiz_0_0),
         .CLKOUT0B(NLW_mmcme4_adv_inst_CLKOUT0B_UNCONNECTED),
-        .CLKOUT1(NLW_mmcme4_adv_inst_CLKOUT1_UNCONNECTED),
+        .CLKOUT1(clk_125MHZ_design_1_clk_wiz_0_0),
         .CLKOUT1B(NLW_mmcme4_adv_inst_CLKOUT1B_UNCONNECTED),
-        .CLKOUT2(NLW_mmcme4_adv_inst_CLKOUT2_UNCONNECTED),
+        .CLKOUT2(clk_200MHZ_design_1_clk_wiz_0_0),
         .CLKOUT2B(NLW_mmcme4_adv_inst_CLKOUT2B_UNCONNECTED),
         .CLKOUT3(NLW_mmcme4_adv_inst_CLKOUT3_UNCONNECTED),
         .CLKOUT3B(NLW_mmcme4_adv_inst_CLKOUT3B_UNCONNECTED),
