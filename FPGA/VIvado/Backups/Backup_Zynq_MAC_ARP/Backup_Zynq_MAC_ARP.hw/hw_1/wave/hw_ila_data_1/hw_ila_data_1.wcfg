@@ -3,33 +3,33 @@
    <wave_state>
    </wave_state>
    <db_ref_list>
-      <db_ref path="/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.hw/hw_1/wave/hw_ila_data_1/hw_ila_data_1.wdb" id="1">
+      <db_ref path="/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.hw/hw_1/wave/hw_ila_data_1/hw_ila_data_1.wdb" id="1">
          <top_modules>
          </top_modules>
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="1,020"></ZoomStartTime>
-      <ZoomEndTime time="1,050"></ZoomEndTime>
-      <Cursor1Time time="1,029"></Cursor1Time>
+      <ZoomStartTime time="0"></ZoomStartTime>
+      <ZoomEndTime time="1,025"></ZoomEndTime>
+      <Cursor1Time time="0"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="703"></NameColumnWidth>
-      <ValueColumnWidth column_width="193"></ValueColumnWidth>
+      <ValueColumnWidth column_width="185"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="4" />
+   <WVObjectSize size="3" />
    <wave_markers>
    </wave_markers>
-   <wvobject type="group" fp_name="group141">
+   <wvobject type="group" fp_name="group93">
       <obj_property name="label">slot_0 : axi_ethernet_0_m_axis_rxd : Interface</obj_property>
       <obj_property name="DisplayName">label</obj_property>
       <obj_property name="Detail_Data">Interface_(i1:s0)_(axi_ethernet_0_m_axis_rxd)_tooltip</obj_property>
       <obj_property name="Render_Data">Interface_(i1:s0)_(axi_ethernet_0_m_axis_rxd)</obj_property>
       <obj_property name="EnumTransactionColorTable">0=blank</obj_property>
-      <obj_property name="CustomSignalColor">Cornsilk</obj_property>
+      <obj_property name="CustomSignalColor">OliveDrab</obj_property>
       <obj_property name="UseCustomSignalColor">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
-      <wvobject type="group" fp_name="group142">
+      <wvobject type="group" fp_name="group94">
          <obj_property name="label">slot_0 : axi_ethernet_0_m_axis_rxd : T Channel</obj_property>
          <obj_property name="DisplayName">label</obj_property>
          <obj_property name="Detail_Data">T_Channel_(i1:s0)_(axi_ethernet_0_m_axis_rxd)_tooltip</obj_property>
@@ -82,16 +82,16 @@
          </wvobject>
       </wvobject>
    </wvobject>
-   <wvobject type="group" fp_name="group148">
+   <wvobject type="group" fp_name="group100">
       <obj_property name="label">slot_1 : fifo_generator_0_M_AXIS : Interface</obj_property>
       <obj_property name="DisplayName">label</obj_property>
       <obj_property name="Detail_Data">Interface_(i1:s1)_(fifo_generator_0_M_AXIS)_tooltip</obj_property>
       <obj_property name="Render_Data">Interface_(i1:s1)_(fifo_generator_0_M_AXIS)</obj_property>
       <obj_property name="EnumTransactionColorTable">0=blank</obj_property>
-      <obj_property name="CustomSignalColor">Cornsilk</obj_property>
+      <obj_property name="CustomSignalColor">OliveDrab</obj_property>
       <obj_property name="UseCustomSignalColor">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
-      <wvobject type="group" fp_name="group149">
+      <wvobject type="group" fp_name="group101">
          <obj_property name="label">slot_1 : fifo_generator_0_M_AXIS : T Channel</obj_property>
          <obj_property name="DisplayName">label</obj_property>
          <obj_property name="Detail_Data">T_Channel_(i1:s1)_(fifo_generator_0_M_AXIS)_tooltip</obj_property>
@@ -144,29 +144,31 @@
          </wvobject>
       </wvobject>
    </wvobject>
-   <wvobject type="group" fp_name="group36">
-      <obj_property name="label">slot_2 : Conn : Interface</obj_property>
+   <wvobject type="group" fp_name="group107">
+      <obj_property name="label">slot_2 : axi_stream_sender_0_m_axis : Interface</obj_property>
       <obj_property name="DisplayName">label</obj_property>
-      <obj_property name="Detail_Data">Interface_(i1:s2)_(Conn)_tooltip</obj_property>
-      <obj_property name="Render_Data">Interface_(i1:s2)_(Conn)</obj_property>
+      <obj_property name="Detail_Data">Interface_(i1:s2)_(axi_stream_sender_0_m_axis)_tooltip</obj_property>
+      <obj_property name="Render_Data">Interface_(i1:s2)_(axi_stream_sender_0_m_axis)</obj_property>
       <obj_property name="EnumTransactionColorTable">0=blank</obj_property>
       <obj_property name="CustomSignalColor">Cornsilk</obj_property>
       <obj_property name="UseCustomSignalColor">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
-      <wvobject type="group" fp_name="group37">
-         <obj_property name="label">slot_2 : Conn : T Channel</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject type="group" fp_name="group108">
+         <obj_property name="label">slot_2 : axi_stream_sender_0_m_axis : T Channel</obj_property>
          <obj_property name="DisplayName">label</obj_property>
-         <obj_property name="Detail_Data">T_Channel_(i1:s2)_(Conn)_tooltip</obj_property>
-         <obj_property name="Render_Data">T_Channel_(i1:s2)_(Conn)</obj_property>
+         <obj_property name="Detail_Data">T_Channel_(i1:s2)_(axi_stream_sender_0_m_axis)_tooltip</obj_property>
+         <obj_property name="Render_Data">T_Channel_(i1:s2)_(axi_stream_sender_0_m_axis)</obj_property>
          <obj_property name="EnumTransactionColorTable">0=blank</obj_property>
          <obj_property name="CustomSignalColor">Purple</obj_property>
          <obj_property name="UseCustomSignalColor">true</obj_property>
          <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
+         <obj_property name="isExpanded"></obj_property>
          <wvobject type="logic" fp_name="design_1_i/MAC_Unit/system_ila_0/inst/net_slot_2_axis_tvalid">
             <obj_property name="DisplayName">label</obj_property>
             <obj_property name="ElementShortName">design_1_i/MAC_Unit/system_ila_0/inst/net_slot_2_axis_tvalid</obj_property>
             <obj_property name="ObjectShortName">net_slot_2_axis_tvalid</obj_property>
-            <obj_property name="label">slot_2 : Conn : TVALID</obj_property>
+            <obj_property name="label">slot_2 : axi_stream_sender_0_m_axis : TVALID</obj_property>
             <obj_property name="LABELRADIX">true</obj_property>
             <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
          </wvobject>
@@ -174,7 +176,7 @@
             <obj_property name="DisplayName">label</obj_property>
             <obj_property name="ElementShortName">design_1_i/MAC_Unit/system_ila_0/inst/net_slot_2_axis_tready</obj_property>
             <obj_property name="ObjectShortName">net_slot_2_axis_tready</obj_property>
-            <obj_property name="label">slot_2 : Conn : TREADY</obj_property>
+            <obj_property name="label">slot_2 : axi_stream_sender_0_m_axis : TREADY</obj_property>
             <obj_property name="LABELRADIX">true</obj_property>
             <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
          </wvobject>
@@ -182,88 +184,24 @@
             <obj_property name="DisplayName">label</obj_property>
             <obj_property name="ElementShortName">design_1_i/MAC_Unit/system_ila_0/inst/net_slot_2_axis_tlast</obj_property>
             <obj_property name="ObjectShortName">net_slot_2_axis_tlast</obj_property>
-            <obj_property name="label">slot_2 : Conn : TLAST</obj_property>
+            <obj_property name="label">slot_2 : axi_stream_sender_0_m_axis : TLAST</obj_property>
             <obj_property name="LABELRADIX">true</obj_property>
             <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
          </wvobject>
          <wvobject type="array" fp_name="design_1_i/MAC_Unit/system_ila_0/inst/net_slot_2_axis_tdata">
             <obj_property name="DisplayName">label</obj_property>
-            <obj_property name="ElementShortName">design_1_i/MAC_Unit/system_ila_0/inst/net_slot_2_axis_tdata[63:0]</obj_property>
-            <obj_property name="ObjectShortName">net_slot_2_axis_tdata[63:0]</obj_property>
-            <obj_property name="label">slot_2 : Conn : TDATA</obj_property>
+            <obj_property name="ElementShortName">design_1_i/MAC_Unit/system_ila_0/inst/net_slot_2_axis_tdata[31:0]</obj_property>
+            <obj_property name="ObjectShortName">net_slot_2_axis_tdata[31:0]</obj_property>
+            <obj_property name="label">slot_2 : axi_stream_sender_0_m_axis : TDATA</obj_property>
             <obj_property name="Radix">HEXRADIX</obj_property>
             <obj_property name="LABELRADIX">true</obj_property>
             <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-            <obj_property name="isExpanded"></obj_property>
          </wvobject>
          <wvobject type="array" fp_name="design_1_i/MAC_Unit/system_ila_0/inst/net_slot_2_axis_tkeep">
             <obj_property name="DisplayName">label</obj_property>
-            <obj_property name="ElementShortName">design_1_i/MAC_Unit/system_ila_0/inst/net_slot_2_axis_tkeep[7:0]</obj_property>
-            <obj_property name="ObjectShortName">net_slot_2_axis_tkeep[7:0]</obj_property>
-            <obj_property name="label">slot_2 : Conn : TKEEP</obj_property>
-            <obj_property name="Radix">HEXRADIX</obj_property>
-            <obj_property name="LABELRADIX">true</obj_property>
-            <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-         </wvobject>
-      </wvobject>
-   </wvobject>
-   <wvobject type="group" fp_name="group43">
-      <obj_property name="label">slot_3 : axi_ethernet_0_m_axis_rxs : Interface</obj_property>
-      <obj_property name="DisplayName">label</obj_property>
-      <obj_property name="Detail_Data">Interface_(i1:s3)_(axi_ethernet_0_m_axis_rxs)_tooltip</obj_property>
-      <obj_property name="Render_Data">Interface_(i1:s3)_(axi_ethernet_0_m_axis_rxs)</obj_property>
-      <obj_property name="EnumTransactionColorTable">0=blank</obj_property>
-      <obj_property name="CustomSignalColor">Cornsilk</obj_property>
-      <obj_property name="UseCustomSignalColor">true</obj_property>
-      <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
-      <wvobject type="group" fp_name="group44">
-         <obj_property name="label">slot_3 : axi_ethernet_0_m_axis_rxs : T Channel</obj_property>
-         <obj_property name="DisplayName">label</obj_property>
-         <obj_property name="Detail_Data">T_Channel_(i1:s3)_(axi_ethernet_0_m_axis_rxs)_tooltip</obj_property>
-         <obj_property name="Render_Data">T_Channel_(i1:s3)_(axi_ethernet_0_m_axis_rxs)</obj_property>
-         <obj_property name="EnumTransactionColorTable">0=blank</obj_property>
-         <obj_property name="CustomSignalColor">Purple</obj_property>
-         <obj_property name="UseCustomSignalColor">true</obj_property>
-         <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
-         <obj_property name="isExpanded"></obj_property>
-         <wvobject type="logic" fp_name="design_1_i/MAC_Unit/system_ila_0/inst/net_slot_3_axis_tvalid">
-            <obj_property name="DisplayName">label</obj_property>
-            <obj_property name="ElementShortName">design_1_i/MAC_Unit/system_ila_0/inst/net_slot_3_axis_tvalid</obj_property>
-            <obj_property name="ObjectShortName">net_slot_3_axis_tvalid</obj_property>
-            <obj_property name="label">slot_3 : axi_ethernet_0_m_axis_rxs : TVALID</obj_property>
-            <obj_property name="LABELRADIX">true</obj_property>
-            <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-         </wvobject>
-         <wvobject type="logic" fp_name="design_1_i/MAC_Unit/system_ila_0/inst/net_slot_3_axis_tready">
-            <obj_property name="DisplayName">label</obj_property>
-            <obj_property name="ElementShortName">design_1_i/MAC_Unit/system_ila_0/inst/net_slot_3_axis_tready</obj_property>
-            <obj_property name="ObjectShortName">net_slot_3_axis_tready</obj_property>
-            <obj_property name="label">slot_3 : axi_ethernet_0_m_axis_rxs : TREADY</obj_property>
-            <obj_property name="LABELRADIX">true</obj_property>
-            <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-         </wvobject>
-         <wvobject type="logic" fp_name="design_1_i/MAC_Unit/system_ila_0/inst/net_slot_3_axis_tlast">
-            <obj_property name="DisplayName">label</obj_property>
-            <obj_property name="ElementShortName">design_1_i/MAC_Unit/system_ila_0/inst/net_slot_3_axis_tlast</obj_property>
-            <obj_property name="ObjectShortName">net_slot_3_axis_tlast</obj_property>
-            <obj_property name="label">slot_3 : axi_ethernet_0_m_axis_rxs : TLAST</obj_property>
-            <obj_property name="LABELRADIX">true</obj_property>
-            <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-         </wvobject>
-         <wvobject type="array" fp_name="design_1_i/MAC_Unit/system_ila_0/inst/net_slot_3_axis_tdata">
-            <obj_property name="DisplayName">label</obj_property>
-            <obj_property name="ElementShortName">design_1_i/MAC_Unit/system_ila_0/inst/net_slot_3_axis_tdata[31:0]</obj_property>
-            <obj_property name="ObjectShortName">net_slot_3_axis_tdata[31:0]</obj_property>
-            <obj_property name="label">slot_3 : axi_ethernet_0_m_axis_rxs : TDATA</obj_property>
-            <obj_property name="Radix">HEXRADIX</obj_property>
-            <obj_property name="LABELRADIX">true</obj_property>
-            <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
-         </wvobject>
-         <wvobject type="array" fp_name="design_1_i/MAC_Unit/system_ila_0/inst/net_slot_3_axis_tkeep">
-            <obj_property name="DisplayName">label</obj_property>
-            <obj_property name="ElementShortName">design_1_i/MAC_Unit/system_ila_0/inst/net_slot_3_axis_tkeep[3:0]</obj_property>
-            <obj_property name="ObjectShortName">net_slot_3_axis_tkeep[3:0]</obj_property>
-            <obj_property name="label">slot_3 : axi_ethernet_0_m_axis_rxs : TKEEP</obj_property>
+            <obj_property name="ElementShortName">design_1_i/MAC_Unit/system_ila_0/inst/net_slot_2_axis_tkeep[3:0]</obj_property>
+            <obj_property name="ObjectShortName">net_slot_2_axis_tkeep[3:0]</obj_property>
+            <obj_property name="label">slot_2 : axi_stream_sender_0_m_axis : TKEEP</obj_property>
             <obj_property name="Radix">HEXRADIX</obj_property>
             <obj_property name="LABELRADIX">true</obj_property>
             <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>

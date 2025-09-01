@@ -48,7 +48,7 @@
 
 
 // IP VLNV: ethz.systems.fpga:hls:mac_ip_encode:2.0
-// IP Revision: 2114236873
+// IP Revision: 2114236782
 
 `timescale 1ns/1ps
 
@@ -90,14 +90,14 @@ input wire [0 : 0] s_axis_ip_TLAST;
 output wire s_axis_ip_TREADY;
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_ip TSTRB" *)
 input wire [7 : 0] s_axis_ip_TSTRB;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axis_ip, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axis_ip, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_ip TVALID" *)
 input wire s_axis_ip_TVALID;
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_arp_lookup_reply TDATA" *)
 input wire [55 : 0] s_axis_arp_lookup_reply_TDATA;
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_arp_lookup_reply TREADY" *)
 output wire s_axis_arp_lookup_reply_TREADY;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axis_arp_lookup_reply, TUSER_WIDTH 0, TDATA_NUM_BYTES 7, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 0, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axis_arp_lookup_reply, TUSER_WIDTH 0, TDATA_NUM_BYTES 7, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 0, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_arp_lookup_reply TVALID" *)
 input wire s_axis_arp_lookup_reply_TVALID;
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_ip TDATA" *)
@@ -110,14 +110,14 @@ output wire [0 : 0] m_axis_ip_TLAST;
 input wire m_axis_ip_TREADY;
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_ip TSTRB" *)
 output wire [7 : 0] m_axis_ip_TSTRB;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_ip, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_ip, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_ip TVALID" *)
 output wire m_axis_ip_TVALID;
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_arp_lookup_request TDATA" *)
 output wire [31 : 0] m_axis_arp_lookup_request_TDATA;
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_arp_lookup_request TREADY" *)
 input wire m_axis_arp_lookup_request_TREADY;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_arp_lookup_request, TUSER_WIDTH 0, TDATA_NUM_BYTES 4, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 0, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_arp_lookup_request, TUSER_WIDTH 0, TDATA_NUM_BYTES 4, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 0, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_arp_lookup_request TVALID" *)
 output wire m_axis_arp_lookup_request_TVALID;
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME myMacAddress, LAYERED_METADATA undef" *)
@@ -129,7 +129,7 @@ input wire [31 : 0] regSubNetMask;
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME regDefaultGateway, LAYERED_METADATA undef" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:data:1.0 regDefaultGateway DATA" *)
 input wire [31 : 0] regDefaultGateway;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME ap_clk, ASSOCIATED_BUSIF s_axis_ip:s_axis_arp_lookup_reply:m_axis_ip:m_axis_arp_lookup_request, ASSOCIATED_RESET ap_rst_n, FREQ_HZ 99999001, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, INSERT_VIP 0" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME ap_clk, ASSOCIATED_BUSIF s_axis_ip:s_axis_arp_lookup_reply:m_axis_ip:m_axis_arp_lookup_request, ASSOCIATED_RESET ap_rst_n, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 ap_clk CLK" *)
 input wire ap_clk;
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME ap_rst_n, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)

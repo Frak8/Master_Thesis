@@ -2,10 +2,10 @@
 // Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-// Date        : Fri Aug 29 19:00:06 2025
+// Date        : Fri Aug 29 19:00:04 2025
 // Host        : amir running 64-bit Ubuntu 22.04.5 LTS
-// Command     : write_verilog -force -mode funcsim
-//               /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_arp_server_subnet_0_0/design_1_arp_server_subnet_0_0_sim_netlist.v
+// Command     : write_verilog -force -mode funcsim -rename_top design_1_arp_server_subnet_0_0 -prefix
+//               design_1_arp_server_subnet_0_0_ design_1_arp_server_subnet_0_0_sim_netlist.v
 // Design      : design_1_arp_server_subnet_0_0
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -13,181 +13,7 @@
 // --------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CHECK_LICENSE_TYPE = "design_1_arp_server_subnet_0_0,arp_server_subnet,{}" *) (* DowngradeIPIdentifiedWarnings = "yes" *) (* IP_DEFINITION_SOURCE = "HLS" *) 
-(* X_CORE_INFO = "arp_server_subnet,Vivado 2024.1" *) (* hls_module = "yes" *) 
-(* NotValidForBitStream *)
-module design_1_arp_server_subnet_0_0
-   (regRequestCount_ap_vld,
-    regReplyCount_ap_vld,
-    s_axis_TDATA,
-    s_axis_TKEEP,
-    s_axis_TLAST,
-    s_axis_TREADY,
-    s_axis_TSTRB,
-    s_axis_TVALID,
-    s_axis_arp_lookup_request_TDATA,
-    s_axis_arp_lookup_request_TREADY,
-    s_axis_arp_lookup_request_TVALID,
-    s_axis_host_arp_lookup_request_TDATA,
-    s_axis_host_arp_lookup_request_TREADY,
-    s_axis_host_arp_lookup_request_TVALID,
-    m_axis_TDATA,
-    m_axis_TKEEP,
-    m_axis_TLAST,
-    m_axis_TREADY,
-    m_axis_TSTRB,
-    m_axis_TVALID,
-    m_axis_arp_lookup_reply_TDATA,
-    m_axis_arp_lookup_reply_TREADY,
-    m_axis_arp_lookup_reply_TVALID,
-    m_axis_host_arp_lookup_reply_TDATA,
-    m_axis_host_arp_lookup_reply_TREADY,
-    m_axis_host_arp_lookup_reply_TVALID,
-    myMacAddress,
-    myIpAddress,
-    regRequestCount,
-    regReplyCount,
-    ap_clk,
-    ap_rst_n);
-  output regRequestCount_ap_vld;
-  output regReplyCount_ap_vld;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis TDATA" *) input [63:0]s_axis_TDATA;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis TKEEP" *) input [7:0]s_axis_TKEEP;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis TLAST" *) input [0:0]s_axis_TLAST;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis TREADY" *) output s_axis_TREADY;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis TSTRB" *) input [7:0]s_axis_TSTRB;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axis, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) input s_axis_TVALID;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_arp_lookup_request TDATA" *) input [31:0]s_axis_arp_lookup_request_TDATA;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_arp_lookup_request TREADY" *) output s_axis_arp_lookup_request_TREADY;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_arp_lookup_request TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axis_arp_lookup_request, TUSER_WIDTH 0, TDATA_NUM_BYTES 4, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 0, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) input s_axis_arp_lookup_request_TVALID;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_host_arp_lookup_request TDATA" *) input [31:0]s_axis_host_arp_lookup_request_TDATA;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_host_arp_lookup_request TREADY" *) output s_axis_host_arp_lookup_request_TREADY;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_host_arp_lookup_request TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axis_host_arp_lookup_request, TUSER_WIDTH 0, TDATA_NUM_BYTES 4, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 0, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) input s_axis_host_arp_lookup_request_TVALID;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis TDATA" *) output [63:0]m_axis_TDATA;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis TKEEP" *) output [7:0]m_axis_TKEEP;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis TLAST" *) output [0:0]m_axis_TLAST;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis TREADY" *) input m_axis_TREADY;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis TSTRB" *) output [7:0]m_axis_TSTRB;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_TVALID;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_arp_lookup_reply TDATA" *) output [55:0]m_axis_arp_lookup_reply_TDATA;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_arp_lookup_reply TREADY" *) input m_axis_arp_lookup_reply_TREADY;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_arp_lookup_reply TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_arp_lookup_reply, TUSER_WIDTH 0, TDATA_NUM_BYTES 7, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 0, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_arp_lookup_reply_TVALID;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_host_arp_lookup_reply TDATA" *) output [55:0]m_axis_host_arp_lookup_reply_TDATA;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_host_arp_lookup_reply TREADY" *) input m_axis_host_arp_lookup_reply_TREADY;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_host_arp_lookup_reply TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_host_arp_lookup_reply, TUSER_WIDTH 0, TDATA_NUM_BYTES 7, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 0, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_host_arp_lookup_reply_TVALID;
-  (* X_INTERFACE_INFO = "xilinx.com:signal:data:1.0 myMacAddress DATA" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME myMacAddress, LAYERED_METADATA undef" *) input [47:0]myMacAddress;
-  (* X_INTERFACE_INFO = "xilinx.com:signal:data:1.0 myIpAddress DATA" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME myIpAddress, LAYERED_METADATA undef" *) input [31:0]myIpAddress;
-  (* X_INTERFACE_INFO = "xilinx.com:signal:data:1.0 regRequestCount DATA" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME regRequestCount, LAYERED_METADATA undef" *) output [15:0]regRequestCount;
-  (* X_INTERFACE_INFO = "xilinx.com:signal:data:1.0 regReplyCount DATA" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME regReplyCount, LAYERED_METADATA undef" *) output [15:0]regReplyCount;
-  (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 ap_clk CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME ap_clk, ASSOCIATED_BUSIF s_axis:s_axis_arp_lookup_request:s_axis_host_arp_lookup_request:m_axis:m_axis_arp_lookup_reply:m_axis_host_arp_lookup_reply, ASSOCIATED_RESET ap_rst_n, FREQ_HZ 99999001, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, INSERT_VIP 0" *) input ap_clk;
-  (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 ap_rst_n RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME ap_rst_n, POLARITY ACTIVE_LOW, INSERT_VIP 0" *) input ap_rst_n;
-
-  wire \<const0> ;
-  wire \<const1> ;
-  wire ap_clk;
-  wire ap_rst_n;
-  wire [63:0]m_axis_TDATA;
-  wire [7:2]\^m_axis_TKEEP ;
-  wire [0:0]m_axis_TLAST;
-  wire m_axis_TREADY;
-  wire m_axis_TVALID;
-  wire [48:0]\^m_axis_arp_lookup_reply_TDATA ;
-  wire m_axis_arp_lookup_reply_TREADY;
-  wire m_axis_arp_lookup_reply_TVALID;
-  wire [48:0]\^m_axis_host_arp_lookup_reply_TDATA ;
-  wire m_axis_host_arp_lookup_reply_TREADY;
-  wire m_axis_host_arp_lookup_reply_TVALID;
-  wire [31:0]myIpAddress;
-  wire [47:0]myMacAddress;
-  wire [15:0]regReplyCount;
-  wire regReplyCount_ap_vld;
-  wire [15:0]regRequestCount;
-  wire regRequestCount_ap_vld;
-  wire [63:0]s_axis_TDATA;
-  wire [0:0]s_axis_TLAST;
-  wire s_axis_TREADY;
-  wire s_axis_TVALID;
-  wire [31:0]s_axis_arp_lookup_request_TDATA;
-  wire s_axis_arp_lookup_request_TREADY;
-  wire s_axis_arp_lookup_request_TVALID;
-  wire [31:0]s_axis_host_arp_lookup_request_TDATA;
-  wire s_axis_host_arp_lookup_request_TREADY;
-  wire s_axis_host_arp_lookup_request_TVALID;
-  wire [1:0]NLW_inst_m_axis_TKEEP_UNCONNECTED;
-  wire [7:0]NLW_inst_m_axis_TSTRB_UNCONNECTED;
-  wire [55:49]NLW_inst_m_axis_arp_lookup_reply_TDATA_UNCONNECTED;
-  wire [55:49]NLW_inst_m_axis_host_arp_lookup_reply_TDATA_UNCONNECTED;
-
-  assign m_axis_TKEEP[7:2] = \^m_axis_TKEEP [7:2];
-  assign m_axis_TKEEP[1] = \<const1> ;
-  assign m_axis_TKEEP[0] = \<const1> ;
-  assign m_axis_TSTRB[7] = \<const0> ;
-  assign m_axis_TSTRB[6] = \<const0> ;
-  assign m_axis_TSTRB[5] = \<const0> ;
-  assign m_axis_TSTRB[4] = \<const0> ;
-  assign m_axis_TSTRB[3] = \<const0> ;
-  assign m_axis_TSTRB[2] = \<const0> ;
-  assign m_axis_TSTRB[1] = \<const0> ;
-  assign m_axis_TSTRB[0] = \<const0> ;
-  assign m_axis_arp_lookup_reply_TDATA[55] = \<const0> ;
-  assign m_axis_arp_lookup_reply_TDATA[54] = \<const0> ;
-  assign m_axis_arp_lookup_reply_TDATA[53] = \<const0> ;
-  assign m_axis_arp_lookup_reply_TDATA[52] = \<const0> ;
-  assign m_axis_arp_lookup_reply_TDATA[51] = \<const0> ;
-  assign m_axis_arp_lookup_reply_TDATA[50] = \<const0> ;
-  assign m_axis_arp_lookup_reply_TDATA[49] = \<const0> ;
-  assign m_axis_arp_lookup_reply_TDATA[48:0] = \^m_axis_arp_lookup_reply_TDATA [48:0];
-  assign m_axis_host_arp_lookup_reply_TDATA[55] = \<const0> ;
-  assign m_axis_host_arp_lookup_reply_TDATA[54] = \<const0> ;
-  assign m_axis_host_arp_lookup_reply_TDATA[53] = \<const0> ;
-  assign m_axis_host_arp_lookup_reply_TDATA[52] = \<const0> ;
-  assign m_axis_host_arp_lookup_reply_TDATA[51] = \<const0> ;
-  assign m_axis_host_arp_lookup_reply_TDATA[50] = \<const0> ;
-  assign m_axis_host_arp_lookup_reply_TDATA[49] = \<const0> ;
-  assign m_axis_host_arp_lookup_reply_TDATA[48:0] = \^m_axis_host_arp_lookup_reply_TDATA [48:0];
-  GND GND
-       (.G(\<const0> ));
-  VCC VCC
-       (.P(\<const1> ));
-  (* SDX_KERNEL = "true" *) 
-  (* SDX_KERNEL_SYNTH_INST = "inst" *) 
-  (* SDX_KERNEL_TYPE = "hls" *) 
-  design_1_arp_server_subnet_0_0_arp_server_subnet inst
-       (.ap_clk(ap_clk),
-        .ap_rst_n(ap_rst_n),
-        .m_axis_TDATA(m_axis_TDATA),
-        .m_axis_TKEEP({\^m_axis_TKEEP ,NLW_inst_m_axis_TKEEP_UNCONNECTED[1:0]}),
-        .m_axis_TLAST(m_axis_TLAST),
-        .m_axis_TREADY(m_axis_TREADY),
-        .m_axis_TSTRB(NLW_inst_m_axis_TSTRB_UNCONNECTED[7:0]),
-        .m_axis_TVALID(m_axis_TVALID),
-        .m_axis_arp_lookup_reply_TDATA({NLW_inst_m_axis_arp_lookup_reply_TDATA_UNCONNECTED[55:49],\^m_axis_arp_lookup_reply_TDATA }),
-        .m_axis_arp_lookup_reply_TREADY(m_axis_arp_lookup_reply_TREADY),
-        .m_axis_arp_lookup_reply_TVALID(m_axis_arp_lookup_reply_TVALID),
-        .m_axis_host_arp_lookup_reply_TDATA({NLW_inst_m_axis_host_arp_lookup_reply_TDATA_UNCONNECTED[55:49],\^m_axis_host_arp_lookup_reply_TDATA }),
-        .m_axis_host_arp_lookup_reply_TREADY(m_axis_host_arp_lookup_reply_TREADY),
-        .m_axis_host_arp_lookup_reply_TVALID(m_axis_host_arp_lookup_reply_TVALID),
-        .myIpAddress(myIpAddress),
-        .myMacAddress(myMacAddress),
-        .regReplyCount(regReplyCount),
-        .regReplyCount_ap_vld(regReplyCount_ap_vld),
-        .regRequestCount(regRequestCount),
-        .regRequestCount_ap_vld(regRequestCount_ap_vld),
-        .s_axis_TDATA(s_axis_TDATA),
-        .s_axis_TKEEP({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .s_axis_TLAST(s_axis_TLAST),
-        .s_axis_TREADY(s_axis_TREADY),
-        .s_axis_TSTRB({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .s_axis_TVALID(s_axis_TVALID),
-        .s_axis_arp_lookup_request_TDATA(s_axis_arp_lookup_request_TDATA),
-        .s_axis_arp_lookup_request_TREADY(s_axis_arp_lookup_request_TREADY),
-        .s_axis_arp_lookup_request_TVALID(s_axis_arp_lookup_request_TVALID),
-        .s_axis_host_arp_lookup_request_TDATA(s_axis_host_arp_lookup_request_TDATA),
-        .s_axis_host_arp_lookup_request_TREADY(s_axis_host_arp_lookup_request_TREADY),
-        .s_axis_host_arp_lookup_request_TVALID(s_axis_host_arp_lookup_request_TVALID));
-endmodule
-
-(* ORIG_REF_NAME = "arp_server_subnet" *) (* hls_module = "yes" *) 
+(* hls_module = "yes" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet
    (s_axis_TDATA,
     s_axis_TKEEP,
@@ -657,7 +483,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet
         .\tmp_i2_reg_677_reg[9]_0 (process_arp_pkg_64_U0_n_164));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_arp_table" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_arp_table
    (pop__0,
     ack_out3,
@@ -2792,7 +2617,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_arp_table
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_arp_table_arpTable_macAddress_RAM_1P_BRAM_1R1W" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_arp_table_arpTable_macAddress_RAM_1P_BRAM_1R1W
    (ADDRARDADDR,
     q0,
@@ -3225,7 +3049,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_arp_table_arpTable_macAd
         .WEBWE({1'b0,1'b0,WEA,WEA}));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_arp_table_arpTable_valid_RAM_1P_BRAM_1R1W" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_arp_table_arpTable_valid_RAM_1P_BRAM_1R1W
    (D,
     ap_clk,
@@ -3409,7 +3232,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_arp_table_arpTable_valid
         .WEBWE({1'b0,1'b0,1'b0,1'b0}));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_convert_axis_to_net_axis_64_s" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_convert_axis_to_net_axis_64_s
    (E,
     push,
@@ -3896,7 +3718,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_convert_axis_to_net_axis
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_convert_net_axis_to_axis_64_s" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_convert_net_axis_to_axis_64_s
    (E,
     p_9_in,
@@ -4414,7 +4235,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_convert_net_axis_to_axis
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_fifo_w128_d2_S" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w128_d2_S
    (arpDataIn_internal_empty_n,
     arpDataIn_internal_full_n,
@@ -4848,7 +4668,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w128_d2_S_0
         .R(ap_rst_n_inv));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_fifo_w128_d2_S_ShiftReg" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w128_d2_S_ShiftReg
    (arpDataOut_internal_dout,
     push,
@@ -7631,7 +7450,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w128_d2_S_ShiftReg_
         .O(arpDataIn_internal_dout[32]));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_fifo_w128_d4_S" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w128_d4_S
    (arpReplyMetaFifo_empty_n,
     arpReplyMetaFifo_full_n,
@@ -7812,7 +7630,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w128_d4_S
         .R(ap_rst_n_inv));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_fifo_w128_d4_S_ShiftReg" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w128_d4_S_ShiftReg
    (push,
     out,
@@ -9509,7 +9326,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w128_d4_S_ShiftReg
         .Q(out[9]));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_fifo_w32_d2_S" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w32_d2_S
    (myIpAddress_c_empty_n,
     ap_NS_iter1_fsm,
@@ -9711,7 +9527,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w32_d2_S
         .R(ap_rst_n_inv));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_fifo_w32_d2_S_ShiftReg" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w32_d2_S_ShiftReg
    (D,
     addr,
@@ -10422,7 +10237,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w32_d2_S_ShiftReg
         .O(D[31]));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_fifo_w32_d3_S" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w32_d3_S
    (myIpAddress_c1_empty_n,
     myIpAddress_c1_full_n,
@@ -10612,7 +10426,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w32_d3_S
         .R(ap_rst_n_inv));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_fifo_w32_d3_S_ShiftReg" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w32_d3_S_ShiftReg
    (out,
     sel,
@@ -11049,7 +10862,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w32_d3_S_ShiftReg
         .Q(out[9]));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_fifo_w32_d4_S" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w32_d4_S
    (arpRequestMetaFifo_empty_n,
     arpRequestMetaFifo_full_n,
@@ -11221,7 +11033,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w32_d4_S
         .R(ap_rst_n_inv));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_fifo_w32_d4_S_ShiftReg" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w32_d4_S_ShiftReg
    (out,
     push,
@@ -11658,7 +11469,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w32_d4_S_ShiftReg
         .Q(out[9]));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_fifo_w48_d4_S" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w48_d4_S
    (myMacAddress_c_empty_n,
     myMacAddress_c_full_n,
@@ -11856,7 +11666,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w48_d4_S
         .R(ap_rst_n_inv));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_fifo_w48_d4_S_ShiftReg" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w48_d4_S_ShiftReg
    (out,
     push,
@@ -12501,7 +12310,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w48_d4_S_ShiftReg
         .Q(out[9]));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_fifo_w81_d4_S" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w81_d4_S
    (arpTableInsertFifo_empty_n,
     arpTableInsertFifo_full_n,
@@ -12682,7 +12490,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w81_d4_S
         .R(ap_rst_n_inv));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_fifo_w81_d4_S_ShiftReg" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w81_d4_S_ShiftReg
    (push,
     out,
@@ -13456,7 +13263,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_fifo_w81_d4_S_ShiftReg
         .Q(out[56]));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_generate_arp_pkg_64_s" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_generate_arp_pkg_64_s
    (generate_arp_pkg_64_U0_myIpAddress_read,
     empty_n_reg,
@@ -19818,7 +19624,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_generate_arp_pkg_64_s
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_process_arp_pkg_64_s" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_process_arp_pkg_64_s
    (ap_rst_n_inv,
     in,
@@ -27459,7 +27264,6 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_process_arp_pkg_64_s
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "arp_server_subnet_regslice_both" *) 
 module design_1_arp_server_subnet_0_0_arp_server_subnet_regslice_both
    (E,
     p_9_in,
@@ -35336,6 +35140,180 @@ module design_1_arp_server_subnet_0_0_arp_server_subnet_regslice_both__parameter
         .I1(\ap_CS_iter3_fsm_reg[1]_0 ),
         .I2(ap_NS_iter1_fsm516_out),
         .O(E));
+endmodule
+
+(* CHECK_LICENSE_TYPE = "design_1_arp_server_subnet_0_0,arp_server_subnet,{}" *) (* DowngradeIPIdentifiedWarnings = "yes" *) (* IP_DEFINITION_SOURCE = "HLS" *) 
+(* X_CORE_INFO = "arp_server_subnet,Vivado 2024.1" *) (* hls_module = "yes" *) 
+(* NotValidForBitStream *)
+module design_1_arp_server_subnet_0_0
+   (regRequestCount_ap_vld,
+    regReplyCount_ap_vld,
+    s_axis_TDATA,
+    s_axis_TKEEP,
+    s_axis_TLAST,
+    s_axis_TREADY,
+    s_axis_TSTRB,
+    s_axis_TVALID,
+    s_axis_arp_lookup_request_TDATA,
+    s_axis_arp_lookup_request_TREADY,
+    s_axis_arp_lookup_request_TVALID,
+    s_axis_host_arp_lookup_request_TDATA,
+    s_axis_host_arp_lookup_request_TREADY,
+    s_axis_host_arp_lookup_request_TVALID,
+    m_axis_TDATA,
+    m_axis_TKEEP,
+    m_axis_TLAST,
+    m_axis_TREADY,
+    m_axis_TSTRB,
+    m_axis_TVALID,
+    m_axis_arp_lookup_reply_TDATA,
+    m_axis_arp_lookup_reply_TREADY,
+    m_axis_arp_lookup_reply_TVALID,
+    m_axis_host_arp_lookup_reply_TDATA,
+    m_axis_host_arp_lookup_reply_TREADY,
+    m_axis_host_arp_lookup_reply_TVALID,
+    myMacAddress,
+    myIpAddress,
+    regRequestCount,
+    regReplyCount,
+    ap_clk,
+    ap_rst_n);
+  output regRequestCount_ap_vld;
+  output regReplyCount_ap_vld;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis TDATA" *) input [63:0]s_axis_TDATA;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis TKEEP" *) input [7:0]s_axis_TKEEP;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis TLAST" *) input [0:0]s_axis_TLAST;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis TREADY" *) output s_axis_TREADY;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis TSTRB" *) input [7:0]s_axis_TSTRB;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axis, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) input s_axis_TVALID;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_arp_lookup_request TDATA" *) input [31:0]s_axis_arp_lookup_request_TDATA;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_arp_lookup_request TREADY" *) output s_axis_arp_lookup_request_TREADY;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_arp_lookup_request TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axis_arp_lookup_request, TUSER_WIDTH 0, TDATA_NUM_BYTES 4, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 0, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) input s_axis_arp_lookup_request_TVALID;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_host_arp_lookup_request TDATA" *) input [31:0]s_axis_host_arp_lookup_request_TDATA;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_host_arp_lookup_request TREADY" *) output s_axis_host_arp_lookup_request_TREADY;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_host_arp_lookup_request TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axis_host_arp_lookup_request, TUSER_WIDTH 0, TDATA_NUM_BYTES 4, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 0, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) input s_axis_host_arp_lookup_request_TVALID;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis TDATA" *) output [63:0]m_axis_TDATA;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis TKEEP" *) output [7:0]m_axis_TKEEP;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis TLAST" *) output [0:0]m_axis_TLAST;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis TREADY" *) input m_axis_TREADY;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis TSTRB" *) output [7:0]m_axis_TSTRB;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_TVALID;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_arp_lookup_reply TDATA" *) output [55:0]m_axis_arp_lookup_reply_TDATA;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_arp_lookup_reply TREADY" *) input m_axis_arp_lookup_reply_TREADY;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_arp_lookup_reply TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_arp_lookup_reply, TUSER_WIDTH 0, TDATA_NUM_BYTES 7, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 0, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_arp_lookup_reply_TVALID;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_host_arp_lookup_reply TDATA" *) output [55:0]m_axis_host_arp_lookup_reply_TDATA;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_host_arp_lookup_reply TREADY" *) input m_axis_host_arp_lookup_reply_TREADY;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_host_arp_lookup_reply TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_host_arp_lookup_reply, TUSER_WIDTH 0, TDATA_NUM_BYTES 7, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 0, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_host_arp_lookup_reply_TVALID;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:data:1.0 myMacAddress DATA" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME myMacAddress, LAYERED_METADATA undef" *) input [47:0]myMacAddress;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:data:1.0 myIpAddress DATA" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME myIpAddress, LAYERED_METADATA undef" *) input [31:0]myIpAddress;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:data:1.0 regRequestCount DATA" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME regRequestCount, LAYERED_METADATA undef" *) output [15:0]regRequestCount;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:data:1.0 regReplyCount DATA" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME regReplyCount, LAYERED_METADATA undef" *) output [15:0]regReplyCount;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 ap_clk CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME ap_clk, ASSOCIATED_BUSIF s_axis:s_axis_arp_lookup_request:s_axis_host_arp_lookup_request:m_axis:m_axis_arp_lookup_reply:m_axis_host_arp_lookup_reply, ASSOCIATED_RESET ap_rst_n, FREQ_HZ 99999001, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, INSERT_VIP 0" *) input ap_clk;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 ap_rst_n RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME ap_rst_n, POLARITY ACTIVE_LOW, INSERT_VIP 0" *) input ap_rst_n;
+
+  wire \<const0> ;
+  wire \<const1> ;
+  wire ap_clk;
+  wire ap_rst_n;
+  wire [63:0]m_axis_TDATA;
+  wire [7:2]\^m_axis_TKEEP ;
+  wire [0:0]m_axis_TLAST;
+  wire m_axis_TREADY;
+  wire m_axis_TVALID;
+  wire [48:0]\^m_axis_arp_lookup_reply_TDATA ;
+  wire m_axis_arp_lookup_reply_TREADY;
+  wire m_axis_arp_lookup_reply_TVALID;
+  wire [48:0]\^m_axis_host_arp_lookup_reply_TDATA ;
+  wire m_axis_host_arp_lookup_reply_TREADY;
+  wire m_axis_host_arp_lookup_reply_TVALID;
+  wire [31:0]myIpAddress;
+  wire [47:0]myMacAddress;
+  wire [15:0]regReplyCount;
+  wire regReplyCount_ap_vld;
+  wire [15:0]regRequestCount;
+  wire regRequestCount_ap_vld;
+  wire [63:0]s_axis_TDATA;
+  wire [0:0]s_axis_TLAST;
+  wire s_axis_TREADY;
+  wire s_axis_TVALID;
+  wire [31:0]s_axis_arp_lookup_request_TDATA;
+  wire s_axis_arp_lookup_request_TREADY;
+  wire s_axis_arp_lookup_request_TVALID;
+  wire [31:0]s_axis_host_arp_lookup_request_TDATA;
+  wire s_axis_host_arp_lookup_request_TREADY;
+  wire s_axis_host_arp_lookup_request_TVALID;
+  wire [1:0]NLW_inst_m_axis_TKEEP_UNCONNECTED;
+  wire [7:0]NLW_inst_m_axis_TSTRB_UNCONNECTED;
+  wire [55:49]NLW_inst_m_axis_arp_lookup_reply_TDATA_UNCONNECTED;
+  wire [55:49]NLW_inst_m_axis_host_arp_lookup_reply_TDATA_UNCONNECTED;
+
+  assign m_axis_TKEEP[7:2] = \^m_axis_TKEEP [7:2];
+  assign m_axis_TKEEP[1] = \<const1> ;
+  assign m_axis_TKEEP[0] = \<const1> ;
+  assign m_axis_TSTRB[7] = \<const0> ;
+  assign m_axis_TSTRB[6] = \<const0> ;
+  assign m_axis_TSTRB[5] = \<const0> ;
+  assign m_axis_TSTRB[4] = \<const0> ;
+  assign m_axis_TSTRB[3] = \<const0> ;
+  assign m_axis_TSTRB[2] = \<const0> ;
+  assign m_axis_TSTRB[1] = \<const0> ;
+  assign m_axis_TSTRB[0] = \<const0> ;
+  assign m_axis_arp_lookup_reply_TDATA[55] = \<const0> ;
+  assign m_axis_arp_lookup_reply_TDATA[54] = \<const0> ;
+  assign m_axis_arp_lookup_reply_TDATA[53] = \<const0> ;
+  assign m_axis_arp_lookup_reply_TDATA[52] = \<const0> ;
+  assign m_axis_arp_lookup_reply_TDATA[51] = \<const0> ;
+  assign m_axis_arp_lookup_reply_TDATA[50] = \<const0> ;
+  assign m_axis_arp_lookup_reply_TDATA[49] = \<const0> ;
+  assign m_axis_arp_lookup_reply_TDATA[48:0] = \^m_axis_arp_lookup_reply_TDATA [48:0];
+  assign m_axis_host_arp_lookup_reply_TDATA[55] = \<const0> ;
+  assign m_axis_host_arp_lookup_reply_TDATA[54] = \<const0> ;
+  assign m_axis_host_arp_lookup_reply_TDATA[53] = \<const0> ;
+  assign m_axis_host_arp_lookup_reply_TDATA[52] = \<const0> ;
+  assign m_axis_host_arp_lookup_reply_TDATA[51] = \<const0> ;
+  assign m_axis_host_arp_lookup_reply_TDATA[50] = \<const0> ;
+  assign m_axis_host_arp_lookup_reply_TDATA[49] = \<const0> ;
+  assign m_axis_host_arp_lookup_reply_TDATA[48:0] = \^m_axis_host_arp_lookup_reply_TDATA [48:0];
+  GND GND
+       (.G(\<const0> ));
+  VCC VCC
+       (.P(\<const1> ));
+  (* SDX_KERNEL = "true" *) 
+  (* SDX_KERNEL_SYNTH_INST = "inst" *) 
+  (* SDX_KERNEL_TYPE = "hls" *) 
+  design_1_arp_server_subnet_0_0_arp_server_subnet inst
+       (.ap_clk(ap_clk),
+        .ap_rst_n(ap_rst_n),
+        .m_axis_TDATA(m_axis_TDATA),
+        .m_axis_TKEEP({\^m_axis_TKEEP ,NLW_inst_m_axis_TKEEP_UNCONNECTED[1:0]}),
+        .m_axis_TLAST(m_axis_TLAST),
+        .m_axis_TREADY(m_axis_TREADY),
+        .m_axis_TSTRB(NLW_inst_m_axis_TSTRB_UNCONNECTED[7:0]),
+        .m_axis_TVALID(m_axis_TVALID),
+        .m_axis_arp_lookup_reply_TDATA({NLW_inst_m_axis_arp_lookup_reply_TDATA_UNCONNECTED[55:49],\^m_axis_arp_lookup_reply_TDATA }),
+        .m_axis_arp_lookup_reply_TREADY(m_axis_arp_lookup_reply_TREADY),
+        .m_axis_arp_lookup_reply_TVALID(m_axis_arp_lookup_reply_TVALID),
+        .m_axis_host_arp_lookup_reply_TDATA({NLW_inst_m_axis_host_arp_lookup_reply_TDATA_UNCONNECTED[55:49],\^m_axis_host_arp_lookup_reply_TDATA }),
+        .m_axis_host_arp_lookup_reply_TREADY(m_axis_host_arp_lookup_reply_TREADY),
+        .m_axis_host_arp_lookup_reply_TVALID(m_axis_host_arp_lookup_reply_TVALID),
+        .myIpAddress(myIpAddress),
+        .myMacAddress(myMacAddress),
+        .regReplyCount(regReplyCount),
+        .regReplyCount_ap_vld(regReplyCount_ap_vld),
+        .regRequestCount(regRequestCount),
+        .regRequestCount_ap_vld(regRequestCount_ap_vld),
+        .s_axis_TDATA(s_axis_TDATA),
+        .s_axis_TKEEP({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .s_axis_TLAST(s_axis_TLAST),
+        .s_axis_TREADY(s_axis_TREADY),
+        .s_axis_TSTRB({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .s_axis_TVALID(s_axis_TVALID),
+        .s_axis_arp_lookup_request_TDATA(s_axis_arp_lookup_request_TDATA),
+        .s_axis_arp_lookup_request_TREADY(s_axis_arp_lookup_request_TREADY),
+        .s_axis_arp_lookup_request_TVALID(s_axis_arp_lookup_request_TVALID),
+        .s_axis_host_arp_lookup_request_TDATA(s_axis_host_arp_lookup_request_TDATA),
+        .s_axis_host_arp_lookup_request_TREADY(s_axis_host_arp_lookup_request_TREADY),
+        .s_axis_host_arp_lookup_request_TVALID(s_axis_host_arp_lookup_request_TVALID));
 endmodule
 `ifndef GLBL
 `define GLBL

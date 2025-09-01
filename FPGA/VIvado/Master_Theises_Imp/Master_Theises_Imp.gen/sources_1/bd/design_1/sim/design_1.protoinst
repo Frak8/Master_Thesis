@@ -41,6 +41,54 @@
 						"TVALID": { "actual": "S01_AXIS_tvalid"}
 					}
 				},
+				"/MAC_Unit/axis_clock_converter_Stack_toMAC/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "m_axis_aclk"},
+						"ARESETN": { "actual": "m_axis_aresetn"},
+						"TDATA": { "actual": "m_axis_tdata[7:0]"},
+						"TKEEP": { "actual": "m_axis_tkeep[0:0]"},
+						"TLAST": { "actual": "m_axis_tlast"},
+						"TREADY": { "actual": "m_axis_tready"},
+						"TVALID": { "actual": "m_axis_tvalid"}
+					}
+				},
+				"/MAC_Unit/axis_clock_converter_Stack_toMAC/S_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "s_axis_aclk"},
+						"ARESETN": { "actual": "s_axis_aresetn"},
+						"TDATA": { "actual": "s_axis_tdata[7:0]"},
+						"TKEEP": { "actual": "s_axis_tkeep[0:0]"},
+						"TLAST": { "actual": "s_axis_tlast"},
+						"TREADY": { "actual": "s_axis_tready"},
+						"TVALID": { "actual": "s_axis_tvalid"}
+					}
+				},
+				"/MAC_Unit/axis_clock_converter_mac_stack/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "m_axis_aclk"},
+						"ARESETN": { "actual": "m_axis_aresetn"},
+						"TDATA": { "actual": "m_axis_tdata[7:0]"},
+						"TLAST": { "actual": "m_axis_tlast"},
+						"TREADY": { "actual": "m_axis_tready"},
+						"TUSER": { "actual": "m_axis_tuser[0:0]"},
+						"TVALID": { "actual": "m_axis_tvalid"}
+					}
+				},
+				"/MAC_Unit/axis_clock_converter_mac_stack/S_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "s_axis_aclk"},
+						"ARESETN": { "actual": "s_axis_aresetn"},
+						"TDATA": { "actual": "s_axis_tdata[7:0]"},
+						"TLAST": { "actual": "s_axis_tlast"},
+						"TREADY": { "actual": "s_axis_tready"},
+						"TUSER": { "actual": "s_axis_tuser[0:0]"},
+						"TVALID": { "actual": "s_axis_tvalid"}
+					}
+				},
 				"/MAC_Unit/axis_dwidth_converter_mac_tx/M_AXIS": {
 					"interface": "xilinx.com:interface:axis:1.0",
 					"ports": {
@@ -76,6 +124,18 @@
 						"TREADY": { "actual": "m_axis_tready"},
 						"TUSER": { "actual": "m_axis_tuser[7:0]"},
 						"TVALID": { "actual": "m_axis_tvalid"}
+					}
+				},
+				"/MAC_Unit/axis_dwidth_mac_rx/S_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "s_axis_tdata[7:0]"},
+						"TLAST": { "actual": "s_axis_tlast"},
+						"TREADY": { "actual": "s_axis_tready"},
+						"TUSER": { "actual": "s_axis_tuser[0:0]"},
+						"TVALID": { "actual": "s_axis_tvalid"}
 					}
 				},
 				"/MAC_Unit/axis_interconnect_0/M00_AXIS": {
@@ -335,6 +395,18 @@
 						"TVALID": { "actual": "s_axis_tvalid"}
 					}
 				},
+				"/MAC_Unit/fifo_generator_0/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "s_aclk"},
+						"ARESETN": { "actual": "s_aresetn"},
+						"TDATA": { "actual": "m_axis_tdata[7:0]"},
+						"TKEEP": { "actual": "m_axis_tkeep[0:0]"},
+						"TLAST": { "actual": "m_axis_tlast"},
+						"TREADY": { "actual": "m_axis_tready"},
+						"TVALID": { "actual": "m_axis_tvalid"}
+					}
+				},
 				"/MAC_Unit/fifo_generator_0/S_AXIS": {
 					"interface": "xilinx.com:interface:axis:1.0",
 					"ports": {
@@ -345,6 +417,27 @@
 						"TLAST": { "actual": "s_axis_tlast"},
 						"TREADY": { "actual": "s_axis_tready"},
 						"TVALID": { "actual": "s_axis_tvalid"}
+					}
+				},
+				"/MAC_Unit/tri_mode_ethernet_mac_0/m_axis_rx": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "rx_mac_aclk"},
+						"TDATA": { "actual": "rx_axis_mac_tdata[7:0]"},
+						"TLAST": { "actual": "rx_axis_mac_tlast"},
+						"TUSER": { "actual": "rx_axis_mac_tuser"},
+						"TVALID": { "actual": "rx_axis_mac_tvalid"}
+					}
+				},
+				"/MAC_Unit/tri_mode_ethernet_mac_0/s_axis_tx": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "tx_mac_aclk"},
+						"TDATA": { "actual": "tx_axis_mac_tdata[7:0]"},
+						"TLAST": { "actual": "tx_axis_mac_tlast"},
+						"TREADY": { "actual": "tx_axis_mac_tready"},
+						"TUSER": { "actual": "tx_axis_mac_tuser[0:0]"},
+						"TVALID": { "actual": "tx_axis_mac_tvalid"}
 					}
 				},
 				"/arp_server_subnet_0/m_axis": {

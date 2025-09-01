@@ -1,0 +1,676 @@
+#-----------------------------------------------------------
+# Vivado v2024.1 (64-bit)
+# SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
+# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+# Start of session at: Mon Sep  1 17:10:35 2025
+# Process ID: 177286
+# Current directory: /home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_mac_ip_encode_0_0_synth_1
+# Command line: vivado -log design_1_mac_ip_encode_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_mac_ip_encode_0_0.tcl
+# Log file: /home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_mac_ip_encode_0_0_synth_1/design_1_mac_ip_encode_0_0.vds
+# Journal file: /home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_mac_ip_encode_0_0_synth_1/vivado.jou
+# Running On        :xilinx-vm-2
+# Platform          :Ubuntu
+# Operating System  :Ubuntu 22.04.4 LTS
+# Processor Detail  :AMD Ryzen Threadripper PRO 5995WX 64-Cores
+# CPU Frequency     :2694.936 MHz
+# CPU Physical cores:32
+# CPU Logical cores :32
+# Host memory       :33049 MB
+# Swap memory       :8589 MB
+# Total Virtual     :41639 MB
+# Available Virtual :31360 MB
+#-----------------------------------------------------------
+source design_1_mac_ip_encode_0_0.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/user/Project/Master_Thesis/FPGA/fpga-network-stack/build/ip_repo'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/user/Install_Xilinx/2024.1/Vivado/2024.1/data/ip'.
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_mac_ip_encode_0_0
+Command: synth_design -top design_1_mac_ip_encode_0_0 -part xczu3eg-sfvc784-1-i -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xczu3eg'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu3eg'
+INFO: [Device 21-403] Loading part xczu3eg-sfvc784-1-i
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 177395
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2572.172 ; gain = 295.777 ; free physical = 8655 ; free virtual = 19970
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'design_1_mac_ip_encode_0_0' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ip/design_1_mac_ip_encode_0_0/synth/design_1_mac_ip_encode_0_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode.v:9]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_entry_proc' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_entry_proc.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_entry_proc' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_entry_proc.v:9]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_convert_axis_to_net_axis_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_convert_axis_to_net_axis_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_regslice_both' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_regslice_both' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_regslice_both.v:9]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_regslice_both__parameterized0' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_regslice_both__parameterized0' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_regslice_both.v:9]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_regslice_both__parameterized1' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_regslice_both__parameterized1' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_convert_axis_to_net_axis_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_convert_axis_to_net_axis_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_convert_net_axis_to_axis_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_convert_net_axis_to_axis_64_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_convert_net_axis_to_axis_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_convert_net_axis_to_axis_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_extract_ip_address_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_extract_ip_address_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_regslice_both__parameterized2' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_regslice_both__parameterized2' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_extract_ip_address_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_extract_ip_address_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_mac_compute_ipv4_checksum' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_mac_compute_ipv4_checksum.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_mac_compute_ipv4_checksum' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_mac_compute_ipv4_checksum.v:9]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_mac_finalize_ipv4_checksum_4_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_mac_finalize_ipv4_checksum_4_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_mac_finalize_ipv4_checksum_4_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_mac_finalize_ipv4_checksum_4_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_insert_ip_checksum_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_insert_ip_checksum_64_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_insert_ip_checksum_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_insert_ip_checksum_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_handle_arp_reply_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_handle_arp_reply_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_regslice_both__parameterized3' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_regslice_both__parameterized3' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_handle_arp_reply_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_handle_arp_reply_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_mac_lshiftWordByOctet_64_1_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_mac_lshiftWordByOctet_64_1_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_mac_lshiftWordByOctet_64_1_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_mac_lshiftWordByOctet_64_1_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_insert_ethernet_header_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_insert_ethernet_header_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_sparsemux_7_2_16_1_1' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_sparsemux_7_2_16_1_1.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_sparsemux_7_2_16_1_1' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_sparsemux_7_2_16_1_1.v:9]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_sparsemux_7_2_64_1_1' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_sparsemux_7_2_64_1_1.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_sparsemux_7_2_64_1_1' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_sparsemux_7_2_64_1_1.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_insert_ethernet_header_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_insert_ethernet_header_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_fifo_w48_d7_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w48_d7_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_fifo_w48_d7_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w48_d7_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_fifo_w48_d7_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w48_d7_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_fifo_w48_d7_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w48_d7_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_fifo_w32_d3_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w32_d3_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_fifo_w32_d3_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w32_d3_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_fifo_w32_d3_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w32_d3_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_fifo_w32_d3_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w32_d3_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_fifo_w128_d2_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w128_d2_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_fifo_w128_d2_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w128_d2_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_fifo_w128_d2_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w128_d2_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_fifo_w128_d2_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w128_d2_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_fifo_w73_d2_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w73_d2_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_fifo_w73_d2_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w73_d2_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_fifo_w73_d2_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w73_d2_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_fifo_w73_d2_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w73_d2_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_fifo_w73_d32_A' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w73_d32_A.v:11]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_fifo_w73_d32_A_ram' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w73_d32_A.v:202]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_fifo_w73_d32_A_ram' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w73_d32_A.v:202]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_fifo_w73_d32_A' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w73_d32_A.v:11]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_fifo_w16_d16_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w16_d16_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_fifo_w16_d16_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w16_d16_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_fifo_w16_d16_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w16_d16_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_fifo_w16_d16_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w16_d16_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_fifo_w129_d2_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w129_d2_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'mac_ip_encode_fifo_w129_d2_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w129_d2_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_fifo_w129_d2_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w129_d2_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode_fifo_w129_d2_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_fifo_w129_d2_S.v:11]
+INFO: [Synth 8-6155] done synthesizing module 'mac_ip_encode' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_mac_ip_encode_0_0' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ip/design_1_mac_ip_encode_0_0/synth/design_1_mac_ip_encode_0_0.v:53]
+WARNING: [Synth 8-7129] Port addr[1] in module mac_ip_encode_fifo_w73_d2_S_ShiftReg is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr[1] in module mac_ip_encode_fifo_w129_d2_S_ShiftReg is either unconnected or has no load
+WARNING: [Synth 8-7129] Port addr[1] in module mac_ip_encode_fifo_w128_d2_S_ShiftReg is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer4_num_data_valid[2] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer4_num_data_valid[1] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer4_num_data_valid[0] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer4_fifo_cap[2] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer4_fifo_cap[1] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer4_fifo_cap[0] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port headerFifo_dout[0] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port headerFifo_num_data_valid[2] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port headerFifo_num_data_valid[1] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port headerFifo_num_data_valid[0] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port headerFifo_fifo_cap[2] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port headerFifo_fifo_cap[1] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port headerFifo_fifo_cap[0] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataOut_internal_num_data_valid[2] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataOut_internal_num_data_valid[1] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataOut_internal_num_data_valid[0] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataOut_internal_fifo_cap[2] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataOut_internal_fifo_cap[1] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataOut_internal_fifo_cap[0] in module mac_ip_encode_insert_ethernet_header_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer3_num_data_valid[2] in module mac_ip_encode_mac_lshiftWordByOctet_64_1_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer3_num_data_valid[1] in module mac_ip_encode_mac_lshiftWordByOctet_64_1_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer3_num_data_valid[0] in module mac_ip_encode_mac_lshiftWordByOctet_64_1_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer3_fifo_cap[2] in module mac_ip_encode_mac_lshiftWordByOctet_64_1_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer3_fifo_cap[1] in module mac_ip_encode_mac_lshiftWordByOctet_64_1_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer3_fifo_cap[0] in module mac_ip_encode_mac_lshiftWordByOctet_64_1_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer4_num_data_valid[2] in module mac_ip_encode_mac_lshiftWordByOctet_64_1_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer4_num_data_valid[1] in module mac_ip_encode_mac_lshiftWordByOctet_64_1_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer4_num_data_valid[0] in module mac_ip_encode_mac_lshiftWordByOctet_64_1_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer4_fifo_cap[2] in module mac_ip_encode_mac_lshiftWordByOctet_64_1_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer4_fifo_cap[1] in module mac_ip_encode_mac_lshiftWordByOctet_64_1_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer4_fifo_cap[0] in module mac_ip_encode_mac_lshiftWordByOctet_64_1_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port myMacAddress_num_data_valid[3] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port myMacAddress_num_data_valid[2] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port myMacAddress_num_data_valid[1] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port myMacAddress_num_data_valid[0] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port myMacAddress_fifo_cap[3] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port myMacAddress_fifo_cap[2] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port myMacAddress_fifo_cap[1] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port myMacAddress_fifo_cap[0] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer2_num_data_valid[2] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer2_num_data_valid[1] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer2_num_data_valid[0] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer2_fifo_cap[2] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer2_fifo_cap[1] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer2_fifo_cap[0] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer3_num_data_valid[2] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer3_num_data_valid[1] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer3_num_data_valid[0] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer3_fifo_cap[2] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer3_fifo_cap[1] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer3_fifo_cap[0] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port headerFifo_num_data_valid[2] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port headerFifo_num_data_valid[1] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port headerFifo_num_data_valid[0] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port headerFifo_fifo_cap[2] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port headerFifo_fifo_cap[1] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port headerFifo_fifo_cap[0] in module mac_ip_encode_handle_arp_reply_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer1_num_data_valid[5] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer1_num_data_valid[4] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer1_num_data_valid[3] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer1_num_data_valid[2] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer1_num_data_valid[1] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer1_num_data_valid[0] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer1_fifo_cap[5] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer1_fifo_cap[4] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer1_fifo_cap[3] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer1_fifo_cap[2] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer1_fifo_cap[1] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer1_fifo_cap[0] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port checksumFifo_num_data_valid[4] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port checksumFifo_num_data_valid[3] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port checksumFifo_num_data_valid[2] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port checksumFifo_num_data_valid[1] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port checksumFifo_num_data_valid[0] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port checksumFifo_fifo_cap[4] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port checksumFifo_fifo_cap[3] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port checksumFifo_fifo_cap[2] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port checksumFifo_fifo_cap[1] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port checksumFifo_fifo_cap[0] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer2_num_data_valid[2] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer2_num_data_valid[1] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer2_num_data_valid[0] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer2_fifo_cap[2] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer2_fifo_cap[1] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port dataStreamBuffer2_fifo_cap[0] in module mac_ip_encode_insert_ip_checksum_64_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port subSumFifo_dout[127] in module mac_ip_encode_mac_finalize_ipv4_checksum_4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port subSumFifo_dout[126] in module mac_ip_encode_mac_finalize_ipv4_checksum_4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port subSumFifo_dout[125] in module mac_ip_encode_mac_finalize_ipv4_checksum_4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port subSumFifo_dout[124] in module mac_ip_encode_mac_finalize_ipv4_checksum_4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port subSumFifo_dout[123] in module mac_ip_encode_mac_finalize_ipv4_checksum_4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port subSumFifo_dout[122] in module mac_ip_encode_mac_finalize_ipv4_checksum_4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port subSumFifo_dout[121] in module mac_ip_encode_mac_finalize_ipv4_checksum_4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port subSumFifo_dout[120] in module mac_ip_encode_mac_finalize_ipv4_checksum_4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port subSumFifo_dout[119] in module mac_ip_encode_mac_finalize_ipv4_checksum_4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port subSumFifo_dout[118] in module mac_ip_encode_mac_finalize_ipv4_checksum_4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port subSumFifo_dout[117] in module mac_ip_encode_mac_finalize_ipv4_checksum_4_s is either unconnected or has no load
+WARNING: [Synth 8-7129] Port subSumFifo_dout[116] in module mac_ip_encode_mac_finalize_ipv4_checksum_4_s is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2677.141 ; gain = 400.746 ; free physical = 7944 ; free virtual = 19265
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2677.141 ; gain = 400.746 ; free physical = 7944 ; free virtual = 19265
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2677.141 ; gain = 400.746 ; free physical = 7944 ; free virtual = 19265
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.04 . Memory (MB): peak = 2677.141 ; gain = 0.000 ; free physical = 7929 ; free virtual = 19251
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ip/design_1_mac_ip_encode_0_0/constraints/mac_ip_encode_ooc.xdc] for cell 'inst'
+Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ip/design_1_mac_ip_encode_0_0/constraints/mac_ip_encode_ooc.xdc] for cell 'inst'
+Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_mac_ip_encode_0_0_synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_mac_ip_encode_0_0_synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2810.953 ; gain = 0.000 ; free physical = 8321 ; free virtual = 19643
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.17 ; elapsed = 00:00:00.06 . Memory (MB): peak = 2810.953 ; gain = 0.000 ; free physical = 8321 ; free virtual = 19643
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2810.953 ; gain = 534.559 ; free physical = 8297 ; free virtual = 19628
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xczu3eg-sfvc784-1-i
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2818.957 ; gain = 542.562 ; free physical = 8297 ; free virtual = 19628
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+Applied set_property KEEP_HIERARCHY = SOFT for inst. (constraint file  /home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_mac_ip_encode_0_0_synth_1/dont_touch.xdc, line 9).
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2818.957 ; gain = 542.562 ; free physical = 8296 ; free virtual = 19627
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'mac_ip_encode_regslice_both'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'mac_ip_encode_regslice_both__parameterized0'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'mac_ip_encode_regslice_both__parameterized1'
+INFO: [Synth 8-802] inferred FSM for state register 'ap_CS_iter1_fsm_reg' in module 'mac_ip_encode_convert_axis_to_net_axis_64_s'
+INFO: [Synth 8-802] inferred FSM for state register 'ap_CS_iter1_fsm_reg' in module 'mac_ip_encode_convert_net_axis_to_axis_64_s'
+INFO: [Synth 8-802] inferred FSM for state register 'ap_CS_iter2_fsm_reg' in module 'mac_ip_encode_convert_net_axis_to_axis_64_s'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'mac_ip_encode_regslice_both__parameterized2'
+INFO: [Synth 8-802] inferred FSM for state register 'ap_CS_iter1_fsm_reg' in module 'mac_ip_encode_extract_ip_address_64_s'
+INFO: [Synth 8-802] inferred FSM for state register 'ap_CS_iter2_fsm_reg' in module 'mac_ip_encode_extract_ip_address_64_s'
+INFO: [Synth 8-802] inferred FSM for state register 'ap_CS_iter1_fsm_reg' in module 'mac_ip_encode_mac_compute_ipv4_checksum'
+INFO: [Synth 8-802] inferred FSM for state register 'cics_wordCount_reg' in module 'mac_ip_encode_mac_compute_ipv4_checksum'
+INFO: [Synth 8-802] inferred FSM for state register 'ap_CS_iter1_fsm_reg' in module 'mac_ip_encode_mac_finalize_ipv4_checksum_4_s'
+INFO: [Synth 8-802] inferred FSM for state register 'ap_CS_iter1_fsm_reg' in module 'mac_ip_encode_insert_ip_checksum_64_s'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'mac_ip_encode_regslice_both__parameterized3'
+INFO: [Synth 8-802] inferred FSM for state register 'ap_CS_iter1_fsm_reg' in module 'mac_ip_encode_handle_arp_reply_64_s'
+INFO: [Synth 8-802] inferred FSM for state register 'ap_CS_iter1_fsm_reg' in module 'mac_ip_encode_mac_lshiftWordByOctet_64_1_s'
+WARNING: [Synth 8-3936] Found unconnected internal register 'lshr_ln78_reg_646_reg' and it is trimmed from '112' to '64' bits. [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_insert_ethernet_header_64_s.v:285]
+INFO: [Synth 8-802] inferred FSM for state register 'ap_CS_iter1_fsm_reg' in module 'mac_ip_encode_insert_ethernet_header_64_s'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    ZERO |                               00 |                               10
+                     ONE |                               10 |                               11
+                     TWO |                               01 |                               01
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'mac_ip_encode_regslice_both'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    ZERO |                               00 |                               10
+                     ONE |                               10 |                               11
+                     TWO |                               01 |                               01
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'mac_ip_encode_regslice_both__parameterized0'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    ZERO |                               00 |                               10
+                     ONE |                               10 |                               11
+                     TWO |                               01 |                               01
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'mac_ip_encode_regslice_both__parameterized1'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+  ap_ST_iter1_fsm_state0 |                               01 |                               01
+  ap_ST_iter1_fsm_state2 |                               10 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3898] No Re-encoding of one hot register 'ap_CS_iter1_fsm_reg' in module 'mac_ip_encode_convert_axis_to_net_axis_64_s'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+  ap_ST_iter1_fsm_state0 |                               01 |                               01
+  ap_ST_iter1_fsm_state2 |                               10 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3898] No Re-encoding of one hot register 'ap_CS_iter1_fsm_reg' in module 'mac_ip_encode_convert_net_axis_to_axis_64_s'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+  ap_ST_iter2_fsm_state0 |                               01 |                               01
+  ap_ST_iter2_fsm_state3 |                               10 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3898] No Re-encoding of one hot register 'ap_CS_iter2_fsm_reg' in module 'mac_ip_encode_convert_net_axis_to_axis_64_s'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    ZERO |                               00 |                               10
+                     ONE |                               10 |                               11
+                     TWO |                               01 |                               01
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'mac_ip_encode_regslice_both__parameterized2'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+  ap_ST_iter2_fsm_state0 |                               01 |                               01
+  ap_ST_iter2_fsm_state3 |                               10 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3898] No Re-encoding of one hot register 'ap_CS_iter2_fsm_reg' in module 'mac_ip_encode_extract_ip_address_64_s'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+  ap_ST_iter1_fsm_state0 |                               01 |                               01
+  ap_ST_iter1_fsm_state2 |                               10 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3898] No Re-encoding of one hot register 'ap_CS_iter1_fsm_reg' in module 'mac_ip_encode_extract_ip_address_64_s'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+  ap_ST_iter1_fsm_state0 |                               01 |                               01
+  ap_ST_iter1_fsm_state2 |                               10 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3898] No Re-encoding of one hot register 'ap_CS_iter1_fsm_reg' in module 'mac_ip_encode_mac_compute_ipv4_checksum'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                 iSTATE1 |                              010 |                               00
+                 iSTATE0 |                              100 |                               01
+*
+                  iSTATE |                              001 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'cics_wordCount_reg' using encoding 'one-hot' in module 'mac_ip_encode_mac_compute_ipv4_checksum'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+  ap_ST_iter1_fsm_state0 |                               01 |                               01
+  ap_ST_iter1_fsm_state2 |                               10 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3898] No Re-encoding of one hot register 'ap_CS_iter1_fsm_reg' in module 'mac_ip_encode_mac_finalize_ipv4_checksum_4_s'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+  ap_ST_iter1_fsm_state0 |                               01 |                               01
+  ap_ST_iter1_fsm_state2 |                               10 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3898] No Re-encoding of one hot register 'ap_CS_iter1_fsm_reg' in module 'mac_ip_encode_insert_ip_checksum_64_s'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    ZERO |                               00 |                               10
+                     ONE |                               10 |                               11
+                     TWO |                               01 |                               01
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'mac_ip_encode_regslice_both__parameterized3'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+  ap_ST_iter1_fsm_state0 |                               01 |                               01
+  ap_ST_iter1_fsm_state2 |                               10 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3898] No Re-encoding of one hot register 'ap_CS_iter1_fsm_reg' in module 'mac_ip_encode_handle_arp_reply_64_s'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+  ap_ST_iter1_fsm_state0 |                               01 |                               01
+  ap_ST_iter1_fsm_state2 |                               10 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3898] No Re-encoding of one hot register 'ap_CS_iter1_fsm_reg' in module 'mac_ip_encode_mac_lshiftWordByOctet_64_1_s'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+*
+  ap_ST_iter1_fsm_state0 |                               01 |                               01
+  ap_ST_iter1_fsm_state2 |                               10 |                               10
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3898] No Re-encoding of one hot register 'ap_CS_iter1_fsm_reg' in module 'mac_ip_encode_insert_ethernet_header_64_s'
+INFO: [Synth 8-6904] The RAM "mac_ip_encode_fifo_w73_d32_A_ram:/mem_reg" of size (depth=31 x width=73) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 2818.957 ; gain = 542.562 ; free physical = 8280 ; free virtual = 19619
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   23 Bit       Adders := 3     
+	   2 Input   17 Bit       Adders := 7     
+	   2 Input   16 Bit       Adders := 9     
+	   3 Input   16 Bit       Adders := 1     
+	   2 Input    6 Bit       Adders := 2     
+	   3 Input    6 Bit       Adders := 1     
+	   2 Input    5 Bit       Adders := 3     
+	   2 Input    4 Bit       Adders := 4     
+	   2 Input    3 Bit       Adders := 11    
+	   2 Input    2 Bit       Adders := 10    
++---XORs : 
+	   2 Input    160 Bit         XORs := 2     
+	   2 Input     32 Bit         XORs := 1     
+	   2 Input     16 Bit         XORs := 1     
+	   2 Input      1 Bit         XORs := 5     
++---Registers : 
+	              160 Bit    Registers := 1     
+	              129 Bit    Registers := 2     
+	              128 Bit    Registers := 6     
+	              112 Bit    Registers := 1     
+	              105 Bit    Registers := 1     
+	               73 Bit    Registers := 14    
+	               64 Bit    Registers := 12    
+	               56 Bit    Registers := 2     
+	               48 Bit    Registers := 3     
+	               32 Bit    Registers := 4     
+	               16 Bit    Registers := 15    
+	                9 Bit    Registers := 2     
+	                8 Bit    Registers := 12    
+	                6 Bit    Registers := 4     
+	                5 Bit    Registers := 3     
+	                4 Bit    Registers := 4     
+	                3 Bit    Registers := 11    
+	                2 Bit    Registers := 28    
+	                1 Bit    Registers := 101   
++---RAMs : 
+	               2K Bit	(31 X 73 bit)          RAMs := 1     
++---Muxes : 
+	   2 Input  160 Bit        Muxes := 7     
+	   2 Input  129 Bit        Muxes := 1     
+	   2 Input  128 Bit        Muxes := 3     
+	   2 Input  112 Bit        Muxes := 1     
+	   2 Input   73 Bit        Muxes := 8     
+	   2 Input   64 Bit        Muxes := 4     
+	   4 Input   64 Bit        Muxes := 1     
+	   2 Input   56 Bit        Muxes := 1     
+	   2 Input   32 Bit        Muxes := 2     
+	   2 Input   16 Bit        Muxes := 1     
+	   4 Input   16 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 5     
+	   3 Input    6 Bit        Muxes := 1     
+	   2 Input    6 Bit        Muxes := 1     
+	   2 Input    5 Bit        Muxes := 2     
+	   2 Input    4 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 164   
+	   3 Input    2 Bit        Muxes := 44    
+	   4 Input    2 Bit        Muxes := 10    
+	   6 Input    2 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 119   
+	   3 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 360 (col length:72)
+BRAMs: 432 (col length: RAMB18 72 RAMB36 36)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+WARNING: [Synth 8-3936] Found unconnected internal register 'regslice_both_s_axis_arp_lookup_reply_U/data_p1_reg' and it is trimmed from '56' to '49' bits. [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_regslice_both.v:42]
+WARNING: [Synth 8-3936] Found unconnected internal register 'regslice_both_s_axis_arp_lookup_reply_U/data_p2_reg' and it is trimmed from '56' to '49' bits. [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/1f1f/hdl/verilog/mac_ip_encode_regslice_both.v:64]
+INFO: [Synth 8-6904] The RAM "inst/dataStreamBuffer1_U/U_mac_ip_encode_fifo_w73_d32_A_ram/mem_reg" of size (depth=31 x width=73) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+INFO: [Synth 8-6904] The RAM "inst/dataStreamBuffer1_U/U_mac_ip_encode_fifo_w73_d32_A_ram/mem_reg" of size (depth=31 x width=73) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
+WARNING: [Synth 8-3332] Sequential element (regslice_both_s_axis_ip_V_strb_V_U/FSM_sequential_state_reg[1]) is unused and will be removed from module mac_ip_encode_convert_axis_to_net_axis_64_s.
+WARNING: [Synth 8-3332] Sequential element (regslice_both_s_axis_ip_V_strb_V_U/FSM_sequential_state_reg[0]) is unused and will be removed from module mac_ip_encode_convert_axis_to_net_axis_64_s.
+WARNING: [Synth 8-3332] Sequential element (regslice_both_m_axis_ip_V_strb_V_U/FSM_sequential_state_reg[1]) is unused and will be removed from module mac_ip_encode_convert_net_axis_to_axis_64_s.
+WARNING: [Synth 8-3332] Sequential element (regslice_both_m_axis_ip_V_strb_V_U/FSM_sequential_state_reg[0]) is unused and will be removed from module mac_ip_encode_convert_net_axis_to_axis_64_s.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 2818.957 ; gain = 542.562 ; free physical = 7480 ; free virtual = 18811
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Preliminary Mapping Report (see note below)
++-------------------------+--------------------------------------------+-----------+----------------------+---------------+
+|Module Name              | RTL Object                                 | Inference | Size (Depth x Width) | Primitives    | 
++-------------------------+--------------------------------------------+-----------+----------------------+---------------+
+|inst/dataStreamBuffer1_U | U_mac_ip_encode_fifo_w73_d32_A_ram/mem_reg | Implied   | 32 x 73              | RAM32M16 x 6  | 
++-------------------------+--------------------------------------------+-----------+----------------------+---------------+
+
+Note: The table above is a preliminary report that shows the Distributed RAMs at the current stage of the synthesis flow. Some Distributed RAMs may be reimplemented as non Distributed RAM primitives later in the synthesis flow. Multiple instantiated RAMs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 3235.105 ; gain = 958.711 ; free physical = 6892 ; free virtual = 18221
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:24 ; elapsed = 00:00:24 . Memory (MB): peak = 3261.137 ; gain = 984.742 ; free physical = 6756 ; free virtual = 18085
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Distributed RAM: Final Mapping Report
++-------------------------+--------------------------------------------+-----------+----------------------+---------------+
+|Module Name              | RTL Object                                 | Inference | Size (Depth x Width) | Primitives    | 
++-------------------------+--------------------------------------------+-----------+----------------------+---------------+
+|inst/dataStreamBuffer1_U | U_mac_ip_encode_fifo_w73_d32_A_ram/mem_reg | Implied   | 32 x 73              | RAM32M16 x 6  | 
++-------------------------+--------------------------------------------+-----------+----------------------+---------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:24 ; elapsed = 00:00:25 . Memory (MB): peak = 3277.152 ; gain = 1000.758 ; free physical = 6614 ; free virtual = 17943
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3283.090 ; gain = 1006.695 ; free physical = 6346 ; free virtual = 17675
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3283.090 ; gain = 1006.695 ; free physical = 6346 ; free virtual = 17675
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3283.090 ; gain = 1006.695 ; free physical = 6346 ; free virtual = 17675
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3283.090 ; gain = 1006.695 ; free physical = 6346 ; free virtual = 17675
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3283.090 ; gain = 1006.695 ; free physical = 6346 ; free virtual = 17675
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3283.090 ; gain = 1006.695 ; free physical = 6346 ; free virtual = 17675
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Dynamic Shift Register Report:
++------------+-----------------+--------+------------+--------+---------+--------+--------+--------+
+|Module Name | RTL Name        | Length | Data Width | SRL16E | SRLC32E | Mux F7 | Mux F8 | Mux F9 | 
++------------+-----------------+--------+------------+--------+---------+--------+--------+--------+
+|dsrl        | SRL_SIG_reg[6]  | 48     | 48         | 48     | 0       | 0      | 0      | 0      | 
+|dsrl__1     | SRL_SIG_reg[2]  | 32     | 32         | 32     | 0       | 0      | 0      | 0      | 
+|dsrl__2     | SRL_SIG_reg[15] | 16     | 16         | 16     | 0       | 0      | 0      | 0      | 
++------------+-----------------+--------+------------+--------+---------+--------+--------+--------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |CARRY8   |    40|
+|2     |LUT1     |    39|
+|3     |LUT2     |    58|
+|4     |LUT3     |   814|
+|5     |LUT4     |   326|
+|6     |LUT5     |   263|
+|7     |LUT6     |   185|
+|8     |RAM32M   |     1|
+|9     |RAM32M16 |     5|
+|10    |SRL16E   |   128|
+|11    |FDRE     |  3230|
+|12    |FDSE     |    32|
++------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3283.090 ; gain = 1006.695 ; free physical = 6346 ; free virtual = 17675
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 354 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 3283.090 ; gain = 872.883 ; free physical = 6346 ; free virtual = 17675
+Synthesis Optimization Complete : Time (s): cpu = 00:00:28 ; elapsed = 00:00:28 . Memory (MB): peak = 3283.090 ; gain = 1006.695 ; free physical = 6346 ; free virtual = 17675
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 3283.090 ; gain = 0.000 ; free physical = 6932 ; free virtual = 18261
+INFO: [Netlist 29-17] Analyzing 46 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3283.090 ; gain = 0.000 ; free physical = 6935 ; free virtual = 18263
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 6 instances were transformed.
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 1 instance 
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 5 instances
+
+Synth Design complete | Checksum: e4343e7a
+INFO: [Common 17-83] Releasing license: Synthesis
+124 Infos, 108 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:34 ; elapsed = 00:00:33 . Memory (MB): peak = 3283.090 ; gain = 1856.703 ; free physical = 6935 ; free virtual = 18263
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2238.843; main = 2238.843; forked = 316.261
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3917.332; main = 3265.418; forked = 1024.668
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3289.426 ; gain = 0.000 ; free physical = 6934 ; free virtual = 18263
+INFO: [Common 17-1381] The checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_mac_ip_encode_0_0_synth_1/design_1_mac_ip_encode_0_0.dcp' has been generated.
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_mac_ip_encode_0_0, cache-ID = 4e4867235655ee68
+INFO: [Coretcl 2-1174] Renamed 44 cell refs.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3289.426 ; gain = 0.000 ; free physical = 6922 ; free virtual = 18256
+INFO: [Common 17-1381] The checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_mac_ip_encode_0_0_synth_1/design_1_mac_ip_encode_0_0.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_mac_ip_encode_0_0_utilization_synth.rpt -pb design_1_mac_ip_encode_0_0_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Mon Sep  1 17:11:18 2025...

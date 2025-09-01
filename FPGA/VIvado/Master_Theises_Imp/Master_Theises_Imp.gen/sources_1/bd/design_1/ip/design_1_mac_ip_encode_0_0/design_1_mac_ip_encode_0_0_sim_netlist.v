@@ -2,10 +2,10 @@
 // Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-// Date        : Fri Aug 29 19:00:01 2025
+// Date        : Fri Aug 29 18:59:59 2025
 // Host        : amir running 64-bit Ubuntu 22.04.5 LTS
-// Command     : write_verilog -force -mode funcsim
-//               /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_mac_ip_encode_0_0/design_1_mac_ip_encode_0_0_sim_netlist.v
+// Command     : write_verilog -force -mode funcsim -rename_top design_1_mac_ip_encode_0_0 -prefix
+//               design_1_mac_ip_encode_0_0_ design_1_mac_ip_encode_0_0_sim_netlist.v
 // Design      : design_1_mac_ip_encode_0_0
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -127,7 +127,7 @@ module design_1_mac_ip_encode_0_0
         .s_axis_ip_TVALID(s_axis_ip_TVALID));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode" *) (* hls_module = "yes" *) 
+(* hls_module = "yes" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode
    (s_axis_ip_TDATA,
     s_axis_ip_TKEEP,
@@ -959,7 +959,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode
         .tmp_i_reg_199(tmp_i_reg_199));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_convert_axis_to_net_axis_64_s" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_convert_axis_to_net_axis_64_s
    (ap_CS_iter1_fsm_state2,
     E,
@@ -1517,7 +1516,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_convert_axis_to_net_axis_64_s
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_convert_net_axis_to_axis_64_s" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_convert_net_axis_to_axis_64_s
    (E,
     p_9_in,
@@ -2083,7 +2081,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_convert_net_axis_to_axis_64_s
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_extract_ip_address_64_s" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_extract_ip_address_64_s
    (header_ready,
     \icmp_ln55_reg_626_reg[0]_0 ,
@@ -4730,7 +4727,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_extract_ip_address_64_s
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_fifo_w128_d2_S" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w128_d2_S
    (dataIn_internal_empty_n,
     dataIn_internal_full_n,
@@ -5259,7 +5255,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w128_d2_S_5
         .R(SR));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_fifo_w128_d2_S_ShiftReg" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w128_d2_S_ShiftReg
    (\add_ln622_reg_203[15]_i_10_0 ,
     E,
@@ -10092,7 +10087,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w128_d2_S_ShiftReg_11
         .O(dataIn_internal_dout[9]));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_fifo_w129_d2_S" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w129_d2_S
    (headerFifo_empty_n,
     headerFifo_full_n,
@@ -10250,7 +10244,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w129_d2_S
         .R(SR));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_fifo_w129_d2_S_ShiftReg" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w129_d2_S_ShiftReg
    (\SRL_SIG_reg[1][112]_0 ,
     push,
@@ -12193,7 +12186,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w129_d2_S_ShiftReg
         .O(\SRL_SIG_reg[1][112]_0 [9]));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_fifo_w16_d16_S" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w16_d16_S
    (addr110_out,
     checksumFifo_full_n,
@@ -12516,7 +12508,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w16_d16_S
         .R(SR));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_fifo_w16_d16_S_ShiftReg" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w16_d16_S_ShiftReg
    (out,
     \checksum_reg[0] ,
@@ -12759,7 +12750,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w16_d16_S_ShiftReg
         .Q(out[9]));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_fifo_w32_d3_S" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w32_d3_S
    (regDefaultGateway_c_empty_n,
     regDefaultGateway_c_full_n,
@@ -13293,7 +13283,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w32_d3_S_4
         .R(SR));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_fifo_w32_d3_S_ShiftReg" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w32_d3_S_ShiftReg
    (out,
     push,
@@ -14490,7 +14479,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w32_d3_S_ShiftReg_6
         .O(\icmp_ln55_reg_626[0]_i_9_n_0 ));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_fifo_w48_d7_S" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w48_d7_S
    (myMacAddress_c_empty_n,
     myMacAddress_c_full_n,
@@ -14747,7 +14735,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w48_d7_S
         .R(SR));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_fifo_w48_d7_S_ShiftReg" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w48_d7_S_ShiftReg
    (out,
     push,
@@ -15392,7 +15379,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w48_d7_S_ShiftReg
         .Q(out[9]));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_fifo_w73_d2_S" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d2_S
    (dataStreamBuffer0_empty_n,
     dataStreamBuffer0_full_n,
@@ -16178,7 +16164,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d2_S_3
         .R(SR));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_fifo_w73_d2_S_ShiftReg" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d2_S_ShiftReg
    (dataStreamBuffer4_dout,
     push,
@@ -22867,7 +22852,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d2_S_ShiftReg_9
         .O(\FSM_onehot_cics_wordCount_reg[1] ));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_fifo_w73_d32_A" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d32_A
    (empty_n,
     SR,
@@ -23375,7 +23359,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d32_A
         .R(SR));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_fifo_w73_d32_A_ram" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d32_A_ram
    (SR,
     mem_reg,
@@ -24064,7 +24047,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d32_A_ram
         .R(SR));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_handle_arp_reply_64_s" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_handle_arp_reply_64_s
    (ap_CS_iter1_fsm_state2,
     Q,
@@ -25388,7 +25370,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_handle_arp_reply_64_s
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_insert_ethernet_header_64_s" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_insert_ethernet_header_64_s
    (ap_CS_iter1_fsm_state2,
     push,
@@ -28958,7 +28939,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_insert_ethernet_header_64_s
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_insert_ip_checksum_64_s" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_insert_ip_checksum_64_s
    (\wordCount_reg[1]_0 ,
     pop,
@@ -30676,7 +30656,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_insert_ip_checksum_64_s
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_mac_compute_ipv4_checksum" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_mac_compute_ipv4_checksum
    (Q,
     \FSM_onehot_cics_wordCount_reg[2]_0 ,
@@ -33674,7 +33653,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_mac_compute_ipv4_checksum
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_mac_finalize_ipv4_checksum_4_s" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_mac_finalize_ipv4_checksum_4_s
    (tmp_i_reg_199,
     in,
@@ -33881,7 +33859,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_mac_finalize_ipv4_checksum_4_s
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_mac_lshiftWordByOctet_64_1_s" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_mac_lshiftWordByOctet_64_1_s
    (full_n_reg,
     \ls_writeRemainder_reg[0]_0 ,
@@ -34968,7 +34945,6 @@ module design_1_mac_ip_encode_0_0_mac_ip_encode_mac_lshiftWordByOctet_64_1_s
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "mac_ip_encode_regslice_both" *) 
 module design_1_mac_ip_encode_0_0_mac_ip_encode_regslice_both
    (E,
     p_9_in,

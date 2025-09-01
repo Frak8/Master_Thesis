@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x722A5C391C7C4EAD",
+      "boundary_crc": "0x8E470D5777BD06AF",
       "device": "xczu3eg-sfvc784-1-i",
       "gen_directory": "../../../../Master_Theises_Imp.gen/sources_1/bd/design_1",
       "name": "design_1",
@@ -40,7 +40,15 @@
           "m00_couplers": {
             "auto_ss_slidr": ""
           }
-        }
+        },
+        "util_idelay_ctrl_0": "",
+        "util_vector_logic_0": "",
+        "tri_mode_ethernet_mac_0": "",
+        "axis_clock_converter_Stack_toMAC": "",
+        "axis_clock_converter_mac_stack": "",
+        "util_vector_logic_1": "",
+        "util_vector_logic_2": "",
+        "system_ila_0": ""
       },
       "axis_register_slice_0": "",
       "axis_register_slice_1": "",
@@ -73,23 +81,42 @@
           }
         }
       },
-      "mdio_0": {
-        "mode": "Master",
-        "vlnv_bus_definition": "xilinx.com:interface:mdio:1.0",
-        "vlnv": "xilinx.com:interface:mdio_rtl:1.0",
-        "parameters": {
-          "CAN_DEBUG": {
-            "value": "false",
-            "value_src": "default"
-          }
-        }
-      },
       "rgmii_0": {
         "mode": "Master",
         "vlnv_bus_definition": "xilinx.com:interface:rgmii:1.0",
-        "vlnv": "xilinx.com:interface:rgmii_rtl:1.0"
+        "vlnv": "xilinx.com:interface:rgmii_rtl:1.0",
+        "port_maps": {
+          "RD": {
+            "physical_name": "rgmii_0_rd",
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "RX_CTL": {
+            "physical_name": "rgmii_0_rx_ctl",
+            "direction": "I"
+          },
+          "RXC": {
+            "physical_name": "rgmii_0_rxc",
+            "direction": "I"
+          },
+          "TD": {
+            "physical_name": "rgmii_0_td",
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "TX_CTL": {
+            "physical_name": "rgmii_0_tx_ctl",
+            "direction": "O"
+          },
+          "TXC": {
+            "physical_name": "rgmii_0_txc",
+            "direction": "O"
+          }
+        }
       },
-      "mdio_external_0": {
+      "mdio_0": {
         "mode": "Master",
         "vlnv_bus_definition": "xilinx.com:interface:mdio:1.0",
         "vlnv": "xilinx.com:interface:mdio_io:1.0",
@@ -97,6 +124,16 @@
           "CAN_DEBUG": {
             "value": "false",
             "value_src": "default"
+          }
+        },
+        "port_maps": {
+          "IO": {
+            "physical_name": "mdio_0_io",
+            "direction": "IO"
+          },
+          "MDC": {
+            "physical_name": "mdio_0_mdc",
+            "direction": "O"
           }
         }
       }
@@ -107,18 +144,12 @@
         "left": "0",
         "right": "0"
       },
-      "phy_rst_n_0": {
-        "type": "rst",
+      "rx_enable_0": {
+        "type": "ce",
         "direction": "O",
-        "left": "0",
-        "right": "0",
         "parameters": {
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
           "POLARITY": {
-            "value": "ACTIVE_HIGH",
+            "value": "ACTIVE_LOW",
             "value_src": "default"
           }
         }
@@ -1151,7 +1182,7 @@
       },
       "ip_handler_0": {
         "vlnv": "ethz.systems.fpga:hls:ip_handler:2.0",
-        "ip_revision": "2114236872",
+        "ip_revision": "2114236780",
         "xci_name": "design_1_ip_handler_0_0",
         "xci_path": "ip/design_1_ip_handler_0_0/design_1_ip_handler_0_0.xci",
         "inst_hier_path": "ip_handler_0"
@@ -1217,7 +1248,7 @@
       },
       "mac_ip_encode_0": {
         "vlnv": "ethz.systems.fpga:hls:mac_ip_encode:2.0",
-        "ip_revision": "2114236873",
+        "ip_revision": "2114236782",
         "xci_name": "design_1_mac_ip_encode_0_0",
         "xci_path": "ip/design_1_mac_ip_encode_0_0/design_1_mac_ip_encode_0_0.xci",
         "inst_hier_path": "mac_ip_encode_0"
@@ -1251,14 +1282,14 @@
       },
       "arp_server_subnet_0": {
         "vlnv": "ethz.systems.fpga:hls:arp_server_subnet:1.1",
-        "ip_revision": "2114236869",
+        "ip_revision": "2114236778",
         "xci_name": "design_1_arp_server_subnet_0_0",
         "xci_path": "ip/design_1_arp_server_subnet_0_0/design_1_arp_server_subnet_0_0.xci",
         "inst_hier_path": "arp_server_subnet_0"
       },
       "icmp_server_0": {
         "vlnv": "xilinx.labs:hls:icmp_server:1.67",
-        "ip_revision": "2114236871",
+        "ip_revision": "2114236779",
         "xci_name": "design_1_icmp_server_0_0",
         "xci_path": "ip/design_1_icmp_server_0_0/design_1_icmp_server_0_0.xci",
         "inst_hier_path": "icmp_server_0"
@@ -1280,7 +1311,12 @@
             "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
             "vlnv": "xilinx.com:interface:axis_rtl:1.0"
           },
-          "mdio_0": {
+          "rgmii": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:rgmii:1.0",
+            "vlnv": "xilinx.com:interface:rgmii_rtl:1.0"
+          },
+          "mdio_external_0": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:mdio:1.0",
             "vlnv": "xilinx.com:interface:mdio_io:1.0"
@@ -1302,6 +1338,10 @@
           "ref_clk": {
             "type": "clk",
             "direction": "I"
+          },
+          "rx_enable_0": {
+            "type": "ce",
+            "direction": "O"
           }
         },
         "components": {
@@ -1947,9 +1987,163 @@
                 ]
               }
             }
+          },
+          "util_idelay_ctrl_0": {
+            "vlnv": "xilinx.com:ip:util_idelay_ctrl:1.0",
+            "ip_revision": "4",
+            "xci_name": "design_1_util_idelay_ctrl_0_0",
+            "xci_path": "ip/design_1_util_idelay_ctrl_0_0/design_1_util_idelay_ctrl_0_0.xci",
+            "inst_hier_path": "MAC_Unit/util_idelay_ctrl_0"
+          },
+          "util_vector_logic_0": {
+            "vlnv": "xilinx.com:ip:util_vector_logic:2.0",
+            "ip_revision": "4",
+            "xci_name": "design_1_util_vector_logic_0_0",
+            "xci_path": "ip/design_1_util_vector_logic_0_0/design_1_util_vector_logic_0_0.xci",
+            "inst_hier_path": "MAC_Unit/util_vector_logic_0",
+            "parameters": {
+              "C_OPERATION": {
+                "value": "not"
+              },
+              "C_SIZE": {
+                "value": "1"
+              }
+            }
+          },
+          "tri_mode_ethernet_mac_0": {
+            "vlnv": "xilinx.com:ip:tri_mode_ethernet_mac:9.0",
+            "ip_revision": "32",
+            "xci_name": "design_1_tri_mode_ethernet_mac_0_1",
+            "xci_path": "ip/design_1_tri_mode_ethernet_mac_0_1/design_1_tri_mode_ethernet_mac_0_1.xci",
+            "inst_hier_path": "MAC_Unit/tri_mode_ethernet_mac_0",
+            "parameters": {
+              "Management_Frequency": {
+                "value": "100.00"
+              },
+              "Physical_Interface": {
+                "value": "RGMII"
+              }
+            }
+          },
+          "axis_clock_converter_Stack_toMAC": {
+            "vlnv": "xilinx.com:ip:axis_clock_converter:1.1",
+            "ip_revision": "32",
+            "xci_name": "design_1_axis_clock_converter_0_0",
+            "xci_path": "ip/design_1_axis_clock_converter_0_0/design_1_axis_clock_converter_0_0.xci",
+            "inst_hier_path": "MAC_Unit/axis_clock_converter_Stack_toMAC",
+            "interface_ports": {
+              "S_AXIS": {
+                "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+                "mode": "Slave",
+                "bridges": [
+                  "M_AXIS"
+                ]
+              }
+            }
+          },
+          "axis_clock_converter_mac_stack": {
+            "vlnv": "xilinx.com:ip:axis_clock_converter:1.1",
+            "ip_revision": "32",
+            "xci_name": "design_1_axis_clock_converter_0_1",
+            "xci_path": "ip/design_1_axis_clock_converter_0_1/design_1_axis_clock_converter_0_1.xci",
+            "inst_hier_path": "MAC_Unit/axis_clock_converter_mac_stack",
+            "interface_ports": {
+              "S_AXIS": {
+                "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+                "mode": "Slave",
+                "bridges": [
+                  "M_AXIS"
+                ]
+              }
+            }
+          },
+          "util_vector_logic_1": {
+            "vlnv": "xilinx.com:ip:util_vector_logic:2.0",
+            "ip_revision": "4",
+            "xci_name": "design_1_util_vector_logic_1_1",
+            "xci_path": "ip/design_1_util_vector_logic_1_1/design_1_util_vector_logic_1_1.xci",
+            "inst_hier_path": "MAC_Unit/util_vector_logic_1",
+            "parameters": {
+              "C_OPERATION": {
+                "value": "not"
+              },
+              "C_SIZE": {
+                "value": "1"
+              }
+            }
+          },
+          "util_vector_logic_2": {
+            "vlnv": "xilinx.com:ip:util_vector_logic:2.0",
+            "ip_revision": "4",
+            "xci_name": "design_1_util_vector_logic_1_2",
+            "xci_path": "ip/design_1_util_vector_logic_1_2/design_1_util_vector_logic_1_2.xci",
+            "inst_hier_path": "MAC_Unit/util_vector_logic_2",
+            "parameters": {
+              "C_OPERATION": {
+                "value": "not"
+              },
+              "C_SIZE": {
+                "value": "1"
+              }
+            }
+          },
+          "system_ila_0": {
+            "vlnv": "xilinx.com:ip:system_ila:1.1",
+            "ip_revision": "17",
+            "xci_name": "design_1_system_ila_0_0",
+            "xci_path": "ip/design_1_system_ila_0_0/design_1_system_ila_0_0.xci",
+            "inst_hier_path": "MAC_Unit/system_ila_0",
+            "parameters": {
+              "C_NUM_MONITOR_SLOTS": {
+                "value": "4"
+              },
+              "C_SLOT": {
+                "value": "3"
+              },
+              "C_SLOT_0_INTF_TYPE": {
+                "value": "xilinx.com:interface:axis_rtl:1.0"
+              },
+              "C_SLOT_1_INTF_TYPE": {
+                "value": "xilinx.com:interface:axis_rtl:1.0"
+              },
+              "C_SLOT_2_INTF_TYPE": {
+                "value": "xilinx.com:interface:axis_rtl:1.0"
+              },
+              "C_SLOT_3_INTF_TYPE": {
+                "value": "xilinx.com:interface:axis_rtl:1.0"
+              }
+            },
+            "interface_ports": {
+              "SLOT_0_AXIS": {
+                "mode": "Monitor",
+                "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+                "vlnv": "xilinx.com:interface:axis_rtl:1.0"
+              },
+              "SLOT_1_AXIS": {
+                "mode": "Monitor",
+                "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+                "vlnv": "xilinx.com:interface:axis_rtl:1.0"
+              },
+              "SLOT_2_AXIS": {
+                "mode": "Monitor",
+                "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+                "vlnv": "xilinx.com:interface:axis_rtl:1.0"
+              },
+              "SLOT_3_AXIS": {
+                "mode": "Monitor",
+                "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+                "vlnv": "xilinx.com:interface:axis_rtl:1.0"
+              }
+            }
           }
         },
         "interface_nets": {
+          "Conn1": {
+            "interface_ports": [
+              "tri_mode_ethernet_mac_0/mdio_external",
+              "mdio_external_0"
+            ]
+          },
           "S00_AXIS_1": {
             "interface_ports": [
               "S00_AXIS",
@@ -1962,6 +2156,19 @@
               "axis_interconnect_0/S01_AXIS"
             ]
           },
+          "axis_clock_converter_0_M_AXIS": {
+            "interface_ports": [
+              "axis_clock_converter_Stack_toMAC/M_AXIS",
+              "tri_mode_ethernet_mac_0/s_axis_tx"
+            ]
+          },
+          "axis_clock_converter_mac_stack_M_AXIS": {
+            "interface_ports": [
+              "axis_dwidth_mac_rx/S_AXIS",
+              "axis_clock_converter_mac_stack/M_AXIS",
+              "system_ila_0/SLOT_1_AXIS"
+            ]
+          },
           "axis_dwidth_converter_0_M_AXIS": {
             "interface_ports": [
               "fifo_generator_0/S_AXIS",
@@ -1971,13 +2178,15 @@
           "axis_dwidth_mac_rx_M_AXIS": {
             "interface_ports": [
               "axis_dwidth_mac_rx/M_AXIS",
-              "axis_register_slice_mac_rx/S_AXIS"
+              "axis_register_slice_mac_rx/S_AXIS",
+              "system_ila_0/SLOT_3_AXIS"
             ]
           },
           "axis_interconnect_0_M00_AXIS": {
             "interface_ports": [
               "axis_interconnect_0/M00_AXIS",
-              "axis_dwidth_converter_mac_tx/S_AXIS"
+              "axis_dwidth_converter_mac_tx/S_AXIS",
+              "system_ila_0/SLOT_2_AXIS"
             ]
           },
           "axis_register_slice_mac_rx_M_AXIS": {
@@ -1985,9 +2194,40 @@
               "M_AXIS",
               "axis_register_slice_mac_rx/M_AXIS"
             ]
+          },
+          "fifo_generator_0_M_AXIS": {
+            "interface_ports": [
+              "axis_clock_converter_Stack_toMAC/S_AXIS",
+              "fifo_generator_0/M_AXIS",
+              "system_ila_0/SLOT_0_AXIS"
+            ]
+          },
+          "tri_mode_ethernet_mac_0_m_axis_rx": {
+            "interface_ports": [
+              "axis_clock_converter_mac_stack/S_AXIS",
+              "tri_mode_ethernet_mac_0/m_axis_rx"
+            ]
+          },
+          "tri_mode_ethernet_mac_0_rgmii": {
+            "interface_ports": [
+              "rgmii",
+              "tri_mode_ethernet_mac_0/rgmii"
+            ]
           }
         },
         "nets": {
+          "gtx_clk_1": {
+            "ports": [
+              "gtx_clk",
+              "tri_mode_ethernet_mac_0/gtx_clk"
+            ]
+          },
+          "ref_clk_1": {
+            "ports": [
+              "ref_clk",
+              "util_idelay_ctrl_0/ref_clk"
+            ]
+          },
           "rst_ps8_0_99M_peripheral_aresetn": {
             "ports": [
               "axi_txd_arstn",
@@ -1998,7 +2238,61 @@
               "axis_interconnect_0/ARESETN",
               "axis_register_slice_mac_rx/aresetn",
               "axis_dwidth_converter_mac_tx/aresetn",
-              "axis_dwidth_mac_rx/aresetn"
+              "axis_dwidth_mac_rx/aresetn",
+              "util_vector_logic_0/Op1",
+              "tri_mode_ethernet_mac_0/s_axi_resetn",
+              "axis_clock_converter_mac_stack/m_axis_aresetn",
+              "system_ila_0/resetn",
+              "axis_clock_converter_Stack_toMAC/s_axis_aresetn",
+              "tri_mode_ethernet_mac_0/glbl_rstn"
+            ]
+          },
+          "tri_mode_ethernet_mac_0_rx_enable": {
+            "ports": [
+              "tri_mode_ethernet_mac_0/rx_enable",
+              "rx_enable_0"
+            ]
+          },
+          "tri_mode_ethernet_mac_0_rx_mac_aclk": {
+            "ports": [
+              "tri_mode_ethernet_mac_0/rx_mac_aclk",
+              "axis_clock_converter_mac_stack/s_axis_aclk"
+            ]
+          },
+          "tri_mode_ethernet_mac_0_rx_reset": {
+            "ports": [
+              "tri_mode_ethernet_mac_0/rx_reset",
+              "util_vector_logic_1/Op1"
+            ]
+          },
+          "tri_mode_ethernet_mac_0_tx_mac_aclk": {
+            "ports": [
+              "tri_mode_ethernet_mac_0/tx_mac_aclk",
+              "axis_clock_converter_Stack_toMAC/m_axis_aclk"
+            ]
+          },
+          "tri_mode_ethernet_mac_0_tx_reset": {
+            "ports": [
+              "tri_mode_ethernet_mac_0/tx_reset",
+              "util_vector_logic_2/Op1"
+            ]
+          },
+          "util_vector_logic_0_Res": {
+            "ports": [
+              "util_vector_logic_0/Res",
+              "util_idelay_ctrl_0/rst"
+            ]
+          },
+          "util_vector_logic_1_Res": {
+            "ports": [
+              "util_vector_logic_1/Res",
+              "axis_clock_converter_mac_stack/s_axis_aresetn"
+            ]
+          },
+          "util_vector_logic_2_Res": {
+            "ports": [
+              "util_vector_logic_2/Res",
+              "axis_clock_converter_Stack_toMAC/m_axis_aresetn"
             ]
           },
           "zynq_ultra_ps_e_0_pl_clk0": {
@@ -2011,7 +2305,11 @@
               "axis_interconnect_0/S01_AXIS_ACLK",
               "axis_register_slice_mac_rx/aclk",
               "axis_dwidth_converter_mac_tx/aclk",
-              "axis_dwidth_mac_rx/aclk"
+              "axis_dwidth_mac_rx/aclk",
+              "tri_mode_ethernet_mac_0/s_axi_aclk",
+              "axis_clock_converter_mac_stack/m_axis_aclk",
+              "axis_clock_converter_Stack_toMAC/s_axis_aclk",
+              "system_ila_0/clk"
             ]
           }
         }
@@ -2088,8 +2386,14 @@
       },
       "MAC_Unit_mdio_external_0": {
         "interface_ports": [
-          "mdio_external_0",
-          "MAC_Unit/mdio_0"
+          "mdio_0",
+          "MAC_Unit/mdio_external_0"
+        ]
+      },
+      "MAC_Unit_rgmii_0": {
+        "interface_ports": [
+          "rgmii_0",
+          "MAC_Unit/rgmii"
         ]
       },
       "S00_AXIS_1": {
@@ -2175,15 +2479,21 @@
       "MAC_IP_probe_out0": {
         "ports": [
           "MAC_IP/probe_out0",
-          "ip_handler_0/myIpAddress",
-          "arp_server_subnet_0/myIpAddress"
+          "arp_server_subnet_0/myIpAddress",
+          "ip_handler_0/myIpAddress"
         ]
       },
       "MAC_IP_probe_out1": {
         "ports": [
           "MAC_IP/probe_out1",
-          "mac_ip_encode_0/myMacAddress",
-          "arp_server_subnet_0/myMacAddress"
+          "arp_server_subnet_0/myMacAddress",
+          "mac_ip_encode_0/myMacAddress"
+        ]
+      },
+      "MAC_Unit_rx_enable_0": {
+        "ports": [
+          "MAC_Unit/rx_enable_0",
+          "rx_enable_0"
         ]
       },
       "clk_wiz_0_clk_125MHZ": {
@@ -2201,16 +2511,16 @@
       "rst_ps8_0_99M_peripheral_aresetn": {
         "ports": [
           "proc_sys_reset_0/peripheral_aresetn",
-          "ip_handler_0/ap_rst_n",
           "axis_register_slice_icmp/aresetn",
           "axis_register_slice_arp/aresetn",
-          "mac_ip_encode_0/ap_rst_n",
-          "arp_server_subnet_0/ap_rst_n",
           "MAC_Unit/axi_txd_arstn",
-          "icmp_server_0/ap_rst_n",
           "axis_register_slice_0/aresetn",
           "axis_register_slice_1/aresetn",
-          "axis_register_slice_2/aresetn"
+          "axis_register_slice_2/aresetn",
+          "arp_server_subnet_0/ap_rst_n",
+          "icmp_server_0/ap_rst_n",
+          "ip_handler_0/ap_rst_n",
+          "mac_ip_encode_0/ap_rst_n"
         ]
       },
       "vio_0_probe_out0": {
@@ -2248,18 +2558,18 @@
         "ports": [
           "clk_wiz_0/clk_100MHZ",
           "proc_sys_reset_0/slowest_sync_clk",
-          "ip_handler_0/ap_clk",
           "MAC_IP/clk",
           "axis_register_slice_icmp/aclk",
           "axis_register_slice_arp/aclk",
           "subnet_gateway/clk",
-          "mac_ip_encode_0/ap_clk",
-          "arp_server_subnet_0/ap_clk",
           "MAC_Unit/axis_clk",
-          "icmp_server_0/ap_clk",
           "axis_register_slice_0/aclk",
           "axis_register_slice_1/aclk",
-          "axis_register_slice_2/aclk"
+          "axis_register_slice_2/aclk",
+          "arp_server_subnet_0/ap_clk",
+          "icmp_server_0/ap_clk",
+          "ip_handler_0/ap_clk",
+          "mac_ip_encode_0/ap_clk"
         ]
       }
     }

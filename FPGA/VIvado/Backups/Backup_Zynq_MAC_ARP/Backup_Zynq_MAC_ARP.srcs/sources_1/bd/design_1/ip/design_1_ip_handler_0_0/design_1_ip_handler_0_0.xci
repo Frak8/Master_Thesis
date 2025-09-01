@@ -2,9 +2,9 @@
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
     "xci_name": "design_1_ip_handler_0_0",
-    "cell_name": "IP_Handler/ip_handler_0",
+    "cell_name": "ip_handler_0",
     "component_reference": "ethz.systems.fpga:hls:ip_handler:2.0",
-    "ip_revision": "2114236872",
+    "ip_revision": "2114236780",
     "gen_directory": "../../../../../../Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ip/design_1_ip_handler_0_0",
     "parameters": {
       "component_parameters": {
@@ -31,7 +31,7 @@
       },
       "runtime_parameters": {
         "IPCONTEXT": [ { "value": "IP_Integrator" } ],
-        "IPREVISION": [ { "value": "2114236872" } ],
+        "IPREVISION": [ { "value": "2114236780" } ],
         "MANAGED": [ { "value": "TRUE" } ],
         "OUTPUTDIR": [ { "value": "../../../../../../Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ip/design_1_ip_handler_0_0" } ],
         "SELECTEDSIMMODEL": [ { "value": "" } ],

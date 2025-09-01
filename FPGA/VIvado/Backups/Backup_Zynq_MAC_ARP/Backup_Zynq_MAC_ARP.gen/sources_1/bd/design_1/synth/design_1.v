@@ -2,13 +2,401 @@
 //Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-//Date        : Mon Sep  1 11:39:47 2025
-//Host        : amir running 64-bit Ubuntu 22.04.5 LTS
+//Date        : Mon Sep  1 18:49:10 2025
+//Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
 //Purpose     : IP block netlist
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
+
+module ARP_imp_1NDEY0B
+   (ap_clk,
+    ap_rst_n,
+    m_axis_arp_lookup_reply_tdata,
+    m_axis_arp_lookup_reply_tready,
+    m_axis_arp_lookup_reply_tvalid,
+    m_axis_tdata,
+    m_axis_tkeep,
+    m_axis_tlast,
+    m_axis_tready,
+    m_axis_tstrb,
+    m_axis_tvalid,
+    myIpAddress,
+    myMacAddress,
+    s_axis_arp_lookup_request_tdata,
+    s_axis_arp_lookup_request_tready,
+    s_axis_arp_lookup_request_tvalid,
+    s_axis_tdata,
+    s_axis_tkeep,
+    s_axis_tlast,
+    s_axis_tready,
+    s_axis_tstrb,
+    s_axis_tvalid);
+  input ap_clk;
+  input ap_rst_n;
+  output [55:0]m_axis_arp_lookup_reply_tdata;
+  input m_axis_arp_lookup_reply_tready;
+  output m_axis_arp_lookup_reply_tvalid;
+  output [63:0]m_axis_tdata;
+  output [7:0]m_axis_tkeep;
+  output [0:0]m_axis_tlast;
+  input m_axis_tready;
+  output [7:0]m_axis_tstrb;
+  output m_axis_tvalid;
+  input [31:0]myIpAddress;
+  input [47:0]myMacAddress;
+  input [31:0]s_axis_arp_lookup_request_tdata;
+  output s_axis_arp_lookup_request_tready;
+  input s_axis_arp_lookup_request_tvalid;
+  input [63:0]s_axis_tdata;
+  input [7:0]s_axis_tkeep;
+  input [0:0]s_axis_tlast;
+  output s_axis_tready;
+  input [7:0]s_axis_tstrb;
+  input s_axis_tvalid;
+
+  wire [31:0]MAC_IP_probe_out0;
+  wire [47:0]MAC_IP_probe_out1;
+  wire [63:0]S01_AXIS_1_TDATA;
+  wire [7:0]S01_AXIS_1_TKEEP;
+  wire [0:0]S01_AXIS_1_TLAST;
+  wire S01_AXIS_1_TREADY;
+  wire [7:0]S01_AXIS_1_TSTRB;
+  wire S01_AXIS_1_TVALID;
+  wire [55:0]arp_server_subnet_0_m_axis_arp_lookup_reply_TDATA;
+  wire arp_server_subnet_0_m_axis_arp_lookup_reply_TREADY;
+  wire arp_server_subnet_0_m_axis_arp_lookup_reply_TVALID;
+  wire [31:0]axis_register_slice_0_M_AXIS_TDATA;
+  wire axis_register_slice_0_M_AXIS_TREADY;
+  wire axis_register_slice_0_M_AXIS_TVALID;
+  wire [63:0]axis_register_slice_arp_M_AXIS_TDATA;
+  wire [7:0]axis_register_slice_arp_M_AXIS_TKEEP;
+  wire [0:0]axis_register_slice_arp_M_AXIS_TLAST;
+  wire axis_register_slice_arp_M_AXIS_TREADY;
+  wire [7:0]axis_register_slice_arp_M_AXIS_TSTRB;
+  wire axis_register_slice_arp_M_AXIS_TVALID;
+  wire rst_ps8_0_99M_peripheral_aresetn;
+  wire zynq_ultra_ps_e_0_pl_clk1;
+
+  assign MAC_IP_probe_out0 = myIpAddress[31:0];
+  assign MAC_IP_probe_out1 = myMacAddress[47:0];
+  assign S01_AXIS_1_TREADY = m_axis_tready;
+  assign arp_server_subnet_0_m_axis_arp_lookup_reply_TREADY = m_axis_arp_lookup_reply_tready;
+  assign axis_register_slice_0_M_AXIS_TDATA = s_axis_arp_lookup_request_tdata[31:0];
+  assign axis_register_slice_0_M_AXIS_TVALID = s_axis_arp_lookup_request_tvalid;
+  assign axis_register_slice_arp_M_AXIS_TDATA = s_axis_tdata[63:0];
+  assign axis_register_slice_arp_M_AXIS_TKEEP = s_axis_tkeep[7:0];
+  assign axis_register_slice_arp_M_AXIS_TLAST = s_axis_tlast[0];
+  assign axis_register_slice_arp_M_AXIS_TSTRB = s_axis_tstrb[7:0];
+  assign axis_register_slice_arp_M_AXIS_TVALID = s_axis_tvalid;
+  assign m_axis_arp_lookup_reply_tdata[55:0] = arp_server_subnet_0_m_axis_arp_lookup_reply_TDATA;
+  assign m_axis_arp_lookup_reply_tvalid = arp_server_subnet_0_m_axis_arp_lookup_reply_TVALID;
+  assign m_axis_tdata[63:0] = S01_AXIS_1_TDATA;
+  assign m_axis_tkeep[7:0] = S01_AXIS_1_TKEEP;
+  assign m_axis_tlast[0] = S01_AXIS_1_TLAST;
+  assign m_axis_tstrb[7:0] = S01_AXIS_1_TSTRB;
+  assign m_axis_tvalid = S01_AXIS_1_TVALID;
+  assign rst_ps8_0_99M_peripheral_aresetn = ap_rst_n;
+  assign s_axis_arp_lookup_request_tready = axis_register_slice_0_M_AXIS_TREADY;
+  assign s_axis_tready = axis_register_slice_arp_M_AXIS_TREADY;
+  assign zynq_ultra_ps_e_0_pl_clk1 = ap_clk;
+  design_1_arp_server_subnet_0_0 arp_server_subnet_0
+       (.ap_clk(zynq_ultra_ps_e_0_pl_clk1),
+        .ap_rst_n(rst_ps8_0_99M_peripheral_aresetn),
+        .m_axis_TDATA(S01_AXIS_1_TDATA),
+        .m_axis_TKEEP(S01_AXIS_1_TKEEP),
+        .m_axis_TLAST(S01_AXIS_1_TLAST),
+        .m_axis_TREADY(S01_AXIS_1_TREADY),
+        .m_axis_TSTRB(S01_AXIS_1_TSTRB),
+        .m_axis_TVALID(S01_AXIS_1_TVALID),
+        .m_axis_arp_lookup_reply_TDATA(arp_server_subnet_0_m_axis_arp_lookup_reply_TDATA),
+        .m_axis_arp_lookup_reply_TREADY(arp_server_subnet_0_m_axis_arp_lookup_reply_TREADY),
+        .m_axis_arp_lookup_reply_TVALID(arp_server_subnet_0_m_axis_arp_lookup_reply_TVALID),
+        .m_axis_host_arp_lookup_reply_TREADY(1'b1),
+        .myIpAddress(MAC_IP_probe_out0),
+        .myMacAddress(MAC_IP_probe_out1),
+        .s_axis_TDATA(axis_register_slice_arp_M_AXIS_TDATA),
+        .s_axis_TKEEP(axis_register_slice_arp_M_AXIS_TKEEP),
+        .s_axis_TLAST(axis_register_slice_arp_M_AXIS_TLAST),
+        .s_axis_TREADY(axis_register_slice_arp_M_AXIS_TREADY),
+        .s_axis_TSTRB(axis_register_slice_arp_M_AXIS_TSTRB),
+        .s_axis_TVALID(axis_register_slice_arp_M_AXIS_TVALID),
+        .s_axis_arp_lookup_request_TDATA(axis_register_slice_0_M_AXIS_TDATA),
+        .s_axis_arp_lookup_request_TREADY(axis_register_slice_0_M_AXIS_TREADY),
+        .s_axis_arp_lookup_request_TVALID(axis_register_slice_0_M_AXIS_TVALID),
+        .s_axis_host_arp_lookup_request_TDATA({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .s_axis_host_arp_lookup_request_TVALID(1'b0));
+endmodule
+
+module ICMP_imp_YO1SY2
+   (M_AXIS_tdata,
+    M_AXIS_tkeep,
+    M_AXIS_tlast,
+    M_AXIS_tready,
+    M_AXIS_tstrb,
+    M_AXIS_tvalid,
+    aclk,
+    aresetn,
+    s_axis_tdata,
+    s_axis_tkeep,
+    s_axis_tlast,
+    s_axis_tready,
+    s_axis_tstrb,
+    s_axis_tvalid);
+  output [63:0]M_AXIS_tdata;
+  output [7:0]M_AXIS_tkeep;
+  output [0:0]M_AXIS_tlast;
+  input M_AXIS_tready;
+  output [7:0]M_AXIS_tstrb;
+  output M_AXIS_tvalid;
+  input aclk;
+  input aresetn;
+  input [63:0]s_axis_tdata;
+  input [7:0]s_axis_tkeep;
+  input s_axis_tlast;
+  output s_axis_tready;
+  input [7:0]s_axis_tstrb;
+  input s_axis_tvalid;
+
+  wire [63:0]axis_register_slice_2_M_AXIS_TDATA;
+  wire [7:0]axis_register_slice_2_M_AXIS_TKEEP;
+  wire axis_register_slice_2_M_AXIS_TLAST;
+  wire axis_register_slice_2_M_AXIS_TREADY;
+  wire [7:0]axis_register_slice_2_M_AXIS_TSTRB;
+  wire axis_register_slice_2_M_AXIS_TVALID;
+  wire [63:0]axis_register_slice_icmp_M_AXIS_TDATA;
+  wire [7:0]axis_register_slice_icmp_M_AXIS_TKEEP;
+  wire axis_register_slice_icmp_M_AXIS_TLAST;
+  wire axis_register_slice_icmp_M_AXIS_TREADY;
+  wire [7:0]axis_register_slice_icmp_M_AXIS_TSTRB;
+  wire axis_register_slice_icmp_M_AXIS_TVALID;
+  wire [63:0]icmp_server_0_m_axis_TDATA;
+  wire [7:0]icmp_server_0_m_axis_TKEEP;
+  wire [0:0]icmp_server_0_m_axis_TLAST;
+  wire icmp_server_0_m_axis_TREADY;
+  wire [7:0]icmp_server_0_m_axis_TSTRB;
+  wire icmp_server_0_m_axis_TVALID;
+  wire rst_ps8_0_99M_peripheral_aresetn;
+  wire zynq_ultra_ps_e_0_pl_clk1;
+
+  assign M_AXIS_tdata[63:0] = axis_register_slice_2_M_AXIS_TDATA;
+  assign M_AXIS_tkeep[7:0] = axis_register_slice_2_M_AXIS_TKEEP;
+  assign M_AXIS_tlast[0] = axis_register_slice_2_M_AXIS_TLAST;
+  assign M_AXIS_tstrb[7:0] = axis_register_slice_2_M_AXIS_TSTRB;
+  assign M_AXIS_tvalid = axis_register_slice_2_M_AXIS_TVALID;
+  assign axis_register_slice_2_M_AXIS_TREADY = M_AXIS_tready;
+  assign axis_register_slice_icmp_M_AXIS_TDATA = s_axis_tdata[63:0];
+  assign axis_register_slice_icmp_M_AXIS_TKEEP = s_axis_tkeep[7:0];
+  assign axis_register_slice_icmp_M_AXIS_TLAST = s_axis_tlast;
+  assign axis_register_slice_icmp_M_AXIS_TSTRB = s_axis_tstrb[7:0];
+  assign axis_register_slice_icmp_M_AXIS_TVALID = s_axis_tvalid;
+  assign rst_ps8_0_99M_peripheral_aresetn = aresetn;
+  assign s_axis_tready = axis_register_slice_icmp_M_AXIS_TREADY;
+  assign zynq_ultra_ps_e_0_pl_clk1 = aclk;
+  design_1_axis_register_slice_2_0 axis_register_slice_2
+       (.aclk(zynq_ultra_ps_e_0_pl_clk1),
+        .aresetn(rst_ps8_0_99M_peripheral_aresetn),
+        .m_axis_tdata(axis_register_slice_2_M_AXIS_TDATA),
+        .m_axis_tkeep(axis_register_slice_2_M_AXIS_TKEEP),
+        .m_axis_tlast(axis_register_slice_2_M_AXIS_TLAST),
+        .m_axis_tready(axis_register_slice_2_M_AXIS_TREADY),
+        .m_axis_tstrb(axis_register_slice_2_M_AXIS_TSTRB),
+        .m_axis_tvalid(axis_register_slice_2_M_AXIS_TVALID),
+        .s_axis_tdata(icmp_server_0_m_axis_TDATA),
+        .s_axis_tkeep(icmp_server_0_m_axis_TKEEP),
+        .s_axis_tlast(icmp_server_0_m_axis_TLAST),
+        .s_axis_tready(icmp_server_0_m_axis_TREADY),
+        .s_axis_tstrb(icmp_server_0_m_axis_TSTRB),
+        .s_axis_tvalid(icmp_server_0_m_axis_TVALID));
+  design_1_icmp_server_0_0 icmp_server_0
+       (.ap_clk(zynq_ultra_ps_e_0_pl_clk1),
+        .ap_rst_n(rst_ps8_0_99M_peripheral_aresetn),
+        .m_axis_TDATA(icmp_server_0_m_axis_TDATA),
+        .m_axis_TKEEP(icmp_server_0_m_axis_TKEEP),
+        .m_axis_TLAST(icmp_server_0_m_axis_TLAST),
+        .m_axis_TREADY(icmp_server_0_m_axis_TREADY),
+        .m_axis_TSTRB(icmp_server_0_m_axis_TSTRB),
+        .m_axis_TVALID(icmp_server_0_m_axis_TVALID),
+        .s_axis_TDATA(axis_register_slice_icmp_M_AXIS_TDATA),
+        .s_axis_TKEEP(axis_register_slice_icmp_M_AXIS_TKEEP),
+        .s_axis_TLAST(axis_register_slice_icmp_M_AXIS_TLAST),
+        .s_axis_TREADY(axis_register_slice_icmp_M_AXIS_TREADY),
+        .s_axis_TSTRB(axis_register_slice_icmp_M_AXIS_TSTRB),
+        .s_axis_TVALID(axis_register_slice_icmp_M_AXIS_TVALID),
+        .ttlIn_TDATA({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ttlIn_TKEEP({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
+        .ttlIn_TLAST(1'b0),
+        .ttlIn_TSTRB({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
+        .ttlIn_TVALID(1'b0),
+        .udpIn_TDATA({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .udpIn_TKEEP({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
+        .udpIn_TLAST(1'b0),
+        .udpIn_TSTRB({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
+        .udpIn_TVALID(1'b0));
+endmodule
+
+module IP_Handler_imp_15GTXYI
+   (M_AXIS1_tdata,
+    M_AXIS1_tkeep,
+    M_AXIS1_tlast,
+    M_AXIS1_tready,
+    M_AXIS1_tstrb,
+    M_AXIS1_tvalid,
+    M_AXIS_tdata,
+    M_AXIS_tkeep,
+    M_AXIS_tlast,
+    M_AXIS_tready,
+    M_AXIS_tstrb,
+    M_AXIS_tvalid,
+    aresetn,
+    clk,
+    probe_out0,
+    probe_out1,
+    s_axis_raw_tdata,
+    s_axis_raw_tkeep,
+    s_axis_raw_tlast,
+    s_axis_raw_tready,
+    s_axis_raw_tvalid);
+  output [63:0]M_AXIS1_tdata;
+  output [7:0]M_AXIS1_tkeep;
+  output M_AXIS1_tlast;
+  input M_AXIS1_tready;
+  output [7:0]M_AXIS1_tstrb;
+  output M_AXIS1_tvalid;
+  output [63:0]M_AXIS_tdata;
+  output [7:0]M_AXIS_tkeep;
+  output [0:0]M_AXIS_tlast;
+  input M_AXIS_tready;
+  output [7:0]M_AXIS_tstrb;
+  output M_AXIS_tvalid;
+  input aresetn;
+  input clk;
+  output [31:0]probe_out0;
+  output [47:0]probe_out1;
+  input [63:0]s_axis_raw_tdata;
+  input [7:0]s_axis_raw_tkeep;
+  input [0:0]s_axis_raw_tlast;
+  output s_axis_raw_tready;
+  input s_axis_raw_tvalid;
+
+  wire [31:0]MAC_IP_probe_out0;
+  wire [47:0]MAC_IP_probe_out1;
+  wire [63:0]axis_register_slice_arp_M_AXIS_TDATA;
+  wire [7:0]axis_register_slice_arp_M_AXIS_TKEEP;
+  wire axis_register_slice_arp_M_AXIS_TLAST;
+  wire axis_register_slice_arp_M_AXIS_TREADY;
+  wire [7:0]axis_register_slice_arp_M_AXIS_TSTRB;
+  wire axis_register_slice_arp_M_AXIS_TVALID;
+  wire [63:0]axis_register_slice_icmp_M_AXIS_TDATA;
+  wire [7:0]axis_register_slice_icmp_M_AXIS_TKEEP;
+  wire axis_register_slice_icmp_M_AXIS_TLAST;
+  wire axis_register_slice_icmp_M_AXIS_TREADY;
+  wire [7:0]axis_register_slice_icmp_M_AXIS_TSTRB;
+  wire axis_register_slice_icmp_M_AXIS_TVALID;
+  wire [63:0]axis_register_slice_mac_rx_M_AXIS_TDATA;
+  wire [7:0]axis_register_slice_mac_rx_M_AXIS_TKEEP;
+  wire [0:0]axis_register_slice_mac_rx_M_AXIS_TLAST;
+  wire axis_register_slice_mac_rx_M_AXIS_TREADY;
+  wire axis_register_slice_mac_rx_M_AXIS_TVALID;
+  wire [63:0]ip_handler_0_m_axis_arp_TDATA;
+  wire [7:0]ip_handler_0_m_axis_arp_TKEEP;
+  wire [0:0]ip_handler_0_m_axis_arp_TLAST;
+  wire ip_handler_0_m_axis_arp_TREADY;
+  wire [7:0]ip_handler_0_m_axis_arp_TSTRB;
+  wire ip_handler_0_m_axis_arp_TVALID;
+  wire [63:0]ip_handler_0_m_axis_icmp_TDATA;
+  wire [7:0]ip_handler_0_m_axis_icmp_TKEEP;
+  wire [0:0]ip_handler_0_m_axis_icmp_TLAST;
+  wire ip_handler_0_m_axis_icmp_TREADY;
+  wire [7:0]ip_handler_0_m_axis_icmp_TSTRB;
+  wire ip_handler_0_m_axis_icmp_TVALID;
+  wire rst_ps8_0_99M_peripheral_aresetn;
+  wire zynq_ultra_ps_e_0_pl_clk1;
+
+  assign M_AXIS1_tdata[63:0] = axis_register_slice_icmp_M_AXIS_TDATA;
+  assign M_AXIS1_tkeep[7:0] = axis_register_slice_icmp_M_AXIS_TKEEP;
+  assign M_AXIS1_tlast = axis_register_slice_icmp_M_AXIS_TLAST;
+  assign M_AXIS1_tstrb[7:0] = axis_register_slice_icmp_M_AXIS_TSTRB;
+  assign M_AXIS1_tvalid = axis_register_slice_icmp_M_AXIS_TVALID;
+  assign M_AXIS_tdata[63:0] = axis_register_slice_arp_M_AXIS_TDATA;
+  assign M_AXIS_tkeep[7:0] = axis_register_slice_arp_M_AXIS_TKEEP;
+  assign M_AXIS_tlast[0] = axis_register_slice_arp_M_AXIS_TLAST;
+  assign M_AXIS_tstrb[7:0] = axis_register_slice_arp_M_AXIS_TSTRB;
+  assign M_AXIS_tvalid = axis_register_slice_arp_M_AXIS_TVALID;
+  assign axis_register_slice_arp_M_AXIS_TREADY = M_AXIS_tready;
+  assign axis_register_slice_icmp_M_AXIS_TREADY = M_AXIS1_tready;
+  assign axis_register_slice_mac_rx_M_AXIS_TDATA = s_axis_raw_tdata[63:0];
+  assign axis_register_slice_mac_rx_M_AXIS_TKEEP = s_axis_raw_tkeep[7:0];
+  assign axis_register_slice_mac_rx_M_AXIS_TLAST = s_axis_raw_tlast[0];
+  assign axis_register_slice_mac_rx_M_AXIS_TVALID = s_axis_raw_tvalid;
+  assign probe_out0[31:0] = MAC_IP_probe_out0;
+  assign probe_out1[47:0] = MAC_IP_probe_out1;
+  assign rst_ps8_0_99M_peripheral_aresetn = aresetn;
+  assign s_axis_raw_tready = axis_register_slice_mac_rx_M_AXIS_TREADY;
+  assign zynq_ultra_ps_e_0_pl_clk1 = clk;
+  design_1_vio_0_0 MAC_IP
+       (.clk(zynq_ultra_ps_e_0_pl_clk1),
+        .probe_out0(MAC_IP_probe_out0),
+        .probe_out1(MAC_IP_probe_out1));
+  design_1_axis_register_slice_0_3 axis_register_slice_arp
+       (.aclk(zynq_ultra_ps_e_0_pl_clk1),
+        .aresetn(rst_ps8_0_99M_peripheral_aresetn),
+        .m_axis_tdata(axis_register_slice_arp_M_AXIS_TDATA),
+        .m_axis_tkeep(axis_register_slice_arp_M_AXIS_TKEEP),
+        .m_axis_tlast(axis_register_slice_arp_M_AXIS_TLAST),
+        .m_axis_tready(axis_register_slice_arp_M_AXIS_TREADY),
+        .m_axis_tstrb(axis_register_slice_arp_M_AXIS_TSTRB),
+        .m_axis_tvalid(axis_register_slice_arp_M_AXIS_TVALID),
+        .s_axis_tdata(ip_handler_0_m_axis_arp_TDATA),
+        .s_axis_tkeep(ip_handler_0_m_axis_arp_TKEEP),
+        .s_axis_tlast(ip_handler_0_m_axis_arp_TLAST),
+        .s_axis_tready(ip_handler_0_m_axis_arp_TREADY),
+        .s_axis_tstrb(ip_handler_0_m_axis_arp_TSTRB),
+        .s_axis_tvalid(ip_handler_0_m_axis_arp_TVALID));
+  design_1_axis_register_slice_0_1 axis_register_slice_icmp
+       (.aclk(zynq_ultra_ps_e_0_pl_clk1),
+        .aresetn(rst_ps8_0_99M_peripheral_aresetn),
+        .m_axis_tdata(axis_register_slice_icmp_M_AXIS_TDATA),
+        .m_axis_tkeep(axis_register_slice_icmp_M_AXIS_TKEEP),
+        .m_axis_tlast(axis_register_slice_icmp_M_AXIS_TLAST),
+        .m_axis_tready(axis_register_slice_icmp_M_AXIS_TREADY),
+        .m_axis_tstrb(axis_register_slice_icmp_M_AXIS_TSTRB),
+        .m_axis_tvalid(axis_register_slice_icmp_M_AXIS_TVALID),
+        .s_axis_tdata(ip_handler_0_m_axis_icmp_TDATA),
+        .s_axis_tkeep(ip_handler_0_m_axis_icmp_TKEEP),
+        .s_axis_tlast(ip_handler_0_m_axis_icmp_TLAST),
+        .s_axis_tready(ip_handler_0_m_axis_icmp_TREADY),
+        .s_axis_tstrb(ip_handler_0_m_axis_icmp_TSTRB),
+        .s_axis_tvalid(ip_handler_0_m_axis_icmp_TVALID));
+  design_1_ip_handler_0_0 ip_handler_0
+       (.ap_clk(zynq_ultra_ps_e_0_pl_clk1),
+        .ap_rst_n(rst_ps8_0_99M_peripheral_aresetn),
+        .m_axis_arp_TDATA(ip_handler_0_m_axis_arp_TDATA),
+        .m_axis_arp_TKEEP(ip_handler_0_m_axis_arp_TKEEP),
+        .m_axis_arp_TLAST(ip_handler_0_m_axis_arp_TLAST),
+        .m_axis_arp_TREADY(ip_handler_0_m_axis_arp_TREADY),
+        .m_axis_arp_TSTRB(ip_handler_0_m_axis_arp_TSTRB),
+        .m_axis_arp_TVALID(ip_handler_0_m_axis_arp_TVALID),
+        .m_axis_icmp_TDATA(ip_handler_0_m_axis_icmp_TDATA),
+        .m_axis_icmp_TKEEP(ip_handler_0_m_axis_icmp_TKEEP),
+        .m_axis_icmp_TLAST(ip_handler_0_m_axis_icmp_TLAST),
+        .m_axis_icmp_TREADY(ip_handler_0_m_axis_icmp_TREADY),
+        .m_axis_icmp_TSTRB(ip_handler_0_m_axis_icmp_TSTRB),
+        .m_axis_icmp_TVALID(ip_handler_0_m_axis_icmp_TVALID),
+        .m_axis_icmpv6_TREADY(1'b1),
+        .m_axis_ipv6udp_TREADY(1'b1),
+        .m_axis_roce_TREADY(1'b1),
+        .m_axis_tcp_TREADY(1'b1),
+        .m_axis_udp_TREADY(1'b1),
+        .myIpAddress(MAC_IP_probe_out0),
+        .s_axis_raw_TDATA(axis_register_slice_mac_rx_M_AXIS_TDATA),
+        .s_axis_raw_TKEEP(axis_register_slice_mac_rx_M_AXIS_TKEEP),
+        .s_axis_raw_TLAST(axis_register_slice_mac_rx_M_AXIS_TLAST),
+        .s_axis_raw_TREADY(axis_register_slice_mac_rx_M_AXIS_TREADY),
+        .s_axis_raw_TSTRB({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
+        .s_axis_raw_TVALID(axis_register_slice_mac_rx_M_AXIS_TVALID));
+endmodule
 
 module MAC_Unit_imp_PRQZU2
    (M_AXIS_tdata,
@@ -46,18 +434,18 @@ module MAC_Unit_imp_PRQZU2
     rgmii_0_txc);
   output [63:0]M_AXIS_tdata;
   output [7:0]M_AXIS_tkeep;
-  output M_AXIS_tlast;
+  output [0:0]M_AXIS_tlast;
   input M_AXIS_tready;
   output M_AXIS_tvalid;
   input [63:0]S00_AXIS_tdata;
   input [7:0]S00_AXIS_tkeep;
-  input S00_AXIS_tlast;
+  input [0:0]S00_AXIS_tlast;
   output S00_AXIS_tready;
   input [7:0]S00_AXIS_tstrb;
   input S00_AXIS_tvalid;
   input [63:0]S01_AXIS_tdata;
   input [7:0]S01_AXIS_tkeep;
-  input S01_AXIS_tlast;
+  input [0:0]S01_AXIS_tlast;
   output S01_AXIS_tready;
   input [7:0]S01_AXIS_tstrb;
   input S01_AXIS_tvalid;
@@ -78,16 +466,15 @@ module MAC_Unit_imp_PRQZU2
   output rgmii_0_tx_ctl;
   output rgmii_0_txc;
 
-  (* CONN_BUS_INFO = "Conn xilinx.com:interface:axis:1.0 None TREADY" *) (* DONT_TOUCH *) wire Conn_TREADY;
   wire [63:0]S00_AXIS_1_TDATA;
   wire [7:0]S00_AXIS_1_TKEEP;
-  wire S00_AXIS_1_TLAST;
+  wire [0:0]S00_AXIS_1_TLAST;
   wire S00_AXIS_1_TREADY;
   wire [7:0]S00_AXIS_1_TSTRB;
   wire S00_AXIS_1_TVALID;
   wire [63:0]S01_AXIS_1_TDATA;
   wire [7:0]S01_AXIS_1_TKEEP;
-  wire S01_AXIS_1_TLAST;
+  wire [0:0]S01_AXIS_1_TLAST;
   wire S01_AXIS_1_TREADY;
   wire [7:0]S01_AXIS_1_TSTRB;
   wire S01_AXIS_1_TVALID;
@@ -97,10 +484,6 @@ module MAC_Unit_imp_PRQZU2
   (* CONN_BUS_INFO = "axi_ethernet_0_m_axis_rxd xilinx.com:interface:axis:1.0 None TLAST" *) (* DONT_TOUCH *) wire axi_ethernet_0_m_axis_rxd_TLAST;
   (* CONN_BUS_INFO = "axi_ethernet_0_m_axis_rxd xilinx.com:interface:axis:1.0 None TREADY" *) (* DONT_TOUCH *) wire axi_ethernet_0_m_axis_rxd_TREADY;
   (* CONN_BUS_INFO = "axi_ethernet_0_m_axis_rxd xilinx.com:interface:axis:1.0 None TVALID" *) (* DONT_TOUCH *) wire axi_ethernet_0_m_axis_rxd_TVALID;
-  (* CONN_BUS_INFO = "axi_ethernet_0_m_axis_rxs xilinx.com:interface:axis:1.0 None TDATA" *) (* DONT_TOUCH *) wire [31:0]axi_ethernet_0_m_axis_rxs_TDATA;
-  (* CONN_BUS_INFO = "axi_ethernet_0_m_axis_rxs xilinx.com:interface:axis:1.0 None TKEEP" *) (* DONT_TOUCH *) wire [3:0]axi_ethernet_0_m_axis_rxs_TKEEP;
-  (* CONN_BUS_INFO = "axi_ethernet_0_m_axis_rxs xilinx.com:interface:axis:1.0 None TLAST" *) (* DONT_TOUCH *) wire axi_ethernet_0_m_axis_rxs_TLAST;
-  (* CONN_BUS_INFO = "axi_ethernet_0_m_axis_rxs xilinx.com:interface:axis:1.0 None TVALID" *) (* DONT_TOUCH *) wire axi_ethernet_0_m_axis_rxs_TVALID;
   wire axi_ethernet_0_mdio_MDC;
   wire axi_ethernet_0_mdio_MDIO_I;
   wire axi_ethernet_0_mdio_MDIO_O;
@@ -112,6 +495,11 @@ module MAC_Unit_imp_PRQZU2
   wire [3:0]axi_ethernet_0_rgmii_TD;
   wire axi_ethernet_0_rgmii_TXC;
   wire axi_ethernet_0_rgmii_TX_CTL;
+  (* CONN_BUS_INFO = "axi_stream_sender_0_m_axis xilinx.com:interface:axis:1.0 None TDATA" *) (* DONT_TOUCH *) wire [31:0]axi_stream_sender_0_m_axis_TDATA;
+  (* CONN_BUS_INFO = "axi_stream_sender_0_m_axis xilinx.com:interface:axis:1.0 None TKEEP" *) (* DONT_TOUCH *) wire [3:0]axi_stream_sender_0_m_axis_TKEEP;
+  (* CONN_BUS_INFO = "axi_stream_sender_0_m_axis xilinx.com:interface:axis:1.0 None TLAST" *) (* DONT_TOUCH *) wire axi_stream_sender_0_m_axis_TLAST;
+  (* CONN_BUS_INFO = "axi_stream_sender_0_m_axis xilinx.com:interface:axis:1.0 None TREADY" *) (* DONT_TOUCH *) wire axi_stream_sender_0_m_axis_TREADY;
+  (* CONN_BUS_INFO = "axi_stream_sender_0_m_axis xilinx.com:interface:axis:1.0 None TVALID" *) (* DONT_TOUCH *) wire axi_stream_sender_0_m_axis_TVALID;
   wire [31:0]axis_dwidth_converter_0_M_AXIS_TDATA;
   wire [3:0]axis_dwidth_converter_0_M_AXIS_TKEEP;
   wire axis_dwidth_converter_0_M_AXIS_TLAST;
@@ -144,17 +532,17 @@ module MAC_Unit_imp_PRQZU2
 
   assign M_AXIS_tdata[63:0] = axis_register_slice_mac_rx_M_AXIS_TDATA;
   assign M_AXIS_tkeep[7:0] = axis_register_slice_mac_rx_M_AXIS_TKEEP;
-  assign M_AXIS_tlast = axis_register_slice_mac_rx_M_AXIS_TLAST;
+  assign M_AXIS_tlast[0] = axis_register_slice_mac_rx_M_AXIS_TLAST;
   assign M_AXIS_tvalid = axis_register_slice_mac_rx_M_AXIS_TVALID;
   assign S00_AXIS_1_TDATA = S00_AXIS_tdata[63:0];
   assign S00_AXIS_1_TKEEP = S00_AXIS_tkeep[7:0];
-  assign S00_AXIS_1_TLAST = S00_AXIS_tlast;
+  assign S00_AXIS_1_TLAST = S00_AXIS_tlast[0];
   assign S00_AXIS_1_TSTRB = S00_AXIS_tstrb[7:0];
   assign S00_AXIS_1_TVALID = S00_AXIS_tvalid;
   assign S00_AXIS_tready = S00_AXIS_1_TREADY;
   assign S01_AXIS_1_TDATA = S01_AXIS_tdata[63:0];
   assign S01_AXIS_1_TKEEP = S01_AXIS_tkeep[7:0];
-  assign S01_AXIS_1_TLAST = S01_AXIS_tlast;
+  assign S01_AXIS_1_TLAST = S01_AXIS_tlast[0];
   assign S01_AXIS_1_TSTRB = S01_AXIS_tstrb[7:0];
   assign S01_AXIS_1_TVALID = S01_AXIS_tvalid;
   assign S01_AXIS_tready = S01_AXIS_1_TREADY;
@@ -188,11 +576,7 @@ module MAC_Unit_imp_PRQZU2
         .m_axis_rxd_tlast(axi_ethernet_0_m_axis_rxd_TLAST),
         .m_axis_rxd_tready(axi_ethernet_0_m_axis_rxd_TREADY),
         .m_axis_rxd_tvalid(axi_ethernet_0_m_axis_rxd_TVALID),
-        .m_axis_rxs_tdata(axi_ethernet_0_m_axis_rxs_TDATA),
-        .m_axis_rxs_tkeep(axi_ethernet_0_m_axis_rxs_TKEEP),
-        .m_axis_rxs_tlast(axi_ethernet_0_m_axis_rxs_TLAST),
         .m_axis_rxs_tready(1'b1),
-        .m_axis_rxs_tvalid(axi_ethernet_0_m_axis_rxs_TVALID),
         .mdio_mdc(axi_ethernet_0_mdio_MDC),
         .mdio_mdio_i(axi_ethernet_0_mdio_MDIO_I),
         .mdio_mdio_o(axi_ethernet_0_mdio_MDIO_O),
@@ -216,16 +600,24 @@ module MAC_Unit_imp_PRQZU2
         .s_axi_wdata({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
         .s_axi_wstrb({1'b1,1'b1,1'b1,1'b1}),
         .s_axi_wvalid(1'b0),
-        .s_axis_txc_tdata({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .s_axis_txc_tkeep({1'b1,1'b1,1'b1,1'b1}),
-        .s_axis_txc_tlast(1'b0),
-        .s_axis_txc_tready(Conn_TREADY),
-        .s_axis_txc_tvalid(1'b0),
+        .s_axis_txc_tdata(axi_stream_sender_0_m_axis_TDATA),
+        .s_axis_txc_tkeep(axi_stream_sender_0_m_axis_TKEEP),
+        .s_axis_txc_tlast(axi_stream_sender_0_m_axis_TLAST),
+        .s_axis_txc_tready(axi_stream_sender_0_m_axis_TREADY),
+        .s_axis_txc_tvalid(axi_stream_sender_0_m_axis_TVALID),
         .s_axis_txd_tdata(fifo_generator_0_M_AXIS_TDATA),
         .s_axis_txd_tkeep(fifo_generator_0_M_AXIS_TKEEP),
         .s_axis_txd_tlast(fifo_generator_0_M_AXIS_TLAST),
         .s_axis_txd_tready(fifo_generator_0_M_AXIS_TREADY),
         .s_axis_txd_tvalid(fifo_generator_0_M_AXIS_TVALID));
+  design_1_axi_stream_sender_0_0 axi_stream_sender_0
+       (.clk(zynq_ultra_ps_e_0_pl_clk0),
+        .m_axis_tdata(axi_stream_sender_0_m_axis_TDATA),
+        .m_axis_tkeep(axi_stream_sender_0_m_axis_TKEEP),
+        .m_axis_tlast(axi_stream_sender_0_m_axis_TLAST),
+        .m_axis_tready(axi_stream_sender_0_m_axis_TREADY),
+        .m_axis_tvalid(axi_stream_sender_0_m_axis_TVALID),
+        .rst_n(rst_ps8_0_99M_peripheral_aresetn));
   design_1_axis_dwidth_converter_0_1 axis_dwidth_converter_mac_tx
        (.aclk(zynq_ultra_ps_e_0_pl_clk0),
         .aresetn(rst_ps8_0_99M_peripheral_aresetn),
@@ -317,27 +709,256 @@ module MAC_Unit_imp_PRQZU2
         .SLOT_1_AXIS_tlast(fifo_generator_0_M_AXIS_TLAST),
         .SLOT_1_AXIS_tready(fifo_generator_0_M_AXIS_TREADY),
         .SLOT_1_AXIS_tvalid(fifo_generator_0_M_AXIS_TVALID),
-        .SLOT_2_AXIS_tdata({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .SLOT_2_AXIS_tkeep({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
-        .SLOT_2_AXIS_tlast(1'b0),
-        .SLOT_2_AXIS_tready(Conn_TREADY),
-        .SLOT_2_AXIS_tstrb({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
-        .SLOT_2_AXIS_tvalid(1'b0),
-        .SLOT_3_AXIS_tdata(axi_ethernet_0_m_axis_rxs_TDATA),
-        .SLOT_3_AXIS_tkeep(axi_ethernet_0_m_axis_rxs_TKEEP),
-        .SLOT_3_AXIS_tlast(axi_ethernet_0_m_axis_rxs_TLAST),
-        .SLOT_3_AXIS_tready(1'b1),
-        .SLOT_3_AXIS_tvalid(axi_ethernet_0_m_axis_rxs_TVALID),
-        .SLOT_4_AXIS_tdata({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .SLOT_4_AXIS_tkeep({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
-        .SLOT_4_AXIS_tlast(1'b0),
-        .SLOT_4_AXIS_tready(1'b1),
-        .SLOT_4_AXIS_tvalid(1'b0),
+        .SLOT_2_AXIS_tdata(axi_stream_sender_0_m_axis_TDATA),
+        .SLOT_2_AXIS_tkeep(axi_stream_sender_0_m_axis_TKEEP),
+        .SLOT_2_AXIS_tlast(axi_stream_sender_0_m_axis_TLAST),
+        .SLOT_2_AXIS_tready(axi_stream_sender_0_m_axis_TREADY),
+        .SLOT_2_AXIS_tvalid(axi_stream_sender_0_m_axis_TVALID),
         .clk(zynq_ultra_ps_e_0_pl_clk0),
         .resetn(rst_ps8_0_99M_peripheral_aresetn));
 endmodule
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=33,numReposBlks=28,numNonXlnxBlks=4,numHierBlks=5,maxHierDepth=1,numSysgenBlks=0,numHlsBlks=4,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=5,da_clkrst_cnt=5,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+module Mac_Encode_imp_1ES7QZH
+   (M_AXIS_tdata,
+    M_AXIS_tready,
+    M_AXIS_tvalid,
+    S_AXIS_tdata,
+    S_AXIS_tready,
+    S_AXIS_tvalid,
+    ap_rst_n,
+    clk,
+    m_axis_ip_tdata,
+    m_axis_ip_tkeep,
+    m_axis_ip_tlast,
+    m_axis_ip_tready,
+    m_axis_ip_tstrb,
+    m_axis_ip_tvalid,
+    myMacAddress,
+    s_axis_ip_tdata,
+    s_axis_ip_tkeep,
+    s_axis_ip_tlast,
+    s_axis_ip_tready,
+    s_axis_ip_tstrb,
+    s_axis_ip_tvalid);
+  output [31:0]M_AXIS_tdata;
+  input M_AXIS_tready;
+  output M_AXIS_tvalid;
+  input [55:0]S_AXIS_tdata;
+  output S_AXIS_tready;
+  input S_AXIS_tvalid;
+  input ap_rst_n;
+  input clk;
+  output [63:0]m_axis_ip_tdata;
+  output [7:0]m_axis_ip_tkeep;
+  output [0:0]m_axis_ip_tlast;
+  input m_axis_ip_tready;
+  output [7:0]m_axis_ip_tstrb;
+  output m_axis_ip_tvalid;
+  input [47:0]myMacAddress;
+  input [63:0]s_axis_ip_tdata;
+  input [7:0]s_axis_ip_tkeep;
+  input [0:0]s_axis_ip_tlast;
+  output s_axis_ip_tready;
+  input [7:0]s_axis_ip_tstrb;
+  input s_axis_ip_tvalid;
+
+  wire [47:0]MAC_IP_probe_out1;
+  wire [63:0]S00_AXIS_1_TDATA;
+  wire [7:0]S00_AXIS_1_TKEEP;
+  wire [0:0]S00_AXIS_1_TLAST;
+  wire S00_AXIS_1_TREADY;
+  wire [7:0]S00_AXIS_1_TSTRB;
+  wire S00_AXIS_1_TVALID;
+  wire [55:0]arp_server_subnet_0_m_axis_arp_lookup_reply_TDATA;
+  wire arp_server_subnet_0_m_axis_arp_lookup_reply_TREADY;
+  wire arp_server_subnet_0_m_axis_arp_lookup_reply_TVALID;
+  wire [31:0]axis_register_slice_0_M_AXIS_TDATA;
+  wire axis_register_slice_0_M_AXIS_TREADY;
+  wire axis_register_slice_0_M_AXIS_TVALID;
+  wire [55:0]axis_register_slice_1_M_AXIS_TDATA;
+  wire axis_register_slice_1_M_AXIS_TREADY;
+  wire axis_register_slice_1_M_AXIS_TVALID;
+  wire [63:0]axis_register_slice_2_M_AXIS_TDATA;
+  wire [7:0]axis_register_slice_2_M_AXIS_TKEEP;
+  wire [0:0]axis_register_slice_2_M_AXIS_TLAST;
+  wire axis_register_slice_2_M_AXIS_TREADY;
+  wire [7:0]axis_register_slice_2_M_AXIS_TSTRB;
+  wire axis_register_slice_2_M_AXIS_TVALID;
+  wire [31:0]mac_ip_encode_0_m_axis_arp_lookup_request_TDATA;
+  wire mac_ip_encode_0_m_axis_arp_lookup_request_TREADY;
+  wire mac_ip_encode_0_m_axis_arp_lookup_request_TVALID;
+  wire rst_ps8_0_99M_peripheral_aresetn;
+  wire [31:0]vio_0_probe_out0;
+  wire [31:0]vio_0_probe_out1;
+  wire zynq_ultra_ps_e_0_pl_clk1;
+
+  assign MAC_IP_probe_out1 = myMacAddress[47:0];
+  assign M_AXIS_tdata[31:0] = axis_register_slice_0_M_AXIS_TDATA;
+  assign M_AXIS_tvalid = axis_register_slice_0_M_AXIS_TVALID;
+  assign S00_AXIS_1_TREADY = m_axis_ip_tready;
+  assign S_AXIS_tready = arp_server_subnet_0_m_axis_arp_lookup_reply_TREADY;
+  assign arp_server_subnet_0_m_axis_arp_lookup_reply_TDATA = S_AXIS_tdata[55:0];
+  assign arp_server_subnet_0_m_axis_arp_lookup_reply_TVALID = S_AXIS_tvalid;
+  assign axis_register_slice_0_M_AXIS_TREADY = M_AXIS_tready;
+  assign axis_register_slice_2_M_AXIS_TDATA = s_axis_ip_tdata[63:0];
+  assign axis_register_slice_2_M_AXIS_TKEEP = s_axis_ip_tkeep[7:0];
+  assign axis_register_slice_2_M_AXIS_TLAST = s_axis_ip_tlast[0];
+  assign axis_register_slice_2_M_AXIS_TSTRB = s_axis_ip_tstrb[7:0];
+  assign axis_register_slice_2_M_AXIS_TVALID = s_axis_ip_tvalid;
+  assign m_axis_ip_tdata[63:0] = S00_AXIS_1_TDATA;
+  assign m_axis_ip_tkeep[7:0] = S00_AXIS_1_TKEEP;
+  assign m_axis_ip_tlast[0] = S00_AXIS_1_TLAST;
+  assign m_axis_ip_tstrb[7:0] = S00_AXIS_1_TSTRB;
+  assign m_axis_ip_tvalid = S00_AXIS_1_TVALID;
+  assign rst_ps8_0_99M_peripheral_aresetn = ap_rst_n;
+  assign s_axis_ip_tready = axis_register_slice_2_M_AXIS_TREADY;
+  assign zynq_ultra_ps_e_0_pl_clk1 = clk;
+  design_1_axis_register_slice_0_4 axis_register_slice_0
+       (.aclk(zynq_ultra_ps_e_0_pl_clk1),
+        .aresetn(rst_ps8_0_99M_peripheral_aresetn),
+        .m_axis_tdata(axis_register_slice_0_M_AXIS_TDATA),
+        .m_axis_tready(axis_register_slice_0_M_AXIS_TREADY),
+        .m_axis_tvalid(axis_register_slice_0_M_AXIS_TVALID),
+        .s_axis_tdata(mac_ip_encode_0_m_axis_arp_lookup_request_TDATA),
+        .s_axis_tready(mac_ip_encode_0_m_axis_arp_lookup_request_TREADY),
+        .s_axis_tvalid(mac_ip_encode_0_m_axis_arp_lookup_request_TVALID));
+  design_1_axis_register_slice_0_5 axis_register_slice_1
+       (.aclk(zynq_ultra_ps_e_0_pl_clk1),
+        .aresetn(rst_ps8_0_99M_peripheral_aresetn),
+        .m_axis_tdata(axis_register_slice_1_M_AXIS_TDATA),
+        .m_axis_tready(axis_register_slice_1_M_AXIS_TREADY),
+        .m_axis_tvalid(axis_register_slice_1_M_AXIS_TVALID),
+        .s_axis_tdata(arp_server_subnet_0_m_axis_arp_lookup_reply_TDATA),
+        .s_axis_tready(arp_server_subnet_0_m_axis_arp_lookup_reply_TREADY),
+        .s_axis_tvalid(arp_server_subnet_0_m_axis_arp_lookup_reply_TVALID));
+  design_1_mac_ip_encode_0_0 mac_ip_encode_0
+       (.ap_clk(zynq_ultra_ps_e_0_pl_clk1),
+        .ap_rst_n(rst_ps8_0_99M_peripheral_aresetn),
+        .m_axis_arp_lookup_request_TDATA(mac_ip_encode_0_m_axis_arp_lookup_request_TDATA),
+        .m_axis_arp_lookup_request_TREADY(mac_ip_encode_0_m_axis_arp_lookup_request_TREADY),
+        .m_axis_arp_lookup_request_TVALID(mac_ip_encode_0_m_axis_arp_lookup_request_TVALID),
+        .m_axis_ip_TDATA(S00_AXIS_1_TDATA),
+        .m_axis_ip_TKEEP(S00_AXIS_1_TKEEP),
+        .m_axis_ip_TLAST(S00_AXIS_1_TLAST),
+        .m_axis_ip_TREADY(S00_AXIS_1_TREADY),
+        .m_axis_ip_TSTRB(S00_AXIS_1_TSTRB),
+        .m_axis_ip_TVALID(S00_AXIS_1_TVALID),
+        .myMacAddress(MAC_IP_probe_out1),
+        .regDefaultGateway(vio_0_probe_out1),
+        .regSubNetMask(vio_0_probe_out0),
+        .s_axis_arp_lookup_reply_TDATA(axis_register_slice_1_M_AXIS_TDATA),
+        .s_axis_arp_lookup_reply_TREADY(axis_register_slice_1_M_AXIS_TREADY),
+        .s_axis_arp_lookup_reply_TVALID(axis_register_slice_1_M_AXIS_TVALID),
+        .s_axis_ip_TDATA(axis_register_slice_2_M_AXIS_TDATA),
+        .s_axis_ip_TKEEP(axis_register_slice_2_M_AXIS_TKEEP),
+        .s_axis_ip_TLAST(axis_register_slice_2_M_AXIS_TLAST),
+        .s_axis_ip_TREADY(axis_register_slice_2_M_AXIS_TREADY),
+        .s_axis_ip_TSTRB(axis_register_slice_2_M_AXIS_TSTRB),
+        .s_axis_ip_TVALID(axis_register_slice_2_M_AXIS_TVALID));
+  design_1_vio_0_1 subnet_gateway
+       (.clk(zynq_ultra_ps_e_0_pl_clk1),
+        .probe_out0(vio_0_probe_out0),
+        .probe_out1(vio_0_probe_out1));
+endmodule
+
+module Processor_Clock_imp_1UEZ8KZ
+   (CLK_IN1_D_0_clk_n,
+    CLK_IN1_D_0_clk_p,
+    In0,
+    clk_100MHZ,
+    clk_125MHZ,
+    clk_200MHZ,
+    peripheral_aresetn);
+  input CLK_IN1_D_0_clk_n;
+  input CLK_IN1_D_0_clk_p;
+  input [0:0]In0;
+  output clk_100MHZ;
+  output clk_125MHZ;
+  output clk_200MHZ;
+  output [0:0]peripheral_aresetn;
+
+  wire CLK_IN1_D_0_1_CLK_N;
+  wire CLK_IN1_D_0_1_CLK_P;
+  wire [0:0]axi_ethernet_0_interrupt;
+  wire clk_wiz_0_clk_125MHZ;
+  wire clk_wiz_0_clk_200MHZ;
+  wire [0:0]rst_ps8_0_99M_peripheral_aresetn;
+  wire [0:0]xlconstant_0_dout1;
+  wire zynq_ultra_ps_e_0_pl_clk0;
+  wire zynq_ultra_ps_e_0_pl_clk1;
+
+  assign CLK_IN1_D_0_1_CLK_N = CLK_IN1_D_0_clk_n;
+  assign CLK_IN1_D_0_1_CLK_P = CLK_IN1_D_0_clk_p;
+  assign axi_ethernet_0_interrupt = In0[0];
+  assign clk_100MHZ = zynq_ultra_ps_e_0_pl_clk1;
+  assign clk_125MHZ = clk_wiz_0_clk_125MHZ;
+  assign clk_200MHZ = clk_wiz_0_clk_200MHZ;
+  assign peripheral_aresetn[0] = rst_ps8_0_99M_peripheral_aresetn;
+  design_1_xlconcat_0_1 Concat_IRQ
+       (.In0(axi_ethernet_0_interrupt),
+        .In1(1'b0),
+        .In2(1'b0));
+  design_1_clk_wiz_0_0 clk_wiz_0
+       (.clk_100MHZ(zynq_ultra_ps_e_0_pl_clk1),
+        .clk_125MHZ(clk_wiz_0_clk_125MHZ),
+        .clk_200MHZ(clk_wiz_0_clk_200MHZ),
+        .clk_in1_n(CLK_IN1_D_0_1_CLK_N),
+        .clk_in1_p(CLK_IN1_D_0_1_CLK_P));
+  design_1_proc_sys_reset_0_0 proc_sys_reset_0
+       (.aux_reset_in(1'b1),
+        .dcm_locked(1'b1),
+        .ext_reset_in(xlconstant_0_dout1),
+        .mb_debug_sys_rst(1'b0),
+        .peripheral_aresetn(rst_ps8_0_99M_peripheral_aresetn),
+        .slowest_sync_clk(zynq_ultra_ps_e_0_pl_clk1));
+  design_1_xlconstant_0_1 xlconstant_0
+       (.dout(xlconstant_0_dout1));
+  design_1_zynq_ultra_ps_e_0_0 zynq_ultra_ps_e_0
+       (.maxigp2_arready(1'b0),
+        .maxigp2_awready(1'b0),
+        .maxigp2_bid({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .maxigp2_bresp({1'b0,1'b0}),
+        .maxigp2_bvalid(1'b0),
+        .maxigp2_rdata({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .maxigp2_rid({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .maxigp2_rlast(1'b0),
+        .maxigp2_rresp({1'b0,1'b0}),
+        .maxigp2_rvalid(1'b0),
+        .maxigp2_wready(1'b0),
+        .maxihpm0_lpd_aclk(zynq_ultra_ps_e_0_pl_clk0),
+        .pl_clk0(zynq_ultra_ps_e_0_pl_clk0),
+        .saxigp1_araddr({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .saxigp1_arburst({1'b0,1'b1}),
+        .saxigp1_arcache({1'b0,1'b0,1'b1,1'b1}),
+        .saxigp1_arid({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .saxigp1_arlen({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .saxigp1_arlock(1'b0),
+        .saxigp1_arprot({1'b0,1'b0,1'b0}),
+        .saxigp1_arqos({1'b0,1'b0,1'b0,1'b0}),
+        .saxigp1_arsize({1'b1,1'b0,1'b0}),
+        .saxigp1_aruser(1'b0),
+        .saxigp1_arvalid(1'b0),
+        .saxigp1_awaddr({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .saxigp1_awburst({1'b0,1'b1}),
+        .saxigp1_awcache({1'b0,1'b0,1'b1,1'b1}),
+        .saxigp1_awid({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .saxigp1_awlen({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .saxigp1_awlock(1'b0),
+        .saxigp1_awprot({1'b0,1'b0,1'b0}),
+        .saxigp1_awqos({1'b0,1'b0,1'b0,1'b0}),
+        .saxigp1_awsize({1'b1,1'b0,1'b0}),
+        .saxigp1_awuser(1'b0),
+        .saxigp1_awvalid(1'b0),
+        .saxigp1_bready(1'b0),
+        .saxigp1_rready(1'b0),
+        .saxigp1_wdata({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .saxigp1_wlast(1'b0),
+        .saxigp1_wstrb({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
+        .saxigp1_wvalid(1'b0),
+        .saxihpc1_fpd_aclk(zynq_ultra_ps_e_0_pl_clk0));
+endmodule
+
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=39,numReposBlks=29,numNonXlnxBlks=4,numHierBlks=10,maxHierDepth=1,numSysgenBlks=0,numHlsBlks=4,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=5,da_clkrst_cnt=5,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (CLK_IN1_D_0_clk_n,
     CLK_IN1_D_0_clk_p,
@@ -402,18 +1023,15 @@ module design_1
   wire [31:0]axis_register_slice_0_M_AXIS_TDATA;
   wire axis_register_slice_0_M_AXIS_TREADY;
   wire axis_register_slice_0_M_AXIS_TVALID;
-  wire [55:0]axis_register_slice_1_M_AXIS_TDATA;
-  wire axis_register_slice_1_M_AXIS_TREADY;
-  wire axis_register_slice_1_M_AXIS_TVALID;
   wire [63:0]axis_register_slice_2_M_AXIS_TDATA;
   wire [7:0]axis_register_slice_2_M_AXIS_TKEEP;
-  wire axis_register_slice_2_M_AXIS_TLAST;
+  wire [0:0]axis_register_slice_2_M_AXIS_TLAST;
   wire axis_register_slice_2_M_AXIS_TREADY;
   wire [7:0]axis_register_slice_2_M_AXIS_TSTRB;
   wire axis_register_slice_2_M_AXIS_TVALID;
   wire [63:0]axis_register_slice_arp_M_AXIS_TDATA;
   wire [7:0]axis_register_slice_arp_M_AXIS_TKEEP;
-  wire axis_register_slice_arp_M_AXIS_TLAST;
+  wire [0:0]axis_register_slice_arp_M_AXIS_TLAST;
   wire axis_register_slice_arp_M_AXIS_TREADY;
   wire [7:0]axis_register_slice_arp_M_AXIS_TSTRB;
   wire axis_register_slice_arp_M_AXIS_TVALID;
@@ -425,38 +1043,13 @@ module design_1
   wire axis_register_slice_icmp_M_AXIS_TVALID;
   wire [63:0]axis_register_slice_mac_rx_M_AXIS_TDATA;
   wire [7:0]axis_register_slice_mac_rx_M_AXIS_TKEEP;
-  wire axis_register_slice_mac_rx_M_AXIS_TLAST;
+  wire [0:0]axis_register_slice_mac_rx_M_AXIS_TLAST;
   wire axis_register_slice_mac_rx_M_AXIS_TREADY;
   wire axis_register_slice_mac_rx_M_AXIS_TVALID;
   wire clk_wiz_0_clk_125MHZ;
   wire clk_wiz_0_clk_200MHZ;
-  wire [63:0]icmp_server_0_m_axis_TDATA;
-  wire [7:0]icmp_server_0_m_axis_TKEEP;
-  wire [0:0]icmp_server_0_m_axis_TLAST;
-  wire icmp_server_0_m_axis_TREADY;
-  wire [7:0]icmp_server_0_m_axis_TSTRB;
-  wire icmp_server_0_m_axis_TVALID;
-  wire [63:0]ip_handler_0_m_axis_arp_TDATA;
-  wire [7:0]ip_handler_0_m_axis_arp_TKEEP;
-  wire [0:0]ip_handler_0_m_axis_arp_TLAST;
-  wire ip_handler_0_m_axis_arp_TREADY;
-  wire [7:0]ip_handler_0_m_axis_arp_TSTRB;
-  wire ip_handler_0_m_axis_arp_TVALID;
-  wire [63:0]ip_handler_0_m_axis_icmp_TDATA;
-  wire [7:0]ip_handler_0_m_axis_icmp_TKEEP;
-  wire [0:0]ip_handler_0_m_axis_icmp_TLAST;
-  wire ip_handler_0_m_axis_icmp_TREADY;
-  wire [7:0]ip_handler_0_m_axis_icmp_TSTRB;
-  wire ip_handler_0_m_axis_icmp_TVALID;
-  wire [31:0]mac_ip_encode_0_m_axis_arp_lookup_request_TDATA;
-  wire mac_ip_encode_0_m_axis_arp_lookup_request_TREADY;
-  wire mac_ip_encode_0_m_axis_arp_lookup_request_TVALID;
   wire [0:0]rst_ps8_0_99M_peripheral_aresetn;
-  wire [31:0]vio_0_probe_out0;
-  wire [31:0]vio_0_probe_out1;
   wire [0:0]xlconstant_0_dout;
-  wire [0:0]xlconstant_0_dout1;
-  wire zynq_ultra_ps_e_0_pl_clk0;
   wire zynq_ultra_ps_e_0_pl_clk1;
 
   assign CLK_IN1_D_0_1_CLK_N = CLK_IN1_D_0_clk_n;
@@ -473,16 +1066,68 @@ module design_1
   assign rgmii_0_td[3:0] = axi_ethernet_0_rgmii_TD;
   assign rgmii_0_tx_ctl = axi_ethernet_0_rgmii_TX_CTL;
   assign rgmii_0_txc = axi_ethernet_0_rgmii_TXC;
-  design_1_xlconcat_0_1 Concat_IRQ
-       (.In0(axi_ethernet_0_interrupt),
-        .In1(1'b0),
-        .In2(1'b0));
+  ARP_imp_1NDEY0B ARP
+       (.ap_clk(zynq_ultra_ps_e_0_pl_clk1),
+        .ap_rst_n(rst_ps8_0_99M_peripheral_aresetn),
+        .m_axis_arp_lookup_reply_tdata(arp_server_subnet_0_m_axis_arp_lookup_reply_TDATA),
+        .m_axis_arp_lookup_reply_tready(arp_server_subnet_0_m_axis_arp_lookup_reply_TREADY),
+        .m_axis_arp_lookup_reply_tvalid(arp_server_subnet_0_m_axis_arp_lookup_reply_TVALID),
+        .m_axis_tdata(S01_AXIS_1_TDATA),
+        .m_axis_tkeep(S01_AXIS_1_TKEEP),
+        .m_axis_tlast(S01_AXIS_1_TLAST),
+        .m_axis_tready(S01_AXIS_1_TREADY),
+        .m_axis_tstrb(S01_AXIS_1_TSTRB),
+        .m_axis_tvalid(S01_AXIS_1_TVALID),
+        .myIpAddress(MAC_IP_probe_out0),
+        .myMacAddress(MAC_IP_probe_out1),
+        .s_axis_arp_lookup_request_tdata(axis_register_slice_0_M_AXIS_TDATA),
+        .s_axis_arp_lookup_request_tready(axis_register_slice_0_M_AXIS_TREADY),
+        .s_axis_arp_lookup_request_tvalid(axis_register_slice_0_M_AXIS_TVALID),
+        .s_axis_tdata(axis_register_slice_arp_M_AXIS_TDATA),
+        .s_axis_tkeep(axis_register_slice_arp_M_AXIS_TKEEP),
+        .s_axis_tlast(axis_register_slice_arp_M_AXIS_TLAST),
+        .s_axis_tready(axis_register_slice_arp_M_AXIS_TREADY),
+        .s_axis_tstrb(axis_register_slice_arp_M_AXIS_TSTRB),
+        .s_axis_tvalid(axis_register_slice_arp_M_AXIS_TVALID));
   design_1_xlconstant_0_0 Fan_value
        (.dout(xlconstant_0_dout));
-  design_1_vio_0_0 MAC_IP
-       (.clk(zynq_ultra_ps_e_0_pl_clk1),
+  ICMP_imp_YO1SY2 ICMP
+       (.M_AXIS_tdata(axis_register_slice_2_M_AXIS_TDATA),
+        .M_AXIS_tkeep(axis_register_slice_2_M_AXIS_TKEEP),
+        .M_AXIS_tlast(axis_register_slice_2_M_AXIS_TLAST),
+        .M_AXIS_tready(axis_register_slice_2_M_AXIS_TREADY),
+        .M_AXIS_tstrb(axis_register_slice_2_M_AXIS_TSTRB),
+        .M_AXIS_tvalid(axis_register_slice_2_M_AXIS_TVALID),
+        .aclk(zynq_ultra_ps_e_0_pl_clk1),
+        .aresetn(rst_ps8_0_99M_peripheral_aresetn),
+        .s_axis_tdata(axis_register_slice_icmp_M_AXIS_TDATA),
+        .s_axis_tkeep(axis_register_slice_icmp_M_AXIS_TKEEP),
+        .s_axis_tlast(axis_register_slice_icmp_M_AXIS_TLAST),
+        .s_axis_tready(axis_register_slice_icmp_M_AXIS_TREADY),
+        .s_axis_tstrb(axis_register_slice_icmp_M_AXIS_TSTRB),
+        .s_axis_tvalid(axis_register_slice_icmp_M_AXIS_TVALID));
+  IP_Handler_imp_15GTXYI IP_Handler
+       (.M_AXIS1_tdata(axis_register_slice_icmp_M_AXIS_TDATA),
+        .M_AXIS1_tkeep(axis_register_slice_icmp_M_AXIS_TKEEP),
+        .M_AXIS1_tlast(axis_register_slice_icmp_M_AXIS_TLAST),
+        .M_AXIS1_tready(axis_register_slice_icmp_M_AXIS_TREADY),
+        .M_AXIS1_tstrb(axis_register_slice_icmp_M_AXIS_TSTRB),
+        .M_AXIS1_tvalid(axis_register_slice_icmp_M_AXIS_TVALID),
+        .M_AXIS_tdata(axis_register_slice_arp_M_AXIS_TDATA),
+        .M_AXIS_tkeep(axis_register_slice_arp_M_AXIS_TKEEP),
+        .M_AXIS_tlast(axis_register_slice_arp_M_AXIS_TLAST),
+        .M_AXIS_tready(axis_register_slice_arp_M_AXIS_TREADY),
+        .M_AXIS_tstrb(axis_register_slice_arp_M_AXIS_TSTRB),
+        .M_AXIS_tvalid(axis_register_slice_arp_M_AXIS_TVALID),
+        .aresetn(rst_ps8_0_99M_peripheral_aresetn),
+        .clk(zynq_ultra_ps_e_0_pl_clk1),
         .probe_out0(MAC_IP_probe_out0),
-        .probe_out1(MAC_IP_probe_out1));
+        .probe_out1(MAC_IP_probe_out1),
+        .s_axis_raw_tdata(axis_register_slice_mac_rx_M_AXIS_TDATA),
+        .s_axis_raw_tkeep(axis_register_slice_mac_rx_M_AXIS_TKEEP),
+        .s_axis_raw_tlast(axis_register_slice_mac_rx_M_AXIS_TLAST),
+        .s_axis_raw_tready(axis_register_slice_mac_rx_M_AXIS_TREADY),
+        .s_axis_raw_tvalid(axis_register_slice_mac_rx_M_AXIS_TVALID));
   MAC_Unit_imp_PRQZU2 MAC_Unit
        (.M_AXIS_tdata(axis_register_slice_mac_rx_M_AXIS_TDATA),
         .M_AXIS_tkeep(axis_register_slice_mac_rx_M_AXIS_TKEEP),
@@ -517,233 +1162,36 @@ module design_1
         .rgmii_0_td(axi_ethernet_0_rgmii_TD),
         .rgmii_0_tx_ctl(axi_ethernet_0_rgmii_TX_CTL),
         .rgmii_0_txc(axi_ethernet_0_rgmii_TXC));
-  design_1_arp_server_subnet_0_0 arp_server_subnet_0
-       (.ap_clk(zynq_ultra_ps_e_0_pl_clk1),
+  Mac_Encode_imp_1ES7QZH Mac_Encode
+       (.M_AXIS_tdata(axis_register_slice_0_M_AXIS_TDATA),
+        .M_AXIS_tready(axis_register_slice_0_M_AXIS_TREADY),
+        .M_AXIS_tvalid(axis_register_slice_0_M_AXIS_TVALID),
+        .S_AXIS_tdata(arp_server_subnet_0_m_axis_arp_lookup_reply_TDATA),
+        .S_AXIS_tready(arp_server_subnet_0_m_axis_arp_lookup_reply_TREADY),
+        .S_AXIS_tvalid(arp_server_subnet_0_m_axis_arp_lookup_reply_TVALID),
         .ap_rst_n(rst_ps8_0_99M_peripheral_aresetn),
-        .m_axis_TDATA(S01_AXIS_1_TDATA),
-        .m_axis_TKEEP(S01_AXIS_1_TKEEP),
-        .m_axis_TLAST(S01_AXIS_1_TLAST),
-        .m_axis_TREADY(S01_AXIS_1_TREADY),
-        .m_axis_TSTRB(S01_AXIS_1_TSTRB),
-        .m_axis_TVALID(S01_AXIS_1_TVALID),
-        .m_axis_arp_lookup_reply_TDATA(arp_server_subnet_0_m_axis_arp_lookup_reply_TDATA),
-        .m_axis_arp_lookup_reply_TREADY(arp_server_subnet_0_m_axis_arp_lookup_reply_TREADY),
-        .m_axis_arp_lookup_reply_TVALID(arp_server_subnet_0_m_axis_arp_lookup_reply_TVALID),
-        .m_axis_host_arp_lookup_reply_TREADY(1'b1),
-        .myIpAddress(MAC_IP_probe_out0),
+        .clk(zynq_ultra_ps_e_0_pl_clk1),
+        .m_axis_ip_tdata(S00_AXIS_1_TDATA),
+        .m_axis_ip_tkeep(S00_AXIS_1_TKEEP),
+        .m_axis_ip_tlast(S00_AXIS_1_TLAST),
+        .m_axis_ip_tready(S00_AXIS_1_TREADY),
+        .m_axis_ip_tstrb(S00_AXIS_1_TSTRB),
+        .m_axis_ip_tvalid(S00_AXIS_1_TVALID),
         .myMacAddress(MAC_IP_probe_out1),
-        .s_axis_TDATA(axis_register_slice_arp_M_AXIS_TDATA),
-        .s_axis_TKEEP(axis_register_slice_arp_M_AXIS_TKEEP),
-        .s_axis_TLAST(axis_register_slice_arp_M_AXIS_TLAST),
-        .s_axis_TREADY(axis_register_slice_arp_M_AXIS_TREADY),
-        .s_axis_TSTRB(axis_register_slice_arp_M_AXIS_TSTRB),
-        .s_axis_TVALID(axis_register_slice_arp_M_AXIS_TVALID),
-        .s_axis_arp_lookup_request_TDATA(axis_register_slice_0_M_AXIS_TDATA),
-        .s_axis_arp_lookup_request_TREADY(axis_register_slice_0_M_AXIS_TREADY),
-        .s_axis_arp_lookup_request_TVALID(axis_register_slice_0_M_AXIS_TVALID),
-        .s_axis_host_arp_lookup_request_TDATA({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .s_axis_host_arp_lookup_request_TVALID(1'b0));
-  design_1_axis_register_slice_0_4 axis_register_slice_0
-       (.aclk(zynq_ultra_ps_e_0_pl_clk1),
-        .aresetn(rst_ps8_0_99M_peripheral_aresetn),
-        .m_axis_tdata(axis_register_slice_0_M_AXIS_TDATA),
-        .m_axis_tready(axis_register_slice_0_M_AXIS_TREADY),
-        .m_axis_tvalid(axis_register_slice_0_M_AXIS_TVALID),
-        .s_axis_tdata(mac_ip_encode_0_m_axis_arp_lookup_request_TDATA),
-        .s_axis_tready(mac_ip_encode_0_m_axis_arp_lookup_request_TREADY),
-        .s_axis_tvalid(mac_ip_encode_0_m_axis_arp_lookup_request_TVALID));
-  design_1_axis_register_slice_0_5 axis_register_slice_1
-       (.aclk(zynq_ultra_ps_e_0_pl_clk1),
-        .aresetn(rst_ps8_0_99M_peripheral_aresetn),
-        .m_axis_tdata(axis_register_slice_1_M_AXIS_TDATA),
-        .m_axis_tready(axis_register_slice_1_M_AXIS_TREADY),
-        .m_axis_tvalid(axis_register_slice_1_M_AXIS_TVALID),
-        .s_axis_tdata(arp_server_subnet_0_m_axis_arp_lookup_reply_TDATA),
-        .s_axis_tready(arp_server_subnet_0_m_axis_arp_lookup_reply_TREADY),
-        .s_axis_tvalid(arp_server_subnet_0_m_axis_arp_lookup_reply_TVALID));
-  design_1_axis_register_slice_2_0 axis_register_slice_2
-       (.aclk(zynq_ultra_ps_e_0_pl_clk1),
-        .aresetn(rst_ps8_0_99M_peripheral_aresetn),
-        .m_axis_tdata(axis_register_slice_2_M_AXIS_TDATA),
-        .m_axis_tkeep(axis_register_slice_2_M_AXIS_TKEEP),
-        .m_axis_tlast(axis_register_slice_2_M_AXIS_TLAST),
-        .m_axis_tready(axis_register_slice_2_M_AXIS_TREADY),
-        .m_axis_tstrb(axis_register_slice_2_M_AXIS_TSTRB),
-        .m_axis_tvalid(axis_register_slice_2_M_AXIS_TVALID),
-        .s_axis_tdata(icmp_server_0_m_axis_TDATA),
-        .s_axis_tkeep(icmp_server_0_m_axis_TKEEP),
-        .s_axis_tlast(icmp_server_0_m_axis_TLAST),
-        .s_axis_tready(icmp_server_0_m_axis_TREADY),
-        .s_axis_tstrb(icmp_server_0_m_axis_TSTRB),
-        .s_axis_tvalid(icmp_server_0_m_axis_TVALID));
-  design_1_axis_register_slice_0_3 axis_register_slice_arp
-       (.aclk(zynq_ultra_ps_e_0_pl_clk1),
-        .aresetn(rst_ps8_0_99M_peripheral_aresetn),
-        .m_axis_tdata(axis_register_slice_arp_M_AXIS_TDATA),
-        .m_axis_tkeep(axis_register_slice_arp_M_AXIS_TKEEP),
-        .m_axis_tlast(axis_register_slice_arp_M_AXIS_TLAST),
-        .m_axis_tready(axis_register_slice_arp_M_AXIS_TREADY),
-        .m_axis_tstrb(axis_register_slice_arp_M_AXIS_TSTRB),
-        .m_axis_tvalid(axis_register_slice_arp_M_AXIS_TVALID),
-        .s_axis_tdata(ip_handler_0_m_axis_arp_TDATA),
-        .s_axis_tkeep(ip_handler_0_m_axis_arp_TKEEP),
-        .s_axis_tlast(ip_handler_0_m_axis_arp_TLAST),
-        .s_axis_tready(ip_handler_0_m_axis_arp_TREADY),
-        .s_axis_tstrb(ip_handler_0_m_axis_arp_TSTRB),
-        .s_axis_tvalid(ip_handler_0_m_axis_arp_TVALID));
-  design_1_axis_register_slice_0_1 axis_register_slice_icmp
-       (.aclk(zynq_ultra_ps_e_0_pl_clk1),
-        .aresetn(rst_ps8_0_99M_peripheral_aresetn),
-        .m_axis_tdata(axis_register_slice_icmp_M_AXIS_TDATA),
-        .m_axis_tkeep(axis_register_slice_icmp_M_AXIS_TKEEP),
-        .m_axis_tlast(axis_register_slice_icmp_M_AXIS_TLAST),
-        .m_axis_tready(axis_register_slice_icmp_M_AXIS_TREADY),
-        .m_axis_tstrb(axis_register_slice_icmp_M_AXIS_TSTRB),
-        .m_axis_tvalid(axis_register_slice_icmp_M_AXIS_TVALID),
-        .s_axis_tdata(ip_handler_0_m_axis_icmp_TDATA),
-        .s_axis_tkeep(ip_handler_0_m_axis_icmp_TKEEP),
-        .s_axis_tlast(ip_handler_0_m_axis_icmp_TLAST),
-        .s_axis_tready(ip_handler_0_m_axis_icmp_TREADY),
-        .s_axis_tstrb(ip_handler_0_m_axis_icmp_TSTRB),
-        .s_axis_tvalid(ip_handler_0_m_axis_icmp_TVALID));
-  design_1_clk_wiz_0_0 clk_wiz_0
-       (.clk_100MHZ(zynq_ultra_ps_e_0_pl_clk1),
+        .s_axis_ip_tdata(axis_register_slice_2_M_AXIS_TDATA),
+        .s_axis_ip_tkeep(axis_register_slice_2_M_AXIS_TKEEP),
+        .s_axis_ip_tlast(axis_register_slice_2_M_AXIS_TLAST),
+        .s_axis_ip_tready(axis_register_slice_2_M_AXIS_TREADY),
+        .s_axis_ip_tstrb(axis_register_slice_2_M_AXIS_TSTRB),
+        .s_axis_ip_tvalid(axis_register_slice_2_M_AXIS_TVALID));
+  Processor_Clock_imp_1UEZ8KZ Processor_Clock
+       (.CLK_IN1_D_0_clk_n(CLK_IN1_D_0_1_CLK_N),
+        .CLK_IN1_D_0_clk_p(CLK_IN1_D_0_1_CLK_P),
+        .In0(axi_ethernet_0_interrupt),
+        .clk_100MHZ(zynq_ultra_ps_e_0_pl_clk1),
         .clk_125MHZ(clk_wiz_0_clk_125MHZ),
         .clk_200MHZ(clk_wiz_0_clk_200MHZ),
-        .clk_in1_n(CLK_IN1_D_0_1_CLK_N),
-        .clk_in1_p(CLK_IN1_D_0_1_CLK_P));
-  design_1_icmp_server_0_0 icmp_server_0
-       (.ap_clk(zynq_ultra_ps_e_0_pl_clk1),
-        .ap_rst_n(rst_ps8_0_99M_peripheral_aresetn),
-        .m_axis_TDATA(icmp_server_0_m_axis_TDATA),
-        .m_axis_TKEEP(icmp_server_0_m_axis_TKEEP),
-        .m_axis_TLAST(icmp_server_0_m_axis_TLAST),
-        .m_axis_TREADY(icmp_server_0_m_axis_TREADY),
-        .m_axis_TSTRB(icmp_server_0_m_axis_TSTRB),
-        .m_axis_TVALID(icmp_server_0_m_axis_TVALID),
-        .s_axis_TDATA(axis_register_slice_icmp_M_AXIS_TDATA),
-        .s_axis_TKEEP(axis_register_slice_icmp_M_AXIS_TKEEP),
-        .s_axis_TLAST(axis_register_slice_icmp_M_AXIS_TLAST),
-        .s_axis_TREADY(axis_register_slice_icmp_M_AXIS_TREADY),
-        .s_axis_TSTRB(axis_register_slice_icmp_M_AXIS_TSTRB),
-        .s_axis_TVALID(axis_register_slice_icmp_M_AXIS_TVALID),
-        .ttlIn_TDATA({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .ttlIn_TKEEP({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
-        .ttlIn_TLAST(1'b0),
-        .ttlIn_TSTRB({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
-        .ttlIn_TVALID(1'b0),
-        .udpIn_TDATA({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .udpIn_TKEEP({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
-        .udpIn_TLAST(1'b0),
-        .udpIn_TSTRB({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
-        .udpIn_TVALID(1'b0));
-  design_1_ip_handler_0_0 ip_handler_0
-       (.ap_clk(zynq_ultra_ps_e_0_pl_clk1),
-        .ap_rst_n(rst_ps8_0_99M_peripheral_aresetn),
-        .m_axis_arp_TDATA(ip_handler_0_m_axis_arp_TDATA),
-        .m_axis_arp_TKEEP(ip_handler_0_m_axis_arp_TKEEP),
-        .m_axis_arp_TLAST(ip_handler_0_m_axis_arp_TLAST),
-        .m_axis_arp_TREADY(ip_handler_0_m_axis_arp_TREADY),
-        .m_axis_arp_TSTRB(ip_handler_0_m_axis_arp_TSTRB),
-        .m_axis_arp_TVALID(ip_handler_0_m_axis_arp_TVALID),
-        .m_axis_icmp_TDATA(ip_handler_0_m_axis_icmp_TDATA),
-        .m_axis_icmp_TKEEP(ip_handler_0_m_axis_icmp_TKEEP),
-        .m_axis_icmp_TLAST(ip_handler_0_m_axis_icmp_TLAST),
-        .m_axis_icmp_TREADY(ip_handler_0_m_axis_icmp_TREADY),
-        .m_axis_icmp_TSTRB(ip_handler_0_m_axis_icmp_TSTRB),
-        .m_axis_icmp_TVALID(ip_handler_0_m_axis_icmp_TVALID),
-        .m_axis_icmpv6_TREADY(1'b1),
-        .m_axis_ipv6udp_TREADY(1'b1),
-        .m_axis_roce_TREADY(1'b1),
-        .m_axis_tcp_TREADY(1'b1),
-        .m_axis_udp_TREADY(1'b1),
-        .myIpAddress(MAC_IP_probe_out0),
-        .s_axis_raw_TDATA(axis_register_slice_mac_rx_M_AXIS_TDATA),
-        .s_axis_raw_TKEEP(axis_register_slice_mac_rx_M_AXIS_TKEEP),
-        .s_axis_raw_TLAST(axis_register_slice_mac_rx_M_AXIS_TLAST),
-        .s_axis_raw_TREADY(axis_register_slice_mac_rx_M_AXIS_TREADY),
-        .s_axis_raw_TSTRB({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
-        .s_axis_raw_TVALID(axis_register_slice_mac_rx_M_AXIS_TVALID));
-  design_1_mac_ip_encode_0_0 mac_ip_encode_0
-       (.ap_clk(zynq_ultra_ps_e_0_pl_clk1),
-        .ap_rst_n(rst_ps8_0_99M_peripheral_aresetn),
-        .m_axis_arp_lookup_request_TDATA(mac_ip_encode_0_m_axis_arp_lookup_request_TDATA),
-        .m_axis_arp_lookup_request_TREADY(mac_ip_encode_0_m_axis_arp_lookup_request_TREADY),
-        .m_axis_arp_lookup_request_TVALID(mac_ip_encode_0_m_axis_arp_lookup_request_TVALID),
-        .m_axis_ip_TDATA(S00_AXIS_1_TDATA),
-        .m_axis_ip_TKEEP(S00_AXIS_1_TKEEP),
-        .m_axis_ip_TLAST(S00_AXIS_1_TLAST),
-        .m_axis_ip_TREADY(S00_AXIS_1_TREADY),
-        .m_axis_ip_TSTRB(S00_AXIS_1_TSTRB),
-        .m_axis_ip_TVALID(S00_AXIS_1_TVALID),
-        .myMacAddress(MAC_IP_probe_out1),
-        .regDefaultGateway(vio_0_probe_out1),
-        .regSubNetMask(vio_0_probe_out0),
-        .s_axis_arp_lookup_reply_TDATA(axis_register_slice_1_M_AXIS_TDATA),
-        .s_axis_arp_lookup_reply_TREADY(axis_register_slice_1_M_AXIS_TREADY),
-        .s_axis_arp_lookup_reply_TVALID(axis_register_slice_1_M_AXIS_TVALID),
-        .s_axis_ip_TDATA(axis_register_slice_2_M_AXIS_TDATA),
-        .s_axis_ip_TKEEP(axis_register_slice_2_M_AXIS_TKEEP),
-        .s_axis_ip_TLAST(axis_register_slice_2_M_AXIS_TLAST),
-        .s_axis_ip_TREADY(axis_register_slice_2_M_AXIS_TREADY),
-        .s_axis_ip_TSTRB(axis_register_slice_2_M_AXIS_TSTRB),
-        .s_axis_ip_TVALID(axis_register_slice_2_M_AXIS_TVALID));
-  design_1_proc_sys_reset_0_0 proc_sys_reset_0
-       (.aux_reset_in(1'b1),
-        .dcm_locked(1'b1),
-        .ext_reset_in(xlconstant_0_dout1),
-        .mb_debug_sys_rst(1'b0),
-        .peripheral_aresetn(rst_ps8_0_99M_peripheral_aresetn),
-        .slowest_sync_clk(zynq_ultra_ps_e_0_pl_clk1));
-  design_1_vio_0_1 subnet_gateway
-       (.clk(zynq_ultra_ps_e_0_pl_clk1),
-        .probe_out0(vio_0_probe_out0),
-        .probe_out1(vio_0_probe_out1));
-  design_1_xlconstant_0_1 xlconstant_0
-       (.dout(xlconstant_0_dout1));
-  design_1_zynq_ultra_ps_e_0_0 zynq_ultra_ps_e_0
-       (.maxigp2_arready(1'b0),
-        .maxigp2_awready(1'b0),
-        .maxigp2_bid({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .maxigp2_bresp({1'b0,1'b0}),
-        .maxigp2_bvalid(1'b0),
-        .maxigp2_rdata({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .maxigp2_rid({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .maxigp2_rlast(1'b0),
-        .maxigp2_rresp({1'b0,1'b0}),
-        .maxigp2_rvalid(1'b0),
-        .maxigp2_wready(1'b0),
-        .maxihpm0_lpd_aclk(zynq_ultra_ps_e_0_pl_clk0),
-        .pl_clk0(zynq_ultra_ps_e_0_pl_clk0),
-        .saxigp1_araddr({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .saxigp1_arburst({1'b0,1'b1}),
-        .saxigp1_arcache({1'b0,1'b0,1'b1,1'b1}),
-        .saxigp1_arid({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .saxigp1_arlen({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .saxigp1_arlock(1'b0),
-        .saxigp1_arprot({1'b0,1'b0,1'b0}),
-        .saxigp1_arqos({1'b0,1'b0,1'b0,1'b0}),
-        .saxigp1_arsize({1'b1,1'b0,1'b0}),
-        .saxigp1_aruser(1'b0),
-        .saxigp1_arvalid(1'b0),
-        .saxigp1_awaddr({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .saxigp1_awburst({1'b0,1'b1}),
-        .saxigp1_awcache({1'b0,1'b0,1'b1,1'b1}),
-        .saxigp1_awid({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .saxigp1_awlen({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .saxigp1_awlock(1'b0),
-        .saxigp1_awprot({1'b0,1'b0,1'b0}),
-        .saxigp1_awqos({1'b0,1'b0,1'b0,1'b0}),
-        .saxigp1_awsize({1'b1,1'b0,1'b0}),
-        .saxigp1_awuser(1'b0),
-        .saxigp1_awvalid(1'b0),
-        .saxigp1_bready(1'b0),
-        .saxigp1_rready(1'b0),
-        .saxigp1_wdata({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .saxigp1_wlast(1'b0),
-        .saxigp1_wstrb({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
-        .saxigp1_wvalid(1'b0),
-        .saxihpc1_fpd_aclk(zynq_ultra_ps_e_0_pl_clk0));
+        .peripheral_aresetn(rst_ps8_0_99M_peripheral_aresetn));
 endmodule
 
 module design_1_axis_interconnect_0_0
@@ -788,7 +1236,7 @@ module design_1_axis_interconnect_0_0
   input S00_AXIS_ARESETN;
   input [63:0]S00_AXIS_tdata;
   input [7:0]S00_AXIS_tkeep;
-  input S00_AXIS_tlast;
+  input [0:0]S00_AXIS_tlast;
   output S00_AXIS_tready;
   input [7:0]S00_AXIS_tstrb;
   input S00_AXIS_tvalid;
@@ -797,7 +1245,7 @@ module design_1_axis_interconnect_0_0
   input S01_AXIS_ARESETN;
   input [63:0]S01_AXIS_tdata;
   input [7:0]S01_AXIS_tkeep;
-  input S01_AXIS_tlast;
+  input [0:0]S01_AXIS_tlast;
   output S01_AXIS_tready;
   input [7:0]S01_AXIS_tstrb;
   input S01_AXIS_tvalid;
@@ -806,13 +1254,13 @@ module design_1_axis_interconnect_0_0
   wire axis_interconnect_0_ARESETN_net;
   wire [63:0]axis_interconnect_0_to_s00_couplers_TDATA;
   wire [7:0]axis_interconnect_0_to_s00_couplers_TKEEP;
-  wire axis_interconnect_0_to_s00_couplers_TLAST;
+  wire [0:0]axis_interconnect_0_to_s00_couplers_TLAST;
   wire axis_interconnect_0_to_s00_couplers_TREADY;
   wire [7:0]axis_interconnect_0_to_s00_couplers_TSTRB;
   wire axis_interconnect_0_to_s00_couplers_TVALID;
   wire [63:0]axis_interconnect_0_to_s01_couplers_TDATA;
   wire [7:0]axis_interconnect_0_to_s01_couplers_TKEEP;
-  wire axis_interconnect_0_to_s01_couplers_TLAST;
+  wire [0:0]axis_interconnect_0_to_s01_couplers_TLAST;
   wire axis_interconnect_0_to_s01_couplers_TREADY;
   wire [7:0]axis_interconnect_0_to_s01_couplers_TSTRB;
   wire axis_interconnect_0_to_s01_couplers_TVALID;
@@ -853,12 +1301,12 @@ module design_1_axis_interconnect_0_0
   assign axis_interconnect_0_ARESETN_net = ARESETN;
   assign axis_interconnect_0_to_s00_couplers_TDATA = S00_AXIS_tdata[63:0];
   assign axis_interconnect_0_to_s00_couplers_TKEEP = S00_AXIS_tkeep[7:0];
-  assign axis_interconnect_0_to_s00_couplers_TLAST = S00_AXIS_tlast;
+  assign axis_interconnect_0_to_s00_couplers_TLAST = S00_AXIS_tlast[0];
   assign axis_interconnect_0_to_s00_couplers_TSTRB = S00_AXIS_tstrb[7:0];
   assign axis_interconnect_0_to_s00_couplers_TVALID = S00_AXIS_tvalid;
   assign axis_interconnect_0_to_s01_couplers_TDATA = S01_AXIS_tdata[63:0];
   assign axis_interconnect_0_to_s01_couplers_TKEEP = S01_AXIS_tkeep[7:0];
-  assign axis_interconnect_0_to_s01_couplers_TLAST = S01_AXIS_tlast;
+  assign axis_interconnect_0_to_s01_couplers_TLAST = S01_AXIS_tlast[0];
   assign axis_interconnect_0_to_s01_couplers_TSTRB = S01_AXIS_tstrb[7:0];
   assign axis_interconnect_0_to_s01_couplers_TVALID = S01_AXIS_tvalid;
   assign m00_couplers_to_axis_interconnect_0_TREADY = M00_AXIS_tready;
@@ -1040,7 +1488,7 @@ module s00_couplers_imp_163TABG
   input S_AXIS_ARESETN;
   input [63:0]S_AXIS_tdata;
   input [7:0]S_AXIS_tkeep;
-  input S_AXIS_tlast;
+  input [0:0]S_AXIS_tlast;
   output S_AXIS_tready;
   input [7:0]S_AXIS_tstrb;
   input S_AXIS_tvalid;
@@ -1049,7 +1497,7 @@ module s00_couplers_imp_163TABG
   wire S_AXIS_ARESETN;
   wire [63:0]s00_couplers_to_s00_regslice_TDATA;
   wire [7:0]s00_couplers_to_s00_regslice_TKEEP;
-  wire s00_couplers_to_s00_regslice_TLAST;
+  wire [0:0]s00_couplers_to_s00_regslice_TLAST;
   wire s00_couplers_to_s00_regslice_TREADY;
   wire [7:0]s00_couplers_to_s00_regslice_TSTRB;
   wire s00_couplers_to_s00_regslice_TVALID;
@@ -1068,7 +1516,7 @@ module s00_couplers_imp_163TABG
   assign S_AXIS_tready = s00_couplers_to_s00_regslice_TREADY;
   assign s00_couplers_to_s00_regslice_TDATA = S_AXIS_tdata[63:0];
   assign s00_couplers_to_s00_regslice_TKEEP = S_AXIS_tkeep[7:0];
-  assign s00_couplers_to_s00_regslice_TLAST = S_AXIS_tlast;
+  assign s00_couplers_to_s00_regslice_TLAST = S_AXIS_tlast[0];
   assign s00_couplers_to_s00_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s00_couplers_to_s00_regslice_TVALID = S_AXIS_tvalid;
   assign s00_regslice_to_s00_couplers_TREADY = M_AXIS_tready;
@@ -1118,7 +1566,7 @@ module s01_couplers_imp_XGCGIL
   input S_AXIS_ARESETN;
   input [63:0]S_AXIS_tdata;
   input [7:0]S_AXIS_tkeep;
-  input S_AXIS_tlast;
+  input [0:0]S_AXIS_tlast;
   output S_AXIS_tready;
   input [7:0]S_AXIS_tstrb;
   input S_AXIS_tvalid;
@@ -1127,7 +1575,7 @@ module s01_couplers_imp_XGCGIL
   wire S_AXIS_ARESETN;
   wire [63:0]s01_couplers_to_s01_regslice_TDATA;
   wire [7:0]s01_couplers_to_s01_regslice_TKEEP;
-  wire s01_couplers_to_s01_regslice_TLAST;
+  wire [0:0]s01_couplers_to_s01_regslice_TLAST;
   wire s01_couplers_to_s01_regslice_TREADY;
   wire [7:0]s01_couplers_to_s01_regslice_TSTRB;
   wire s01_couplers_to_s01_regslice_TVALID;
@@ -1146,7 +1594,7 @@ module s01_couplers_imp_XGCGIL
   assign S_AXIS_tready = s01_couplers_to_s01_regslice_TREADY;
   assign s01_couplers_to_s01_regslice_TDATA = S_AXIS_tdata[63:0];
   assign s01_couplers_to_s01_regslice_TKEEP = S_AXIS_tkeep[7:0];
-  assign s01_couplers_to_s01_regslice_TLAST = S_AXIS_tlast;
+  assign s01_couplers_to_s01_regslice_TLAST = S_AXIS_tlast[0];
   assign s01_couplers_to_s01_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s01_couplers_to_s01_regslice_TVALID = S_AXIS_tvalid;
   assign s01_regslice_to_s01_couplers_TREADY = M_AXIS_tready;

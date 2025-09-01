@@ -2,10 +2,10 @@
 // Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-// Date        : Mon Sep  1 11:47:22 2025
-// Host        : amir running 64-bit Ubuntu 22.04.5 LTS
-// Command     : write_verilog -force -mode synth_stub
-//               /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_system_ila_0_0/design_1_system_ila_0_0_stub.v
+// Date        : Mon Sep  1 18:25:58 2025
+// Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
+// Command     : write_verilog -force -mode synth_stub -rename_top design_1_system_ila_0_0 -prefix
+//               design_1_system_ila_0_0_ design_1_system_ila_0_0_stub.v
 // Design      : design_1_system_ila_0_0
 // Purpose     : Stub declaration of top-level module interface
 // Device      : xczu3eg-sfvc784-1-i
@@ -18,11 +18,9 @@
 module design_1_system_ila_0_0(clk, SLOT_0_AXIS_tdata, SLOT_0_AXIS_tkeep, 
   SLOT_0_AXIS_tlast, SLOT_0_AXIS_tvalid, SLOT_0_AXIS_tready, SLOT_1_AXIS_tdata, 
   SLOT_1_AXIS_tkeep, SLOT_1_AXIS_tlast, SLOT_1_AXIS_tvalid, SLOT_1_AXIS_tready, 
-  SLOT_2_AXIS_tdata, SLOT_2_AXIS_tstrb, SLOT_2_AXIS_tkeep, SLOT_2_AXIS_tlast, 
-  SLOT_2_AXIS_tvalid, SLOT_2_AXIS_tready, SLOT_3_AXIS_tdata, SLOT_3_AXIS_tkeep, 
-  SLOT_3_AXIS_tlast, SLOT_3_AXIS_tvalid, SLOT_3_AXIS_tready, SLOT_4_AXIS_tdata, 
-  SLOT_4_AXIS_tkeep, SLOT_4_AXIS_tlast, SLOT_4_AXIS_tvalid, SLOT_4_AXIS_tready, resetn)
-/* synthesis syn_black_box black_box_pad_pin="SLOT_0_AXIS_tdata[31:0],SLOT_0_AXIS_tkeep[3:0],SLOT_0_AXIS_tlast,SLOT_0_AXIS_tvalid,SLOT_0_AXIS_tready,SLOT_1_AXIS_tdata[31:0],SLOT_1_AXIS_tkeep[3:0],SLOT_1_AXIS_tlast,SLOT_1_AXIS_tvalid,SLOT_1_AXIS_tready,SLOT_2_AXIS_tdata[63:0],SLOT_2_AXIS_tstrb[7:0],SLOT_2_AXIS_tkeep[7:0],SLOT_2_AXIS_tlast,SLOT_2_AXIS_tvalid,SLOT_2_AXIS_tready,SLOT_3_AXIS_tdata[31:0],SLOT_3_AXIS_tkeep[3:0],SLOT_3_AXIS_tlast,SLOT_3_AXIS_tvalid,SLOT_3_AXIS_tready,SLOT_4_AXIS_tdata[63:0],SLOT_4_AXIS_tkeep[7:0],SLOT_4_AXIS_tlast,SLOT_4_AXIS_tvalid,SLOT_4_AXIS_tready,resetn" */
+  SLOT_2_AXIS_tdata, SLOT_2_AXIS_tkeep, SLOT_2_AXIS_tlast, SLOT_2_AXIS_tvalid, 
+  SLOT_2_AXIS_tready, resetn)
+/* synthesis syn_black_box black_box_pad_pin="SLOT_0_AXIS_tdata[31:0],SLOT_0_AXIS_tkeep[3:0],SLOT_0_AXIS_tlast,SLOT_0_AXIS_tvalid,SLOT_0_AXIS_tready,SLOT_1_AXIS_tdata[31:0],SLOT_1_AXIS_tkeep[3:0],SLOT_1_AXIS_tlast,SLOT_1_AXIS_tvalid,SLOT_1_AXIS_tready,SLOT_2_AXIS_tdata[31:0],SLOT_2_AXIS_tkeep[3:0],SLOT_2_AXIS_tlast,SLOT_2_AXIS_tvalid,SLOT_2_AXIS_tready,resetn" */
 /* synthesis syn_force_seq_prim="clk" */;
   input clk /* synthesis syn_isclock = 1 */;
   input [31:0]SLOT_0_AXIS_tdata;
@@ -35,21 +33,10 @@ module design_1_system_ila_0_0(clk, SLOT_0_AXIS_tdata, SLOT_0_AXIS_tkeep,
   input SLOT_1_AXIS_tlast;
   input SLOT_1_AXIS_tvalid;
   input SLOT_1_AXIS_tready;
-  input [63:0]SLOT_2_AXIS_tdata;
-  input [7:0]SLOT_2_AXIS_tstrb;
-  input [7:0]SLOT_2_AXIS_tkeep;
+  input [31:0]SLOT_2_AXIS_tdata;
+  input [3:0]SLOT_2_AXIS_tkeep;
   input SLOT_2_AXIS_tlast;
   input SLOT_2_AXIS_tvalid;
   input SLOT_2_AXIS_tready;
-  input [31:0]SLOT_3_AXIS_tdata;
-  input [3:0]SLOT_3_AXIS_tkeep;
-  input SLOT_3_AXIS_tlast;
-  input SLOT_3_AXIS_tvalid;
-  input SLOT_3_AXIS_tready;
-  input [63:0]SLOT_4_AXIS_tdata;
-  input [7:0]SLOT_4_AXIS_tkeep;
-  input SLOT_4_AXIS_tlast;
-  input SLOT_4_AXIS_tvalid;
-  input SLOT_4_AXIS_tready;
   input resetn;
 endmodule

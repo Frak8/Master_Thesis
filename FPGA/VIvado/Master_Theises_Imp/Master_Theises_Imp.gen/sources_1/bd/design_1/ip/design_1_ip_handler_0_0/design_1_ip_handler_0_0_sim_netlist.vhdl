@@ -2,10 +2,10 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Fri Aug 29 18:56:53 2025
+-- Date        : Fri Aug 29 18:56:48 2025
 -- Host        : amir running 64-bit Ubuntu 22.04.5 LTS
--- Command     : write_vhdl -force -mode funcsim
---               /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_ip_handler_0_0/design_1_ip_handler_0_0_sim_netlist.vhdl
+-- Command     : write_vhdl -force -mode funcsim -rename_top design_1_ip_handler_0_0 -prefix
+--               design_1_ip_handler_0_0_ design_1_ip_handler_0_0_sim_netlist.vhdl
 -- Design      : design_1_ip_handler_0_0
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -35,8 +35,6 @@ entity design_1_ip_handler_0_0_ip_handler_cut_length_64_s is
     \cl_state_reg[0]_1\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \cl_state_reg[0]_2\ : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_cut_length_64_s : entity is "ip_handler_cut_length_64_s";
 end design_1_ip_handler_0_0_ip_handler_cut_length_64_s;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_cut_length_64_s is
@@ -1895,8 +1893,6 @@ entity design_1_ip_handler_0_0_ip_handler_detect_eth_protocol_64_s is
     SR : in STD_LOGIC_VECTOR ( 0 to 0 );
     \header_idx_1_reg[15]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_detect_eth_protocol_64_s : entity is "ip_handler_detect_eth_protocol_64_s";
 end design_1_ip_handler_0_0_ip_handler_detect_eth_protocol_64_s;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_detect_eth_protocol_64_s is
@@ -3623,8 +3619,6 @@ entity design_1_ip_handler_0_0_ip_handler_detect_ipv4_protocol_64_s is
     \out\ : in STD_LOGIC_VECTOR ( 7 downto 0 );
     D : in STD_LOGIC_VECTOR ( 72 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_detect_ipv4_protocol_64_s : entity is "ip_handler_detect_ipv4_protocol_64_s";
 end design_1_ip_handler_0_0_ip_handler_detect_ipv4_protocol_64_s;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_detect_ipv4_protocol_64_s is
@@ -4824,8 +4818,6 @@ entity design_1_ip_handler_0_0_ip_handler_detect_ipv6_protocol_64_s is
     m_axis_ipv6udp_internal_full_n : in STD_LOGIC;
     D : in STD_LOGIC_VECTOR ( 72 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_detect_ipv6_protocol_64_s : entity is "ip_handler_detect_ipv6_protocol_64_s";
 end design_1_ip_handler_0_0_ip_handler_detect_ipv6_protocol_64_s;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_detect_ipv6_protocol_64_s is
@@ -5892,8 +5884,6 @@ entity design_1_ip_handler_0_0_ip_handler_extract_ip_meta_64_s is
     \header_ready_reg[0]_2\ : in STD_LOGIC;
     SR : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_extract_ip_meta_64_s : entity is "ip_handler_extract_ip_meta_64_s";
 end design_1_ip_handler_0_0_ip_handler_extract_ip_meta_64_s;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_extract_ip_meta_64_s is
@@ -9014,8 +9004,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w128_d2_S_ShiftReg is
     D : in STD_LOGIC_VECTOR ( 72 downto 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w128_d2_S_ShiftReg : entity is "ip_handler_fifo_w128_d2_S_ShiftReg";
 end design_1_ip_handler_0_0_ip_handler_fifo_w128_d2_S_ShiftReg;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w128_d2_S_ShiftReg is
@@ -32933,8 +32921,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w128_d4_S_ShiftReg is
     Q : in STD_LOGIC_VECTOR ( 1 downto 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w128_d4_S_ShiftReg : entity is "ip_handler_fifo_w128_d4_S_ShiftReg";
 end design_1_ip_handler_0_0_ip_handler_fifo_w128_d4_S_ShiftReg;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w128_d4_S_ShiftReg is
@@ -34125,8 +34111,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w16_d2_S_ShiftReg is
     D : in STD_LOGIC_VECTOR ( 15 downto 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w16_d2_S_ShiftReg : entity is "ip_handler_fifo_w16_d2_S_ShiftReg";
 end design_1_ip_handler_0_0_ip_handler_fifo_w16_d2_S_ShiftReg;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w16_d2_S_ShiftReg is
@@ -34710,8 +34694,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w1_d32_S_ShiftReg is
     validChecksumFifo_dout : in STD_LOGIC;
     extract_ip_meta_64_U0_ipv4ProtocolFifo_write : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w1_d32_S_ShiftReg : entity is "ip_handler_fifo_w1_d32_S_ShiftReg";
 end design_1_ip_handler_0_0_ip_handler_fifo_w1_d32_S_ShiftReg;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w1_d32_S_ShiftReg is
@@ -34780,8 +34762,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w1_d4_S_ShiftReg is
     validIpAddressFifo_dout : in STD_LOGIC;
     \iid_state_reg[0]\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w1_d4_S_ShiftReg : entity is "ip_handler_fifo_w1_d4_S_ShiftReg";
 end design_1_ip_handler_0_0_ip_handler_fifo_w1_d4_S_ShiftReg;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w1_d4_S_ShiftReg is
@@ -34842,8 +34822,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w1_d8_S_ShiftReg is
     Q : in STD_LOGIC_VECTOR ( 2 downto 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w1_d8_S_ShiftReg : entity is "ip_handler_fifo_w1_d8_S_ShiftReg";
 end design_1_ip_handler_0_0_ip_handler_fifo_w1_d8_S_ShiftReg;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w1_d8_S_ShiftReg is
@@ -34892,8 +34870,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w32_d6_S_ShiftReg is
     \or_ln155_reg_629[0]_i_71\ : in STD_LOGIC_VECTOR ( 2 downto 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w32_d6_S_ShiftReg : entity is "ip_handler_fifo_w32_d6_S_ShiftReg";
 end design_1_ip_handler_0_0_ip_handler_fifo_w32_d6_S_ShiftReg;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w32_d6_S_ShiftReg is
@@ -35697,8 +35673,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w68_d2_S_ShiftReg is
     ap_clk : in STD_LOGIC;
     addr : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w68_d2_S_ShiftReg : entity is "ip_handler_fifo_w68_d2_S_ShiftReg";
 end design_1_ip_handler_0_0_ip_handler_fifo_w68_d2_S_ShiftReg;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w68_d2_S_ShiftReg is
@@ -38334,8 +38308,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w73_d2_S_ShiftReg is
     ap_clk : in STD_LOGIC;
     \item_reg_63_reg[0]\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w73_d2_S_ShiftReg : entity is "ip_handler_fifo_w73_d2_S_ShiftReg";
 end design_1_ip_handler_0_0_ip_handler_fifo_w73_d2_S_ShiftReg;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w73_d2_S_ShiftReg is
@@ -47033,8 +47005,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w73_d64_A_ram is
     ap_rst_n : in STD_LOGIC;
     E : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w73_d64_A_ram : entity is "ip_handler_fifo_w73_d64_A_ram";
 end design_1_ip_handler_0_0_ip_handler_fifo_w73_d64_A_ram;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w73_d64_A_ram is
@@ -48073,8 +48043,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w8_d32_S_ShiftReg is
     A : in STD_LOGIC_VECTOR ( 4 downto 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w8_d32_S_ShiftReg : entity is "ip_handler_fifo_w8_d32_S_ShiftReg";
 end design_1_ip_handler_0_0_ip_handler_fifo_w8_d32_S_ShiftReg;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w8_d32_S_ShiftReg is
@@ -48218,8 +48186,6 @@ entity design_1_ip_handler_0_0_ip_handler_ip_handler_check_ipv4_checksum_4_s is
     ap_CS_iter1_fsm_state2 : in STD_LOGIC;
     validChecksumFifo_full_n : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_ip_handler_check_ipv4_checksum_4_s : entity is "ip_handler_ip_handler_check_ipv4_checksum_4_s";
 end design_1_ip_handler_0_0_ip_handler_ip_handler_check_ipv4_checksum_4_s;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_ip_handler_check_ipv4_checksum_4_s is
@@ -48305,8 +48271,6 @@ entity design_1_ip_handler_0_0_ip_handler_ip_handler_compute_ipv4_checksum is
     \ip_handler_compute_ipv4_checksum_stream_stream_stream_bool_cics_ip_sums_3_reg[15]_1\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \ip_handler_compute_ipv4_checksum_stream_stream_stream_bool_cics_ip_sums_1_reg[15]_2\ : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_ip_handler_compute_ipv4_checksum : entity is "ip_handler_ip_handler_compute_ipv4_checksum";
 end design_1_ip_handler_0_0_ip_handler_ip_handler_compute_ipv4_checksum;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_ip_handler_compute_ipv4_checksum is
@@ -52435,8 +52399,6 @@ entity design_1_ip_handler_0_0_ip_handler_ip_handler_duplicate_stream_net_axis_6
     ap_clk : in STD_LOGIC;
     D : in STD_LOGIC_VECTOR ( 72 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_ip_handler_duplicate_stream_net_axis_64_s : entity is "ip_handler_ip_handler_duplicate_stream_net_axis_64_s";
 end design_1_ip_handler_0_0_ip_handler_ip_handler_duplicate_stream_net_axis_64_s;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_ip_handler_duplicate_stream_net_axis_64_s is
@@ -53078,8 +53040,6 @@ entity design_1_ip_handler_0_0_ip_handler_ip_handler_rshiftWordByOctet_net_axis_
     ipDataFifo_empty_n : in STD_LOGIC;
     myIpAddress_c_empty_n : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_1_s : entity is "ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_1_s";
 end design_1_ip_handler_0_0_ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_1_s;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_1_s is
@@ -54072,8 +54032,6 @@ entity design_1_ip_handler_0_0_ip_handler_ip_handler_rshiftWordByOctet_net_axis_
     ipv6DataFifo_empty_n : in STD_LOGIC;
     detect_ipv6_protocol_64_U0_ipv6DataFifo_read : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_3_s : entity is "ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_3_s";
 end design_1_ip_handler_0_0_ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_3_s;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_3_s is
@@ -55067,8 +55025,6 @@ entity design_1_ip_handler_0_0_ip_handler_ip_invalid_dropper_64_s is
     \num_data_cnt_reg[6]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \iid_state_reg[1]_0\ : in STD_LOGIC_VECTOR ( 1 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_ip_invalid_dropper_64_s : entity is "ip_handler_ip_invalid_dropper_64_s";
 end design_1_ip_handler_0_0_ip_handler_ip_invalid_dropper_64_s;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_ip_invalid_dropper_64_s is
@@ -56023,8 +55979,6 @@ entity design_1_ip_handler_0_0_ip_handler_regslice_both is
     tmp_i_reg_105_pp0_iter1_reg : in STD_LOGIC;
     ap_CS_iter2_fsm_state3 : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_regslice_both : entity is "ip_handler_regslice_both";
 end design_1_ip_handler_0_0_ip_handler_regslice_both;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_regslice_both is
@@ -76467,8 +76421,6 @@ entity design_1_ip_handler_0_0_ip_handler_route_by_eth_protocol_64_s is
     push_2 : in STD_LOGIC;
     \rep_etherType_reg[15]_0\ : in STD_LOGIC_VECTOR ( 15 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_route_by_eth_protocol_64_s : entity is "ip_handler_route_by_eth_protocol_64_s";
 end design_1_ip_handler_0_0_ip_handler_route_by_eth_protocol_64_s;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_route_by_eth_protocol_64_s is
@@ -77790,8 +77742,6 @@ entity design_1_ip_handler_0_0_ip_handler_convert_axis_to_net_axis_64_s is
     s_axis_raw_TVALID : in STD_LOGIC;
     s_axis_raw_TLAST : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_convert_axis_to_net_axis_64_s : entity is "ip_handler_convert_axis_to_net_axis_64_s";
 end design_1_ip_handler_0_0_ip_handler_convert_axis_to_net_axis_64_s;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_convert_axis_to_net_axis_64_s is
@@ -78538,8 +78488,6 @@ entity design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_1 is
     m_axis_icmpv6_internal_dout : in STD_LOGIC_VECTOR ( 72 downto 0 );
     m_axis_icmpv6_TREADY : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_1 : entity is "ip_handler_convert_net_axis_to_axis_64_1";
 end design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_1;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_1 is
@@ -79249,8 +79197,6 @@ entity design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_2 is
     m_axis_ipv6udp_internal_dout : in STD_LOGIC_VECTOR ( 72 downto 0 );
     m_axis_ipv6udp_TREADY : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_2 : entity is "ip_handler_convert_net_axis_to_axis_64_2";
 end design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_2;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_2 is
@@ -79960,8 +79906,6 @@ entity design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_3 is
     m_axis_icmp_internal_dout : in STD_LOGIC_VECTOR ( 72 downto 0 );
     m_axis_icmp_TREADY : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_3 : entity is "ip_handler_convert_net_axis_to_axis_64_3";
 end design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_3;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_3 is
@@ -80671,8 +80615,6 @@ entity design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_4 is
     m_axis_udp_internal_dout : in STD_LOGIC_VECTOR ( 72 downto 0 );
     m_axis_udp_TREADY : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_4 : entity is "ip_handler_convert_net_axis_to_axis_64_4";
 end design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_4;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_4 is
@@ -81382,8 +81324,6 @@ entity design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_5 is
     m_axis_tcp_internal_dout : in STD_LOGIC_VECTOR ( 72 downto 0 );
     m_axis_tcp_TREADY : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_5 : entity is "ip_handler_convert_net_axis_to_axis_64_5";
 end design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_5;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_5 is
@@ -82093,8 +82033,6 @@ entity design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_6 is
     m_axis_roce_internal_dout : in STD_LOGIC_VECTOR ( 72 downto 0 );
     m_axis_roce_TREADY : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_6 : entity is "ip_handler_convert_net_axis_to_axis_64_6";
 end design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_6;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_6 is
@@ -82803,8 +82741,6 @@ entity design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_s is
     m_axis_arp_internal_dout : in STD_LOGIC_VECTOR ( 72 downto 0 );
     m_axis_arp_TREADY : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_s : entity is "ip_handler_convert_net_axis_to_axis_64_s";
 end design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_s;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_convert_net_axis_to_axis_64_s is
@@ -83535,8 +83471,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w128_d2_S is
     \ip_handler_compute_ipv4_checksum_stream_stream_stream_bool_cics_ip_sums_1_reg[15]_i_4\ : in STD_LOGIC_VECTOR ( 15 downto 0 );
     \ip_handler_compute_ipv4_checksum_stream_stream_stream_bool_cics_ip_sums_reg[15]_i_2\ : in STD_LOGIC_VECTOR ( 15 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w128_d2_S : entity is "ip_handler_fifo_w128_d2_S";
 end design_1_ip_handler_0_0_ip_handler_fifo_w128_d2_S;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w128_d2_S is
@@ -85699,8 +85633,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w128_d4_S is
     \in\ : in STD_LOGIC_VECTOR ( 72 downto 0 );
     E : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w128_d4_S : entity is "ip_handler_fifo_w128_d4_S";
 end design_1_ip_handler_0_0_ip_handler_fifo_w128_d4_S;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w128_d4_S is
@@ -85936,8 +85868,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w16_d2_S is
     E : in STD_LOGIC_VECTOR ( 0 to 0 );
     D : in STD_LOGIC_VECTOR ( 15 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w16_d2_S : entity is "ip_handler_fifo_w16_d2_S";
 end design_1_ip_handler_0_0_ip_handler_fifo_w16_d2_S;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w16_d2_S is
@@ -86146,8 +86076,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w1_d32_S is
     extract_ip_meta_64_U0_ipv4ProtocolFifo_write : in STD_LOGIC;
     E : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w1_d32_S : entity is "ip_handler_fifo_w1_d32_S";
 end design_1_ip_handler_0_0_ip_handler_fifo_w1_d32_S;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w1_d32_S is
@@ -86539,8 +86467,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w1_d4_S is
     \mOutPtr_reg[0]_0\ : in STD_LOGIC;
     p_6_in : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w1_d4_S : entity is "ip_handler_fifo_w1_d4_S";
 end design_1_ip_handler_0_0_ip_handler_fifo_w1_d4_S;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w1_d4_S is
@@ -86786,8 +86712,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w1_d8_S is
     p_9_in : in STD_LOGIC;
     E : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w1_d8_S : entity is "ip_handler_fifo_w1_d8_S";
 end design_1_ip_handler_0_0_ip_handler_fifo_w1_d8_S;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w1_d8_S is
@@ -87049,8 +86973,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w32_d6_S is
     push : in STD_LOGIC;
     myIpAddress : in STD_LOGIC_VECTOR ( 31 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w32_d6_S : entity is "ip_handler_fifo_w32_d6_S";
 end design_1_ip_handler_0_0_ip_handler_fifo_w32_d6_S;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w32_d6_S is
@@ -87357,8 +87279,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w68_d2_S is
     addr110_out : in STD_LOGIC;
     D : in STD_LOGIC_VECTOR ( 63 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w68_d2_S : entity is "ip_handler_fifo_w68_d2_S";
 end design_1_ip_handler_0_0_ip_handler_fifo_w68_d2_S;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w68_d2_S is
@@ -87548,8 +87468,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w73_d2_S is
     p_6_in : in STD_LOGIC;
     E : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w73_d2_S : entity is "ip_handler_fifo_w73_d2_S";
 end design_1_ip_handler_0_0_ip_handler_fifo_w73_d2_S;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w73_d2_S is
@@ -88362,8 +88280,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w73_d64_A is
     \mOutPtr_reg[6]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \num_data_cnt_reg[6]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w73_d64_A : entity is "ip_handler_fifo_w73_d64_A";
 end design_1_ip_handler_0_0_ip_handler_fifo_w73_d64_A;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w73_d64_A is
@@ -89114,8 +89030,6 @@ entity design_1_ip_handler_0_0_ip_handler_fifo_w8_d32_S is
     \in\ : in STD_LOGIC_VECTOR ( 7 downto 0 );
     E : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler_fifo_w8_d32_S : entity is "ip_handler_fifo_w8_d32_S";
 end design_1_ip_handler_0_0_ip_handler_fifo_w8_d32_S;
 
 architecture STRUCTURE of design_1_ip_handler_0_0_ip_handler_fifo_w8_d32_S is
@@ -89526,8 +89440,6 @@ entity design_1_ip_handler_0_0_ip_handler is
     m_axis_roce_TVALID : out STD_LOGIC;
     m_axis_roce_TREADY : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_ip_handler_0_0_ip_handler : entity is "ip_handler";
   attribute hls_module : string;
   attribute hls_module of design_1_ip_handler_0_0_ip_handler : entity is "yes";
 end design_1_ip_handler_0_0_ip_handler;

@@ -1,0 +1,114 @@
+#-----------------------------------------------------------
+# Vivado v2024.1 (64-bit)
+# SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
+# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+# Start of session at: Mon Sep  1 12:32:11 2025
+# Process ID: 2404
+# Current directory: /home/user/Project/Master_Thesis/FPGA
+# Command line: vivado
+# Log file: /home/user/Project/Master_Thesis/FPGA/vivado.log
+# Journal file: /home/user/Project/Master_Thesis/FPGA/vivado.jou
+# Running On        :xilinx-vm-2
+# Platform          :Ubuntu
+# Operating System  :Ubuntu 22.04.4 LTS
+# Processor Detail  :AMD Ryzen Threadripper PRO 5995WX 64-Cores
+# CPU Frequency     :2694.936 MHz
+# CPU Physical cores:32
+# CPU Logical cores :32
+# Host memory       :33049 MB
+# Swap memory       :8589 MB
+# Total Virtual     :41639 MB
+# Available Virtual :41098 MB
+#-----------------------------------------------------------
+start_gui
+open_project /home/user/Project/Master_Thesis/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.xpr
+open_bd_design {/home/user/Project/Master_Thesis/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.srcs/sources_1/bd/design_1/design_1.bd}
+update_compile_order -fileset sources_1
+report_ip_status -name ip_status 
+upgrade_ip [get_ips  {design_1_arp_server_subnet_0_0 design_1_icmp_server_0_0 design_1_ip_handler_0_0 design_1_mac_ip_encode_0_0}] -log ip_upgrade.log
+export_ip_user_files -of_objects [get_ips {design_1_arp_server_subnet_0_0 design_1_icmp_server_0_0 design_1_ip_handler_0_0 design_1_mac_ip_encode_0_0}] -no_script -sync -force -quiet
+delete_bd_objs [get_bd_intf_pins MAC_Unit/mdio_0]
+save_bd_design
+make_wrapper -files [get_files /home/user/Project/Master_Thesis/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.srcs/sources_1/bd/design_1/design_1.bd] -top
+reset_run synth_1
+launch_runs impl_1 -to_step write_bitstream -jobs 32
+wait_on_run impl_1
+report_ip_status -name ip_status 
+delete_bd_objs [get_bd_intf_nets MAC_Unit_mdio_external_0] [get_bd_intf_ports mdio_external_0]
+delete_bd_objs [get_bd_intf_ports mdio_0]
+delete_bd_objs [get_bd_intf_ports rgmii_0]
+delete_bd_objs [get_bd_ports phy_rst_n_0]
+make_wrapper -files [get_files /home/user/Project/Master_Thesis/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.srcs/sources_1/bd/design_1/design_1.bd] -top
+reset_run synth_1
+launch_runs impl_1 -to_step write_bitstream -jobs 32
+wait_on_run impl_1
+startgroup
+create_bd_cell -type ip -vlnv xilinx.com:ip:tri_mode_ethernet_mac:9.0 MAC_Unit/tri_mode_ethernet_mac_0
+endgroup
+set_property location {1 257 762} [get_bd_cells MAC_Unit/tri_mode_ethernet_mac_0]
+set_property -dict [list \
+  CONFIG.Management_Frequency {100.00} \
+  CONFIG.Physical_Interface {RGMII} \
+] [get_bd_cells MAC_Unit/tri_mode_ethernet_mac_0]
+connect_bd_net [get_bd_pins MAC_Unit/gtx_clk] [get_bd_pins MAC_Unit/tri_mode_ethernet_mac_0/gtx_clk]
+connect_bd_net [get_bd_pins MAC_Unit/axis_clk] [get_bd_pins MAC_Unit/tri_mode_ethernet_mac_0/s_axi_aclk]
+connect_bd_net [get_bd_pins MAC_Unit/axi_txd_arstn] [get_bd_pins MAC_Unit/tri_mode_ethernet_mac_0/s_axi_resetn]
+make_wrapper -files [get_files /home/user/Project/Master_Thesis/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.srcs/sources_1/bd/design_1/design_1.bd] -top
+reset_run synth_1
+launch_runs impl_1 -to_step write_bitstream -jobs 32
+wait_on_run impl_1
+startgroup
+create_bd_cell -type ip -vlnv xilinx.com:ip:util_idelay_ctrl:1.0 MAC_Unit/util_idelay_ctrl_0
+endgroup
+connect_bd_net [get_bd_pins MAC_Unit/ref_clk] [get_bd_pins MAC_Unit/util_idelay_ctrl_0/ref_clk]
+startgroup
+create_bd_cell -type ip -vlnv xilinx.com:ip:axi_sideband_util:1.0 MAC_Unit/axi_sideband_util_0
+endgroup
+undo
+undo
+connect_bd_net [get_bd_pins MAC_Unit/ref_clk] [get_bd_pins MAC_Unit/util_idelay_ctrl_0/ref_clk]
+startgroup
+create_bd_cell -type ip -vlnv xilinx.com:ip:util_vector_logic:2.0 MAC_Unit/util_vector_logic_0
+endgroup
+set_property -dict [list \
+  CONFIG.C_OPERATION {not} \
+  CONFIG.C_SIZE {1} \
+] [get_bd_cells MAC_Unit/util_vector_logic_0]
+set_property location {1 23 613} [get_bd_cells MAC_Unit/util_vector_logic_0]
+connect_bd_net [get_bd_pins MAC_Unit/util_vector_logic_0/Res] [get_bd_pins MAC_Unit/util_idelay_ctrl_0/rst]
+connect_bd_net [get_bd_pins MAC_Unit/axi_txd_arstn] [get_bd_pins MAC_Unit/util_vector_logic_0/Op1]
+validate_bd_design
+make_wrapper -files [get_files /home/user/Project/Master_Thesis/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.srcs/sources_1/bd/design_1/design_1.bd] -top
+reset_run synth_1
+launch_runs impl_1 -to_step write_bitstream -jobs 32
+wait_on_run impl_1
+startgroup
+make_bd_intf_pins_external  [get_bd_intf_pins MAC_Unit/tri_mode_ethernet_mac_0/rgmii]
+endgroup
+set_property name rgmii [get_bd_intf_pins MAC_Unit/rgmii_0]
+save_bd_design
+reset_run synth_1
+launch_runs synth_1 -jobs 32
+wait_on_run synth_1
+open_run synth_1 -name synth_1
+close_design
+make_wrapper -files [get_files /home/user/Project/Master_Thesis/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.srcs/sources_1/bd/design_1/design_1.bd] -top
+make_wrapper -files [get_files /home/user/Project/Master_Thesis/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.srcs/sources_1/bd/design_1/design_1.bd] -top
+synth_design -rtl -rtl_skip_mlo -name rtl_1
+close_design
+open_run synth_1 -name synth_1
+create_ip_run [get_files -of_objects [get_fileset sources_1] /home/user/Project/Master_Thesis/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.srcs/sources_1/bd/design_1/design_1.bd]
+refresh_design
+reset_run synth_1
+launch_runs impl_1 -to_step write_bitstream -jobs 32
+wait_on_run impl_1
+close_design
+open_bd_design {/home/user/Project/Master_Thesis/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.srcs/sources_1/bd/design_1/design_1.bd}
+export_ip_user_files -of_objects  [get_files /home/user/Project/Master_Thesis/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.srcs/sources_1/new/Test_Control_Ethernet.v] -no_script -reset -force -quiet
+remove_files  /home/user/Project/Master_Thesis/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.srcs/sources_1/new/Test_Control_Ethernet.v
+close_project
+create_project project_1 /tmp/project_1 -part xqzu3eg-sfrc784-1-i
+add_files {/home/user/Project/Master_Thesis/FPGA/open_mac/taxi/src/ptp/rtl/taxi_ptp_clock_cdc.sv /home/user/Project/Master_Thesis/FPGA/open_mac/taxi/src/ptp/rtl/taxi_ptp_perout.sv /home/user/Project/Master_Thesis/FPGA/open_mac/taxi/src/ptp/rtl/taxi_ptp_td_leaf.sv /home/user/Project/Master_Thesis/FPGA/open_mac/taxi/src/ptp/rtl/taxi_ptp_td_rel2tod.sv /home/user/Project/Master_Thesis/FPGA/open_mac/taxi/src/ptp/rtl/taxi_ptp_td_phc.sv /home/user/Project/Master_Thesis/FPGA/open_mac/taxi/src/ptp/rtl/taxi_ptp_clock.sv}
+update_compile_order -fileset sources_1
+update_compile_order -fileset sources_1

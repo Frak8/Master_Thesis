@@ -2,10 +2,10 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Fri Aug 29 19:00:01 2025
+-- Date        : Fri Aug 29 18:59:59 2025
 -- Host        : amir running 64-bit Ubuntu 22.04.5 LTS
--- Command     : write_vhdl -force -mode funcsim
---               /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_mac_ip_encode_0_0/design_1_mac_ip_encode_0_0_sim_netlist.vhdl
+-- Command     : write_vhdl -force -mode funcsim -rename_top design_1_mac_ip_encode_0_0 -prefix
+--               design_1_mac_ip_encode_0_0_ design_1_mac_ip_encode_0_0_sim_netlist.vhdl
 -- Design      : design_1_mac_ip_encode_0_0
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -23,8 +23,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w128_d2_S_ShiftReg is
     ap_clk : in STD_LOGIC;
     \add_ln622_reg_203_reg[15]_i_11_0\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w128_d2_S_ShiftReg : entity is "mac_ip_encode_fifo_w128_d2_S_ShiftReg";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w128_d2_S_ShiftReg;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w128_d2_S_ShiftReg is
@@ -6648,8 +6646,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w129_d2_S_ShiftReg is
     ap_clk : in STD_LOGIC;
     addr : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w129_d2_S_ShiftReg : entity is "mac_ip_encode_fifo_w129_d2_S_ShiftReg";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w129_d2_S_ShiftReg;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w129_d2_S_ShiftReg is
@@ -9264,8 +9260,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w16_d16_S_ShiftReg is
     addr_reg : in STD_LOGIC_VECTOR ( 3 downto 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w16_d16_S_ShiftReg : entity is "mac_ip_encode_fifo_w16_d16_S_ShiftReg";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w16_d16_S_ShiftReg;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w16_d16_S_ShiftReg is
@@ -9552,8 +9546,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w32_d3_S_ShiftReg is
     Q : in STD_LOGIC_VECTOR ( 1 downto 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w32_d3_S_ShiftReg : entity is "mac_ip_encode_fifo_w32_d3_S_ShiftReg";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w32_d3_S_ShiftReg;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w32_d3_S_ShiftReg is
@@ -10931,8 +10923,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w48_d7_S_ShiftReg is
     Q : in STD_LOGIC_VECTOR ( 2 downto 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w48_d7_S_ShiftReg : entity is "mac_ip_encode_fifo_w48_d7_S_ShiftReg";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w48_d7_S_ShiftReg;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w48_d7_S_ShiftReg is
@@ -11726,8 +11716,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d2_S_ShiftReg is
     \SRL_SIG_reg[0][69]_0\ : in STD_LOGIC_VECTOR ( 5 downto 0 );
     \currWord_data_3_reg_588_reg[0]\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d2_S_ShiftReg : entity is "mac_ip_encode_fifo_w73_d2_S_ShiftReg";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d2_S_ShiftReg;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d2_S_ShiftReg is
@@ -20612,8 +20600,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d32_A_ram is
     ap_rst_n : in STD_LOGIC;
     pop : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d32_A_ram : entity is "mac_ip_encode_fifo_w73_d32_A_ram";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d32_A_ram;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d32_A_ram is
@@ -21478,8 +21464,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_insert_ethernet_header_64_s is
     headerFifo_dout : in STD_LOGIC_VECTOR ( 95 downto 0 );
     dataStreamBuffer4_dout : in STD_LOGIC_VECTOR ( 72 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_insert_ethernet_header_64_s : entity is "mac_ip_encode_insert_ethernet_header_64_s";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_insert_ethernet_header_64_s;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_insert_ethernet_header_64_s is
@@ -26209,8 +26193,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_insert_ip_checksum_64_s is
     checksumFifo_dout : in STD_LOGIC_VECTOR ( 15 downto 0 );
     D : in STD_LOGIC_VECTOR ( 72 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_insert_ip_checksum_64_s : entity is "mac_ip_encode_insert_ip_checksum_64_s";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_insert_ip_checksum_64_s;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_insert_ip_checksum_64_s is
@@ -28508,8 +28490,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_mac_compute_ipv4_checksum is
     \mac_compute_ipv4_checksum_stream_stream_stream_bool_cics_ip_sums_2_reg[15]_1\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \mac_compute_ipv4_checksum_stream_stream_stream_bool_cics_ip_sums_1_reg[15]_1\ : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_mac_compute_ipv4_checksum : entity is "mac_ip_encode_mac_compute_ipv4_checksum";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_mac_compute_ipv4_checksum;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_mac_compute_ipv4_checksum is
@@ -32619,8 +32599,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_mac_finalize_ipv4_checksum_4_s i
     ap_clk : in STD_LOGIC;
     D : in STD_LOGIC_VECTOR ( 15 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_mac_finalize_ipv4_checksum_4_s : entity is "mac_ip_encode_mac_finalize_ipv4_checksum_4_s";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_mac_finalize_ipv4_checksum_4_s;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_mac_finalize_ipv4_checksum_4_s is
@@ -32919,8 +32897,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_mac_lshiftWordByOctet_64_1_s is
     dataStreamBuffer4_full_n : in STD_LOGIC;
     push_0 : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_mac_lshiftWordByOctet_64_1_s : entity is "mac_ip_encode_mac_lshiftWordByOctet_64_1_s";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_mac_lshiftWordByOctet_64_1_s;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_mac_lshiftWordByOctet_64_1_s is
@@ -34337,8 +34313,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_regslice_both is
     tmp_i_reg_105_pp0_iter1_reg : in STD_LOGIC;
     ap_CS_iter2_fsm_state3 : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_regslice_both : entity is "mac_ip_encode_regslice_both";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_regslice_both;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_regslice_both is
@@ -42598,8 +42572,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_convert_axis_to_net_axis_64_s is
     s_axis_ip_TVALID : in STD_LOGIC;
     s_axis_ip_TLAST : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_convert_axis_to_net_axis_64_s : entity is "mac_ip_encode_convert_axis_to_net_axis_64_s";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_convert_axis_to_net_axis_64_s;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_convert_axis_to_net_axis_64_s is
@@ -43309,8 +43281,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_convert_net_axis_to_axis_64_s is
     dataOut_internal_dout : in STD_LOGIC_VECTOR ( 72 downto 0 );
     m_axis_ip_TREADY : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_convert_net_axis_to_axis_64_s : entity is "mac_ip_encode_convert_net_axis_to_axis_64_s";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_convert_net_axis_to_axis_64_s;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_convert_net_axis_to_axis_64_s is
@@ -44062,8 +44032,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_extract_ip_address_64_s is
     \header_idx_1_reg[0]_28\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     E : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_extract_ip_address_64_s : entity is "mac_ip_encode_extract_ip_address_64_s";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_extract_ip_address_64_s;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_extract_ip_address_64_s is
@@ -47375,8 +47343,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w128_d2_S is
     \header_ready_reg[0]_0\ : in STD_LOGIC;
     D : in STD_LOGIC_VECTOR ( 72 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w128_d2_S : entity is "mac_ip_encode_fifo_w128_d2_S";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w128_d2_S;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w128_d2_S is
@@ -47987,8 +47953,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w129_d2_S is
     E : in STD_LOGIC_VECTOR ( 0 to 0 );
     D : in STD_LOGIC_VECTOR ( 95 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w129_d2_S : entity is "mac_ip_encode_fifo_w129_d2_S";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w129_d2_S;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w129_d2_S is
@@ -48175,8 +48139,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w16_d16_S is
     SR : in STD_LOGIC_VECTOR ( 0 to 0 );
     checksum0 : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w16_d16_S : entity is "mac_ip_encode_fifo_w16_d16_S";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w16_d16_S;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w16_d16_S is
@@ -48603,8 +48565,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w32_d3_S is
     regSubNetMask_c_full_n : in STD_LOGIC;
     regDefaultGateway : in STD_LOGIC_VECTOR ( 31 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w32_d3_S : entity is "mac_ip_encode_fifo_w32_d3_S";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w32_d3_S;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w32_d3_S is
@@ -49128,8 +49088,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w48_d7_S is
     push : in STD_LOGIC;
     myMacAddress : in STD_LOGIC_VECTOR ( 47 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w48_d7_S : entity is "mac_ip_encode_fifo_w48_d7_S";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w48_d7_S;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w48_d7_S is
@@ -49458,8 +49416,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d2_S is
     \mac_compute_ipv4_checksum_stream_stream_stream_bool_cics_ip_sums_1_reg[15]_i_4\ : in STD_LOGIC_VECTOR ( 15 downto 0 );
     \mac_compute_ipv4_checksum_stream_stream_stream_bool_cics_ip_sums_reg[15]_i_2\ : in STD_LOGIC_VECTOR ( 15 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d2_S : entity is "mac_ip_encode_fifo_w73_d2_S";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d2_S;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d2_S is
@@ -50287,8 +50243,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d32_A is
     E : in STD_LOGIC_VECTOR ( 0 to 0 );
     \num_data_cnt_reg[5]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d32_A : entity is "mac_ip_encode_fifo_w73_d32_A";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d32_A;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_fifo_w73_d32_A is
@@ -50930,8 +50884,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode_handle_arp_reply_64_s is
     \har_state_reg[1]_0\ : in STD_LOGIC_VECTOR ( 1 downto 0 );
     \out\ : in STD_LOGIC_VECTOR ( 47 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode_handle_arp_reply_64_s : entity is "mac_ip_encode_handle_arp_reply_64_s";
 end design_1_mac_ip_encode_0_0_mac_ip_encode_handle_arp_reply_64_s;
 
 architecture STRUCTURE of design_1_mac_ip_encode_0_0_mac_ip_encode_handle_arp_reply_64_s is
@@ -52641,8 +52593,6 @@ entity design_1_mac_ip_encode_0_0_mac_ip_encode is
     s_axis_arp_lookup_reply_TVALID : in STD_LOGIC;
     s_axis_arp_lookup_reply_TREADY : out STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_mac_ip_encode_0_0_mac_ip_encode : entity is "mac_ip_encode";
   attribute hls_module : string;
   attribute hls_module of design_1_mac_ip_encode_0_0_mac_ip_encode : entity is "yes";
 end design_1_mac_ip_encode_0_0_mac_ip_encode;

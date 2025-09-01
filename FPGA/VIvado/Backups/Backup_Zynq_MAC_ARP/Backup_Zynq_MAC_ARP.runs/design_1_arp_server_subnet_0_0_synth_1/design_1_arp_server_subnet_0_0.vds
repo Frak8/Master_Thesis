@@ -3,29 +3,28 @@
 # SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
 # IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
 # SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-# Start of session at: Fri Aug 29 18:56:47 2025
-# Process ID: 23407
-# Current directory: /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_arp_server_subnet_0_0_synth_1
+# Start of session at: Mon Sep  1 17:10:35 2025
+# Process ID: 177284
+# Current directory: /home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_arp_server_subnet_0_0_synth_1
 # Command line: vivado -log design_1_arp_server_subnet_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_arp_server_subnet_0_0.tcl
-# Log file: /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_arp_server_subnet_0_0_synth_1/design_1_arp_server_subnet_0_0.vds
-# Journal file: /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_arp_server_subnet_0_0_synth_1/vivado.jou
-# Running On        :amir
+# Log file: /home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_arp_server_subnet_0_0_synth_1/design_1_arp_server_subnet_0_0.vds
+# Journal file: /home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_arp_server_subnet_0_0_synth_1/vivado.jou
+# Running On        :xilinx-vm-2
 # Platform          :Ubuntu
-# Operating System  :Ubuntu 22.04.5 LTS
-# Processor Detail  :Intel(R) Core(TM) i7-8565U CPU @ 1.80GHz
-# CPU Frequency     :1999.994 MHz
-# CPU Physical cores:4
-# CPU Logical cores :8
-# Host memory       :33295 MB
-# Swap memory       :2147 MB
-# Total Virtual     :35443 MB
-# Available Virtual :20210 MB
+# Operating System  :Ubuntu 22.04.4 LTS
+# Processor Detail  :AMD Ryzen Threadripper PRO 5995WX 64-Cores
+# CPU Frequency     :2694.936 MHz
+# CPU Physical cores:32
+# CPU Logical cores :32
+# Host memory       :33049 MB
+# Swap memory       :8589 MB
+# Total Virtual     :41639 MB
+# Available Virtual :31352 MB
 #-----------------------------------------------------------
 source design_1_arp_server_subnet_0_0.tcl -notrace
-create_project: Time (s): cpu = 00:00:23 ; elapsed = 00:00:28 . Memory (MB): peak = 1446.230 ; gain = 67.836 ; free physical = 13502 ; free virtual = 18855
 INFO: [IP_Flow 19-234] Refreshing IP repositories
-INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/amir/Project/Master_Thei/FPGA/fpga-network-stack/build/ip_repo'.
-INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/amir/Install_Xilinx/2024/Vivado/2024.1/data/ip'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/user/Project/Master_Thesis/FPGA/fpga-network-stack/build/ip_repo'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/user/Install_Xilinx/2024.1/Vivado/2024.1/data/ip'.
 INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_arp_server_subnet_0_0
 Command: synth_design -top design_1_arp_server_subnet_0_0 -part xczu3eg-sfvc784-1-i -incremental_mode off -mode out_of_context
 Starting synth_design
@@ -34,78 +33,78 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu3eg
 INFO: [Device 21-403] Loading part xczu3eg-sfvc784-1-i
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 23982
+INFO: [Synth 8-7075] Helper process launched with PID 177489
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:11 ; elapsed = 00:00:18 . Memory (MB): peak = 2650.594 ; gain = 298.777 ; free physical = 4359 ; free virtual = 9720
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2573.777 ; gain = 304.777 ; free physical = 8648 ; free virtual = 19963
 ---------------------------------------------------------------------------------
-INFO: [Synth 8-6157] synthesizing module 'design_1_arp_server_subnet_0_0' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_arp_server_subnet_0_0/synth/design_1_arp_server_subnet_0_0.v:53]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet.v:9]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_entry_proc' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_entry_proc.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_entry_proc' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_entry_proc.v:9]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_convert_axis_to_net_axis_64_s' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_convert_axis_to_net_axis_64_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_regslice_both' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_regslice_both.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_regslice_both' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_regslice_both.v:9]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_regslice_both__parameterized0' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_regslice_both.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_regslice_both__parameterized0' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_regslice_both.v:9]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_regslice_both__parameterized1' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_regslice_both.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_regslice_both__parameterized1' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_regslice_both.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_convert_axis_to_net_axis_64_s' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_convert_axis_to_net_axis_64_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_convert_net_axis_to_axis_64_s' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_convert_net_axis_to_axis_64_s.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_convert_net_axis_to_axis_64_s' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_convert_net_axis_to_axis_64_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_process_arp_pkg_64_s' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_process_arp_pkg_64_s.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_process_arp_pkg_64_s' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_process_arp_pkg_64_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_generate_arp_pkg_64_s' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_generate_arp_pkg_64_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_sparsemux_7_2_16_1_1' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_sparsemux_7_2_16_1_1.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_sparsemux_7_2_16_1_1' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_sparsemux_7_2_16_1_1.v:9]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_sparsemux_7_2_64_1_1' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_sparsemux_7_2_64_1_1.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_sparsemux_7_2_64_1_1' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_sparsemux_7_2_64_1_1.v:9]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_sparsemux_15_6_8_1_1' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_sparsemux_15_6_8_1_1.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_sparsemux_15_6_8_1_1' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_sparsemux_15_6_8_1_1.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_generate_arp_pkg_64_s' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_generate_arp_pkg_64_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_arp_table' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_arp_table.v:9]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_arp_table_arpTable_macAddress_RAM_1P_BRAM_1R1W' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_arp_table_arpTable_macAddress_RAM_1P_BRAM_1R1W.v:7]
-INFO: [Synth 8-3876] $readmem data file './arp_server_subnet_arp_table_arpTable_macAddress_RAM_1P_BRAM_1R1W.dat' is read successfully [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_arp_table_arpTable_macAddress_RAM_1P_BRAM_1R1W.v:31]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_arp_table_arpTable_macAddress_RAM_1P_BRAM_1R1W' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_arp_table_arpTable_macAddress_RAM_1P_BRAM_1R1W.v:7]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_arp_table_arpTable_valid_RAM_1P_BRAM_1R1W' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_arp_table_arpTable_valid_RAM_1P_BRAM_1R1W.v:7]
-INFO: [Synth 8-3876] $readmem data file './arp_server_subnet_arp_table_arpTable_valid_RAM_1P_BRAM_1R1W.dat' is read successfully [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_arp_table_arpTable_valid_RAM_1P_BRAM_1R1W.v:31]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_arp_table_arpTable_valid_RAM_1P_BRAM_1R1W' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_arp_table_arpTable_valid_RAM_1P_BRAM_1R1W.v:7]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_regslice_both__parameterized2' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_regslice_both.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_regslice_both__parameterized2' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_regslice_both.v:9]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_regslice_both__parameterized3' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_regslice_both.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_regslice_both__parameterized3' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_regslice_both.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_arp_table' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_arp_table.v:9]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w48_d4_S' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w48_d4_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w48_d4_S_ShiftReg' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w48_d4_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w48_d4_S_ShiftReg' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w48_d4_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w48_d4_S' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w48_d4_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w32_d3_S' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w32_d3_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w32_d3_S_ShiftReg' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w32_d3_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w32_d3_S_ShiftReg' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w32_d3_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w32_d3_S' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w32_d3_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w128_d2_S' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w128_d2_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w128_d2_S_ShiftReg' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w128_d2_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w128_d2_S_ShiftReg' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w128_d2_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w128_d2_S' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w128_d2_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w32_d2_S' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w32_d2_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w32_d2_S_ShiftReg' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w32_d2_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w32_d2_S_ShiftReg' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w32_d2_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w32_d2_S' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w32_d2_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w128_d4_S' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w128_d4_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w128_d4_S_ShiftReg' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w128_d4_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w128_d4_S_ShiftReg' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w128_d4_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w128_d4_S' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w128_d4_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w81_d4_S' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w81_d4_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w81_d4_S_ShiftReg' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w81_d4_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w81_d4_S_ShiftReg' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w81_d4_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w81_d4_S' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w81_d4_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w32_d4_S' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w32_d4_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w32_d4_S_ShiftReg' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w32_d4_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w32_d4_S_ShiftReg' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w32_d4_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w32_d4_S' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_fifo_w32_d4_S.v:11]
-INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_arp_server_subnet_0_0' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_arp_server_subnet_0_0/synth/design_1_arp_server_subnet_0_0.v:53]
-WARNING: [Synth 8-6014] Unused sequential element ap_enable_reg_pp0_iter1_reg was removed.  [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_arp_table.v:897]
-WARNING: [Synth 8-6014] Unused sequential element ap_enable_reg_pp0_iter2_reg was removed.  [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_arp_table.v:898]
+INFO: [Synth 8-6157] synthesizing module 'design_1_arp_server_subnet_0_0' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ip/design_1_arp_server_subnet_0_0/synth/design_1_arp_server_subnet_0_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet.v:9]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_entry_proc' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_entry_proc.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_entry_proc' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_entry_proc.v:9]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_convert_axis_to_net_axis_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_convert_axis_to_net_axis_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_regslice_both' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_regslice_both' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_regslice_both.v:9]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_regslice_both__parameterized0' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_regslice_both__parameterized0' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_regslice_both.v:9]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_regslice_both__parameterized1' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_regslice_both__parameterized1' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_convert_axis_to_net_axis_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_convert_axis_to_net_axis_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_convert_net_axis_to_axis_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_convert_net_axis_to_axis_64_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_convert_net_axis_to_axis_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_convert_net_axis_to_axis_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_process_arp_pkg_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_process_arp_pkg_64_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_process_arp_pkg_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_process_arp_pkg_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_generate_arp_pkg_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_generate_arp_pkg_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_sparsemux_7_2_16_1_1' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_sparsemux_7_2_16_1_1.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_sparsemux_7_2_16_1_1' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_sparsemux_7_2_16_1_1.v:9]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_sparsemux_7_2_64_1_1' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_sparsemux_7_2_64_1_1.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_sparsemux_7_2_64_1_1' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_sparsemux_7_2_64_1_1.v:9]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_sparsemux_15_6_8_1_1' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_sparsemux_15_6_8_1_1.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_sparsemux_15_6_8_1_1' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_sparsemux_15_6_8_1_1.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_generate_arp_pkg_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_generate_arp_pkg_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_arp_table' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_arp_table.v:9]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_arp_table_arpTable_macAddress_RAM_1P_BRAM_1R1W' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_arp_table_arpTable_macAddress_RAM_1P_BRAM_1R1W.v:7]
+INFO: [Synth 8-3876] $readmem data file './arp_server_subnet_arp_table_arpTable_macAddress_RAM_1P_BRAM_1R1W.dat' is read successfully [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_arp_table_arpTable_macAddress_RAM_1P_BRAM_1R1W.v:31]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_arp_table_arpTable_macAddress_RAM_1P_BRAM_1R1W' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_arp_table_arpTable_macAddress_RAM_1P_BRAM_1R1W.v:7]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_arp_table_arpTable_valid_RAM_1P_BRAM_1R1W' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_arp_table_arpTable_valid_RAM_1P_BRAM_1R1W.v:7]
+INFO: [Synth 8-3876] $readmem data file './arp_server_subnet_arp_table_arpTable_valid_RAM_1P_BRAM_1R1W.dat' is read successfully [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_arp_table_arpTable_valid_RAM_1P_BRAM_1R1W.v:31]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_arp_table_arpTable_valid_RAM_1P_BRAM_1R1W' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_arp_table_arpTable_valid_RAM_1P_BRAM_1R1W.v:7]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_regslice_both__parameterized2' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_regslice_both__parameterized2' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_regslice_both.v:9]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_regslice_both__parameterized3' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_regslice_both__parameterized3' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_arp_table' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_arp_table.v:9]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w48_d4_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w48_d4_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w48_d4_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w48_d4_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w48_d4_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w48_d4_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w48_d4_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w48_d4_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w32_d3_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w32_d3_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w32_d3_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w32_d3_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w32_d3_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w32_d3_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w32_d3_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w32_d3_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w128_d2_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w128_d2_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w128_d2_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w128_d2_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w128_d2_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w128_d2_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w128_d2_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w128_d2_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w32_d2_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w32_d2_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w32_d2_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w32_d2_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w32_d2_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w32_d2_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w32_d2_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w32_d2_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w128_d4_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w128_d4_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w128_d4_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w128_d4_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w128_d4_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w128_d4_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w128_d4_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w128_d4_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w81_d4_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w81_d4_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w81_d4_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w81_d4_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w81_d4_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w81_d4_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w81_d4_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w81_d4_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w32_d4_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w32_d4_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'arp_server_subnet_fifo_w32_d4_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w32_d4_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w32_d4_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w32_d4_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet_fifo_w32_d4_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_fifo_w32_d4_S.v:11]
+INFO: [Synth 8-6155] done synthesizing module 'arp_server_subnet' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_arp_server_subnet_0_0' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ip/design_1_arp_server_subnet_0_0/synth/design_1_arp_server_subnet_0_0.v:53]
+WARNING: [Synth 8-6014] Unused sequential element ap_enable_reg_pp0_iter1_reg was removed.  [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_arp_table.v:897]
+WARNING: [Synth 8-6014] Unused sequential element ap_enable_reg_pp0_iter2_reg was removed.  [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_arp_table.v:898]
 WARNING: [Synth 8-7129] Port addr[1] in module arp_server_subnet_fifo_w32_d2_S_ShiftReg is either unconnected or has no load
 WARNING: [Synth 8-7129] Port addr[1] in module arp_server_subnet_fifo_w128_d2_S_ShiftReg is either unconnected or has no load
 WARNING: [Synth 8-7129] Port reset in module arp_server_subnet_arp_table_arpTable_valid_RAM_1P_BRAM_1R1W is either unconnected or has no load
@@ -208,37 +207,36 @@ WARNING: [Synth 8-7129] Port arpDataIn_internal_dout[111] in module arp_server_s
 WARNING: [Synth 8-7129] Port arpDataIn_internal_dout[110] in module arp_server_subnet_process_arp_pkg_64_s is either unconnected or has no load
 INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:17 ; elapsed = 00:00:25 . Memory (MB): peak = 2750.562 ; gain = 398.746 ; free physical = 2695 ; free virtual = 8058
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2673.746 ; gain = 404.746 ; free physical = 7944 ; free virtual = 19269
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:17 ; elapsed = 00:00:26 . Memory (MB): peak = 2753.531 ; gain = 401.715 ; free physical = 2637 ; free virtual = 8000
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2682.652 ; gain = 413.652 ; free physical = 7944 ; free virtual = 19265
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:17 ; elapsed = 00:00:26 . Memory (MB): peak = 2753.531 ; gain = 401.715 ; free physical = 2637 ; free virtual = 8000
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2682.652 ; gain = 413.652 ; free physical = 7944 ; free virtual = 19265
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00.19 ; elapsed = 00:00:00.22 . Memory (MB): peak = 2753.531 ; gain = 0.000 ; free physical = 2481 ; free virtual = 7845
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.05 . Memory (MB): peak = 2682.652 ; gain = 0.000 ; free physical = 7930 ; free virtual = 19252
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
-Parsing XDC File [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_arp_server_subnet_0_0/constraints/arp_server_subnet_ooc.xdc] for cell 'inst'
-create_clock: Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 2893.008 ; gain = 0.000 ; free physical = 1781 ; free virtual = 7150
-Finished Parsing XDC File [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_arp_server_subnet_0_0/constraints/arp_server_subnet_ooc.xdc] for cell 'inst'
-Parsing XDC File [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_arp_server_subnet_0_0_synth_1/dont_touch.xdc]
-Finished Parsing XDC File [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_arp_server_subnet_0_0_synth_1/dont_touch.xdc]
+Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ip/design_1_arp_server_subnet_0_0/constraints/arp_server_subnet_ooc.xdc] for cell 'inst'
+Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ip/design_1_arp_server_subnet_0_0/constraints/arp_server_subnet_ooc.xdc] for cell 'inst'
+Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_arp_server_subnet_0_0_synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_arp_server_subnet_0_0_synth_1/dont_touch.xdc]
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2893.008 ; gain = 0.000 ; free physical = 1781 ; free virtual = 7150
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2815.402 ; gain = 0.000 ; free physical = 8320 ; free virtual = 19642
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00.32 ; elapsed = 00:00:00.24 . Memory (MB): peak = 2893.008 ; gain = 0.000 ; free physical = 1782 ; free virtual = 7150
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.22 ; elapsed = 00:00:00.07 . Memory (MB): peak = 2815.402 ; gain = 0.000 ; free physical = 8321 ; free virtual = 19643
 INFO: [Designutils 20-5008] Incremental synthesis strategy off
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:54 ; elapsed = 00:01:03 . Memory (MB): peak = 2893.008 ; gain = 541.191 ; free physical = 2164 ; free virtual = 7533
+Finished Constraint Validation : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2815.402 ; gain = 546.402 ; free physical = 8302 ; free virtual = 19628
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
@@ -246,14 +244,14 @@ Start Loading Part and Timing Information
 Loading part: xczu3eg-sfvc784-1-i
 INFO: [Synth 8-6742] Reading net delay rules and data
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:54 ; elapsed = 00:01:03 . Memory (MB): peak = 2901.012 ; gain = 549.195 ; free physical = 2164 ; free virtual = 7533
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2823.406 ; gain = 554.406 ; free physical = 8302 ; free virtual = 19629
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
-Applied set_property KEEP_HIERARCHY = SOFT for inst. (constraint file  /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_arp_server_subnet_0_0_synth_1/dont_touch.xdc, line 9).
+Applied set_property KEEP_HIERARCHY = SOFT for inst. (constraint file  /home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_arp_server_subnet_0_0_synth_1/dont_touch.xdc, line 9).
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:54 ; elapsed = 00:01:03 . Memory (MB): peak = 2901.012 ; gain = 549.195 ; free physical = 2164 ; free virtual = 7533
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 2823.406 ; gain = 554.406 ; free physical = 8298 ; free virtual = 19628
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'arp_server_subnet_regslice_both'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'arp_server_subnet_regslice_both__parameterized0'
@@ -262,7 +260,7 @@ INFO: [Synth 8-802] inferred FSM for state register 'ap_CS_iter1_fsm_reg' in mod
 INFO: [Synth 8-802] inferred FSM for state register 'ap_CS_iter1_fsm_reg' in module 'arp_server_subnet_convert_net_axis_to_axis_64_s'
 INFO: [Synth 8-802] inferred FSM for state register 'ap_CS_iter2_fsm_reg' in module 'arp_server_subnet_convert_net_axis_to_axis_64_s'
 INFO: [Synth 8-802] inferred FSM for state register 'ap_CS_iter1_fsm_reg' in module 'arp_server_subnet_process_arp_pkg_64_s'
-WARNING: [Synth 8-3936] Found unconnected internal register 'lshr_ln78_1_reg_1028_reg' and it is trimmed from '336' to '64' bits. [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/0726/hdl/verilog/arp_server_subnet_generate_arp_pkg_64_s.v:413]
+WARNING: [Synth 8-3936] Found unconnected internal register 'lshr_ln78_1_reg_1028_reg' and it is trimmed from '336' to '64' bits. [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/2a67/hdl/verilog/arp_server_subnet_generate_arp_pkg_64_s.v:413]
 INFO: [Synth 8-802] inferred FSM for state register 'ap_CS_iter1_fsm_reg' in module 'arp_server_subnet_generate_arp_pkg_64_s'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'arp_server_subnet_regslice_both__parameterized2'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'arp_server_subnet_regslice_both__parameterized3'
@@ -375,7 +373,7 @@ INFO: [Synth 8-3898] No Re-encoding of one hot register 'ap_CS_iter2_fsm_reg' in
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3898] No Re-encoding of one hot register 'ap_CS_iter3_fsm_reg' in module 'arp_server_subnet_arp_table'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:57 ; elapsed = 00:01:06 . Memory (MB): peak = 2901.012 ; gain = 549.195 ; free physical = 2156 ; free virtual = 7534
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 2823.406 ; gain = 554.406 ; free physical = 8290 ; free virtual = 19619
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -447,7 +445,7 @@ WARNING: [Synth 8-3332] Sequential element (regslice_both_m_axis_V_strb_V_U/FSM_
 WARNING: [Synth 8-3332] Sequential element (regslice_both_s_axis_V_keep_V_U/FSM_sequential_state_reg[1]) is unused and will be removed from module arp_server_subnet_convert_axis_to_net_axis_64_s.
 WARNING: [Synth 8-3332] Sequential element (regslice_both_s_axis_V_keep_V_U/FSM_sequential_state_reg[0]) is unused and will be removed from module arp_server_subnet_convert_axis_to_net_axis_64_s.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:25 ; elapsed = 00:01:36 . Memory (MB): peak = 2901.012 ; gain = 549.195 ; free physical = 1837 ; free virtual = 7213
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 2823.406 ; gain = 554.406 ; free physical = 7390 ; free virtual = 18720
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -469,13 +467,13 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:47 ; elapsed = 00:02:00 . Memory (MB): peak = 3312.160 ; gain = 960.344 ; free physical = 10916 ; free virtual = 16292
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 3236.555 ; gain = 967.555 ; free physical = 6468 ; free virtual = 17797
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:01:52 ; elapsed = 00:02:05 . Memory (MB): peak = 3377.199 ; gain = 1025.383 ; free physical = 12474 ; free virtual = 17878
+Finished Timing Optimization : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 3301.594 ; gain = 1032.594 ; free physical = 6356 ; free virtual = 17684
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -500,7 +498,7 @@ INFO: [Synth 8-7052] The timing for the instance inst/arp_table_U0/arpTable_macA
 INFO: [Synth 8-7052] The timing for the instance inst/arp_table_U0/arpTable_macAddress_U/ram_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance inst/arp_table_U0/arpTable_valid_U/ram_reg_bram_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:01:54 ; elapsed = 00:02:07 . Memory (MB): peak = 3386.215 ; gain = 1034.398 ; free physical = 12375 ; free virtual = 17812
+Finished Technology Mapping : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3311.617 ; gain = 1042.617 ; free physical = 6346 ; free virtual = 17675
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -518,37 +516,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:02:01 ; elapsed = 00:02:15 . Memory (MB): peak = 3389.184 ; gain = 1037.367 ; free physical = 11867 ; free virtual = 17268
+Finished IO Insertion : Time (s): cpu = 00:00:30 ; elapsed = 00:00:31 . Memory (MB): peak = 3314.586 ; gain = 1045.586 ; free physical = 6926 ; free virtual = 18258
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:02:01 ; elapsed = 00:02:15 . Memory (MB): peak = 3389.184 ; gain = 1037.367 ; free physical = 11873 ; free virtual = 17274
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:30 ; elapsed = 00:00:31 . Memory (MB): peak = 3314.586 ; gain = 1045.586 ; free physical = 6923 ; free virtual = 18255
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:02 ; elapsed = 00:02:15 . Memory (MB): peak = 3389.184 ; gain = 1037.367 ; free physical = 11853 ; free virtual = 17250
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:30 ; elapsed = 00:00:31 . Memory (MB): peak = 3314.586 ; gain = 1045.586 ; free physical = 6922 ; free virtual = 18260
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:02:02 ; elapsed = 00:02:15 . Memory (MB): peak = 3389.184 ; gain = 1037.367 ; free physical = 11853 ; free virtual = 17250
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:30 ; elapsed = 00:00:31 . Memory (MB): peak = 3314.586 ; gain = 1045.586 ; free physical = 6921 ; free virtual = 18260
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:02:02 ; elapsed = 00:02:15 . Memory (MB): peak = 3389.184 ; gain = 1037.367 ; free physical = 11837 ; free virtual = 17234
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:30 ; elapsed = 00:00:31 . Memory (MB): peak = 3314.586 ; gain = 1045.586 ; free physical = 6921 ; free virtual = 18260
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:02:02 ; elapsed = 00:02:15 . Memory (MB): peak = 3389.184 ; gain = 1037.367 ; free physical = 11837 ; free virtual = 17234
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:30 ; elapsed = 00:00:31 . Memory (MB): peak = 3314.586 ; gain = 1045.586 ; free physical = 6921 ; free virtual = 18261
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -595,20 +593,20 @@ Report Cell Usage:
 |12    |FDSE     |    25|
 +------+---------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:02:02 ; elapsed = 00:02:15 . Memory (MB): peak = 3389.184 ; gain = 1037.367 ; free physical = 11837 ; free virtual = 17234
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:30 ; elapsed = 00:00:31 . Memory (MB): peak = 3314.586 ; gain = 1045.586 ; free physical = 6923 ; free virtual = 18262
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 242 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:01:39 ; elapsed = 00:01:52 . Memory (MB): peak = 3389.184 ; gain = 897.891 ; free physical = 11833 ; free virtual = 17233
-Synthesis Optimization Complete : Time (s): cpu = 00:02:03 ; elapsed = 00:02:16 . Memory (MB): peak = 3389.184 ; gain = 1037.367 ; free physical = 11833 ; free virtual = 17233
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:26 ; elapsed = 00:00:27 . Memory (MB): peak = 3314.586 ; gain = 912.836 ; free physical = 7207 ; free virtual = 18546
+Synthesis Optimization Complete : Time (s): cpu = 00:00:31 ; elapsed = 00:00:31 . Memory (MB): peak = 3314.586 ; gain = 1045.586 ; free physical = 7207 ; free virtual = 18547
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.06 . Memory (MB): peak = 3389.184 ; gain = 0.000 ; free physical = 12101 ; free virtual = 17508
+Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3314.586 ; gain = 0.000 ; free physical = 7506 ; free virtual = 18845
 INFO: [Netlist 29-17] Analyzing 2 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
 INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell inst/arp_table_U0/arpTable_macAddress_U/ram_reg_0 has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
 INFO: [Opt 31-422] The CLOCK_DOMAINS attribute on the BRAM cell inst/arp_table_U0/arpTable_macAddress_U/ram_reg_1 has been changed from INDEPENDENT to COMMON to match the clocking topology used for the BRAM.
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3389.184 ; gain = 0.000 ; free physical = 14415 ; free virtual = 19797
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3314.586 ; gain = 0.000 ; free physical = 7512 ; free virtual = 18852
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
@@ -616,14 +614,14 @@ Synth Design complete | Checksum: a6323b1e
 INFO: [Common 17-83] Releasing license: Synthesis
 121 Infos, 110 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:02:26 ; elapsed = 00:02:32 . Memory (MB): peak = 3389.184 ; gain = 1887.383 ; free physical = 14407 ; free virtual = 19796
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2704.605; main = 2412.548; forked = 310.181
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4399.734; main = 3386.219; forked = 1013.516
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3395.520 ; gain = 0.000 ; free physical = 14407 ; free virtual = 19796
-INFO: [Common 17-1381] The checkpoint '/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_arp_server_subnet_0_0_synth_1/design_1_arp_server_subnet_0_0.dcp' has been generated.
+synth_design: Time (s): cpu = 00:00:37 ; elapsed = 00:00:36 . Memory (MB): peak = 3314.586 ; gain = 1888.594 ; free physical = 7512 ; free virtual = 18852
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2611.409; main = 2281.254; forked = 330.295
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4340.254; main = 3311.621; forked = 1028.633
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3320.922 ; gain = 0.000 ; free physical = 7512 ; free virtual = 18852
+INFO: [Common 17-1381] The checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_arp_server_subnet_0_0_synth_1/design_1_arp_server_subnet_0_0.dcp' has been generated.
 INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_arp_server_subnet_0_0, cache-ID = 8885d155da82deae
 INFO: [Coretcl 2-1174] Renamed 33 cell refs.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3395.520 ; gain = 0.000 ; free physical = 14373 ; free virtual = 19791
-INFO: [Common 17-1381] The checkpoint '/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_arp_server_subnet_0_0_synth_1/design_1_arp_server_subnet_0_0.dcp' has been generated.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3320.922 ; gain = 0.000 ; free physical = 7555 ; free virtual = 18899
+INFO: [Common 17-1381] The checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_arp_server_subnet_0_0_synth_1/design_1_arp_server_subnet_0_0.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_arp_server_subnet_0_0_utilization_synth.rpt -pb design_1_arp_server_subnet_0_0_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Fri Aug 29 19:00:06 2025...
+INFO: [Common 17-206] Exiting Vivado at Mon Sep  1 17:11:20 2025...

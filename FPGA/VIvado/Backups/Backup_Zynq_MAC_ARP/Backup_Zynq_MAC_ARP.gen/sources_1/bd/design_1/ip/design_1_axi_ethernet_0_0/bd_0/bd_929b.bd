@@ -4,7 +4,6 @@
       "boundary_crc": "0xE3B98E896E3A73C9",
       "design_src": "SBD",
       "device": "xczu3eg-sfvc784-1-i",
-      "gen_directory": "../../../../../../../../../Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0",
       "name": "bd_929b",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "scoped": "true",

@@ -66,25 +66,14 @@ module design_1_system_ila_0_0 (
   SLOT_1_AXIS_tvalid,
   SLOT_1_AXIS_tready,
   SLOT_2_AXIS_tdata,
-  SLOT_2_AXIS_tstrb,
   SLOT_2_AXIS_tkeep,
   SLOT_2_AXIS_tlast,
   SLOT_2_AXIS_tvalid,
   SLOT_2_AXIS_tready,
-  SLOT_3_AXIS_tdata,
-  SLOT_3_AXIS_tkeep,
-  SLOT_3_AXIS_tlast,
-  SLOT_3_AXIS_tvalid,
-  SLOT_3_AXIS_tready,
-  SLOT_4_AXIS_tdata,
-  SLOT_4_AXIS_tkeep,
-  SLOT_4_AXIS_tlast,
-  SLOT_4_AXIS_tvalid,
-  SLOT_4_AXIS_tready,
   resetn
 );
 
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.clk, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, ASSOCIATED_BUSIF SLOT_0_AXIS:SLOT_1_AXIS:SLOT_2_AXIS:SLOT_3_AXIS:SLOT_4_AXIS, ASSOCIATED_RESET resetn, INSERT_VIP 0" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.clk, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, ASSOCIATED_BUSIF SLOT_0_AXIS:SLOT_1_AXIS:SLOT_2_AXIS, ASSOCIATED_RESET resetn, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK.clk CLK" *)
 input wire clk;
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 SLOT_0_AXIS TDATA" *)
@@ -110,40 +99,16 @@ input wire SLOT_1_AXIS_tvalid;
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 SLOT_1_AXIS TREADY" *)
 input wire SLOT_1_AXIS_tready;
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 SLOT_2_AXIS TDATA" *)
-input wire [63 : 0] SLOT_2_AXIS_tdata;
-(* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 SLOT_2_AXIS TSTRB" *)
-input wire [7 : 0] SLOT_2_AXIS_tstrb;
+input wire [31 : 0] SLOT_2_AXIS_tdata;
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 SLOT_2_AXIS TKEEP" *)
-input wire [7 : 0] SLOT_2_AXIS_tkeep;
+input wire [3 : 0] SLOT_2_AXIS_tkeep;
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 SLOT_2_AXIS TLAST" *)
 input wire SLOT_2_AXIS_tlast;
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 SLOT_2_AXIS TVALID" *)
 input wire SLOT_2_AXIS_tvalid;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME SLOT_2_AXIS, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0" *)
+(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME SLOT_2_AXIS, TDATA_NUM_BYTES 4, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 SLOT_2_AXIS TREADY" *)
 input wire SLOT_2_AXIS_tready;
-(* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 SLOT_3_AXIS TDATA" *)
-input wire [31 : 0] SLOT_3_AXIS_tdata;
-(* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 SLOT_3_AXIS TKEEP" *)
-input wire [3 : 0] SLOT_3_AXIS_tkeep;
-(* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 SLOT_3_AXIS TLAST" *)
-input wire SLOT_3_AXIS_tlast;
-(* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 SLOT_3_AXIS TVALID" *)
-input wire SLOT_3_AXIS_tvalid;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME SLOT_3_AXIS, TDATA_NUM_BYTES 4, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0" *)
-(* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 SLOT_3_AXIS TREADY" *)
-input wire SLOT_3_AXIS_tready;
-(* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 SLOT_4_AXIS TDATA" *)
-input wire [63 : 0] SLOT_4_AXIS_tdata;
-(* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 SLOT_4_AXIS TKEEP" *)
-input wire [7 : 0] SLOT_4_AXIS_tkeep;
-(* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 SLOT_4_AXIS TLAST" *)
-input wire SLOT_4_AXIS_tlast;
-(* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 SLOT_4_AXIS TVALID" *)
-input wire SLOT_4_AXIS_tvalid;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME SLOT_4_AXIS, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0" *)
-(* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 SLOT_4_AXIS TREADY" *)
-input wire SLOT_4_AXIS_tready;
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME RST.resetn, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 RST.resetn RST" *)
 input wire resetn;
@@ -161,21 +126,10 @@ input wire resetn;
     .SLOT_1_AXIS_tvalid(SLOT_1_AXIS_tvalid),
     .SLOT_1_AXIS_tready(SLOT_1_AXIS_tready),
     .SLOT_2_AXIS_tdata(SLOT_2_AXIS_tdata),
-    .SLOT_2_AXIS_tstrb(SLOT_2_AXIS_tstrb),
     .SLOT_2_AXIS_tkeep(SLOT_2_AXIS_tkeep),
     .SLOT_2_AXIS_tlast(SLOT_2_AXIS_tlast),
     .SLOT_2_AXIS_tvalid(SLOT_2_AXIS_tvalid),
     .SLOT_2_AXIS_tready(SLOT_2_AXIS_tready),
-    .SLOT_3_AXIS_tdata(SLOT_3_AXIS_tdata),
-    .SLOT_3_AXIS_tkeep(SLOT_3_AXIS_tkeep),
-    .SLOT_3_AXIS_tlast(SLOT_3_AXIS_tlast),
-    .SLOT_3_AXIS_tvalid(SLOT_3_AXIS_tvalid),
-    .SLOT_3_AXIS_tready(SLOT_3_AXIS_tready),
-    .SLOT_4_AXIS_tdata(SLOT_4_AXIS_tdata),
-    .SLOT_4_AXIS_tkeep(SLOT_4_AXIS_tkeep),
-    .SLOT_4_AXIS_tlast(SLOT_4_AXIS_tlast),
-    .SLOT_4_AXIS_tvalid(SLOT_4_AXIS_tvalid),
-    .SLOT_4_AXIS_tready(SLOT_4_AXIS_tready),
     .resetn(resetn)
   );
 endmodule

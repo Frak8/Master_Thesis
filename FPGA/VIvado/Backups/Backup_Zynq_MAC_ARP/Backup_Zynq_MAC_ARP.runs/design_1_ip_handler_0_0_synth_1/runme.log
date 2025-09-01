@@ -7,15 +7,14 @@
   **** SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
   **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
   **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-  **** Start of session at: Fri Aug 29 18:53:19 2025
+  **** Start of session at: Mon Sep  1 17:10:35 2025
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 
 source design_1_ip_handler_0_0.tcl -notrace
-create_project: Time (s): cpu = 00:00:22 ; elapsed = 00:00:22 . Memory (MB): peak = 1445.867 ; gain = 42.836 ; free physical = 10437 ; free virtual = 20613
 INFO: [IP_Flow 19-234] Refreshing IP repositories
-INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/amir/Project/Master_Thei/FPGA/fpga-network-stack/build/ip_repo'.
-INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/amir/Install_Xilinx/2024/Vivado/2024.1/data/ip'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/user/Project/Master_Thesis/FPGA/fpga-network-stack/build/ip_repo'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/user/Install_Xilinx/2024.1/Vivado/2024.1/data/ip'.
 INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_ip_handler_0_0
 Command: synth_design -top design_1_ip_handler_0_0 -part xczu3eg-sfvc784-1-i -incremental_mode off -mode out_of_context
 Starting synth_design
@@ -24,108 +23,108 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu3eg
 INFO: [Device 21-403] Loading part xczu3eg-sfvc784-1-i
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 22150
+INFO: [Synth 8-7075] Helper process launched with PID 177481
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:11 ; elapsed = 00:00:18 . Memory (MB): peak = 2650.223 ; gain = 297.777 ; free physical = 231 ; free virtual = 8891
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2572.871 ; gain = 303.777 ; free physical = 8646 ; free virtual = 19961
 ---------------------------------------------------------------------------------
-INFO: [Synth 8-6157] synthesizing module 'design_1_ip_handler_0_0' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_ip_handler_0_0/synth/design_1_ip_handler_0_0.v:53]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_entry_proc' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_entry_proc.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_entry_proc' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_entry_proc.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_convert_axis_to_net_axis_64_s' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_convert_axis_to_net_axis_64_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_regslice_both' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_regslice_both.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_regslice_both' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_regslice_both.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_regslice_both__parameterized0' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_regslice_both.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_regslice_both__parameterized0' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_regslice_both.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_regslice_both__parameterized1' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_regslice_both.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_regslice_both__parameterized1' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_regslice_both.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_convert_axis_to_net_axis_64_s' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_convert_axis_to_net_axis_64_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_convert_net_axis_to_axis_64_s' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_s.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_convert_net_axis_to_axis_64_s' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_convert_net_axis_to_axis_64_1' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_1.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_convert_net_axis_to_axis_64_1' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_1.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_convert_net_axis_to_axis_64_2' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_2.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_convert_net_axis_to_axis_64_2' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_2.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_convert_net_axis_to_axis_64_3' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_3.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_convert_net_axis_to_axis_64_3' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_3.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_convert_net_axis_to_axis_64_4' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_4.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_convert_net_axis_to_axis_64_4' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_4.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_convert_net_axis_to_axis_64_5' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_5.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_convert_net_axis_to_axis_64_5' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_5.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_convert_net_axis_to_axis_64_6' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_6.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_convert_net_axis_to_axis_64_6' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_6.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_detect_eth_protocol_64_s' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_detect_eth_protocol_64_s.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_detect_eth_protocol_64_s' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_detect_eth_protocol_64_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_route_by_eth_protocol_64_s' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_route_by_eth_protocol_64_s.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_route_by_eth_protocol_64_s' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_route_by_eth_protocol_64_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_1_s' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_1_s.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_1_s' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_1_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_3_s' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_3_s.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_3_s' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_3_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_extract_ip_meta_64_s' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_extract_ip_meta_64_s.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_extract_ip_meta_64_s' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_extract_ip_meta_64_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_ip_handler_compute_ipv4_checksum' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_ip_handler_compute_ipv4_checksum.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_ip_handler_compute_ipv4_checksum' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_ip_handler_compute_ipv4_checksum.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_ip_handler_check_ipv4_checksum_4_s' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_ip_handler_check_ipv4_checksum_4_s.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_ip_handler_check_ipv4_checksum_4_s' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_ip_handler_check_ipv4_checksum_4_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_ip_invalid_dropper_64_s' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_ip_invalid_dropper_64_s.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_ip_invalid_dropper_64_s' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_ip_invalid_dropper_64_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_cut_length_64_s' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_cut_length_64_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_sparsemux_15_4_8_1_1' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_sparsemux_15_4_8_1_1.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_sparsemux_15_4_8_1_1' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_sparsemux_15_4_8_1_1.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_cut_length_64_s' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_cut_length_64_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_detect_ipv4_protocol_64_s' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_detect_ipv4_protocol_64_s.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_detect_ipv4_protocol_64_s' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_detect_ipv4_protocol_64_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_detect_ipv6_protocol_64_s' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_detect_ipv6_protocol_64_s.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_detect_ipv6_protocol_64_s' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_detect_ipv6_protocol_64_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_ip_handler_duplicate_stream_net_axis_64_s' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_ip_handler_duplicate_stream_net_axis_64_s.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_ip_handler_duplicate_stream_net_axis_64_s' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_ip_handler_duplicate_stream_net_axis_64_s.v:9]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w32_d6_S' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w32_d6_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w32_d6_S_ShiftReg' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w32_d6_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w32_d6_S_ShiftReg' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w32_d6_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w32_d6_S' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w32_d6_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w128_d2_S' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w128_d2_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w128_d2_S_ShiftReg' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w128_d2_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w128_d2_S_ShiftReg' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w128_d2_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w128_d2_S' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w128_d2_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w16_d2_S' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w16_d2_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w16_d2_S_ShiftReg' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w16_d2_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w16_d2_S_ShiftReg' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w16_d2_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w16_d2_S' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w16_d2_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w128_d4_S' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w128_d4_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w128_d4_S_ShiftReg' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w128_d4_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w128_d4_S_ShiftReg' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w128_d4_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w128_d4_S' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w128_d4_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w73_d2_S' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w73_d2_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w73_d2_S_ShiftReg' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w73_d2_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w73_d2_S_ShiftReg' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w73_d2_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w73_d2_S' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w73_d2_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w1_d32_S' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w1_d32_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w1_d32_S_ShiftReg' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w1_d32_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w1_d32_S_ShiftReg' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w1_d32_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w1_d32_S' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w1_d32_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w8_d32_S' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w8_d32_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w8_d32_S_ShiftReg' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w8_d32_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w8_d32_S_ShiftReg' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w8_d32_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w8_d32_S' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w8_d32_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w73_d64_A' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w73_d64_A.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w73_d64_A_ram' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w73_d64_A.v:202]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w73_d64_A_ram' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w73_d64_A.v:202]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w73_d64_A' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w73_d64_A.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w68_d2_S' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w68_d2_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w68_d2_S_ShiftReg' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w68_d2_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w68_d2_S_ShiftReg' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w68_d2_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w68_d2_S' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w68_d2_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w1_d4_S' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w1_d4_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w1_d4_S_ShiftReg' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w1_d4_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w1_d4_S_ShiftReg' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w1_d4_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w1_d4_S' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w1_d4_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w1_d8_S' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w1_d8_S.v:11]
-INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w1_d8_S_ShiftReg' [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w1_d8_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w1_d8_S_ShiftReg' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w1_d8_S.v:129]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w1_d8_S' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler_fifo_w1_d8_S.v:11]
-INFO: [Synth 8-6155] done synthesizing module 'ip_handler' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ipshared/7d59/hdl/verilog/ip_handler.v:9]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_ip_handler_0_0' (0#1) [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_ip_handler_0_0/synth/design_1_ip_handler_0_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'design_1_ip_handler_0_0' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ip/design_1_ip_handler_0_0/synth/design_1_ip_handler_0_0.v:53]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_entry_proc' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_entry_proc.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_entry_proc' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_entry_proc.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_convert_axis_to_net_axis_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_convert_axis_to_net_axis_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_regslice_both' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_regslice_both' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_regslice_both.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_regslice_both__parameterized0' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_regslice_both__parameterized0' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_regslice_both.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_regslice_both__parameterized1' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_regslice_both__parameterized1' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_regslice_both.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_convert_axis_to_net_axis_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_convert_axis_to_net_axis_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_convert_net_axis_to_axis_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_convert_net_axis_to_axis_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_convert_net_axis_to_axis_64_1' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_1.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_convert_net_axis_to_axis_64_1' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_1.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_convert_net_axis_to_axis_64_2' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_2.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_convert_net_axis_to_axis_64_2' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_2.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_convert_net_axis_to_axis_64_3' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_3.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_convert_net_axis_to_axis_64_3' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_3.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_convert_net_axis_to_axis_64_4' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_4.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_convert_net_axis_to_axis_64_4' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_4.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_convert_net_axis_to_axis_64_5' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_5.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_convert_net_axis_to_axis_64_5' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_5.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_convert_net_axis_to_axis_64_6' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_6.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_convert_net_axis_to_axis_64_6' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_convert_net_axis_to_axis_64_6.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_detect_eth_protocol_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_detect_eth_protocol_64_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_detect_eth_protocol_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_detect_eth_protocol_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_route_by_eth_protocol_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_route_by_eth_protocol_64_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_route_by_eth_protocol_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_route_by_eth_protocol_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_1_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_1_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_1_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_1_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_3_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_3_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_3_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_ip_handler_rshiftWordByOctet_net_axis_64_64_3_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_extract_ip_meta_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_extract_ip_meta_64_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_extract_ip_meta_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_extract_ip_meta_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_ip_handler_compute_ipv4_checksum' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_ip_handler_compute_ipv4_checksum.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_ip_handler_compute_ipv4_checksum' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_ip_handler_compute_ipv4_checksum.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_ip_handler_check_ipv4_checksum_4_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_ip_handler_check_ipv4_checksum_4_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_ip_handler_check_ipv4_checksum_4_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_ip_handler_check_ipv4_checksum_4_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_ip_invalid_dropper_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_ip_invalid_dropper_64_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_ip_invalid_dropper_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_ip_invalid_dropper_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_cut_length_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_cut_length_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_sparsemux_15_4_8_1_1' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_sparsemux_15_4_8_1_1.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_sparsemux_15_4_8_1_1' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_sparsemux_15_4_8_1_1.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_cut_length_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_cut_length_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_detect_ipv4_protocol_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_detect_ipv4_protocol_64_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_detect_ipv4_protocol_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_detect_ipv4_protocol_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_detect_ipv6_protocol_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_detect_ipv6_protocol_64_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_detect_ipv6_protocol_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_detect_ipv6_protocol_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_ip_handler_duplicate_stream_net_axis_64_s' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_ip_handler_duplicate_stream_net_axis_64_s.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_ip_handler_duplicate_stream_net_axis_64_s' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_ip_handler_duplicate_stream_net_axis_64_s.v:9]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w32_d6_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w32_d6_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w32_d6_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w32_d6_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w32_d6_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w32_d6_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w32_d6_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w32_d6_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w128_d2_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w128_d2_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w128_d2_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w128_d2_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w128_d2_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w128_d2_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w128_d2_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w128_d2_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w16_d2_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w16_d2_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w16_d2_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w16_d2_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w16_d2_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w16_d2_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w16_d2_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w16_d2_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w128_d4_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w128_d4_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w128_d4_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w128_d4_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w128_d4_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w128_d4_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w128_d4_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w128_d4_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w73_d2_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w73_d2_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w73_d2_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w73_d2_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w73_d2_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w73_d2_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w73_d2_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w73_d2_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w1_d32_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w1_d32_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w1_d32_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w1_d32_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w1_d32_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w1_d32_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w1_d32_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w1_d32_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w8_d32_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w8_d32_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w8_d32_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w8_d32_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w8_d32_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w8_d32_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w8_d32_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w8_d32_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w73_d64_A' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w73_d64_A.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w73_d64_A_ram' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w73_d64_A.v:202]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w73_d64_A_ram' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w73_d64_A.v:202]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w73_d64_A' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w73_d64_A.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w68_d2_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w68_d2_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w68_d2_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w68_d2_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w68_d2_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w68_d2_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w68_d2_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w68_d2_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w1_d4_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w1_d4_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w1_d4_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w1_d4_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w1_d4_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w1_d4_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w1_d4_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w1_d4_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w1_d8_S' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w1_d8_S.v:11]
+INFO: [Synth 8-6157] synthesizing module 'ip_handler_fifo_w1_d8_S_ShiftReg' [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w1_d8_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w1_d8_S_ShiftReg' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w1_d8_S.v:129]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler_fifo_w1_d8_S' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler_fifo_w1_d8_S.v:11]
+INFO: [Synth 8-6155] done synthesizing module 'ip_handler' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ipshared/b7dc/hdl/verilog/ip_handler.v:9]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_ip_handler_0_0' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ip/design_1_ip_handler_0_0/synth/design_1_ip_handler_0_0.v:53]
 WARNING: [Synth 8-7129] Port addr[1] in module ip_handler_fifo_w73_d2_S_ShiftReg is either unconnected or has no load
 WARNING: [Synth 8-7129] Port addr[1] in module ip_handler_fifo_w68_d2_S_ShiftReg is either unconnected or has no load
 WARNING: [Synth 8-7129] Port addr[1] in module ip_handler_fifo_w128_d2_S_ShiftReg is either unconnected or has no load
@@ -228,37 +227,36 @@ WARNING: [Synth 8-7129] Port ipDataCheckFifo_num_data_valid[4] in module ip_hand
 WARNING: [Synth 8-7129] Port ipDataCheckFifo_num_data_valid[3] in module ip_handler_ip_invalid_dropper_64_s is either unconnected or has no load
 INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:18 ; elapsed = 00:00:26 . Memory (MB): peak = 2769.191 ; gain = 416.746 ; free physical = 391 ; free virtual = 7901
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 2691.840 ; gain = 422.746 ; free physical = 7929 ; free virtual = 19251
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:18 ; elapsed = 00:00:27 . Memory (MB): peak = 2775.129 ; gain = 422.684 ; free physical = 377 ; free virtual = 7896
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 2691.840 ; gain = 422.746 ; free physical = 7929 ; free virtual = 19251
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:18 ; elapsed = 00:00:27 . Memory (MB): peak = 2775.129 ; gain = 422.684 ; free physical = 377 ; free virtual = 7896
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 2691.840 ; gain = 422.746 ; free physical = 7929 ; free virtual = 19251
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00.35 ; elapsed = 00:00:00.36 . Memory (MB): peak = 2775.129 ; gain = 0.000 ; free physical = 291 ; free virtual = 7827
+Netlist sorting complete. Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:00.09 . Memory (MB): peak = 2691.840 ; gain = 0.000 ; free physical = 7907 ; free virtual = 19229
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
-Parsing XDC File [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_ip_handler_0_0/constraints/ip_handler_ooc.xdc] for cell 'inst'
-create_clock: Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 2902.605 ; gain = 0.000 ; free physical = 342 ; free virtual = 7478
-Finished Parsing XDC File [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_ip_handler_0_0/constraints/ip_handler_ooc.xdc] for cell 'inst'
-Parsing XDC File [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_ip_handler_0_0_synth_1/dont_touch.xdc]
-Finished Parsing XDC File [/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_ip_handler_0_0_synth_1/dont_touch.xdc]
+Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ip/design_1_ip_handler_0_0/constraints/ip_handler_ooc.xdc] for cell 'inst'
+Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ip/design_1_ip_handler_0_0/constraints/ip_handler_ooc.xdc] for cell 'inst'
+Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_ip_handler_0_0_synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_ip_handler_0_0_synth_1/dont_touch.xdc]
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2902.605 ; gain = 0.000 ; free physical = 342 ; free virtual = 7478
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2832.316 ; gain = 0.000 ; free physical = 8321 ; free virtual = 19643
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00.46 ; elapsed = 00:00:00.36 . Memory (MB): peak = 2902.605 ; gain = 0.000 ; free physical = 343 ; free virtual = 7478
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.25 ; elapsed = 00:00:00.08 . Memory (MB): peak = 2832.316 ; gain = 0.000 ; free physical = 8321 ; free virtual = 19643
 INFO: [Designutils 20-5008] Incremental synthesis strategy off
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:55 ; elapsed = 00:01:04 . Memory (MB): peak = 2902.605 ; gain = 550.160 ; free physical = 373 ; free virtual = 7517
+Finished Constraint Validation : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 2832.316 ; gain = 563.223 ; free physical = 8290 ; free virtual = 19619
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
@@ -266,14 +264,14 @@ Start Loading Part and Timing Information
 Loading part: xczu3eg-sfvc784-1-i
 INFO: [Synth 8-6742] Reading net delay rules and data
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:55 ; elapsed = 00:01:04 . Memory (MB): peak = 2910.609 ; gain = 558.164 ; free physical = 373 ; free virtual = 7517
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 2840.320 ; gain = 571.227 ; free physical = 8290 ; free virtual = 19619
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
-Applied set_property KEEP_HIERARCHY = SOFT for inst. (constraint file  /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_ip_handler_0_0_synth_1/dont_touch.xdc, line 9).
+Applied set_property KEEP_HIERARCHY = SOFT for inst. (constraint file  /home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_ip_handler_0_0_synth_1/dont_touch.xdc, line 9).
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:55 ; elapsed = 00:01:05 . Memory (MB): peak = 2910.609 ; gain = 558.164 ; free physical = 373 ; free virtual = 7517
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 2840.320 ; gain = 571.227 ; free physical = 8292 ; free virtual = 19621
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'ip_handler_regslice_both'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'ip_handler_regslice_both__parameterized0'
@@ -557,7 +555,7 @@ INFO: [Synth 8-3898] No Re-encoding of one hot register 'ap_CS_iter1_fsm_reg' in
 INFO: [Synth 8-3898] No Re-encoding of one hot register 'ap_CS_iter1_fsm_reg' in module 'ip_handler_ip_handler_duplicate_stream_net_axis_64_s'
 INFO: [Synth 8-6904] The RAM "ip_handler_fifo_w73_d64_A_ram:/mem_reg" of size (depth=63 x width=73) is automatically implemented using LUTRAM. BRAM implementation would be inefficient 
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:59 ; elapsed = 00:01:09 . Memory (MB): peak = 2910.609 ; gain = 558.164 ; free physical = 340 ; free virtual = 7518
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 2840.320 ; gain = 571.227 ; free physical = 8293 ; free virtual = 19623
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -654,7 +652,7 @@ WARNING: [Synth 8-3332] Sequential element (regslice_both_m_axis_tcp_V_strb_V_U/
 WARNING: [Synth 8-3332] Sequential element (regslice_both_m_axis_roce_V_strb_V_U/FSM_sequential_state_reg[1]) is unused and will be removed from module ip_handler_convert_net_axis_to_axis_64_6.
 WARNING: [Synth 8-3332] Sequential element (regslice_both_m_axis_roce_V_strb_V_U/FSM_sequential_state_reg[0]) is unused and will be removed from module ip_handler_convert_net_axis_to_axis_64_6.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:23 ; elapsed = 00:01:34 . Memory (MB): peak = 2910.609 ; gain = 558.164 ; free physical = 262 ; free virtual = 5478
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:19 ; elapsed = 00:00:19 . Memory (MB): peak = 2840.320 ; gain = 571.227 ; free physical = 7390 ; free virtual = 18720
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -675,13 +673,13 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:46 ; elapsed = 00:01:59 . Memory (MB): peak = 3319.758 ; gain = 967.312 ; free physical = 11083 ; free virtual = 16155
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 3242.469 ; gain = 973.375 ; free physical = 6520 ; free virtual = 17849
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:01:49 ; elapsed = 00:02:05 . Memory (MB): peak = 3348.789 ; gain = 996.344 ; free physical = 9456 ; free virtual = 14598
+Finished Timing Optimization : Time (s): cpu = 00:00:26 ; elapsed = 00:00:26 . Memory (MB): peak = 3272.500 ; gain = 1003.406 ; free physical = 6412 ; free virtual = 17740
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -701,7 +699,7 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:01:55 ; elapsed = 00:02:11 . Memory (MB): peak = 3381.828 ; gain = 1029.383 ; free physical = 9529 ; free virtual = 14698
+Finished Technology Mapping : Time (s): cpu = 00:00:27 ; elapsed = 00:00:27 . Memory (MB): peak = 3298.539 ; gain = 1029.445 ; free physical = 6346 ; free virtual = 17675
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -719,37 +717,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:02:08 ; elapsed = 00:02:24 . Memory (MB): peak = 3388.766 ; gain = 1036.320 ; free physical = 10001 ; free virtual = 15184
+Finished IO Insertion : Time (s): cpu = 00:00:30 ; elapsed = 00:00:30 . Memory (MB): peak = 3312.414 ; gain = 1043.320 ; free physical = 6928 ; free virtual = 18257
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:02:08 ; elapsed = 00:02:24 . Memory (MB): peak = 3388.766 ; gain = 1036.320 ; free physical = 10001 ; free virtual = 15184
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:30 ; elapsed = 00:00:30 . Memory (MB): peak = 3312.414 ; gain = 1043.320 ; free physical = 6928 ; free virtual = 18257
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:09 ; elapsed = 00:02:25 . Memory (MB): peak = 3388.766 ; gain = 1036.320 ; free physical = 9989 ; free virtual = 15174
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:30 ; elapsed = 00:00:31 . Memory (MB): peak = 3312.414 ; gain = 1043.320 ; free physical = 6931 ; free virtual = 18262
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:02:09 ; elapsed = 00:02:25 . Memory (MB): peak = 3388.766 ; gain = 1036.320 ; free physical = 9989 ; free virtual = 15174
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:30 ; elapsed = 00:00:31 . Memory (MB): peak = 3312.414 ; gain = 1043.320 ; free physical = 6928 ; free virtual = 18260
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:02:10 ; elapsed = 00:02:26 . Memory (MB): peak = 3388.766 ; gain = 1036.320 ; free physical = 9982 ; free virtual = 15168
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:30 ; elapsed = 00:00:31 . Memory (MB): peak = 3312.414 ; gain = 1043.320 ; free physical = 6921 ; free virtual = 18257
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:02:10 ; elapsed = 00:02:26 . Memory (MB): peak = 3388.766 ; gain = 1036.320 ; free physical = 9980 ; free virtual = 15167
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:30 ; elapsed = 00:00:31 . Memory (MB): peak = 3312.414 ; gain = 1043.320 ; free physical = 6920 ; free virtual = 18258
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -799,18 +797,18 @@ Report Cell Usage:
 |13    |FDSE    |    36|
 +------+--------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:02:10 ; elapsed = 00:02:26 . Memory (MB): peak = 3388.766 ; gain = 1036.320 ; free physical = 9979 ; free virtual = 15166
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:30 ; elapsed = 00:00:31 . Memory (MB): peak = 3312.414 ; gain = 1043.320 ; free physical = 6926 ; free virtual = 18264
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 915 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:01:46 ; elapsed = 00:02:02 . Memory (MB): peak = 3388.766 ; gain = 908.844 ; free physical = 9934 ; free virtual = 15128
-Synthesis Optimization Complete : Time (s): cpu = 00:02:11 ; elapsed = 00:02:27 . Memory (MB): peak = 3388.766 ; gain = 1036.320 ; free physical = 9934 ; free virtual = 15128
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 3312.414 ; gain = 902.844 ; free physical = 6920 ; free virtual = 18256
+Synthesis Optimization Complete : Time (s): cpu = 00:00:30 ; elapsed = 00:00:31 . Memory (MB): peak = 3312.414 ; gain = 1043.320 ; free physical = 6920 ; free virtual = 18256
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00.25 ; elapsed = 00:00:00.33 . Memory (MB): peak = 3388.766 ; gain = 0.000 ; free physical = 10110 ; free virtual = 15325
+Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.07 . Memory (MB): peak = 3312.414 ; gain = 0.000 ; free physical = 7505 ; free virtual = 18844
 INFO: [Netlist 29-17] Analyzing 61 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3388.766 ; gain = 0.000 ; free physical = 14446 ; free virtual = 19648
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3312.414 ; gain = 0.000 ; free physical = 7505 ; free virtual = 18849
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 11 instances were transformed.
   RAM64M => RAM64M (RAMD64E(x4)): 1 instance 
@@ -820,14 +818,14 @@ Synth Design complete | Checksum: a806195e
 INFO: [Common 17-83] Releasing license: Synthesis
 184 Infos, 117 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:02:38 ; elapsed = 00:02:48 . Memory (MB): peak = 3388.766 ; gain = 1886.297 ; free physical = 14421 ; free virtual = 19624
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2659.677; main = 2365.354; forked = 328.409
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4414.121; main = 3381.832; forked = 1032.289
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:00.04 . Memory (MB): peak = 3395.102 ; gain = 0.000 ; free physical = 14406 ; free virtual = 19612
-INFO: [Common 17-1381] The checkpoint '/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_ip_handler_0_0_synth_1/design_1_ip_handler_0_0.dcp' has been generated.
+synth_design: Time (s): cpu = 00:00:37 ; elapsed = 00:00:37 . Memory (MB): peak = 3312.414 ; gain = 1886.328 ; free physical = 7503 ; free virtual = 18843
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2599.802; main = 2270.657; forked = 329.145
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4324.211; main = 3298.543; forked = 1025.668
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3318.750 ; gain = 0.000 ; free physical = 7504 ; free virtual = 18845
+INFO: [Common 17-1381] The checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_ip_handler_0_0_synth_1/design_1_ip_handler_0_0.dcp' has been generated.
 INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_ip_handler_0_0, cache-ID = 51bcb3944c71d131
 INFO: [Coretcl 2-1174] Renamed 94 cell refs.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.07 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3395.102 ; gain = 0.000 ; free physical = 15830 ; free virtual = 21090
-INFO: [Common 17-1381] The checkpoint '/home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.runs/design_1_ip_handler_0_0_synth_1/design_1_ip_handler_0_0.dcp' has been generated.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3318.750 ; gain = 0.000 ; free physical = 11713 ; free virtual = 23064
+INFO: [Common 17-1381] The checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.runs/design_1_ip_handler_0_0_synth_1/design_1_ip_handler_0_0.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_ip_handler_0_0_utilization_synth.rpt -pb design_1_ip_handler_0_0_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Fri Aug 29 18:56:54 2025...
+INFO: [Common 17-206] Exiting Vivado at Mon Sep  1 17:11:21 2025...

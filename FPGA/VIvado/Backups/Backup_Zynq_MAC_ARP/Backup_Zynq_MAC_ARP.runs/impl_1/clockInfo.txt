@@ -1,7 +1,7 @@
 -------------------------------------
 | Tool Version : Vivado v.2024.1
-| Date         : Mon Sep  1 11:51:15 2025
-| Host         : amir
+| Date         : Mon Sep  1 18:52:23 2025
+| Host         : xilinx-vm-2
 | Design       : design_1
 | Device       : xczu3eg-sfvc784-1-I-
 -------------------------------------
@@ -25,7 +25,7 @@ Pre-CRP Checker took 0 secs
 ********************************
 Clock Net Route Info (CRP Input)
 ********************************
-Clock 1: design_1_i/clk_wiz_0/inst/clk_100MHZ
+Clock 1: design_1_i/Processor_Clock/clk_wiz_0/inst/clk_100MHZ
 	Clock source type: BUFGCE
 	Clock source region: X1Y0
 	initial rect ((0, 0), (1, 2))
@@ -33,9 +33,9 @@ Clock 1: design_1_i/clk_wiz_0/inst/clk_100MHZ
 Clock 2: design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/bufg_rgmii_rx_clk_0
 	Clock source type: BUFGCE
 	Clock source region: X1Y2
-	initial rect ((1, 1), (1, 2))
+	initial rect ((0, 1), (1, 2))
 
-Clock 3: design_1_i/clk_wiz_0/inst/clk_125MHZ
+Clock 3: design_1_i/Processor_Clock/clk_wiz_0/inst/clk_125MHZ
 	Clock source type: BUFGCE
 	Clock source region: X1Y0
 	Clock regions with locked loads: X1Y2 
@@ -46,7 +46,7 @@ Clock 4: dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i
 	Clock source region: X1Y1
 	initial rect ((1, 1), (1, 1))
 
-Clock 5: design_1_i/clk_wiz_0/inst/clk_200MHZ
+Clock 5: design_1_i/Processor_Clock/clk_wiz_0/inst/clk_200MHZ
 	Clock source type: BUFGCE
 	Clock source region: X1Y0
 	Clock regions with locked loads: X1Y2 
@@ -58,7 +58,7 @@ Clock 6: design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_
 	Clock regions with locked loads: X1Y2 
 	initial rect ((1, 2), (1, 2))
 
-Clock 7: design_1_i/zynq_ultra_ps_e_0/inst/pl_clk0
+Clock 7: design_1_i/Processor_Clock/zynq_ultra_ps_e_0/inst/pl_clk0
 	Clock source type: BUFG_PS
 	Clock source region: X0Y2
 	Clock regions with locked loads: X0Y0 X0Y2 

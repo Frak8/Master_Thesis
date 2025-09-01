@@ -2,9 +2,9 @@
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
     "xci_name": "design_1_icmp_server_0_0",
-    "cell_name": "ICMP/icmp_server_0",
+    "cell_name": "icmp_server_0",
     "component_reference": "xilinx.labs:hls:icmp_server:1.67",
-    "ip_revision": "2114236871",
+    "ip_revision": "2114236779",
     "gen_directory": "../../../../../../Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ip/design_1_icmp_server_0_0",
     "parameters": {
       "component_parameters": {
@@ -31,7 +31,7 @@
       },
       "runtime_parameters": {
         "IPCONTEXT": [ { "value": "IP_Integrator" } ],
-        "IPREVISION": [ { "value": "2114236871" } ],
+        "IPREVISION": [ { "value": "2114236779" } ],
         "MANAGED": [ { "value": "TRUE" } ],
         "OUTPUTDIR": [ { "value": "../../../../../../Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ip/design_1_icmp_server_0_0" } ],
         "SELECTEDSIMMODEL": [ { "value": "" } ],

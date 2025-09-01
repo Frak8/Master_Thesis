@@ -2,10 +2,10 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Fri Aug 29 18:56:41 2025
+-- Date        : Fri Aug 29 18:56:37 2025
 -- Host        : amir running 64-bit Ubuntu 22.04.5 LTS
--- Command     : write_vhdl -force -mode funcsim
---               /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_icmp_server_0_0/design_1_icmp_server_0_0_sim_netlist.vhdl
+-- Command     : write_vhdl -force -mode funcsim -rename_top design_1_icmp_server_0_0 -prefix
+--               design_1_icmp_server_0_0_ design_1_icmp_server_0_0_sim_netlist.vhdl
 -- Design      : design_1_icmp_server_0_0
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -96,8 +96,6 @@ entity design_1_icmp_server_0_0_icmp_server_check_icmp_checksum is
     \check_icmp_checksum_stream_stream_stream_stream_ap_uint_16_0_cics_sums_1_reg[7]_1\ : in STD_LOGIC;
     \check_icmp_checksum_stream_stream_stream_stream_ap_uint_16_0_cics_sums_reg[7]_1\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_check_icmp_checksum : entity is "icmp_server_check_icmp_checksum";
 end design_1_icmp_server_0_0_icmp_server_check_icmp_checksum;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_check_icmp_checksum is
@@ -9736,8 +9734,6 @@ entity design_1_icmp_server_0_0_icmp_server_dropper is
     icmp_server_core_stream_stream_stream_stream_net_axis_64_0_dataStreams_full_n : in STD_LOGIC;
     push_0 : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_dropper : entity is "icmp_server_dropper";
 end design_1_icmp_server_0_0_icmp_server_dropper;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_dropper is
@@ -10597,8 +10593,6 @@ entity design_1_icmp_server_0_0_icmp_server_fifo_w128_d16_A_ram is
     \mem_reg_reg[71]_0\ : in STD_LOGIC_VECTOR ( 3 downto 0 );
     \mem_reg_reg[71]_1\ : in STD_LOGIC_VECTOR ( 3 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_fifo_w128_d16_A_ram : entity is "icmp_server_fifo_w128_d16_A_ram";
 end design_1_icmp_server_0_0_icmp_server_fifo_w128_d16_A_ram;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_fifo_w128_d16_A_ram is
@@ -14697,8 +14691,6 @@ entity design_1_icmp_server_0_0_icmp_server_fifo_w128_d192_A_ram is
     din : in STD_LOGIC_VECTOR ( 72 downto 0 );
     WEBWE : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_fifo_w128_d192_A_ram : entity is "icmp_server_fifo_w128_d192_A_ram";
 end design_1_icmp_server_0_0_icmp_server_fifo_w128_d192_A_ram;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_fifo_w128_d192_A_ram is
@@ -14982,8 +14974,6 @@ entity design_1_icmp_server_0_0_icmp_server_fifo_w128_d2_S_ShiftReg is
     ap_clk : in STD_LOGIC;
     mem_reg_0 : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_fifo_w128_d2_S_ShiftReg : entity is "icmp_server_fifo_w128_d2_S_ShiftReg";
 end design_1_icmp_server_0_0_icmp_server_fifo_w128_d2_S_ShiftReg;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_fifo_w128_d2_S_ShiftReg is
@@ -26271,8 +26261,6 @@ entity design_1_icmp_server_0_0_icmp_server_fifo_w16_d16_S_ShiftReg is
     addr : in STD_LOGIC_VECTOR ( 3 downto 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_fifo_w16_d16_S_ShiftReg : entity is "icmp_server_fifo_w16_d16_S_ShiftReg";
 end design_1_icmp_server_0_0_icmp_server_fifo_w16_d16_S_ShiftReg;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_fifo_w16_d16_S_ShiftReg is
@@ -27005,8 +26993,6 @@ entity design_1_icmp_server_0_0_icmp_server_fifo_w1_d8_S_ShiftReg is
     Q : in STD_LOGIC_VECTOR ( 2 downto 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_fifo_w1_d8_S_ShiftReg : entity is "icmp_server_fifo_w1_d8_S_ShiftReg";
 end design_1_icmp_server_0_0_icmp_server_fifo_w1_d8_S_ShiftReg;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_fifo_w1_d8_S_ShiftReg is
@@ -27063,8 +27049,6 @@ entity design_1_icmp_server_0_0_icmp_server_fifo_w64_d64_A_ram is
     reset : in STD_LOGIC;
     E : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_fifo_w64_d64_A_ram : entity is "icmp_server_fifo_w64_d64_A_ram";
 end design_1_icmp_server_0_0_icmp_server_fifo_w64_d64_A_ram;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_fifo_w64_d64_A_ram is
@@ -28184,8 +28168,6 @@ entity design_1_icmp_server_0_0_icmp_server_fifo_w73_d64_A_ram is
     dropper_U0_packageBuffer1_read : in STD_LOGIC;
     ap_rst_n : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_fifo_w73_d64_A_ram : entity is "icmp_server_fifo_w73_d64_A_ram";
 end design_1_icmp_server_0_0_icmp_server_fifo_w73_d64_A_ram;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_fifo_w73_d64_A_ram is
@@ -29303,8 +29285,6 @@ entity design_1_icmp_server_0_0_icmp_server_insertChecksum is
     \ap_phi_reg_pp0_iter1_p_013_reg_196_reg[72]_0\ : in STD_LOGIC_VECTOR ( 72 downto 0 );
     \p_014_reg_165_reg[72]_0\ : in STD_LOGIC_VECTOR ( 72 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_insertChecksum : entity is "icmp_server_insertChecksum";
 end design_1_icmp_server_0_0_icmp_server_insertChecksum;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_insertChecksum is
@@ -33173,8 +33153,6 @@ entity design_1_icmp_server_0_0_icmp_server_regslice_both is
     tmp_i_reg_105_pp0_iter1_reg : in STD_LOGIC;
     ap_CS_iter2_fsm_state3 : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_regslice_both : entity is "icmp_server_regslice_both";
 end design_1_icmp_server_0_0_icmp_server_regslice_both;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_regslice_both is
@@ -43153,8 +43131,6 @@ entity design_1_icmp_server_0_0_icmp_server_udpAddIpHeader is
     ap_clk : in STD_LOGIC;
     \sourceIP_reg[31]_1\ : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_udpAddIpHeader : entity is "icmp_server_udpAddIpHeader";
 end design_1_icmp_server_0_0_icmp_server_udpAddIpHeader;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_udpAddIpHeader is
@@ -45817,8 +45793,6 @@ entity design_1_icmp_server_0_0_icmp_server_udpPortUnreachable is
     \num_data_cnt_reg[6]\ : in STD_LOGIC;
     \mOutPtr_reg[6]\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_udpPortUnreachable : entity is "icmp_server_udpPortUnreachable";
 end design_1_icmp_server_0_0_icmp_server_udpPortUnreachable;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_udpPortUnreachable is
@@ -47253,8 +47227,6 @@ entity design_1_icmp_server_0_0_icmp_server_convert_axis_to_net_axis_64_1 is
     ap_CS_iter1_fsm_state2 : in STD_LOGIC;
     udpIn_TLAST : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_convert_axis_to_net_axis_64_1 : entity is "icmp_server_convert_axis_to_net_axis_64_1";
 end design_1_icmp_server_0_0_icmp_server_convert_axis_to_net_axis_64_1;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_convert_axis_to_net_axis_64_1 is
@@ -47925,8 +47897,6 @@ entity design_1_icmp_server_0_0_icmp_server_convert_axis_to_net_axis_64_2 is
     ap_CS_iter1_fsm_state2 : in STD_LOGIC;
     ttlIn_TLAST : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_convert_axis_to_net_axis_64_2 : entity is "icmp_server_convert_axis_to_net_axis_64_2";
 end design_1_icmp_server_0_0_icmp_server_convert_axis_to_net_axis_64_2;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_convert_axis_to_net_axis_64_2 is
@@ -48606,8 +48576,6 @@ entity design_1_icmp_server_0_0_icmp_server_convert_axis_to_net_axis_64_s is
     s_axis_TVALID : in STD_LOGIC;
     s_axis_TLAST : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_convert_axis_to_net_axis_64_s : entity is "icmp_server_convert_axis_to_net_axis_64_s";
 end design_1_icmp_server_0_0_icmp_server_convert_axis_to_net_axis_64_s;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_convert_axis_to_net_axis_64_s is
@@ -49339,8 +49307,6 @@ entity design_1_icmp_server_0_0_icmp_server_convert_net_axis_to_axis_64_s is
     dataOut_internal_dout : in STD_LOGIC_VECTOR ( 72 downto 0 );
     m_axis_TREADY : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_convert_net_axis_to_axis_64_s : entity is "icmp_server_convert_net_axis_to_axis_64_s";
 end design_1_icmp_server_0_0_icmp_server_convert_net_axis_to_axis_64_s;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_convert_net_axis_to_axis_64_s is
@@ -50061,8 +50027,6 @@ entity design_1_icmp_server_0_0_icmp_server_fifo_w128_d16_A is
     \mOutPtr_reg[4]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \num_data_cnt_reg[4]_1\ : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_fifo_w128_d16_A : entity is "icmp_server_fifo_w128_d16_A";
 end design_1_icmp_server_0_0_icmp_server_fifo_w128_d16_A;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_fifo_w128_d16_A is
@@ -51147,8 +51111,6 @@ entity design_1_icmp_server_0_0_icmp_server_fifo_w128_d192_A is
     WEBWE : in STD_LOGIC_VECTOR ( 0 to 0 );
     E : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_fifo_w128_d192_A : entity is "icmp_server_fifo_w128_d192_A";
 end design_1_icmp_server_0_0_icmp_server_fifo_w128_d192_A;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_fifo_w128_d192_A is
@@ -52279,8 +52241,6 @@ entity design_1_icmp_server_0_0_icmp_server_fifo_w128_d2_S is
     \check_icmp_checksum_stream_stream_stream_stream_ap_uint_16_0_cics_sums_3_reg[7]_i_8_5\ : in STD_LOGIC;
     \check_icmp_checksum_stream_stream_stream_stream_ap_uint_16_0_cics_sums_3_reg[7]_i_8_6\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_fifo_w128_d2_S : entity is "icmp_server_fifo_w128_d2_S";
 end design_1_icmp_server_0_0_icmp_server_fifo_w128_d2_S;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_fifo_w128_d2_S is
@@ -53216,8 +53176,6 @@ entity design_1_icmp_server_0_0_icmp_server_fifo_w16_d16_S is
     \in\ : in STD_LOGIC_VECTOR ( 15 downto 0 );
     E : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_fifo_w16_d16_S : entity is "icmp_server_fifo_w16_d16_S";
 end design_1_icmp_server_0_0_icmp_server_fifo_w16_d16_S;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_fifo_w16_d16_S is
@@ -53852,8 +53810,6 @@ entity design_1_icmp_server_0_0_icmp_server_fifo_w1_d8_S is
     \pop__0\ : in STD_LOGIC;
     E : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_fifo_w1_d8_S : entity is "icmp_server_fifo_w1_d8_S";
 end design_1_icmp_server_0_0_icmp_server_fifo_w1_d8_S;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_fifo_w1_d8_S is
@@ -54152,8 +54108,6 @@ entity design_1_icmp_server_0_0_icmp_server_fifo_w64_d64_A is
     \mOutPtr_reg[6]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \num_data_cnt_reg[6]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_fifo_w64_d64_A : entity is "icmp_server_fifo_w64_d64_A";
 end design_1_icmp_server_0_0_icmp_server_fifo_w64_d64_A;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_fifo_w64_d64_A is
@@ -54942,8 +54896,6 @@ entity design_1_icmp_server_0_0_icmp_server_fifo_w73_d64_A is
     ap_rst_n : in STD_LOGIC;
     E : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server_fifo_w73_d64_A : entity is "icmp_server_fifo_w73_d64_A";
 end design_1_icmp_server_0_0_icmp_server_fifo_w73_d64_A;
 
 architecture STRUCTURE of design_1_icmp_server_0_0_icmp_server_fifo_w73_d64_A is
@@ -55750,8 +55702,6 @@ entity design_1_icmp_server_0_0_icmp_server is
     m_axis_TVALID : out STD_LOGIC;
     m_axis_TREADY : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_icmp_server_0_0_icmp_server : entity is "icmp_server";
   attribute hls_module : string;
   attribute hls_module of design_1_icmp_server_0_0_icmp_server : entity is "yes";
 end design_1_icmp_server_0_0_icmp_server;
