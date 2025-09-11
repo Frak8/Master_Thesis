@@ -2,7 +2,7 @@
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
     "xci_name": "design_1_arp_server_subnet_0_0",
-    "cell_name": "arp_server_subnet_0",
+    "cell_name": "ARP/arp_server_subnet_0",
     "component_reference": "ethz.systems.fpga:hls:arp_server_subnet:1.1",
     "ip_revision": "2114236778",
     "gen_directory": "../../../../../../Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_arp_server_subnet_0_0",

@@ -1,32 +1,38 @@
 {
    "ActiveEmotionalView":"Default View",
-   "Default View_ScaleFactor":"2.0",
-   "Default View_TopLeft":"-218,-37",
+   "Default View_ScaleFactor":"1.07177",
+   "Default View_TopLeft":"-255,148",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.7.1 2023-07-26 3bc4126617 VDI=43 GEI=38 GUI=JA:21.0 TLS
 #  -string -flagsOSRD
-preplace port s_axis_raw -pg 1 -lvl 0 -x -20 -y 160 -defaultsOSRD
-preplace port M_AXIS -pg 1 -lvl 3 -x 680 -y 70 -defaultsOSRD
-preplace port M_AXIS1 -pg 1 -lvl 3 -x 680 -y 210 -defaultsOSRD
-preplace port port-id_clk -pg 1 -lvl 0 -x -20 -y 200 -defaultsOSRD
-preplace port port-id_aresetn -pg 1 -lvl 0 -x -20 -y 220 -defaultsOSRD
-preplace portBus probe_out0 -pg 1 -lvl 3 -x 680 -y 320 -defaultsOSRD
-preplace portBus probe_out1 -pg 1 -lvl 3 -x 680 -y 400 -defaultsOSRD
-preplace inst ip_handler_0 -pg 1 -lvl 1 -x 220 -y 190 -defaultsOSRD
-preplace inst axis_register_slice_arp -pg 1 -lvl 2 -x 550 -y 70 -defaultsOSRD
-preplace inst axis_register_slice_icmp -pg 1 -lvl 2 -x 550 -y 210 -defaultsOSRD
-preplace inst MAC_IP -pg 1 -lvl 2 -x 550 -y 390 -defaultsOSRD
-preplace netloc MAC_IP_probe_out0 1 0 3 20 320 NJ 320 660
-preplace netloc MAC_IP_probe_out1 1 2 1 NJ 400
-preplace netloc rst_ps8_0_99M_peripheral_aresetn 1 0 2 0 310 440
-preplace netloc zynq_ultra_ps_e_0_pl_clk1 1 0 2 10 330 430
-preplace netloc axis_register_slice_arp_M_AXIS 1 2 1 NJ 70
-preplace netloc axis_register_slice_icmp_M_AXIS 1 2 1 NJ 210
-preplace netloc axis_register_slice_mac_rx_M_AXIS 1 0 1 NJ 160
-preplace netloc ip_handler_0_m_axis_arp 1 1 1 420 50n
-preplace netloc ip_handler_0_m_axis_icmp 1 1 1 N 190
-levelinfo -pg 1 -20 220 550 680
-pagesize -pg 1 -db -bbox -sgen -150 -10 860 460
+preplace port s_axis_raw -pg 1 -lvl 0 -x -30 -y 160 -defaultsOSRD
+preplace port M_AXIS -pg 1 -lvl 3 -x 730 -y 70 -defaultsOSRD
+preplace port M_AXIS1 -pg 1 -lvl 3 -x 730 -y 210 -defaultsOSRD
+preplace port M_AXIS2 -pg 1 -lvl 3 -x 730 -y 150 -defaultsOSRD
+preplace port port-id_clk -pg 1 -lvl 0 -x -30 -y 200 -defaultsOSRD
+preplace port port-id_aresetn -pg 1 -lvl 0 -x -30 -y 220 -defaultsOSRD
+preplace portBus probe_out0 -pg 1 -lvl 3 -x 730 -y 320 -defaultsOSRD
+preplace portBus probe_out1 -pg 1 -lvl 3 -x 730 -y 400 -defaultsOSRD
+preplace inst ip_handler_0 -pg 1 -lvl 1 -x 220 -y 370 -defaultsOSRD
+preplace inst axis_register_slice_arp -pg 1 -lvl 2 -x 580 -y 20 -defaultsOSRD
+preplace inst axis_register_slice_icmp -pg 1 -lvl 2 -x 580 -y 160 -defaultsOSRD
+preplace inst MAC_IP -pg 1 -lvl 2 -x 580 -y 430 -defaultsOSRD
+preplace inst axis_register_slice_udp -pg 1 -lvl 2 -x 580 -y 300 -defaultsOSRD
+preplace inst axis_register_slice_tcp -pg 1 -lvl 2 -x 580 -y 560 -defaultsOSRD
+preplace netloc MAC_IP_probe_out0 1 0 3 20 -60 NJ -60 700
+preplace netloc MAC_IP_probe_out1 1 2 1 710J 400n
+preplace netloc rst_ps8_0_99M_peripheral_aresetn 1 0 2 -10 220 460
+preplace netloc zynq_ultra_ps_e_0_pl_clk1 1 0 2 10 200 450
+preplace netloc axis_register_slice_arp_M_AXIS 1 2 1 710J 20n
+preplace netloc axis_register_slice_icmp_M_AXIS 1 2 1 690J 160n
+preplace netloc axis_register_slice_mac_rx_M_AXIS 1 0 1 0J 160n
+preplace netloc ip_handler_0_m_axis_arp 1 1 1 420 0n
+preplace netloc ip_handler_0_m_axis_icmp 1 1 1 430 140n
+preplace netloc ip_handler_0_m_axis_udp 1 1 1 470 280n
+preplace netloc Conn1 1 2 1 710J 150n
+preplace netloc ip_handler_0_m_axis_tcp 1 1 1 420 410n
+levelinfo -pg 1 -30 220 580 730
+pagesize -pg 1 -db -bbox -sgen -160 -80 910 640
 "
 }
-
+0
