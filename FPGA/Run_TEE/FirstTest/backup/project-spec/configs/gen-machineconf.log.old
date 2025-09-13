@@ -1,7 +1,7 @@
-[DEBUG] Using xsct from : /opt/pkg/petalinux/petalinux_2023/tools/xsct/bin/xsct
-[DEBUG] Using conf/mconf from : /opt/pkg/petalinux/petalinux_2023/components/yocto/buildtools/sysroots/x86_64-petalinux-linux/usr/bin/mconf
+[DEBUG] Using xsct from : /opt/pkg/petalinux_2023_2/tools/xsct/bin/xsct
+[DEBUG] Using conf/mconf from : /opt/pkg/petalinux_2023_2/components/yocto/buildtools/sysroots/x86_64-petalinux-linux/usr/bin/mconf
 [INFO] Silentconfig project
-[DEBUG] Running CMD: yes "" | env KCONFIG_CONFIG=/home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/config conf /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/configs/Kconfig
+[DEBUG] Running CMD: yes "" | env KCONFIG_CONFIG=/home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/config conf /home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/configs/Kconfig
 [DEBUG] *
 * PetaLinux System Configuration
 *
@@ -256,9 +256,9 @@ PetaLinux Multiconfig Deploy Directory (MC_PLNX_IMAGES_LOCATION) [${PROOT}/image
 *
 * Parallel thread execution
 *
-Set number of bb threads (BB_NUMBER_THREADS) (YOCTO_BB_NUMBER_THREADS) [] 
+Set number of bb threads (BB_NUMBER_THREADS) (YOCTO_BB_NUMBER_THREADS) [4] 
 Set number of bb parse threads (BB_NUMBER_PARSE_THREADS) (YOCTO_BB_NUMBER_PARSE_THREADS) [] 
-Set number of parallel make -j (PARALLEL_MAKE) (YOCTO_PARALLEL_MAKE) [] 
+Set number of parallel make -j (PARALLEL_MAKE) (YOCTO_PARALLEL_MAKE) [8] 
 *
 * Add pre-mirror url 
 *
@@ -279,10 +279,10 @@ Enable Buildtools Extended (YOCTO_BUILDTOOLS_EXTENDED) [N/y/?]
 *
 user layer 0 (USER_LAYER_0) [] 
 #
-# configuration written to /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/config
+# configuration written to /home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/config
 #
 [INFO] Silentconfig rootfs
-[DEBUG] Running CMD: yes "" | env KCONFIG_CONFIG=/home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/rootfs_config conf /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/rootfsconfigs/Kconfig
+[DEBUG] Running CMD: yes "" | env KCONFIG_CONFIG=/home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/rootfs_config conf /home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/rootfsconfigs/Kconfig
 [DEBUG] *
 * Configuration
 *
@@ -3839,5 +3839,5 @@ Create new Groups (CREATE_NEW_GROUPS) [aie;]
 Add Users to Groups (ADD_USERS_TO_GROUPS) [petalinux:audio,video,aie,input;] 
 Add Users to Sudo users (ADD_USERS_TO_SUDOERS) [petalinux] 
 #
-# configuration written to /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/rootfs_config
+# configuration written to /home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/rootfs_config
 #
