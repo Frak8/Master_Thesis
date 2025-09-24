@@ -623,7 +623,7 @@ util-linux-getopt (util-linux-getopt) [N/y/?]
 util-linux-blkid (util-linux-blkid) [N/y/?] 
 util-linux-dev (util-linux-dev) [N/y/?] 
 util-linux-partx (util-linux-partx) [N/y/?] 
-util-linux-mkfs (util-linux-mkfs) [N/y/?] 
+util-linux-mkfs (util-linux-mkfs) [Y/n/?] 
 util-linux-readprofile (util-linux-readprofile) [N/y/?] 
 util-linux-mountpoint (util-linux-mountpoint) [N/y/?] 
 util-linux-fdisk (util-linux-fdisk) [N/y/?] 
@@ -3833,6 +3833,3 @@ Add Users to Sudo users (ADD_USERS_TO_SUDOERS) [petalinux]
 #
 # configuration written to /home/amir/Project/Master_Thei/FPGA/Run_Normal/Develop_DMA_Base/normal_ree/project-spec/configs/rootfs_config
 #
-[INFO] Adding user layers
-[DEBUG] Adding layer: /home/amir/Master_Thei/FPGA/Run_Normal/Develop_DMA_Base/normal_ree/project-spec/meta-user
-[DEBUG] Running CMD: bitbake-layers -F add-layer /home/amir/Master_Thei/FPGA/Run_Normal/Develop_DMA_Base/normal_ree/project-spec/meta-user
