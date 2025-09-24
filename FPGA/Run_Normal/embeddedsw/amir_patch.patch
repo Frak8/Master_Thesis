@@ -1,0 +1,57 @@
+diff --git a/lib/sw_apps/zynqmp_fsbl/src/xfsbl_initialization.c b/lib/sw_apps/zynqmp_fsbl/src/xfsbl_initialization.c
+index 18a0d2a495..455b100a7d 100644
+--- a/lib/sw_apps/zynqmp_fsbl/src/xfsbl_initialization.c
++++ b/lib/sw_apps/zynqmp_fsbl/src/xfsbl_initialization.c
+@@ -78,6 +78,8 @@
+ #include "xfsbl_authentication.h"
+ #include "xfsbl_ddr_init.h"
+ #include "xfsbl_tpm.h"
++#include "xparameters.h"
++#include "xuartps_hw.h"
+ 
+ /************************** Constant Definitions *****************************/
+ #define PART_NAME_LEN_MAX		20U
+@@ -862,6 +864,30 @@ static u32 XFsbl_PrimaryBootDeviceInit(XFsblPs * FsblInstancePtr)
+ 	BootMode = XFsbl_In32(CRL_APB_BOOT_MODE_USER) &
+ 			CRL_APB_BOOT_MODE_USER_BOOT_MODE_MASK;
+ 
++		//Here is my code for selection of boot device
++
++		u32 wait_time_us = 3000000; // 3 seconds in microseconds
++    	u32 interval_us  = 100000;   // 0.1 second polling interval
++    	u32 elapsed_us = 0;
++		char c = 0;
++		XFsbl_Printf(DEBUG_PRINT_ALWAYS,
++                 "Please Select your primary boot device  \n\r");
++			XFsbl_Printf(DEBUG_PRINT_ALWAYS,
++                 "For continue same device just wait 3 sec  in other hand press any key jump to SD\n\r");	
++	while (elapsed_us < wait_time_us) {
++        if (XUartPs_IsReceiveData(STDIN_BASEADDRESS)) {
++
++			BootMode = XFSBL_SD1_BOOT_MODE;
++			XFsbl_Printf(DEBUG_PRINT_ALWAYS,
++                 "SD selected \n\r");
++			break;
++
++        }
++        usleep_A53(interval_us);
++        elapsed_us += interval_us;
++    }		
++		
++
+ 	FsblInstancePtr->PrimaryBootDevice = BootMode;
+ 
+ 	/**
+diff --git a/lib/sw_apps/zynqmp_fsbl/src/xfsbl_main.c b/lib/sw_apps/zynqmp_fsbl/src/xfsbl_main.c
+index abf9b72f8e..9f99c99b3c 100644
+--- a/lib/sw_apps/zynqmp_fsbl/src/xfsbl_main.c
++++ b/lib/sw_apps/zynqmp_fsbl/src/xfsbl_main.c
+@@ -344,7 +344,7 @@ void XFsbl_PrintFsblBanner(void )
+ #if !defined(XFSBL_PERF) || defined(FSBL_DEBUG) || defined(FSBL_DEBUG_INFO) \
+ 			|| defined(FSBL_DEBUG_DETAILED)
+ 	XFsbl_Printf(DEBUG_PRINT_ALWAYS,
+-                 "Zynq MP First Stage Boot Loader \n\r");
++                 "Zynq MP First Stage Boot Loader Compiled by Amir \n\r");
+ 	XFsbl_Printf(DEBUG_PRINT_ALWAYS,
+                  "Release %d.%d   %s  -  %s\r\n",
+                  SDK_RELEASE_YEAR, SDK_RELEASE_QUARTER,__DATE__,__TIME__);
