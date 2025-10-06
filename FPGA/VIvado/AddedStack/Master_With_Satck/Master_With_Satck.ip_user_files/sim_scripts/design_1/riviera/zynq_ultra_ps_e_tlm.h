@@ -130,17 +130,17 @@ class zynq_ultra_ps_e_tlm : public sc_core::sc_module   {
     
     public:
     // Non-AXI ports are declared here
-    sc_core::sc_in<bool> saxihpc1_fpd_aclk;
+    sc_core::sc_in<bool> maxihpm0_lpd_aclk;
     sc_core::sc_out<bool> pl_resetn0;
     sc_core::sc_out<bool> pl_clk0;
      
     // Xtlm aximm slave sockets are delcared here. these XTLM sockets will hierachically bound with 
     // slave sockets defined in vivado generated wrapper.
-    xtlm::xtlm_aximm_target_socket*         S_AXI_HPC1_FPD_wr_socket;
-    xtlm::xtlm_aximm_target_socket*         S_AXI_HPC1_FPD_rd_socket;
 
     // Xtlm aximm master socket/s is/are delcared here. these XTLM sockets will hierachically bound with 
     // master sockets defined in vivado generated wrapper.
+    xtlm::xtlm_aximm_initiator_socket*      M_AXI_HPM0_LPD_wr_socket;
+    xtlm::xtlm_aximm_initiator_socket*      M_AXI_HPM0_LPD_rd_socket;
 
     //constructor having three paramters
     // 1. module name in sc_module_name objec, 
@@ -166,14 +166,13 @@ class zynq_ultra_ps_e_tlm : public sc_core::sc_module   {
     // Bridge's Xtlm wr/rd target sockets binds with 
     // xtlm initiator sockets of zynq_ultra_ps_e_tlm and tlm simple initiator 
     // socket with xilinx_zynqmp's target socket
-    xtlm::xaximm_xtlm2tlm_t<128,32> S_AXI_HPC1_FPD_xtlm_brdg;
-    xtlm::xtlm_aximm_fifo *S_AXI_HPC1_FPD_buff;
 
     // This Bridges converts b_transport to nb_transports and also
     // Converts tlm transactions to xtlm transactions.
     // Bridge's tlm simple target socket binds with 
     // simple initiator socket of xilinx_zynqmp and xtlm 
     // socket with xilinx_zynqmp's simple target socket
+    rptlm2xtlm_converter<32, 32 > m_rp_bridge_M_AXI_HPM0_LPD;     
     
 
     // sc_clocks for generating pl clocks

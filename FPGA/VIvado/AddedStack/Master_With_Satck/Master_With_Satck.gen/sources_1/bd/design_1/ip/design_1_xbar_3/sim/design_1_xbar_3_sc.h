@@ -79,7 +79,6 @@ public:
   xtlm::xtlm_axis_target_socket* S00_AXIS_TARGET_SOCKET;
   xtlm::xtlm_axis_initiator_socket* M00_AXIS_INITIATOR_SOCKET;
   xtlm::xtlm_axis_target_socket* S01_AXIS_TARGET_SOCKET;
-  xtlm::xtlm_axis_target_socket* S02_AXIS_TARGET_SOCKET;
 
   // module socket-to-socket TLM interfaces
 

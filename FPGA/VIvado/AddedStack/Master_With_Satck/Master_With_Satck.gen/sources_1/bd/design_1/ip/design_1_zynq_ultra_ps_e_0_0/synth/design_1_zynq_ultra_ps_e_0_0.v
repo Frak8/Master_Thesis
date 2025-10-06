@@ -97,46 +97,6 @@ module design_1_zynq_ultra_ps_e_0_0 (
   maxigp2_rready,
   maxigp2_awqos,
   maxigp2_arqos,
-  saxihpc1_fpd_aclk,
-  saxigp1_aruser,
-  saxigp1_awuser,
-  saxigp1_awid,
-  saxigp1_awaddr,
-  saxigp1_awlen,
-  saxigp1_awsize,
-  saxigp1_awburst,
-  saxigp1_awlock,
-  saxigp1_awcache,
-  saxigp1_awprot,
-  saxigp1_awvalid,
-  saxigp1_awready,
-  saxigp1_wdata,
-  saxigp1_wstrb,
-  saxigp1_wlast,
-  saxigp1_wvalid,
-  saxigp1_wready,
-  saxigp1_bid,
-  saxigp1_bresp,
-  saxigp1_bvalid,
-  saxigp1_bready,
-  saxigp1_arid,
-  saxigp1_araddr,
-  saxigp1_arlen,
-  saxigp1_arsize,
-  saxigp1_arburst,
-  saxigp1_arlock,
-  saxigp1_arcache,
-  saxigp1_arprot,
-  saxigp1_arvalid,
-  saxigp1_arready,
-  saxigp1_rid,
-  saxigp1_rdata,
-  saxigp1_rresp,
-  saxigp1_rlast,
-  saxigp1_rvalid,
-  saxigp1_rready,
-  saxigp1_awqos,
-  saxigp1_arqos,
   pl_resetn0,
   pl_clk0
 );
@@ -224,89 +184,6 @@ output wire [3 : 0] maxigp2_awqos;
 ADS 4, NUM_WRITE_THREADS 4, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 M_AXI_HPM0_LPD ARQOS" *)
 output wire [3 : 0] maxigp2_arqos;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME S_AXI_HPC1_FPD_ACLK, ASSOCIATED_BUSIF S_AXI_HPC1_FPD, FREQ_HZ 99999001, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, INSERT_VIP 0" *)
-(* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 S_AXI_HPC1_FPD_ACLK CLK" *)
-input wire saxihpc1_fpd_aclk;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD ARUSER" *)
-input wire saxigp1_aruser;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD AWUSER" *)
-input wire saxigp1_awuser;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD AWID" *)
-input wire [5 : 0] saxigp1_awid;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD AWADDR" *)
-input wire [48 : 0] saxigp1_awaddr;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD AWLEN" *)
-input wire [7 : 0] saxigp1_awlen;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD AWSIZE" *)
-input wire [2 : 0] saxigp1_awsize;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD AWBURST" *)
-input wire [1 : 0] saxigp1_awburst;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD AWLOCK" *)
-input wire saxigp1_awlock;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD AWCACHE" *)
-input wire [3 : 0] saxigp1_awcache;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD AWPROT" *)
-input wire [2 : 0] saxigp1_awprot;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD AWVALID" *)
-input wire saxigp1_awvalid;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD AWREADY" *)
-output wire saxigp1_awready;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD WDATA" *)
-input wire [127 : 0] saxigp1_wdata;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD WSTRB" *)
-input wire [15 : 0] saxigp1_wstrb;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD WLAST" *)
-input wire saxigp1_wlast;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD WVALID" *)
-input wire saxigp1_wvalid;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD WREADY" *)
-output wire saxigp1_wready;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD BID" *)
-output wire [5 : 0] saxigp1_bid;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD BRESP" *)
-output wire [1 : 0] saxigp1_bresp;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD BVALID" *)
-output wire saxigp1_bvalid;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD BREADY" *)
-input wire saxigp1_bready;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD ARID" *)
-input wire [5 : 0] saxigp1_arid;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD ARADDR" *)
-input wire [48 : 0] saxigp1_araddr;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD ARLEN" *)
-input wire [7 : 0] saxigp1_arlen;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD ARSIZE" *)
-input wire [2 : 0] saxigp1_arsize;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD ARBURST" *)
-input wire [1 : 0] saxigp1_arburst;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD ARLOCK" *)
-input wire saxigp1_arlock;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD ARCACHE" *)
-input wire [3 : 0] saxigp1_arcache;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD ARPROT" *)
-input wire [2 : 0] saxigp1_arprot;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD ARVALID" *)
-input wire saxigp1_arvalid;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD ARREADY" *)
-output wire saxigp1_arready;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD RID" *)
-output wire [5 : 0] saxigp1_rid;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD RDATA" *)
-output wire [127 : 0] saxigp1_rdata;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD RRESP" *)
-output wire [1 : 0] saxigp1_rresp;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD RLAST" *)
-output wire saxigp1_rlast;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD RVALID" *)
-output wire saxigp1_rvalid;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD RREADY" *)
-input wire saxigp1_rready;
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD AWQOS" *)
-input wire [3 : 0] saxigp1_awqos;
-(* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME S_AXI_HPC1_FPD, NUM_WRITE_OUTSTANDING 16, NUM_READ_OUTSTANDING 16, DATA_WIDTH 128, PROTOCOL AXI4, FREQ_HZ 99999001, ID_WIDTH 6, ADDR_WIDTH 49, AWUSER_WIDTH 1, ARUSER_WIDTH 1, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 1, HAS_LOCK 1, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 1, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 1, MAX_BURST_LENGTH 256, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, NUM_READ_THRE\
-ADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *)
-(* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 S_AXI_HPC1_FPD ARQOS" *)
-input wire [3 : 0] saxigp1_arqos;
 (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME PL_RESETN0, POLARITY ACTIVE_LOW, INSERT_VIP 0" *)
 (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 PL_RESETN0 RST" *)
 output wire pl_resetn0;
@@ -524,46 +401,46 @@ output wire pl_clk0;
     .saxigp0_wacount(),
     .saxihpc1_fpd_rclk(1'B0),
     .saxihpc1_fpd_wclk(1'B0),
-    .saxihpc1_fpd_aclk(saxihpc1_fpd_aclk),
-    .saxigp1_aruser(saxigp1_aruser),
-    .saxigp1_awuser(saxigp1_awuser),
-    .saxigp1_awid(saxigp1_awid),
-    .saxigp1_awaddr(saxigp1_awaddr),
-    .saxigp1_awlen(saxigp1_awlen),
-    .saxigp1_awsize(saxigp1_awsize),
-    .saxigp1_awburst(saxigp1_awburst),
-    .saxigp1_awlock(saxigp1_awlock),
-    .saxigp1_awcache(saxigp1_awcache),
-    .saxigp1_awprot(saxigp1_awprot),
-    .saxigp1_awvalid(saxigp1_awvalid),
-    .saxigp1_awready(saxigp1_awready),
-    .saxigp1_wdata(saxigp1_wdata),
-    .saxigp1_wstrb(saxigp1_wstrb),
-    .saxigp1_wlast(saxigp1_wlast),
-    .saxigp1_wvalid(saxigp1_wvalid),
-    .saxigp1_wready(saxigp1_wready),
-    .saxigp1_bid(saxigp1_bid),
-    .saxigp1_bresp(saxigp1_bresp),
-    .saxigp1_bvalid(saxigp1_bvalid),
-    .saxigp1_bready(saxigp1_bready),
-    .saxigp1_arid(saxigp1_arid),
-    .saxigp1_araddr(saxigp1_araddr),
-    .saxigp1_arlen(saxigp1_arlen),
-    .saxigp1_arsize(saxigp1_arsize),
-    .saxigp1_arburst(saxigp1_arburst),
-    .saxigp1_arlock(saxigp1_arlock),
-    .saxigp1_arcache(saxigp1_arcache),
-    .saxigp1_arprot(saxigp1_arprot),
-    .saxigp1_arvalid(saxigp1_arvalid),
-    .saxigp1_arready(saxigp1_arready),
-    .saxigp1_rid(saxigp1_rid),
-    .saxigp1_rdata(saxigp1_rdata),
-    .saxigp1_rresp(saxigp1_rresp),
-    .saxigp1_rlast(saxigp1_rlast),
-    .saxigp1_rvalid(saxigp1_rvalid),
-    .saxigp1_rready(saxigp1_rready),
-    .saxigp1_awqos(saxigp1_awqos),
-    .saxigp1_arqos(saxigp1_arqos),
+    .saxihpc1_fpd_aclk(1'B0),
+    .saxigp1_aruser(1'B0),
+    .saxigp1_awuser(1'B0),
+    .saxigp1_awid(6'B0),
+    .saxigp1_awaddr(49'B0),
+    .saxigp1_awlen(8'B0),
+    .saxigp1_awsize(3'B0),
+    .saxigp1_awburst(2'B0),
+    .saxigp1_awlock(1'B0),
+    .saxigp1_awcache(4'B0),
+    .saxigp1_awprot(3'B0),
+    .saxigp1_awvalid(1'B0),
+    .saxigp1_awready(),
+    .saxigp1_wdata(128'B0),
+    .saxigp1_wstrb(16'B0),
+    .saxigp1_wlast(1'B0),
+    .saxigp1_wvalid(1'B0),
+    .saxigp1_wready(),
+    .saxigp1_bid(),
+    .saxigp1_bresp(),
+    .saxigp1_bvalid(),
+    .saxigp1_bready(1'B0),
+    .saxigp1_arid(6'B0),
+    .saxigp1_araddr(49'B0),
+    .saxigp1_arlen(8'B0),
+    .saxigp1_arsize(3'B0),
+    .saxigp1_arburst(2'B0),
+    .saxigp1_arlock(1'B0),
+    .saxigp1_arcache(4'B0),
+    .saxigp1_arprot(3'B0),
+    .saxigp1_arvalid(1'B0),
+    .saxigp1_arready(),
+    .saxigp1_rid(),
+    .saxigp1_rdata(),
+    .saxigp1_rresp(),
+    .saxigp1_rlast(),
+    .saxigp1_rvalid(),
+    .saxigp1_rready(1'B0),
+    .saxigp1_awqos(4'B0),
+    .saxigp1_arqos(4'B0),
     .saxigp1_rcount(),
     .saxigp1_wcount(),
     .saxigp1_racount(),

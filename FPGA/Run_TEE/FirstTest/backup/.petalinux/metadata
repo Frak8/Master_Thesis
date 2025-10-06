@@ -1,5 +1,5 @@
 PETALINUX_VER=2023.2
 VALIDATE_HW_CHKSUM=1
-HARDWARE_PATH=/home/amir/Project/Master_Thei/FPGA/Run_TEE/FirstTest/hardware/design_1_wrapper_WithBRAM.xsa
+HARDWARE_PATH=/home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/hardware/design_1_wrapper_sep_26_18_38.xsa
 HDF_EXT=xsa
 YOCTO_SDK=0e8272633ed5009d6e138f15b1f9793d

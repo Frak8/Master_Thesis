@@ -1,23 +1,25 @@
 {
    "ActiveEmotionalView":"Default View",
-   "Default View_ScaleFactor":"1.0",
-   "Default View_TopLeft":"-442,-94",
+   "Default View_ScaleFactor":"2.0",
+   "Default View_TopLeft":"-465,-109",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.7.1 2023-07-26 3bc4126617 VDI=43 GEI=38 GUI=JA:21.0 TLS
 #  -string -flagsOSRD
 preplace port S00_AXIS -pg 1 -lvl 0 -x -40 -y 50 -defaultsOSRD
 preplace port M00_AXIS -pg 1 -lvl 2 -x 350 -y 160 -defaultsOSRD
 preplace port S01_AXIS -pg 1 -lvl 0 -x -40 -y 70 -defaultsOSRD
+preplace port S02_AXIS -pg 1 -lvl 0 -x -40 -y 30 -defaultsOSRD
 preplace port port-id_S00_AXIS_ACLK -pg 1 -lvl 0 -x -40 -y 90 -defaultsOSRD
 preplace port port-id_S01_AXIS_ARESETN -pg 1 -lvl 0 -x -40 -y 110 -defaultsOSRD
 preplace inst axis_interconnect_0 -pg 1 -lvl 1 -x 170 -y 160 -defaultsOSRD
-preplace netloc zynq_ultra_ps_e_0_pl_clk1 1 0 1 0 70n
-preplace netloc rst_ps8_0_99M_peripheral_aresetn 1 0 1 10 90n
+preplace netloc rst_ps8_0_99M_peripheral_aresetn 1 0 1 30 90n
+preplace netloc zynq_ultra_ps_e_0_pl_clk1 1 0 1 20 70n
+preplace netloc Conn1 1 0 1 -10 30n
 preplace netloc ICMP_M_AXIS 1 0 1 -20J 10n
 preplace netloc axis_interconnect_0_M00_AXIS 1 1 1 N 160
-preplace netloc ipv4_top_0_m_axis_tx_data 1 0 1 -10J 30n
+preplace netloc ipv4_top_0_m_axis_tx_data 1 0 1 0J 30n
 levelinfo -pg 1 -40 170 350
 pagesize -pg 1 -db -bbox -sgen -230 -50 470 370
 "
 }
-
+0

@@ -68,20 +68,20 @@ typedef bit bit_as_bool;
 module design_1_xbar_3 (
   input bit_as_bool aclk,
   input bit_as_bool aresetn,
-  input bit [2 : 0] s_axis_tvalid,
-  output bit [2 : 0] s_axis_tready,
-  input bit [191 : 0] s_axis_tdata,
-  input bit [23 : 0] s_axis_tstrb,
-  input bit [23 : 0] s_axis_tkeep,
-  input bit [2 : 0] s_axis_tlast,
+  input bit [1 : 0] s_axis_tvalid,
+  output bit [1 : 0] s_axis_tready,
+  input bit [127 : 0] s_axis_tdata,
+  input bit [15 : 0] s_axis_tstrb,
+  input bit [15 : 0] s_axis_tkeep,
+  input bit [1 : 0] s_axis_tlast,
   output bit [0 : 0] m_axis_tvalid,
   input bit [0 : 0] m_axis_tready,
   output bit [63 : 0] m_axis_tdata,
   output bit [7 : 0] m_axis_tstrb,
   output bit [7 : 0] m_axis_tkeep,
   output bit [0 : 0] m_axis_tlast,
-  input bit [2 : 0] s_req_suppress,
-  output bit [2 : 0] s_decode_err
+  input bit [1 : 0] s_req_suppress,
+  output bit [1 : 0] s_decode_err
 );
 endmodule
 `endif
@@ -93,19 +93,19 @@ module design_1_xbar_3 (aclk,aresetn,s_axis_tvalid,s_axis_tready,s_axis_tdata,s_
 *);
   input bit aclk;
   input bit aresetn;
-  input bit [2 : 0] s_axis_tvalid;
-  output wire [2 : 0] s_axis_tready;
-  input bit [191 : 0] s_axis_tdata;
-  input bit [23 : 0] s_axis_tstrb;
-  input bit [23 : 0] s_axis_tkeep;
-  input bit [2 : 0] s_axis_tlast;
+  input bit [1 : 0] s_axis_tvalid;
+  output wire [1 : 0] s_axis_tready;
+  input bit [127 : 0] s_axis_tdata;
+  input bit [15 : 0] s_axis_tstrb;
+  input bit [15 : 0] s_axis_tkeep;
+  input bit [1 : 0] s_axis_tlast;
   output wire [0 : 0] m_axis_tvalid;
   input bit [0 : 0] m_axis_tready;
   output wire [63 : 0] m_axis_tdata;
   output wire [7 : 0] m_axis_tstrb;
   output wire [7 : 0] m_axis_tkeep;
   output wire [0 : 0] m_axis_tlast;
-  input bit [2 : 0] s_req_suppress;
-  output wire [2 : 0] s_decode_err;
+  input bit [1 : 0] s_req_suppress;
+  output wire [1 : 0] s_decode_err;
 endmodule
 `endif

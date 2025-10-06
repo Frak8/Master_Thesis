@@ -106,46 +106,6 @@ module design_1_zynq_ultra_ps_e_0_0 (
   output bit_as_bool maxigp2_rready,
   output bit [3 : 0] maxigp2_awqos,
   output bit [3 : 0] maxigp2_arqos,
-  input bit_as_bool saxihpc1_fpd_aclk,
-  input bit_as_bool saxigp1_aruser,
-  input bit_as_bool saxigp1_awuser,
-  input bit [5 : 0] saxigp1_awid,
-  input bit [48 : 0] saxigp1_awaddr,
-  input bit [7 : 0] saxigp1_awlen,
-  input bit [2 : 0] saxigp1_awsize,
-  input bit [1 : 0] saxigp1_awburst,
-  input bit_as_bool saxigp1_awlock,
-  input bit [3 : 0] saxigp1_awcache,
-  input bit [2 : 0] saxigp1_awprot,
-  input bit_as_bool saxigp1_awvalid,
-  output bit_as_bool saxigp1_awready,
-  input bit [127 : 0] saxigp1_wdata,
-  input bit [15 : 0] saxigp1_wstrb,
-  input bit_as_bool saxigp1_wlast,
-  input bit_as_bool saxigp1_wvalid,
-  output bit_as_bool saxigp1_wready,
-  output bit [5 : 0] saxigp1_bid,
-  output bit [1 : 0] saxigp1_bresp,
-  output bit_as_bool saxigp1_bvalid,
-  input bit_as_bool saxigp1_bready,
-  input bit [5 : 0] saxigp1_arid,
-  input bit [48 : 0] saxigp1_araddr,
-  input bit [7 : 0] saxigp1_arlen,
-  input bit [2 : 0] saxigp1_arsize,
-  input bit [1 : 0] saxigp1_arburst,
-  input bit_as_bool saxigp1_arlock,
-  input bit [3 : 0] saxigp1_arcache,
-  input bit [2 : 0] saxigp1_arprot,
-  input bit_as_bool saxigp1_arvalid,
-  output bit_as_bool saxigp1_arready,
-  output bit [5 : 0] saxigp1_rid,
-  output bit [127 : 0] saxigp1_rdata,
-  output bit [1 : 0] saxigp1_rresp,
-  output bit_as_bool saxigp1_rlast,
-  output bit_as_bool saxigp1_rvalid,
-  input bit_as_bool saxigp1_rready,
-  input bit [3 : 0] saxigp1_awqos,
-  input bit [3 : 0] saxigp1_arqos,
   output bit_as_bool pl_resetn0,
   output bit_as_bool pl_clk0
 );
@@ -154,7 +114,7 @@ endmodule
 
 `ifdef XCELIUM
 (* XMSC_MODULE_EXPORT *)
-module design_1_zynq_ultra_ps_e_0_0 (maxihpm0_lpd_aclk,maxigp2_awid,maxigp2_awaddr,maxigp2_awlen,maxigp2_awsize,maxigp2_awburst,maxigp2_awlock,maxigp2_awcache,maxigp2_awprot,maxigp2_awvalid,maxigp2_awuser,maxigp2_awready,maxigp2_wdata,maxigp2_wstrb,maxigp2_wlast,maxigp2_wvalid,maxigp2_wready,maxigp2_bid,maxigp2_bresp,maxigp2_bvalid,maxigp2_bready,maxigp2_arid,maxigp2_araddr,maxigp2_arlen,maxigp2_arsize,maxigp2_arburst,maxigp2_arlock,maxigp2_arcache,maxigp2_arprot,maxigp2_arvalid,maxigp2_aruser,maxigp2_arready,maxigp2_rid,maxigp2_rdata,maxigp2_rresp,maxigp2_rlast,maxigp2_rvalid,maxigp2_rready,maxigp2_awqos,maxigp2_arqos,saxihpc1_fpd_aclk,saxigp1_aruser,saxigp1_awuser,saxigp1_awid,saxigp1_awaddr,saxigp1_awlen,saxigp1_awsize,saxigp1_awburst,saxigp1_awlock,saxigp1_awcache,saxigp1_awprot,saxigp1_awvalid,saxigp1_awready,saxigp1_wdata,saxigp1_wstrb,saxigp1_wlast,saxigp1_wvalid,saxigp1_wready,saxigp1_bid,saxigp1_bresp,saxigp1_bvalid,saxigp1_bready,saxigp1_arid,saxigp1_araddr,saxigp1_arlen,saxigp1_arsize,saxigp1_arburst,saxigp1_arlock,saxigp1_arcache,saxigp1_arprot,saxigp1_arvalid,saxigp1_arready,saxigp1_rid,saxigp1_rdata,saxigp1_rresp,saxigp1_rlast,saxigp1_rvalid,saxigp1_rready,saxigp1_awqos,saxigp1_arqos,pl_resetn0,pl_clk0)
+module design_1_zynq_ultra_ps_e_0_0 (maxihpm0_lpd_aclk,maxigp2_awid,maxigp2_awaddr,maxigp2_awlen,maxigp2_awsize,maxigp2_awburst,maxigp2_awlock,maxigp2_awcache,maxigp2_awprot,maxigp2_awvalid,maxigp2_awuser,maxigp2_awready,maxigp2_wdata,maxigp2_wstrb,maxigp2_wlast,maxigp2_wvalid,maxigp2_wready,maxigp2_bid,maxigp2_bresp,maxigp2_bvalid,maxigp2_bready,maxigp2_arid,maxigp2_araddr,maxigp2_arlen,maxigp2_arsize,maxigp2_arburst,maxigp2_arlock,maxigp2_arcache,maxigp2_arprot,maxigp2_arvalid,maxigp2_aruser,maxigp2_arready,maxigp2_rid,maxigp2_rdata,maxigp2_rresp,maxigp2_rlast,maxigp2_rvalid,maxigp2_rready,maxigp2_awqos,maxigp2_arqos,pl_resetn0,pl_clk0)
 (* integer foreign = "SystemC";
 *);
   input bit maxihpm0_lpd_aclk;
@@ -197,46 +157,6 @@ module design_1_zynq_ultra_ps_e_0_0 (maxihpm0_lpd_aclk,maxigp2_awid,maxigp2_awad
   output wire maxigp2_rready;
   output wire [3 : 0] maxigp2_awqos;
   output wire [3 : 0] maxigp2_arqos;
-  input bit saxihpc1_fpd_aclk;
-  input bit saxigp1_aruser;
-  input bit saxigp1_awuser;
-  input bit [5 : 0] saxigp1_awid;
-  input bit [48 : 0] saxigp1_awaddr;
-  input bit [7 : 0] saxigp1_awlen;
-  input bit [2 : 0] saxigp1_awsize;
-  input bit [1 : 0] saxigp1_awburst;
-  input bit saxigp1_awlock;
-  input bit [3 : 0] saxigp1_awcache;
-  input bit [2 : 0] saxigp1_awprot;
-  input bit saxigp1_awvalid;
-  output wire saxigp1_awready;
-  input bit [127 : 0] saxigp1_wdata;
-  input bit [15 : 0] saxigp1_wstrb;
-  input bit saxigp1_wlast;
-  input bit saxigp1_wvalid;
-  output wire saxigp1_wready;
-  output wire [5 : 0] saxigp1_bid;
-  output wire [1 : 0] saxigp1_bresp;
-  output wire saxigp1_bvalid;
-  input bit saxigp1_bready;
-  input bit [5 : 0] saxigp1_arid;
-  input bit [48 : 0] saxigp1_araddr;
-  input bit [7 : 0] saxigp1_arlen;
-  input bit [2 : 0] saxigp1_arsize;
-  input bit [1 : 0] saxigp1_arburst;
-  input bit saxigp1_arlock;
-  input bit [3 : 0] saxigp1_arcache;
-  input bit [2 : 0] saxigp1_arprot;
-  input bit saxigp1_arvalid;
-  output wire saxigp1_arready;
-  output wire [5 : 0] saxigp1_rid;
-  output wire [127 : 0] saxigp1_rdata;
-  output wire [1 : 0] saxigp1_rresp;
-  output wire saxigp1_rlast;
-  output wire saxigp1_rvalid;
-  input bit saxigp1_rready;
-  input bit [3 : 0] saxigp1_awqos;
-  input bit [3 : 0] saxigp1_arqos;
   output wire pl_resetn0;
   output wire pl_clk0;
 endmodule

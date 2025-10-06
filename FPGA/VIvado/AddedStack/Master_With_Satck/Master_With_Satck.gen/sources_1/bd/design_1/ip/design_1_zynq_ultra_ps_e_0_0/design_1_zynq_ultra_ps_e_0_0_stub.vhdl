@@ -2,10 +2,10 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Sat Aug 30 02:10:54 2025
--- Host        : amir running 64-bit Ubuntu 22.04.5 LTS
+-- Date        : Fri Sep 26 15:39:31 2025
+-- Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 -- Command     : write_vhdl -force -mode synth_stub
---               /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_zynq_ultra_ps_e_0_0/design_1_zynq_ultra_ps_e_0_0_stub.vhdl
+--               /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_zynq_ultra_ps_e_0_0/design_1_zynq_ultra_ps_e_0_0_stub.vhdl
 -- Design      : design_1_zynq_ultra_ps_e_0_0
 -- Purpose     : Stub declaration of top-level module interface
 -- Device      : xczu3eg-sfvc784-1-i
@@ -55,46 +55,6 @@ entity design_1_zynq_ultra_ps_e_0_0 is
     maxigp2_rready : out STD_LOGIC;
     maxigp2_awqos : out STD_LOGIC_VECTOR ( 3 downto 0 );
     maxigp2_arqos : out STD_LOGIC_VECTOR ( 3 downto 0 );
-    saxihpc1_fpd_aclk : in STD_LOGIC;
-    saxigp1_aruser : in STD_LOGIC;
-    saxigp1_awuser : in STD_LOGIC;
-    saxigp1_awid : in STD_LOGIC_VECTOR ( 5 downto 0 );
-    saxigp1_awaddr : in STD_LOGIC_VECTOR ( 48 downto 0 );
-    saxigp1_awlen : in STD_LOGIC_VECTOR ( 7 downto 0 );
-    saxigp1_awsize : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    saxigp1_awburst : in STD_LOGIC_VECTOR ( 1 downto 0 );
-    saxigp1_awlock : in STD_LOGIC;
-    saxigp1_awcache : in STD_LOGIC_VECTOR ( 3 downto 0 );
-    saxigp1_awprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    saxigp1_awvalid : in STD_LOGIC;
-    saxigp1_awready : out STD_LOGIC;
-    saxigp1_wdata : in STD_LOGIC_VECTOR ( 127 downto 0 );
-    saxigp1_wstrb : in STD_LOGIC_VECTOR ( 15 downto 0 );
-    saxigp1_wlast : in STD_LOGIC;
-    saxigp1_wvalid : in STD_LOGIC;
-    saxigp1_wready : out STD_LOGIC;
-    saxigp1_bid : out STD_LOGIC_VECTOR ( 5 downto 0 );
-    saxigp1_bresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
-    saxigp1_bvalid : out STD_LOGIC;
-    saxigp1_bready : in STD_LOGIC;
-    saxigp1_arid : in STD_LOGIC_VECTOR ( 5 downto 0 );
-    saxigp1_araddr : in STD_LOGIC_VECTOR ( 48 downto 0 );
-    saxigp1_arlen : in STD_LOGIC_VECTOR ( 7 downto 0 );
-    saxigp1_arsize : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    saxigp1_arburst : in STD_LOGIC_VECTOR ( 1 downto 0 );
-    saxigp1_arlock : in STD_LOGIC;
-    saxigp1_arcache : in STD_LOGIC_VECTOR ( 3 downto 0 );
-    saxigp1_arprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    saxigp1_arvalid : in STD_LOGIC;
-    saxigp1_arready : out STD_LOGIC;
-    saxigp1_rid : out STD_LOGIC_VECTOR ( 5 downto 0 );
-    saxigp1_rdata : out STD_LOGIC_VECTOR ( 127 downto 0 );
-    saxigp1_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
-    saxigp1_rlast : out STD_LOGIC;
-    saxigp1_rvalid : out STD_LOGIC;
-    saxigp1_rready : in STD_LOGIC;
-    saxigp1_awqos : in STD_LOGIC_VECTOR ( 3 downto 0 );
-    saxigp1_arqos : in STD_LOGIC_VECTOR ( 3 downto 0 );
     pl_resetn0 : out STD_LOGIC;
     pl_clk0 : out STD_LOGIC
   );
@@ -105,7 +65,7 @@ architecture stub of design_1_zynq_ultra_ps_e_0_0 is
 attribute syn_black_box : boolean;
 attribute black_box_pad_pin : string;
 attribute syn_black_box of stub : architecture is true;
-attribute black_box_pad_pin of stub : architecture is "maxihpm0_lpd_aclk,maxigp2_awid[15:0],maxigp2_awaddr[39:0],maxigp2_awlen[7:0],maxigp2_awsize[2:0],maxigp2_awburst[1:0],maxigp2_awlock,maxigp2_awcache[3:0],maxigp2_awprot[2:0],maxigp2_awvalid,maxigp2_awuser[15:0],maxigp2_awready,maxigp2_wdata[31:0],maxigp2_wstrb[3:0],maxigp2_wlast,maxigp2_wvalid,maxigp2_wready,maxigp2_bid[15:0],maxigp2_bresp[1:0],maxigp2_bvalid,maxigp2_bready,maxigp2_arid[15:0],maxigp2_araddr[39:0],maxigp2_arlen[7:0],maxigp2_arsize[2:0],maxigp2_arburst[1:0],maxigp2_arlock,maxigp2_arcache[3:0],maxigp2_arprot[2:0],maxigp2_arvalid,maxigp2_aruser[15:0],maxigp2_arready,maxigp2_rid[15:0],maxigp2_rdata[31:0],maxigp2_rresp[1:0],maxigp2_rlast,maxigp2_rvalid,maxigp2_rready,maxigp2_awqos[3:0],maxigp2_arqos[3:0],saxihpc1_fpd_aclk,saxigp1_aruser,saxigp1_awuser,saxigp1_awid[5:0],saxigp1_awaddr[48:0],saxigp1_awlen[7:0],saxigp1_awsize[2:0],saxigp1_awburst[1:0],saxigp1_awlock,saxigp1_awcache[3:0],saxigp1_awprot[2:0],saxigp1_awvalid,saxigp1_awready,saxigp1_wdata[127:0],saxigp1_wstrb[15:0],saxigp1_wlast,saxigp1_wvalid,saxigp1_wready,saxigp1_bid[5:0],saxigp1_bresp[1:0],saxigp1_bvalid,saxigp1_bready,saxigp1_arid[5:0],saxigp1_araddr[48:0],saxigp1_arlen[7:0],saxigp1_arsize[2:0],saxigp1_arburst[1:0],saxigp1_arlock,saxigp1_arcache[3:0],saxigp1_arprot[2:0],saxigp1_arvalid,saxigp1_arready,saxigp1_rid[5:0],saxigp1_rdata[127:0],saxigp1_rresp[1:0],saxigp1_rlast,saxigp1_rvalid,saxigp1_rready,saxigp1_awqos[3:0],saxigp1_arqos[3:0],pl_resetn0,pl_clk0";
+attribute black_box_pad_pin of stub : architecture is "maxihpm0_lpd_aclk,maxigp2_awid[15:0],maxigp2_awaddr[39:0],maxigp2_awlen[7:0],maxigp2_awsize[2:0],maxigp2_awburst[1:0],maxigp2_awlock,maxigp2_awcache[3:0],maxigp2_awprot[2:0],maxigp2_awvalid,maxigp2_awuser[15:0],maxigp2_awready,maxigp2_wdata[31:0],maxigp2_wstrb[3:0],maxigp2_wlast,maxigp2_wvalid,maxigp2_wready,maxigp2_bid[15:0],maxigp2_bresp[1:0],maxigp2_bvalid,maxigp2_bready,maxigp2_arid[15:0],maxigp2_araddr[39:0],maxigp2_arlen[7:0],maxigp2_arsize[2:0],maxigp2_arburst[1:0],maxigp2_arlock,maxigp2_arcache[3:0],maxigp2_arprot[2:0],maxigp2_arvalid,maxigp2_aruser[15:0],maxigp2_arready,maxigp2_rid[15:0],maxigp2_rdata[31:0],maxigp2_rresp[1:0],maxigp2_rlast,maxigp2_rvalid,maxigp2_rready,maxigp2_awqos[3:0],maxigp2_arqos[3:0],pl_resetn0,pl_clk0";
 attribute X_CORE_INFO : string;
 attribute X_CORE_INFO of stub : architecture is "zynq_ultra_ps_e_v3_5_3_zynq_ultra_ps_e,Vivado 2024.1";
 begin

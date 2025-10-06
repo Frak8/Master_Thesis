@@ -2,10 +2,10 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Mon Sep  1 23:32:00 2025
+-- Date        : Mon Sep  1 22:50:06 2025
 -- Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
--- Command     : write_vhdl -force -mode funcsim
---               /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_xbar_3/design_1_xbar_3_sim_netlist.vhdl
+-- Command     : write_vhdl -force -mode funcsim -rename_top design_1_xbar_3 -prefix
+--               design_1_xbar_3_ design_1_xbar_3_sim_netlist.vhdl
 -- Design      : design_1_xbar_3
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -17,89 +17,158 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity design_1_xbar_3_axis_switch_v1_1_31_arb_rr is
   port (
-    \gen_tdest_routing.busy_ns\ : out STD_LOGIC;
-    \arb_gnt_r_reg[2]_0\ : out STD_LOGIC;
-    \gen_tdest_routing.busy_ns_0\ : out STD_LOGIC;
-    \arb_gnt_r_reg[1]_0\ : out STD_LOGIC;
-    \gen_tdest_routing.busy_ns_1\ : out STD_LOGIC;
+    s_axis_tready : out STD_LOGIC_VECTOR ( 1 downto 0 );
     \arb_gnt_r_reg[0]_0\ : out STD_LOGIC;
+    \arb_gnt_r_reg[1]_0\ : out STD_LOGIC;
     areset_reg : out STD_LOGIC;
-    m_axis_tvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
-    \arb_gnt_r_reg[2]_1\ : out STD_LOGIC;
-    \arb_gnt_r_reg[1]_1\ : out STD_LOGIC;
+    \gen_tdest_routing.busy_ns\ : out STD_LOGIC;
+    \gen_tdest_routing.busy_ns_0\ : out STD_LOGIC;
     \arb_gnt_r_reg[0]_1\ : out STD_LOGIC;
+    \arb_gnt_r_reg[1]_1\ : out STD_LOGIC;
+    m_axis_tvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
     m_axis_tdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
     m_axis_tstrb : out STD_LOGIC_VECTOR ( 7 downto 0 );
     m_axis_tkeep : out STD_LOGIC_VECTOR ( 7 downto 0 );
     m_axis_tlast : out STD_LOGIC_VECTOR ( 0 to 0 );
-    SR : in STD_LOGIC_VECTOR ( 0 to 0 );
+    \arb_gnt_r_reg[1]_2\ : in STD_LOGIC;
     aclk : in STD_LOGIC;
+    s_axis_tvalid : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    \gen_tdest_router.busy_r\ : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axis_tready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    valid_i : in STD_LOGIC;
+    \arb_req_i__1\ : in STD_LOGIC_VECTOR ( 1 downto 0 );
     \gen_tdest_routing.busy_r_reg[0]\ : in STD_LOGIC;
     \gen_tdest_routing.busy_r_reg[0]_0\ : in STD_LOGIC;
-    \gen_tdest_routing.busy_r_reg[0]_1\ : in STD_LOGIC;
-    m_axis_tready : in STD_LOGIC_VECTOR ( 0 to 0 );
-    s_axis_tvalid : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    \gen_tdest_router.busy_r\ : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    s_axis_tdata : in STD_LOGIC_VECTOR ( 191 downto 0 );
-    s_axis_tstrb : in STD_LOGIC_VECTOR ( 23 downto 0 );
-    s_axis_tkeep : in STD_LOGIC_VECTOR ( 23 downto 0 );
-    s_axis_tlast : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    s_req_suppress : in STD_LOGIC_VECTOR ( 2 downto 0 )
+    s_axis_tdata : in STD_LOGIC_VECTOR ( 127 downto 0 );
+    s_axis_tstrb : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    s_axis_tkeep : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    s_axis_tlast : in STD_LOGIC_VECTOR ( 1 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_xbar_3_axis_switch_v1_1_31_arb_rr : entity is "axis_switch_v1_1_31_arb_rr";
 end design_1_xbar_3_axis_switch_v1_1_31_arb_rr;
 
 architecture STRUCTURE of design_1_xbar_3_axis_switch_v1_1_31_arb_rr is
   signal arb_busy_ns : STD_LOGIC;
   signal arb_busy_r : STD_LOGIC;
   signal arb_done_i : STD_LOGIC;
+  signal arb_gnt_ns : STD_LOGIC_VECTOR ( 1 to 1 );
   signal \arb_gnt_r[0]_i_1_n_0\ : STD_LOGIC;
-  signal \arb_gnt_r[1]_i_1_n_0\ : STD_LOGIC;
-  signal \arb_gnt_r[2]_i_1_n_0\ : STD_LOGIC;
   signal \^arb_gnt_r_reg[0]_0\ : STD_LOGIC;
+  signal \^arb_gnt_r_reg[0]_1\ : STD_LOGIC;
   signal \^arb_gnt_r_reg[1]_0\ : STD_LOGIC;
-  signal \^arb_gnt_r_reg[2]_0\ : STD_LOGIC;
-  signal \arb_req_i__2\ : STD_LOGIC_VECTOR ( 2 downto 0 );
-  signal arb_req_rot : STD_LOGIC_VECTOR ( 2 downto 0 );
-  signal arb_sel_i : STD_LOGIC_VECTOR ( 1 downto 0 );
-  signal arb_sel_r0 : STD_LOGIC;
-  signal barrel_cntr : STD_LOGIC;
-  signal barrel_cntr_ns : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal \^arb_gnt_r_reg[1]_1\ : STD_LOGIC;
+  signal arb_sel_i : STD_LOGIC;
+  signal \arb_sel_r[0]_i_1_n_0\ : STD_LOGIC;
+  signal \barrel_cntr[0]_i_1_n_0\ : STD_LOGIC;
+  signal \barrel_cntr[0]_i_2_n_0\ : STD_LOGIC;
   signal \barrel_cntr_reg_n_0_[0]\ : STD_LOGIC;
-  signal \barrel_cntr_reg_n_0_[1]\ : STD_LOGIC;
-  signal f_mux0_return : STD_LOGIC;
-  signal \m_axis_tvalid[0]_INST_0_i_1_n_0\ : STD_LOGIC;
-  signal port_priority_ns : STD_LOGIC_VECTOR ( 5 downto 0 );
-  signal sel_i : STD_LOGIC_VECTOR ( 1 downto 0 );
-  signal valid_i : STD_LOGIC;
+  signal port_priority_ns : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal sel_i : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of arb_busy_r_i_1 : label is "soft_lutpair5";
-  attribute SOFT_HLUTNM of \arb_gnt_r[2]_i_2\ : label is "soft_lutpair1";
-  attribute SOFT_HLUTNM of \arb_gnt_r[2]_i_3\ : label is "soft_lutpair2";
-  attribute SOFT_HLUTNM of \arb_gnt_r[2]_i_4\ : label is "soft_lutpair4";
-  attribute SOFT_HLUTNM of \arb_gnt_r[2]_i_5\ : label is "soft_lutpair3";
-  attribute SOFT_HLUTNM of \arb_sel_r[1]_i_3\ : label is "soft_lutpair0";
-  attribute SOFT_HLUTNM of \arb_sel_r[1]_i_4\ : label is "soft_lutpair0";
-  attribute SOFT_HLUTNM of \arb_sel_r[1]_i_5\ : label is "soft_lutpair1";
-  attribute SOFT_HLUTNM of \barrel_cntr[0]_i_1\ : label is "soft_lutpair6";
-  attribute SOFT_HLUTNM of \barrel_cntr[1]_i_2\ : label is "soft_lutpair6";
-  attribute SOFT_HLUTNM of \busy_r[2]_i_1\ : label is "soft_lutpair5";
-  attribute SOFT_HLUTNM of \gen_tdest_routing.busy_r[0]_i_1\ : label is "soft_lutpair2";
-  attribute SOFT_HLUTNM of \gen_tdest_routing.busy_r[0]_i_1__0\ : label is "soft_lutpair4";
-  attribute SOFT_HLUTNM of \gen_tdest_routing.busy_r[0]_i_1__1\ : label is "soft_lutpair3";
+  attribute SOFT_HLUTNM of arb_busy_r_i_1 : label is "soft_lutpair2";
+  attribute SOFT_HLUTNM of \arb_gnt_r[0]_i_1\ : label is "soft_lutpair2";
+  attribute SOFT_HLUTNM of \arb_gnt_r[1]_i_1\ : label is "soft_lutpair0";
+  attribute SOFT_HLUTNM of \arb_gnt_r[1]_i_3\ : label is "soft_lutpair1";
+  attribute SOFT_HLUTNM of \arb_sel_r[0]_i_1\ : label is "soft_lutpair0";
+  attribute SOFT_HLUTNM of \barrel_cntr[0]_i_2\ : label is "soft_lutpair1";
+  attribute SOFT_HLUTNM of \busy_r[0]_i_1\ : label is "soft_lutpair3";
+  attribute SOFT_HLUTNM of \busy_r[1]_i_1\ : label is "soft_lutpair5";
+  attribute SOFT_HLUTNM of \gen_tdest_routing.busy_r[0]_i_1\ : label is "soft_lutpair5";
+  attribute SOFT_HLUTNM of \m_axis_tdata[0]_INST_0\ : label is "soft_lutpair6";
+  attribute SOFT_HLUTNM of \m_axis_tdata[10]_INST_0\ : label is "soft_lutpair11";
+  attribute SOFT_HLUTNM of \m_axis_tdata[11]_INST_0\ : label is "soft_lutpair11";
+  attribute SOFT_HLUTNM of \m_axis_tdata[12]_INST_0\ : label is "soft_lutpair12";
+  attribute SOFT_HLUTNM of \m_axis_tdata[13]_INST_0\ : label is "soft_lutpair12";
+  attribute SOFT_HLUTNM of \m_axis_tdata[14]_INST_0\ : label is "soft_lutpair13";
+  attribute SOFT_HLUTNM of \m_axis_tdata[15]_INST_0\ : label is "soft_lutpair13";
+  attribute SOFT_HLUTNM of \m_axis_tdata[16]_INST_0\ : label is "soft_lutpair14";
+  attribute SOFT_HLUTNM of \m_axis_tdata[17]_INST_0\ : label is "soft_lutpair14";
+  attribute SOFT_HLUTNM of \m_axis_tdata[18]_INST_0\ : label is "soft_lutpair15";
+  attribute SOFT_HLUTNM of \m_axis_tdata[19]_INST_0\ : label is "soft_lutpair15";
+  attribute SOFT_HLUTNM of \m_axis_tdata[1]_INST_0\ : label is "soft_lutpair6";
+  attribute SOFT_HLUTNM of \m_axis_tdata[20]_INST_0\ : label is "soft_lutpair16";
+  attribute SOFT_HLUTNM of \m_axis_tdata[21]_INST_0\ : label is "soft_lutpair16";
+  attribute SOFT_HLUTNM of \m_axis_tdata[22]_INST_0\ : label is "soft_lutpair17";
+  attribute SOFT_HLUTNM of \m_axis_tdata[23]_INST_0\ : label is "soft_lutpair17";
+  attribute SOFT_HLUTNM of \m_axis_tdata[24]_INST_0\ : label is "soft_lutpair18";
+  attribute SOFT_HLUTNM of \m_axis_tdata[25]_INST_0\ : label is "soft_lutpair18";
+  attribute SOFT_HLUTNM of \m_axis_tdata[26]_INST_0\ : label is "soft_lutpair19";
+  attribute SOFT_HLUTNM of \m_axis_tdata[27]_INST_0\ : label is "soft_lutpair19";
+  attribute SOFT_HLUTNM of \m_axis_tdata[28]_INST_0\ : label is "soft_lutpair20";
+  attribute SOFT_HLUTNM of \m_axis_tdata[29]_INST_0\ : label is "soft_lutpair20";
+  attribute SOFT_HLUTNM of \m_axis_tdata[2]_INST_0\ : label is "soft_lutpair7";
+  attribute SOFT_HLUTNM of \m_axis_tdata[30]_INST_0\ : label is "soft_lutpair21";
+  attribute SOFT_HLUTNM of \m_axis_tdata[31]_INST_0\ : label is "soft_lutpair21";
+  attribute SOFT_HLUTNM of \m_axis_tdata[32]_INST_0\ : label is "soft_lutpair22";
+  attribute SOFT_HLUTNM of \m_axis_tdata[33]_INST_0\ : label is "soft_lutpair22";
+  attribute SOFT_HLUTNM of \m_axis_tdata[34]_INST_0\ : label is "soft_lutpair23";
+  attribute SOFT_HLUTNM of \m_axis_tdata[35]_INST_0\ : label is "soft_lutpair23";
+  attribute SOFT_HLUTNM of \m_axis_tdata[36]_INST_0\ : label is "soft_lutpair24";
+  attribute SOFT_HLUTNM of \m_axis_tdata[37]_INST_0\ : label is "soft_lutpair24";
+  attribute SOFT_HLUTNM of \m_axis_tdata[38]_INST_0\ : label is "soft_lutpair25";
+  attribute SOFT_HLUTNM of \m_axis_tdata[39]_INST_0\ : label is "soft_lutpair25";
+  attribute SOFT_HLUTNM of \m_axis_tdata[3]_INST_0\ : label is "soft_lutpair7";
+  attribute SOFT_HLUTNM of \m_axis_tdata[40]_INST_0\ : label is "soft_lutpair26";
+  attribute SOFT_HLUTNM of \m_axis_tdata[41]_INST_0\ : label is "soft_lutpair26";
+  attribute SOFT_HLUTNM of \m_axis_tdata[42]_INST_0\ : label is "soft_lutpair27";
+  attribute SOFT_HLUTNM of \m_axis_tdata[43]_INST_0\ : label is "soft_lutpair27";
+  attribute SOFT_HLUTNM of \m_axis_tdata[44]_INST_0\ : label is "soft_lutpair28";
+  attribute SOFT_HLUTNM of \m_axis_tdata[45]_INST_0\ : label is "soft_lutpair28";
+  attribute SOFT_HLUTNM of \m_axis_tdata[46]_INST_0\ : label is "soft_lutpair29";
+  attribute SOFT_HLUTNM of \m_axis_tdata[47]_INST_0\ : label is "soft_lutpair29";
+  attribute SOFT_HLUTNM of \m_axis_tdata[48]_INST_0\ : label is "soft_lutpair30";
+  attribute SOFT_HLUTNM of \m_axis_tdata[49]_INST_0\ : label is "soft_lutpair30";
+  attribute SOFT_HLUTNM of \m_axis_tdata[4]_INST_0\ : label is "soft_lutpair8";
+  attribute SOFT_HLUTNM of \m_axis_tdata[50]_INST_0\ : label is "soft_lutpair31";
+  attribute SOFT_HLUTNM of \m_axis_tdata[51]_INST_0\ : label is "soft_lutpair31";
+  attribute SOFT_HLUTNM of \m_axis_tdata[52]_INST_0\ : label is "soft_lutpair32";
+  attribute SOFT_HLUTNM of \m_axis_tdata[53]_INST_0\ : label is "soft_lutpair32";
+  attribute SOFT_HLUTNM of \m_axis_tdata[54]_INST_0\ : label is "soft_lutpair33";
+  attribute SOFT_HLUTNM of \m_axis_tdata[55]_INST_0\ : label is "soft_lutpair33";
+  attribute SOFT_HLUTNM of \m_axis_tdata[56]_INST_0\ : label is "soft_lutpair34";
+  attribute SOFT_HLUTNM of \m_axis_tdata[57]_INST_0\ : label is "soft_lutpair34";
+  attribute SOFT_HLUTNM of \m_axis_tdata[58]_INST_0\ : label is "soft_lutpair35";
+  attribute SOFT_HLUTNM of \m_axis_tdata[59]_INST_0\ : label is "soft_lutpair35";
+  attribute SOFT_HLUTNM of \m_axis_tdata[5]_INST_0\ : label is "soft_lutpair8";
+  attribute SOFT_HLUTNM of \m_axis_tdata[60]_INST_0\ : label is "soft_lutpair36";
+  attribute SOFT_HLUTNM of \m_axis_tdata[61]_INST_0\ : label is "soft_lutpair36";
+  attribute SOFT_HLUTNM of \m_axis_tdata[62]_INST_0\ : label is "soft_lutpair37";
+  attribute SOFT_HLUTNM of \m_axis_tdata[63]_INST_0\ : label is "soft_lutpair37";
+  attribute SOFT_HLUTNM of \m_axis_tdata[6]_INST_0\ : label is "soft_lutpair9";
+  attribute SOFT_HLUTNM of \m_axis_tdata[7]_INST_0\ : label is "soft_lutpair9";
+  attribute SOFT_HLUTNM of \m_axis_tdata[8]_INST_0\ : label is "soft_lutpair10";
+  attribute SOFT_HLUTNM of \m_axis_tdata[9]_INST_0\ : label is "soft_lutpair10";
+  attribute SOFT_HLUTNM of \m_axis_tkeep[0]_INST_0\ : label is "soft_lutpair42";
+  attribute SOFT_HLUTNM of \m_axis_tkeep[1]_INST_0\ : label is "soft_lutpair42";
+  attribute SOFT_HLUTNM of \m_axis_tkeep[2]_INST_0\ : label is "soft_lutpair43";
+  attribute SOFT_HLUTNM of \m_axis_tkeep[3]_INST_0\ : label is "soft_lutpair43";
+  attribute SOFT_HLUTNM of \m_axis_tkeep[4]_INST_0\ : label is "soft_lutpair44";
+  attribute SOFT_HLUTNM of \m_axis_tkeep[5]_INST_0\ : label is "soft_lutpair44";
+  attribute SOFT_HLUTNM of \m_axis_tkeep[6]_INST_0\ : label is "soft_lutpair45";
+  attribute SOFT_HLUTNM of \m_axis_tkeep[7]_INST_0\ : label is "soft_lutpair45";
+  attribute SOFT_HLUTNM of \m_axis_tstrb[0]_INST_0\ : label is "soft_lutpair38";
+  attribute SOFT_HLUTNM of \m_axis_tstrb[1]_INST_0\ : label is "soft_lutpair38";
+  attribute SOFT_HLUTNM of \m_axis_tstrb[2]_INST_0\ : label is "soft_lutpair39";
+  attribute SOFT_HLUTNM of \m_axis_tstrb[3]_INST_0\ : label is "soft_lutpair39";
+  attribute SOFT_HLUTNM of \m_axis_tstrb[4]_INST_0\ : label is "soft_lutpair40";
+  attribute SOFT_HLUTNM of \m_axis_tstrb[5]_INST_0\ : label is "soft_lutpair40";
+  attribute SOFT_HLUTNM of \m_axis_tstrb[6]_INST_0\ : label is "soft_lutpair41";
+  attribute SOFT_HLUTNM of \m_axis_tstrb[7]_INST_0\ : label is "soft_lutpair41";
+  attribute SOFT_HLUTNM of \m_axis_tvalid[0]_INST_0_i_1\ : label is "soft_lutpair4";
+  attribute SOFT_HLUTNM of \s_axis_tready[0]_INST_0\ : label is "soft_lutpair3";
+  attribute SOFT_HLUTNM of \s_axis_tready[1]_INST_0\ : label is "soft_lutpair4";
 begin
   \arb_gnt_r_reg[0]_0\ <= \^arb_gnt_r_reg[0]_0\;
+  \arb_gnt_r_reg[0]_1\ <= \^arb_gnt_r_reg[0]_1\;
   \arb_gnt_r_reg[1]_0\ <= \^arb_gnt_r_reg[1]_0\;
-  \arb_gnt_r_reg[2]_0\ <= \^arb_gnt_r_reg[2]_0\;
+  \arb_gnt_r_reg[1]_1\ <= \^arb_gnt_r_reg[1]_1\;
 arb_busy_r_i_1: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"AE"
+      INIT => X"BA"
     )
         port map (
       I0 => valid_i,
-      I1 => arb_busy_r,
-      I2 => arb_done_i,
+      I1 => arb_done_i,
+      I2 => arb_busy_r,
       O => arb_busy_ns
     );
 arb_busy_r_reg: unisim.vcomponents.FDRE
@@ -108,89 +177,41 @@ arb_busy_r_reg: unisim.vcomponents.FDRE
       CE => '1',
       D => arb_busy_ns,
       Q => arb_busy_r,
-      R => SR(0)
+      R => \arb_gnt_r_reg[1]_2\
     );
-\arb_gnt_r[0]_i_1\: unisim.vcomponents.LUT6
+\arb_gnt_r[0]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"0000000000004500"
+      INIT => X"00B0"
     )
         port map (
-      I0 => SR(0),
-      I1 => arb_done_i,
-      I2 => arb_busy_r,
-      I3 => valid_i,
-      I4 => sel_i(1),
-      I5 => sel_i(0),
+      I0 => arb_done_i,
+      I1 => arb_busy_r,
+      I2 => valid_i,
+      I3 => sel_i,
       O => \arb_gnt_r[0]_i_1_n_0\
     );
-\arb_gnt_r[1]_i_1\: unisim.vcomponents.LUT6
+\arb_gnt_r[1]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"0000450000000000"
+      INIT => X"B000"
     )
         port map (
-      I0 => SR(0),
-      I1 => arb_done_i,
-      I2 => arb_busy_r,
-      I3 => valid_i,
-      I4 => sel_i(1),
-      I5 => sel_i(0),
-      O => \arb_gnt_r[1]_i_1_n_0\
+      I0 => arb_done_i,
+      I1 => arb_busy_r,
+      I2 => valid_i,
+      I3 => sel_i,
+      O => arb_gnt_ns(1)
     );
-\arb_gnt_r[2]_i_1\: unisim.vcomponents.LUT6
+\arb_gnt_r[1]_i_3\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"0000000045000000"
+      INIT => X"BA8C8A80"
     )
         port map (
-      I0 => SR(0),
-      I1 => arb_done_i,
-      I2 => arb_busy_r,
-      I3 => valid_i,
-      I4 => sel_i(1),
-      I5 => sel_i(0),
-      O => \arb_gnt_r[2]_i_1_n_0\
-    );
-\arb_gnt_r[2]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"FE"
-    )
-        port map (
-      I0 => \arb_req_i__2\(2),
-      I1 => \arb_req_i__2\(1),
-      I2 => \arb_req_i__2\(0),
-      O => valid_i
-    );
-\arb_gnt_r[2]_i_3\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0004"
-    )
-        port map (
-      I0 => s_req_suppress(2),
-      I1 => s_axis_tvalid(2),
-      I2 => \^arb_gnt_r_reg[2]_0\,
-      I3 => \gen_tdest_routing.busy_r_reg[0]\,
-      O => \arb_req_i__2\(2)
-    );
-\arb_gnt_r[2]_i_4\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0004"
-    )
-        port map (
-      I0 => s_req_suppress(1),
-      I1 => s_axis_tvalid(1),
-      I2 => \^arb_gnt_r_reg[1]_0\,
-      I3 => \gen_tdest_routing.busy_r_reg[0]_0\,
-      O => \arb_req_i__2\(1)
-    );
-\arb_gnt_r[2]_i_5\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0004"
-    )
-        port map (
-      I0 => s_req_suppress(0),
-      I1 => s_axis_tvalid(0),
-      I2 => \^arb_gnt_r_reg[0]_0\,
-      I3 => \gen_tdest_routing.busy_r_reg[0]_1\,
-      O => \arb_req_i__2\(0)
+      I0 => port_priority_ns(1),
+      I1 => \arb_req_i__1\(1),
+      I2 => \barrel_cntr_reg_n_0_[0]\,
+      I3 => \arb_req_i__1\(0),
+      I4 => port_priority_ns(0),
+      O => sel_i
     );
 \arb_gnt_r_reg[0]\: unisim.vcomponents.FDRE
      port map (
@@ -198,156 +219,61 @@ arb_busy_r_reg: unisim.vcomponents.FDRE
       CE => '1',
       D => \arb_gnt_r[0]_i_1_n_0\,
       Q => \^arb_gnt_r_reg[0]_0\,
-      R => '0'
+      R => \arb_gnt_r_reg[1]_2\
     );
 \arb_gnt_r_reg[1]\: unisim.vcomponents.FDRE
      port map (
       C => aclk,
       CE => '1',
-      D => \arb_gnt_r[1]_i_1_n_0\,
+      D => arb_gnt_ns(1),
       Q => \^arb_gnt_r_reg[1]_0\,
-      R => '0'
+      R => \arb_gnt_r_reg[1]_2\
     );
-\arb_gnt_r_reg[2]\: unisim.vcomponents.FDRE
-     port map (
-      C => aclk,
-      CE => '1',
-      D => \arb_gnt_r[2]_i_1_n_0\,
-      Q => \^arb_gnt_r_reg[2]_0\,
-      R => '0'
-    );
-\arb_sel_r[0]_i_1\: unisim.vcomponents.LUT6
+\arb_sel_r[0]_i_1\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"FFFFB8880000B888"
+      INIT => X"BBFB8808"
     )
         port map (
-      I0 => port_priority_ns(0),
-      I1 => arb_req_rot(1),
-      I2 => port_priority_ns(2),
-      I3 => arb_req_rot(2),
-      I4 => arb_req_rot(0),
-      I5 => port_priority_ns(4),
-      O => sel_i(0)
-    );
-\arb_sel_r[1]_i_1\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"D0"
-    )
-        port map (
-      I0 => arb_busy_r,
-      I1 => arb_done_i,
-      I2 => valid_i,
-      O => arb_sel_r0
-    );
-\arb_sel_r[1]_i_2\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFFB8880000B888"
-    )
-        port map (
-      I0 => port_priority_ns(1),
-      I1 => arb_req_rot(1),
-      I2 => port_priority_ns(3),
-      I3 => arb_req_rot(2),
-      I4 => arb_req_rot(0),
-      I5 => port_priority_ns(5),
-      O => sel_i(1)
-    );
-\arb_sel_r[1]_i_3\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FCBB3088"
-    )
-        port map (
-      I0 => \arb_req_i__2\(2),
-      I1 => \barrel_cntr_reg_n_0_[0]\,
-      I2 => \arb_req_i__2\(0),
-      I3 => \barrel_cntr_reg_n_0_[1]\,
-      I4 => \arb_req_i__2\(1),
-      O => arb_req_rot(1)
-    );
-\arb_sel_r[1]_i_4\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FCBB3088"
-    )
-        port map (
-      I0 => \arb_req_i__2\(0),
-      I1 => \barrel_cntr_reg_n_0_[0]\,
-      I2 => \arb_req_i__2\(1),
-      I3 => \barrel_cntr_reg_n_0_[1]\,
-      I4 => \arb_req_i__2\(2),
-      O => arb_req_rot(2)
-    );
-\arb_sel_r[1]_i_5\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"FCBB3088"
-    )
-        port map (
-      I0 => \arb_req_i__2\(1),
-      I1 => \barrel_cntr_reg_n_0_[0]\,
-      I2 => \arb_req_i__2\(2),
-      I3 => \barrel_cntr_reg_n_0_[1]\,
-      I4 => \arb_req_i__2\(0),
-      O => arb_req_rot(0)
+      I0 => sel_i,
+      I1 => valid_i,
+      I2 => arb_busy_r,
+      I3 => arb_done_i,
+      I4 => arb_sel_i,
+      O => \arb_sel_r[0]_i_1_n_0\
     );
 \arb_sel_r_reg[0]\: unisim.vcomponents.FDRE
      port map (
       C => aclk,
-      CE => arb_sel_r0,
-      D => sel_i(0),
-      Q => arb_sel_i(0),
-      R => SR(0)
+      CE => '1',
+      D => \arb_sel_r[0]_i_1_n_0\,
+      Q => arb_sel_i,
+      R => \arb_gnt_r_reg[1]_2\
     );
-\arb_sel_r_reg[1]\: unisim.vcomponents.FDRE
-     port map (
-      C => aclk,
-      CE => arb_sel_r0,
-      D => sel_i(1),
-      Q => arb_sel_i(1),
-      R => SR(0)
+\barrel_cntr[0]_i_1\: unisim.vcomponents.LUT3
+    generic map(
+      INIT => X"EF"
+    )
+        port map (
+      I0 => \^arb_gnt_r_reg[1]_0\,
+      I1 => \^arb_gnt_r_reg[0]_0\,
+      I2 => arb_busy_r,
+      O => \barrel_cntr[0]_i_1_n_0\
     );
-\barrel_cntr[0]_i_1\: unisim.vcomponents.LUT2
+\barrel_cntr[0]_i_2\: unisim.vcomponents.LUT1
     generic map(
       INIT => X"1"
     )
         port map (
-      I0 => \barrel_cntr_reg_n_0_[1]\,
-      I1 => \barrel_cntr_reg_n_0_[0]\,
-      O => barrel_cntr_ns(0)
-    );
-\barrel_cntr[1]_i_1\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FFFD"
-    )
-        port map (
-      I0 => arb_busy_r,
-      I1 => \^arb_gnt_r_reg[2]_0\,
-      I2 => \^arb_gnt_r_reg[1]_0\,
-      I3 => \^arb_gnt_r_reg[0]_0\,
-      O => barrel_cntr
-    );
-\barrel_cntr[1]_i_2\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"4"
-    )
-        port map (
-      I0 => \barrel_cntr_reg_n_0_[1]\,
-      I1 => \barrel_cntr_reg_n_0_[0]\,
-      O => barrel_cntr_ns(1)
+      I0 => \barrel_cntr_reg_n_0_[0]\,
+      O => \barrel_cntr[0]_i_2_n_0\
     );
 \barrel_cntr_reg[0]\: unisim.vcomponents.FDRE
      port map (
       C => aclk,
-      CE => barrel_cntr,
-      D => barrel_cntr_ns(0),
+      CE => \barrel_cntr[0]_i_1_n_0\,
+      D => \barrel_cntr[0]_i_2_n_0\,
       Q => \barrel_cntr_reg_n_0_[0]\,
-      R => SR(0)
-    );
-\barrel_cntr_reg[1]\: unisim.vcomponents.FDRE
-     port map (
-      C => aclk,
-      CE => barrel_cntr,
-      D => barrel_cntr_ns(1),
-      Q => \barrel_cntr_reg_n_0_[1]\,
-      R => SR(0)
+      R => \arb_gnt_r_reg[1]_2\
     );
 \busy_r[0]_i_1\: unisim.vcomponents.LUT2
     generic map(
@@ -356,64 +282,37 @@ arb_busy_r_reg: unisim.vcomponents.FDRE
         port map (
       I0 => \^arb_gnt_r_reg[0]_0\,
       I1 => \gen_tdest_router.busy_r\(0),
-      O => \arb_gnt_r_reg[0]_1\
+      O => \^arb_gnt_r_reg[0]_1\
     );
 \busy_r[1]_i_1\: unisim.vcomponents.LUT2
     generic map(
       INIT => X"E"
     )
         port map (
-      I0 => \^arb_gnt_r_reg[1]_0\,
-      I1 => \gen_tdest_router.busy_r\(1),
-      O => \arb_gnt_r_reg[1]_1\
-    );
-\busy_r[2]_i_1\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"E"
-    )
-        port map (
-      I0 => SR(0),
+      I0 => \arb_gnt_r_reg[1]_2\,
       I1 => arb_done_i,
       O => areset_reg
     );
-\busy_r[2]_i_2\: unisim.vcomponents.LUT2
+\busy_r[1]_i_2\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"E"
+      INIT => X"EE00E0E000000000"
     )
         port map (
-      I0 => \^arb_gnt_r_reg[2]_0\,
-      I1 => \gen_tdest_router.busy_r\(2),
-      O => \arb_gnt_r_reg[2]_1\
-    );
-\busy_r[2]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"80"
-    )
-        port map (
-      I0 => m_axis_tready(0),
-      I1 => \m_axis_tvalid[0]_INST_0_i_1_n_0\,
-      I2 => f_mux0_return,
+      I0 => \^arb_gnt_r_reg[0]_1\,
+      I1 => \^arb_gnt_r_reg[1]_1\,
+      I2 => s_axis_tvalid(0),
+      I3 => s_axis_tvalid(1),
+      I4 => arb_sel_i,
+      I5 => m_axis_tready(0),
       O => arb_done_i
-    );
-\busy_r[2]_i_4\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"0FAC00AC"
-    )
-        port map (
-      I0 => s_axis_tvalid(1),
-      I1 => s_axis_tvalid(0),
-      I2 => arb_sel_i(0),
-      I3 => arb_sel_i(1),
-      I4 => s_axis_tvalid(2),
-      O => f_mux0_return
     );
 \gen_tdest_routing.busy_r[0]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"0E"
     )
         port map (
-      I0 => \^arb_gnt_r_reg[2]_0\,
-      I1 => \gen_tdest_routing.busy_r_reg[0]\,
+      I0 => \gen_tdest_routing.busy_r_reg[0]\,
+      I1 => \^arb_gnt_r_reg[1]_0\,
       I2 => arb_done_i,
       O => \gen_tdest_routing.busy_ns\
     );
@@ -422,1066 +321,880 @@ arb_busy_r_reg: unisim.vcomponents.FDRE
       INIT => X"0E"
     )
         port map (
-      I0 => \^arb_gnt_r_reg[1]_0\,
-      I1 => \gen_tdest_routing.busy_r_reg[0]_0\,
+      I0 => \gen_tdest_routing.busy_r_reg[0]_0\,
+      I1 => \^arb_gnt_r_reg[0]_0\,
       I2 => arb_done_i,
       O => \gen_tdest_routing.busy_ns_0\
     );
-\gen_tdest_routing.busy_r[0]_i_1__1\: unisim.vcomponents.LUT3
+\m_axis_tdata[0]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"0E"
+      INIT => X"CA"
     )
         port map (
-      I0 => \^arb_gnt_r_reg[0]_0\,
-      I1 => \gen_tdest_routing.busy_r_reg[0]_1\,
-      I2 => arb_done_i,
-      O => \gen_tdest_routing.busy_ns_1\
-    );
-\m_axis_tdata[0]_INST_0\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00AAF0CC"
-    )
-        port map (
-      I0 => s_axis_tdata(128),
-      I1 => s_axis_tdata(0),
-      I2 => s_axis_tdata(64),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(0),
+      I1 => s_axis_tdata(64),
+      I2 => arb_sel_i,
       O => m_axis_tdata(0)
     );
-\m_axis_tdata[10]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[10]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(138),
-      I1 => s_axis_tdata(10),
-      I2 => s_axis_tdata(74),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(10),
+      I1 => s_axis_tdata(74),
+      I2 => arb_sel_i,
       O => m_axis_tdata(10)
     );
-\m_axis_tdata[11]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[11]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(139),
-      I1 => s_axis_tdata(11),
-      I2 => s_axis_tdata(75),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(11),
+      I1 => s_axis_tdata(75),
+      I2 => arb_sel_i,
       O => m_axis_tdata(11)
     );
-\m_axis_tdata[12]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[12]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(140),
-      I1 => s_axis_tdata(12),
-      I2 => s_axis_tdata(76),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(12),
+      I1 => s_axis_tdata(76),
+      I2 => arb_sel_i,
       O => m_axis_tdata(12)
     );
-\m_axis_tdata[13]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[13]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(141),
-      I1 => s_axis_tdata(13),
-      I2 => s_axis_tdata(77),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(13),
+      I1 => s_axis_tdata(77),
+      I2 => arb_sel_i,
       O => m_axis_tdata(13)
     );
-\m_axis_tdata[14]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[14]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(142),
-      I1 => s_axis_tdata(14),
-      I2 => s_axis_tdata(78),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(14),
+      I1 => s_axis_tdata(78),
+      I2 => arb_sel_i,
       O => m_axis_tdata(14)
     );
-\m_axis_tdata[15]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[15]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(143),
-      I1 => s_axis_tdata(15),
-      I2 => s_axis_tdata(79),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(15),
+      I1 => s_axis_tdata(79),
+      I2 => arb_sel_i,
       O => m_axis_tdata(15)
     );
-\m_axis_tdata[16]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[16]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(144),
-      I1 => s_axis_tdata(16),
-      I2 => s_axis_tdata(80),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(16),
+      I1 => s_axis_tdata(80),
+      I2 => arb_sel_i,
       O => m_axis_tdata(16)
     );
-\m_axis_tdata[17]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[17]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(145),
-      I1 => s_axis_tdata(17),
-      I2 => s_axis_tdata(81),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(17),
+      I1 => s_axis_tdata(81),
+      I2 => arb_sel_i,
       O => m_axis_tdata(17)
     );
-\m_axis_tdata[18]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[18]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(146),
-      I1 => s_axis_tdata(18),
-      I2 => s_axis_tdata(82),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(18),
+      I1 => s_axis_tdata(82),
+      I2 => arb_sel_i,
       O => m_axis_tdata(18)
     );
-\m_axis_tdata[19]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[19]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(147),
-      I1 => s_axis_tdata(19),
-      I2 => s_axis_tdata(83),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(19),
+      I1 => s_axis_tdata(83),
+      I2 => arb_sel_i,
       O => m_axis_tdata(19)
     );
-\m_axis_tdata[1]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[1]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(129),
-      I1 => s_axis_tdata(1),
-      I2 => s_axis_tdata(65),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(1),
+      I1 => s_axis_tdata(65),
+      I2 => arb_sel_i,
       O => m_axis_tdata(1)
     );
-\m_axis_tdata[20]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[20]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(148),
-      I1 => s_axis_tdata(20),
-      I2 => s_axis_tdata(84),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(20),
+      I1 => s_axis_tdata(84),
+      I2 => arb_sel_i,
       O => m_axis_tdata(20)
     );
-\m_axis_tdata[21]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[21]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(149),
-      I1 => s_axis_tdata(21),
-      I2 => s_axis_tdata(85),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(21),
+      I1 => s_axis_tdata(85),
+      I2 => arb_sel_i,
       O => m_axis_tdata(21)
     );
-\m_axis_tdata[22]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[22]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(150),
-      I1 => s_axis_tdata(22),
-      I2 => s_axis_tdata(86),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(22),
+      I1 => s_axis_tdata(86),
+      I2 => arb_sel_i,
       O => m_axis_tdata(22)
     );
-\m_axis_tdata[23]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[23]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(151),
-      I1 => s_axis_tdata(23),
-      I2 => s_axis_tdata(87),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(23),
+      I1 => s_axis_tdata(87),
+      I2 => arb_sel_i,
       O => m_axis_tdata(23)
     );
-\m_axis_tdata[24]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[24]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(152),
-      I1 => s_axis_tdata(24),
-      I2 => s_axis_tdata(88),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(24),
+      I1 => s_axis_tdata(88),
+      I2 => arb_sel_i,
       O => m_axis_tdata(24)
     );
-\m_axis_tdata[25]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[25]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(153),
-      I1 => s_axis_tdata(25),
-      I2 => s_axis_tdata(89),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(25),
+      I1 => s_axis_tdata(89),
+      I2 => arb_sel_i,
       O => m_axis_tdata(25)
     );
-\m_axis_tdata[26]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[26]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(154),
-      I1 => s_axis_tdata(26),
-      I2 => s_axis_tdata(90),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(26),
+      I1 => s_axis_tdata(90),
+      I2 => arb_sel_i,
       O => m_axis_tdata(26)
     );
-\m_axis_tdata[27]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[27]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(155),
-      I1 => s_axis_tdata(27),
-      I2 => s_axis_tdata(91),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(27),
+      I1 => s_axis_tdata(91),
+      I2 => arb_sel_i,
       O => m_axis_tdata(27)
     );
-\m_axis_tdata[28]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[28]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(156),
-      I1 => s_axis_tdata(28),
-      I2 => s_axis_tdata(92),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(28),
+      I1 => s_axis_tdata(92),
+      I2 => arb_sel_i,
       O => m_axis_tdata(28)
     );
-\m_axis_tdata[29]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[29]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(157),
-      I1 => s_axis_tdata(29),
-      I2 => s_axis_tdata(93),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(29),
+      I1 => s_axis_tdata(93),
+      I2 => arb_sel_i,
       O => m_axis_tdata(29)
     );
-\m_axis_tdata[2]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[2]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(130),
-      I1 => s_axis_tdata(2),
-      I2 => s_axis_tdata(66),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(2),
+      I1 => s_axis_tdata(66),
+      I2 => arb_sel_i,
       O => m_axis_tdata(2)
     );
-\m_axis_tdata[30]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[30]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(158),
-      I1 => s_axis_tdata(30),
-      I2 => s_axis_tdata(94),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(30),
+      I1 => s_axis_tdata(94),
+      I2 => arb_sel_i,
       O => m_axis_tdata(30)
     );
-\m_axis_tdata[31]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[31]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(159),
-      I1 => s_axis_tdata(31),
-      I2 => s_axis_tdata(95),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(31),
+      I1 => s_axis_tdata(95),
+      I2 => arb_sel_i,
       O => m_axis_tdata(31)
     );
-\m_axis_tdata[32]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[32]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(160),
-      I1 => s_axis_tdata(32),
-      I2 => s_axis_tdata(96),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(32),
+      I1 => s_axis_tdata(96),
+      I2 => arb_sel_i,
       O => m_axis_tdata(32)
     );
-\m_axis_tdata[33]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[33]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(161),
-      I1 => s_axis_tdata(33),
-      I2 => s_axis_tdata(97),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(33),
+      I1 => s_axis_tdata(97),
+      I2 => arb_sel_i,
       O => m_axis_tdata(33)
     );
-\m_axis_tdata[34]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[34]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(162),
-      I1 => s_axis_tdata(34),
-      I2 => s_axis_tdata(98),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(34),
+      I1 => s_axis_tdata(98),
+      I2 => arb_sel_i,
       O => m_axis_tdata(34)
     );
-\m_axis_tdata[35]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[35]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(163),
-      I1 => s_axis_tdata(35),
-      I2 => s_axis_tdata(99),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(35),
+      I1 => s_axis_tdata(99),
+      I2 => arb_sel_i,
       O => m_axis_tdata(35)
     );
-\m_axis_tdata[36]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[36]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(164),
-      I1 => s_axis_tdata(36),
-      I2 => s_axis_tdata(100),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(36),
+      I1 => s_axis_tdata(100),
+      I2 => arb_sel_i,
       O => m_axis_tdata(36)
     );
-\m_axis_tdata[37]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[37]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(165),
-      I1 => s_axis_tdata(37),
-      I2 => s_axis_tdata(101),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(37),
+      I1 => s_axis_tdata(101),
+      I2 => arb_sel_i,
       O => m_axis_tdata(37)
     );
-\m_axis_tdata[38]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[38]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(166),
-      I1 => s_axis_tdata(38),
-      I2 => s_axis_tdata(102),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(38),
+      I1 => s_axis_tdata(102),
+      I2 => arb_sel_i,
       O => m_axis_tdata(38)
     );
-\m_axis_tdata[39]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[39]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(167),
-      I1 => s_axis_tdata(39),
-      I2 => s_axis_tdata(103),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(39),
+      I1 => s_axis_tdata(103),
+      I2 => arb_sel_i,
       O => m_axis_tdata(39)
     );
-\m_axis_tdata[3]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[3]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(131),
-      I1 => s_axis_tdata(3),
-      I2 => s_axis_tdata(67),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(3),
+      I1 => s_axis_tdata(67),
+      I2 => arb_sel_i,
       O => m_axis_tdata(3)
     );
-\m_axis_tdata[40]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[40]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(168),
-      I1 => s_axis_tdata(40),
-      I2 => s_axis_tdata(104),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(40),
+      I1 => s_axis_tdata(104),
+      I2 => arb_sel_i,
       O => m_axis_tdata(40)
     );
-\m_axis_tdata[41]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[41]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(169),
-      I1 => s_axis_tdata(41),
-      I2 => s_axis_tdata(105),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(41),
+      I1 => s_axis_tdata(105),
+      I2 => arb_sel_i,
       O => m_axis_tdata(41)
     );
-\m_axis_tdata[42]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[42]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(170),
-      I1 => s_axis_tdata(42),
-      I2 => s_axis_tdata(106),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(42),
+      I1 => s_axis_tdata(106),
+      I2 => arb_sel_i,
       O => m_axis_tdata(42)
     );
-\m_axis_tdata[43]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[43]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(171),
-      I1 => s_axis_tdata(43),
-      I2 => s_axis_tdata(107),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(43),
+      I1 => s_axis_tdata(107),
+      I2 => arb_sel_i,
       O => m_axis_tdata(43)
     );
-\m_axis_tdata[44]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[44]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(172),
-      I1 => s_axis_tdata(44),
-      I2 => s_axis_tdata(108),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(44),
+      I1 => s_axis_tdata(108),
+      I2 => arb_sel_i,
       O => m_axis_tdata(44)
     );
-\m_axis_tdata[45]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[45]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(173),
-      I1 => s_axis_tdata(45),
-      I2 => s_axis_tdata(109),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(45),
+      I1 => s_axis_tdata(109),
+      I2 => arb_sel_i,
       O => m_axis_tdata(45)
     );
-\m_axis_tdata[46]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[46]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(174),
-      I1 => s_axis_tdata(46),
-      I2 => s_axis_tdata(110),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(46),
+      I1 => s_axis_tdata(110),
+      I2 => arb_sel_i,
       O => m_axis_tdata(46)
     );
-\m_axis_tdata[47]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[47]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(175),
-      I1 => s_axis_tdata(47),
-      I2 => s_axis_tdata(111),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(47),
+      I1 => s_axis_tdata(111),
+      I2 => arb_sel_i,
       O => m_axis_tdata(47)
     );
-\m_axis_tdata[48]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[48]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(176),
-      I1 => s_axis_tdata(48),
-      I2 => s_axis_tdata(112),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(48),
+      I1 => s_axis_tdata(112),
+      I2 => arb_sel_i,
       O => m_axis_tdata(48)
     );
-\m_axis_tdata[49]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[49]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(177),
-      I1 => s_axis_tdata(49),
-      I2 => s_axis_tdata(113),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(49),
+      I1 => s_axis_tdata(113),
+      I2 => arb_sel_i,
       O => m_axis_tdata(49)
     );
-\m_axis_tdata[4]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[4]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(132),
-      I1 => s_axis_tdata(4),
-      I2 => s_axis_tdata(68),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(4),
+      I1 => s_axis_tdata(68),
+      I2 => arb_sel_i,
       O => m_axis_tdata(4)
     );
-\m_axis_tdata[50]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[50]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(178),
-      I1 => s_axis_tdata(50),
-      I2 => s_axis_tdata(114),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(50),
+      I1 => s_axis_tdata(114),
+      I2 => arb_sel_i,
       O => m_axis_tdata(50)
     );
-\m_axis_tdata[51]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[51]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(179),
-      I1 => s_axis_tdata(51),
-      I2 => s_axis_tdata(115),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(51),
+      I1 => s_axis_tdata(115),
+      I2 => arb_sel_i,
       O => m_axis_tdata(51)
     );
-\m_axis_tdata[52]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[52]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(180),
-      I1 => s_axis_tdata(52),
-      I2 => s_axis_tdata(116),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(52),
+      I1 => s_axis_tdata(116),
+      I2 => arb_sel_i,
       O => m_axis_tdata(52)
     );
-\m_axis_tdata[53]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[53]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(181),
-      I1 => s_axis_tdata(53),
-      I2 => s_axis_tdata(117),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(53),
+      I1 => s_axis_tdata(117),
+      I2 => arb_sel_i,
       O => m_axis_tdata(53)
     );
-\m_axis_tdata[54]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[54]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(182),
-      I1 => s_axis_tdata(54),
-      I2 => s_axis_tdata(118),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(54),
+      I1 => s_axis_tdata(118),
+      I2 => arb_sel_i,
       O => m_axis_tdata(54)
     );
-\m_axis_tdata[55]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[55]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(183),
-      I1 => s_axis_tdata(55),
-      I2 => s_axis_tdata(119),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(55),
+      I1 => s_axis_tdata(119),
+      I2 => arb_sel_i,
       O => m_axis_tdata(55)
     );
-\m_axis_tdata[56]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[56]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(184),
-      I1 => s_axis_tdata(56),
-      I2 => s_axis_tdata(120),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(56),
+      I1 => s_axis_tdata(120),
+      I2 => arb_sel_i,
       O => m_axis_tdata(56)
     );
-\m_axis_tdata[57]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[57]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(185),
-      I1 => s_axis_tdata(57),
-      I2 => s_axis_tdata(121),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(57),
+      I1 => s_axis_tdata(121),
+      I2 => arb_sel_i,
       O => m_axis_tdata(57)
     );
-\m_axis_tdata[58]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[58]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(186),
-      I1 => s_axis_tdata(58),
-      I2 => s_axis_tdata(122),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(58),
+      I1 => s_axis_tdata(122),
+      I2 => arb_sel_i,
       O => m_axis_tdata(58)
     );
-\m_axis_tdata[59]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[59]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(187),
-      I1 => s_axis_tdata(59),
-      I2 => s_axis_tdata(123),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(59),
+      I1 => s_axis_tdata(123),
+      I2 => arb_sel_i,
       O => m_axis_tdata(59)
     );
-\m_axis_tdata[5]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[5]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(133),
-      I1 => s_axis_tdata(5),
-      I2 => s_axis_tdata(69),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(5),
+      I1 => s_axis_tdata(69),
+      I2 => arb_sel_i,
       O => m_axis_tdata(5)
     );
-\m_axis_tdata[60]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[60]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(188),
-      I1 => s_axis_tdata(60),
-      I2 => s_axis_tdata(124),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(60),
+      I1 => s_axis_tdata(124),
+      I2 => arb_sel_i,
       O => m_axis_tdata(60)
     );
-\m_axis_tdata[61]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[61]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(189),
-      I1 => s_axis_tdata(61),
-      I2 => s_axis_tdata(125),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(61),
+      I1 => s_axis_tdata(125),
+      I2 => arb_sel_i,
       O => m_axis_tdata(61)
     );
-\m_axis_tdata[62]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[62]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(190),
-      I1 => s_axis_tdata(62),
-      I2 => s_axis_tdata(126),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(62),
+      I1 => s_axis_tdata(126),
+      I2 => arb_sel_i,
       O => m_axis_tdata(62)
     );
-\m_axis_tdata[63]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[63]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(191),
-      I1 => s_axis_tdata(63),
-      I2 => s_axis_tdata(127),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(63),
+      I1 => s_axis_tdata(127),
+      I2 => arb_sel_i,
       O => m_axis_tdata(63)
     );
-\m_axis_tdata[6]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[6]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(134),
-      I1 => s_axis_tdata(6),
-      I2 => s_axis_tdata(70),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(6),
+      I1 => s_axis_tdata(70),
+      I2 => arb_sel_i,
       O => m_axis_tdata(6)
     );
-\m_axis_tdata[7]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[7]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(135),
-      I1 => s_axis_tdata(7),
-      I2 => s_axis_tdata(71),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(7),
+      I1 => s_axis_tdata(71),
+      I2 => arb_sel_i,
       O => m_axis_tdata(7)
     );
-\m_axis_tdata[8]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[8]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(136),
-      I1 => s_axis_tdata(8),
-      I2 => s_axis_tdata(72),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(8),
+      I1 => s_axis_tdata(72),
+      I2 => arb_sel_i,
       O => m_axis_tdata(8)
     );
-\m_axis_tdata[9]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tdata[9]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tdata(137),
-      I1 => s_axis_tdata(9),
-      I2 => s_axis_tdata(73),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tdata(9),
+      I1 => s_axis_tdata(73),
+      I2 => arb_sel_i,
       O => m_axis_tdata(9)
     );
-\m_axis_tkeep[0]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tkeep[0]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tkeep(16),
-      I1 => s_axis_tkeep(0),
-      I2 => s_axis_tkeep(8),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tkeep(0),
+      I1 => s_axis_tkeep(8),
+      I2 => arb_sel_i,
       O => m_axis_tkeep(0)
     );
-\m_axis_tkeep[1]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tkeep[1]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tkeep(17),
-      I1 => s_axis_tkeep(1),
-      I2 => s_axis_tkeep(9),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tkeep(1),
+      I1 => s_axis_tkeep(9),
+      I2 => arb_sel_i,
       O => m_axis_tkeep(1)
     );
-\m_axis_tkeep[2]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tkeep[2]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tkeep(18),
-      I1 => s_axis_tkeep(2),
-      I2 => s_axis_tkeep(10),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tkeep(2),
+      I1 => s_axis_tkeep(10),
+      I2 => arb_sel_i,
       O => m_axis_tkeep(2)
     );
-\m_axis_tkeep[3]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tkeep[3]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tkeep(19),
-      I1 => s_axis_tkeep(3),
-      I2 => s_axis_tkeep(11),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tkeep(3),
+      I1 => s_axis_tkeep(11),
+      I2 => arb_sel_i,
       O => m_axis_tkeep(3)
     );
-\m_axis_tkeep[4]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tkeep[4]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tkeep(20),
-      I1 => s_axis_tkeep(4),
-      I2 => s_axis_tkeep(12),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tkeep(4),
+      I1 => s_axis_tkeep(12),
+      I2 => arb_sel_i,
       O => m_axis_tkeep(4)
     );
-\m_axis_tkeep[5]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tkeep[5]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tkeep(21),
-      I1 => s_axis_tkeep(5),
-      I2 => s_axis_tkeep(13),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tkeep(5),
+      I1 => s_axis_tkeep(13),
+      I2 => arb_sel_i,
       O => m_axis_tkeep(5)
     );
-\m_axis_tkeep[6]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tkeep[6]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tkeep(22),
-      I1 => s_axis_tkeep(6),
-      I2 => s_axis_tkeep(14),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tkeep(6),
+      I1 => s_axis_tkeep(14),
+      I2 => arb_sel_i,
       O => m_axis_tkeep(6)
     );
-\m_axis_tkeep[7]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tkeep[7]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tkeep(23),
-      I1 => s_axis_tkeep(7),
-      I2 => s_axis_tkeep(15),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tkeep(7),
+      I1 => s_axis_tkeep(15),
+      I2 => arb_sel_i,
       O => m_axis_tkeep(7)
     );
-\m_axis_tlast[0]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tlast[0]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tlast(2),
-      I1 => s_axis_tlast(0),
-      I2 => s_axis_tlast(1),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tlast(0),
+      I1 => s_axis_tlast(1),
+      I2 => arb_sel_i,
       O => m_axis_tlast(0)
     );
-\m_axis_tstrb[0]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tstrb[0]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tstrb(16),
-      I1 => s_axis_tstrb(0),
-      I2 => s_axis_tstrb(8),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tstrb(0),
+      I1 => s_axis_tstrb(8),
+      I2 => arb_sel_i,
       O => m_axis_tstrb(0)
     );
-\m_axis_tstrb[1]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tstrb[1]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tstrb(17),
-      I1 => s_axis_tstrb(1),
-      I2 => s_axis_tstrb(9),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tstrb(1),
+      I1 => s_axis_tstrb(9),
+      I2 => arb_sel_i,
       O => m_axis_tstrb(1)
     );
-\m_axis_tstrb[2]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tstrb[2]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tstrb(18),
-      I1 => s_axis_tstrb(2),
-      I2 => s_axis_tstrb(10),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tstrb(2),
+      I1 => s_axis_tstrb(10),
+      I2 => arb_sel_i,
       O => m_axis_tstrb(2)
     );
-\m_axis_tstrb[3]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tstrb[3]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tstrb(19),
-      I1 => s_axis_tstrb(3),
-      I2 => s_axis_tstrb(11),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tstrb(3),
+      I1 => s_axis_tstrb(11),
+      I2 => arb_sel_i,
       O => m_axis_tstrb(3)
     );
-\m_axis_tstrb[4]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tstrb[4]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tstrb(20),
-      I1 => s_axis_tstrb(4),
-      I2 => s_axis_tstrb(12),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tstrb(4),
+      I1 => s_axis_tstrb(12),
+      I2 => arb_sel_i,
       O => m_axis_tstrb(4)
     );
-\m_axis_tstrb[5]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tstrb[5]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tstrb(21),
-      I1 => s_axis_tstrb(5),
-      I2 => s_axis_tstrb(13),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tstrb(5),
+      I1 => s_axis_tstrb(13),
+      I2 => arb_sel_i,
       O => m_axis_tstrb(5)
     );
-\m_axis_tstrb[6]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tstrb[6]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tstrb(22),
-      I1 => s_axis_tstrb(6),
-      I2 => s_axis_tstrb(14),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tstrb(6),
+      I1 => s_axis_tstrb(14),
+      I2 => arb_sel_i,
       O => m_axis_tstrb(6)
     );
-\m_axis_tstrb[7]_INST_0\: unisim.vcomponents.LUT5
+\m_axis_tstrb[7]_INST_0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"00AAF0CC"
+      INIT => X"CA"
     )
         port map (
-      I0 => s_axis_tstrb(23),
-      I1 => s_axis_tstrb(7),
-      I2 => s_axis_tstrb(15),
-      I3 => arb_sel_i(0),
-      I4 => arb_sel_i(1),
+      I0 => s_axis_tstrb(7),
+      I1 => s_axis_tstrb(15),
+      I2 => arb_sel_i,
       O => m_axis_tstrb(7)
     );
 \m_axis_tvalid[0]_INST_0\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"3B380B0800000000"
+      INIT => X"D8D8D8D8D8D8D800"
     )
         port map (
-      I0 => s_axis_tvalid(2),
-      I1 => arb_sel_i(1),
-      I2 => arb_sel_i(0),
-      I3 => s_axis_tvalid(0),
-      I4 => s_axis_tvalid(1),
-      I5 => \m_axis_tvalid[0]_INST_0_i_1_n_0\,
+      I0 => arb_sel_i,
+      I1 => s_axis_tvalid(1),
+      I2 => s_axis_tvalid(0),
+      I3 => \^arb_gnt_r_reg[1]_1\,
+      I4 => \^arb_gnt_r_reg[0]_0\,
+      I5 => \gen_tdest_router.busy_r\(0),
       O => m_axis_tvalid(0)
     );
-\m_axis_tvalid[0]_INST_0_i_1\: unisim.vcomponents.LUT6
+\m_axis_tvalid[0]_INST_0_i_1\: unisim.vcomponents.LUT2
     generic map(
-      INIT => X"FFFFFFFFFFFFFFFE"
+      INIT => X"E"
     )
         port map (
-      I0 => \^arb_gnt_r_reg[2]_0\,
-      I1 => \gen_tdest_router.busy_r\(2),
-      I2 => \^arb_gnt_r_reg[1]_0\,
-      I3 => \gen_tdest_router.busy_r\(1),
-      I4 => \gen_tdest_router.busy_r\(0),
-      I5 => \^arb_gnt_r_reg[0]_0\,
-      O => \m_axis_tvalid[0]_INST_0_i_1_n_0\
+      I0 => \^arb_gnt_r_reg[1]_0\,
+      I1 => \gen_tdest_router.busy_r\(1),
+      O => \^arb_gnt_r_reg[1]_1\
     );
 \port_priority_r_reg[0]\: unisim.vcomponents.FDRE
      port map (
       C => aclk,
-      CE => barrel_cntr,
+      CE => \barrel_cntr[0]_i_1_n_0\,
       D => port_priority_ns(0),
-      Q => port_priority_ns(4),
-      R => SR(0)
-    );
-\port_priority_r_reg[1]\: unisim.vcomponents.FDRE
-     port map (
-      C => aclk,
-      CE => barrel_cntr,
-      D => port_priority_ns(1),
-      Q => port_priority_ns(5),
-      R => SR(0)
-    );
-\port_priority_r_reg[2]\: unisim.vcomponents.FDSE
-     port map (
-      C => aclk,
-      CE => barrel_cntr,
-      D => port_priority_ns(2),
-      Q => port_priority_ns(0),
-      S => SR(0)
-    );
-\port_priority_r_reg[3]\: unisim.vcomponents.FDRE
-     port map (
-      C => aclk,
-      CE => barrel_cntr,
-      D => port_priority_ns(3),
       Q => port_priority_ns(1),
-      R => SR(0)
+      R => \arb_gnt_r_reg[1]_2\
     );
-\port_priority_r_reg[4]\: unisim.vcomponents.FDRE
+\port_priority_r_reg[1]\: unisim.vcomponents.FDSE
      port map (
       C => aclk,
-      CE => barrel_cntr,
-      D => port_priority_ns(4),
-      Q => port_priority_ns(2),
-      R => SR(0)
+      CE => \barrel_cntr[0]_i_1_n_0\,
+      D => port_priority_ns(1),
+      Q => port_priority_ns(0),
+      S => \arb_gnt_r_reg[1]_2\
     );
-\port_priority_r_reg[5]\: unisim.vcomponents.FDSE
-     port map (
-      C => aclk,
-      CE => barrel_cntr,
-      D => port_priority_ns(5),
-      Q => port_priority_ns(3),
-      S => SR(0)
+\s_axis_tready[0]_INST_0\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"A800"
+    )
+        port map (
+      I0 => s_axis_tvalid(0),
+      I1 => \^arb_gnt_r_reg[0]_0\,
+      I2 => \gen_tdest_router.busy_r\(0),
+      I3 => m_axis_tready(0),
+      O => s_axis_tready(0)
+    );
+\s_axis_tready[1]_INST_0\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"A800"
+    )
+        port map (
+      I0 => s_axis_tvalid(1),
+      I1 => \^arb_gnt_r_reg[1]_0\,
+      I2 => \gen_tdest_router.busy_r\(1),
+      I3 => m_axis_tready(0),
+      O => s_axis_tready(1)
     );
 end STRUCTURE;
 library IEEE;
@@ -1490,31 +1203,22 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity design_1_xbar_3_axis_switch_v1_1_31_axisc_arb_responder is
   port (
-    s_axis_tready : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    \gen_tdest_router.busy_r\ : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    s_axis_tvalid : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    m_axis_tready : in STD_LOGIC_VECTOR ( 0 to 0 );
-    arb_gnt_i : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    \gen_tdest_router.busy_r\ : out STD_LOGIC_VECTOR ( 1 downto 0 );
     \busy_r_reg[0]_0\ : in STD_LOGIC;
-    \busy_r_reg[2]_0\ : in STD_LOGIC;
-    aclk : in STD_LOGIC;
     \busy_r_reg[1]_0\ : in STD_LOGIC;
+    aclk : in STD_LOGIC;
     \busy_r_reg[0]_1\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_xbar_3_axis_switch_v1_1_31_axisc_arb_responder : entity is "axis_switch_v1_1_31_axisc_arb_responder";
 end design_1_xbar_3_axis_switch_v1_1_31_axisc_arb_responder;
 
 architecture STRUCTURE of design_1_xbar_3_axis_switch_v1_1_31_axisc_arb_responder is
-  signal \^gen_tdest_router.busy_r\ : STD_LOGIC_VECTOR ( 2 downto 0 );
 begin
-  \gen_tdest_router.busy_r\(2 downto 0) <= \^gen_tdest_router.busy_r\(2 downto 0);
 \busy_r_reg[0]\: unisim.vcomponents.FDRE
      port map (
       C => aclk,
       CE => '1',
       D => \busy_r_reg[0]_1\,
-      Q => \^gen_tdest_router.busy_r\(0),
+      Q => \gen_tdest_router.busy_r\(0),
       R => \busy_r_reg[0]_0\
     );
 \busy_r_reg[1]\: unisim.vcomponents.FDRE
@@ -1522,49 +1226,8 @@ begin
       C => aclk,
       CE => '1',
       D => \busy_r_reg[1]_0\,
-      Q => \^gen_tdest_router.busy_r\(1),
+      Q => \gen_tdest_router.busy_r\(1),
       R => \busy_r_reg[0]_0\
-    );
-\busy_r_reg[2]\: unisim.vcomponents.FDRE
-     port map (
-      C => aclk,
-      CE => '1',
-      D => \busy_r_reg[2]_0\,
-      Q => \^gen_tdest_router.busy_r\(2),
-      R => \busy_r_reg[0]_0\
-    );
-\s_axis_tready[0]_INST_0\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"8880"
-    )
-        port map (
-      I0 => s_axis_tvalid(0),
-      I1 => m_axis_tready(0),
-      I2 => \^gen_tdest_router.busy_r\(0),
-      I3 => arb_gnt_i(0),
-      O => s_axis_tready(0)
-    );
-\s_axis_tready[1]_INST_0\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"8880"
-    )
-        port map (
-      I0 => s_axis_tvalid(1),
-      I1 => m_axis_tready(0),
-      I2 => \^gen_tdest_router.busy_r\(1),
-      I3 => arb_gnt_i(1),
-      O => s_axis_tready(1)
-    );
-\s_axis_tready[2]_INST_0\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"8880"
-    )
-        port map (
-      I0 => s_axis_tvalid(2),
-      I1 => m_axis_tready(0),
-      I2 => \^gen_tdest_router.busy_r\(2),
-      I3 => arb_gnt_i(2),
-      O => s_axis_tready(2)
     );
 end STRUCTURE;
 library IEEE;
@@ -1574,22 +1237,37 @@ use UNISIM.VCOMPONENTS.ALL;
 entity design_1_xbar_3_axis_switch_v1_1_31_axisc_decoder is
   port (
     \gen_tdest_routing.busy_r_reg[0]_0\ : out STD_LOGIC;
+    \arb_req_i__1\ : out STD_LOGIC_VECTOR ( 0 to 0 );
     areset : in STD_LOGIC;
     \gen_tdest_routing.busy_ns\ : in STD_LOGIC;
-    aclk : in STD_LOGIC
+    aclk : in STD_LOGIC;
+    s_req_suppress : in STD_LOGIC_VECTOR ( 0 to 0 );
+    s_axis_tvalid : in STD_LOGIC_VECTOR ( 0 to 0 );
+    arb_gnt_i : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_xbar_3_axis_switch_v1_1_31_axisc_decoder : entity is "axis_switch_v1_1_31_axisc_decoder";
 end design_1_xbar_3_axis_switch_v1_1_31_axisc_decoder;
 
 architecture STRUCTURE of design_1_xbar_3_axis_switch_v1_1_31_axisc_decoder is
+  signal \^gen_tdest_routing.busy_r_reg[0]_0\ : STD_LOGIC;
 begin
+  \gen_tdest_routing.busy_r_reg[0]_0\ <= \^gen_tdest_routing.busy_r_reg[0]_0\;
+\arb_gnt_r[1]_i_5\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"0004"
+    )
+        port map (
+      I0 => s_req_suppress(0),
+      I1 => s_axis_tvalid(0),
+      I2 => \^gen_tdest_routing.busy_r_reg[0]_0\,
+      I3 => arb_gnt_i(0),
+      O => \arb_req_i__1\(0)
+    );
 \gen_tdest_routing.busy_r_reg[0]\: unisim.vcomponents.FDRE
      port map (
       C => aclk,
       CE => '1',
       D => \gen_tdest_routing.busy_ns\,
-      Q => \gen_tdest_routing.busy_r_reg[0]_0\,
+      Q => \^gen_tdest_routing.busy_r_reg[0]_0\,
       R => areset
     );
 end STRUCTURE;
@@ -1600,48 +1278,55 @@ use UNISIM.VCOMPONENTS.ALL;
 entity design_1_xbar_3_axis_switch_v1_1_31_axisc_decoder_0 is
   port (
     \gen_tdest_routing.busy_r_reg[0]_0\ : out STD_LOGIC;
+    \arb_req_i__1\ : out STD_LOGIC_VECTOR ( 0 to 0 );
+    valid_i : out STD_LOGIC;
     areset : in STD_LOGIC;
     \gen_tdest_routing.busy_ns\ : in STD_LOGIC;
-    aclk : in STD_LOGIC
+    aclk : in STD_LOGIC;
+    s_req_suppress : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axis_tvalid : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    arb_gnt_i : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    arb_busy_r_reg : in STD_LOGIC
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of design_1_xbar_3_axis_switch_v1_1_31_axisc_decoder_0 : entity is "axis_switch_v1_1_31_axisc_decoder";
 end design_1_xbar_3_axis_switch_v1_1_31_axisc_decoder_0;
 
 architecture STRUCTURE of design_1_xbar_3_axis_switch_v1_1_31_axisc_decoder_0 is
+  signal \^arb_req_i__1\ : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal \^gen_tdest_routing.busy_r_reg[0]_0\ : STD_LOGIC;
 begin
-\gen_tdest_routing.busy_r_reg[0]\: unisim.vcomponents.FDRE
-     port map (
-      C => aclk,
-      CE => '1',
-      D => \gen_tdest_routing.busy_ns\,
-      Q => \gen_tdest_routing.busy_r_reg[0]_0\,
-      R => areset
+  \arb_req_i__1\(0) <= \^arb_req_i__1\(0);
+  \gen_tdest_routing.busy_r_reg[0]_0\ <= \^gen_tdest_routing.busy_r_reg[0]_0\;
+\arb_gnt_r[1]_i_2\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"AAAAABAA"
+    )
+        port map (
+      I0 => \^arb_req_i__1\(0),
+      I1 => arb_gnt_i(0),
+      I2 => arb_busy_r_reg,
+      I3 => s_axis_tvalid(0),
+      I4 => s_req_suppress(0),
+      O => valid_i
     );
-end STRUCTURE;
-library IEEE;
-use IEEE.STD_LOGIC_1164.ALL;
-library UNISIM;
-use UNISIM.VCOMPONENTS.ALL;
-entity design_1_xbar_3_axis_switch_v1_1_31_axisc_decoder_1 is
-  port (
-    \gen_tdest_routing.busy_r_reg[0]_0\ : out STD_LOGIC;
-    areset : in STD_LOGIC;
-    \gen_tdest_routing.busy_ns\ : in STD_LOGIC;
-    aclk : in STD_LOGIC
-  );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_xbar_3_axis_switch_v1_1_31_axisc_decoder_1 : entity is "axis_switch_v1_1_31_axisc_decoder";
-end design_1_xbar_3_axis_switch_v1_1_31_axisc_decoder_1;
-
-architecture STRUCTURE of design_1_xbar_3_axis_switch_v1_1_31_axisc_decoder_1 is
-begin
+\arb_gnt_r[1]_i_4\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"0004"
+    )
+        port map (
+      I0 => s_req_suppress(1),
+      I1 => s_axis_tvalid(1),
+      I2 => \^gen_tdest_routing.busy_r_reg[0]_0\,
+      I3 => arb_gnt_i(1),
+      O => \^arb_req_i__1\(0)
+    );
 \gen_tdest_routing.busy_r_reg[0]\: unisim.vcomponents.FDRE
      port map (
       C => aclk,
       CE => '1',
       D => \gen_tdest_routing.busy_ns\,
-      Q => \gen_tdest_routing.busy_r_reg[0]_0\,
+      Q => \^gen_tdest_routing.busy_r_reg[0]_0\,
       R => areset
     );
 end STRUCTURE;
@@ -1652,35 +1337,32 @@ use UNISIM.VCOMPONENTS.ALL;
 entity design_1_xbar_3_axis_switch_v1_1_31_axis_switch_arbiter is
   port (
     areset : out STD_LOGIC;
-    \gen_tdest_routing.busy_ns\ : out STD_LOGIC;
-    arb_gnt_i : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    \gen_tdest_routing.busy_ns_0\ : out STD_LOGIC;
-    \gen_tdest_routing.busy_ns_1\ : out STD_LOGIC;
+    s_axis_tready : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    arb_gnt_i : out STD_LOGIC_VECTOR ( 1 downto 0 );
     areset_reg_0 : out STD_LOGIC;
-    m_axis_tvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
-    \arb_gnt_r_reg[2]\ : out STD_LOGIC;
-    \arb_gnt_r_reg[1]\ : out STD_LOGIC;
+    \gen_tdest_routing.busy_ns\ : out STD_LOGIC;
+    \gen_tdest_routing.busy_ns_0\ : out STD_LOGIC;
     \arb_gnt_r_reg[0]\ : out STD_LOGIC;
+    \arb_gnt_r_reg[1]\ : out STD_LOGIC;
+    m_axis_tvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
     m_axis_tdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
     m_axis_tstrb : out STD_LOGIC_VECTOR ( 7 downto 0 );
     m_axis_tkeep : out STD_LOGIC_VECTOR ( 7 downto 0 );
     m_axis_tlast : out STD_LOGIC_VECTOR ( 0 to 0 );
     aclk : in STD_LOGIC;
+    s_axis_tvalid : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    \gen_tdest_router.busy_r\ : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axis_tready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    valid_i : in STD_LOGIC;
+    \arb_req_i__1\ : in STD_LOGIC_VECTOR ( 1 downto 0 );
     \gen_tdest_routing.busy_r_reg[0]\ : in STD_LOGIC;
     \gen_tdest_routing.busy_r_reg[0]_0\ : in STD_LOGIC;
-    \gen_tdest_routing.busy_r_reg[0]_1\ : in STD_LOGIC;
-    m_axis_tready : in STD_LOGIC_VECTOR ( 0 to 0 );
-    s_axis_tvalid : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    \gen_tdest_router.busy_r\ : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    s_axis_tdata : in STD_LOGIC_VECTOR ( 191 downto 0 );
-    s_axis_tstrb : in STD_LOGIC_VECTOR ( 23 downto 0 );
-    s_axis_tkeep : in STD_LOGIC_VECTOR ( 23 downto 0 );
-    s_axis_tlast : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    s_req_suppress : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axis_tdata : in STD_LOGIC_VECTOR ( 127 downto 0 );
+    s_axis_tstrb : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    s_axis_tkeep : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    s_axis_tlast : in STD_LOGIC_VECTOR ( 1 downto 0 );
     aresetn : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_xbar_3_axis_switch_v1_1_31_axis_switch_arbiter : entity is "axis_switch_v1_1_31_axis_switch_arbiter";
 end design_1_xbar_3_axis_switch_v1_1_31_axis_switch_arbiter;
 
 architecture STRUCTURE of design_1_xbar_3_axis_switch_v1_1_31_axis_switch_arbiter is
@@ -1706,34 +1388,32 @@ areset_reg: unisim.vcomponents.FDRE
     );
 \gen_mi_arb[0].gen_arb_algorithm.gen_round_robin.inst_arb_rr_0\: entity work.design_1_xbar_3_axis_switch_v1_1_31_arb_rr
      port map (
-      SR(0) => \^areset\,
       aclk => aclk,
       \arb_gnt_r_reg[0]_0\ => arb_gnt_i(0),
       \arb_gnt_r_reg[0]_1\ => \arb_gnt_r_reg[0]\,
       \arb_gnt_r_reg[1]_0\ => arb_gnt_i(1),
       \arb_gnt_r_reg[1]_1\ => \arb_gnt_r_reg[1]\,
-      \arb_gnt_r_reg[2]_0\ => arb_gnt_i(2),
-      \arb_gnt_r_reg[2]_1\ => \arb_gnt_r_reg[2]\,
+      \arb_gnt_r_reg[1]_2\ => \^areset\,
+      \arb_req_i__1\(1 downto 0) => \arb_req_i__1\(1 downto 0),
       areset_reg => areset_reg_0,
-      \gen_tdest_router.busy_r\(2 downto 0) => \gen_tdest_router.busy_r\(2 downto 0),
+      \gen_tdest_router.busy_r\(1 downto 0) => \gen_tdest_router.busy_r\(1 downto 0),
       \gen_tdest_routing.busy_ns\ => \gen_tdest_routing.busy_ns\,
       \gen_tdest_routing.busy_ns_0\ => \gen_tdest_routing.busy_ns_0\,
-      \gen_tdest_routing.busy_ns_1\ => \gen_tdest_routing.busy_ns_1\,
       \gen_tdest_routing.busy_r_reg[0]\ => \gen_tdest_routing.busy_r_reg[0]\,
       \gen_tdest_routing.busy_r_reg[0]_0\ => \gen_tdest_routing.busy_r_reg[0]_0\,
-      \gen_tdest_routing.busy_r_reg[0]_1\ => \gen_tdest_routing.busy_r_reg[0]_1\,
       m_axis_tdata(63 downto 0) => m_axis_tdata(63 downto 0),
       m_axis_tkeep(7 downto 0) => m_axis_tkeep(7 downto 0),
       m_axis_tlast(0) => m_axis_tlast(0),
       m_axis_tready(0) => m_axis_tready(0),
       m_axis_tstrb(7 downto 0) => m_axis_tstrb(7 downto 0),
       m_axis_tvalid(0) => m_axis_tvalid(0),
-      s_axis_tdata(191 downto 0) => s_axis_tdata(191 downto 0),
-      s_axis_tkeep(23 downto 0) => s_axis_tkeep(23 downto 0),
-      s_axis_tlast(2 downto 0) => s_axis_tlast(2 downto 0),
-      s_axis_tstrb(23 downto 0) => s_axis_tstrb(23 downto 0),
-      s_axis_tvalid(2 downto 0) => s_axis_tvalid(2 downto 0),
-      s_req_suppress(2 downto 0) => s_req_suppress(2 downto 0)
+      s_axis_tdata(127 downto 0) => s_axis_tdata(127 downto 0),
+      s_axis_tkeep(15 downto 0) => s_axis_tkeep(15 downto 0),
+      s_axis_tlast(1 downto 0) => s_axis_tlast(1 downto 0),
+      s_axis_tready(1 downto 0) => s_axis_tready(1 downto 0),
+      s_axis_tstrb(15 downto 0) => s_axis_tstrb(15 downto 0),
+      s_axis_tvalid(1 downto 0) => s_axis_tvalid(1 downto 0),
+      valid_i => valid_i
     );
 end STRUCTURE;
 library IEEE;
@@ -1742,19 +1422,12 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity design_1_xbar_3_axis_switch_v1_1_31_axisc_transfer_mux is
   port (
-    s_axis_tready : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    \gen_tdest_router.busy_r\ : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    s_axis_tvalid : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    m_axis_tready : in STD_LOGIC_VECTOR ( 0 to 0 );
-    arb_gnt_i : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    \gen_tdest_router.busy_r\ : out STD_LOGIC_VECTOR ( 1 downto 0 );
     \busy_r_reg[0]\ : in STD_LOGIC;
-    \busy_r_reg[2]\ : in STD_LOGIC;
-    aclk : in STD_LOGIC;
     \busy_r_reg[1]\ : in STD_LOGIC;
+    aclk : in STD_LOGIC;
     \busy_r_reg[0]_0\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_xbar_3_axis_switch_v1_1_31_axisc_transfer_mux : entity is "axis_switch_v1_1_31_axisc_transfer_mux";
 end design_1_xbar_3_axis_switch_v1_1_31_axisc_transfer_mux;
 
 architecture STRUCTURE of design_1_xbar_3_axis_switch_v1_1_31_axisc_transfer_mux is
@@ -1762,15 +1435,10 @@ begin
 \gen_tdest_router.axisc_arb_responder\: entity work.design_1_xbar_3_axis_switch_v1_1_31_axisc_arb_responder
      port map (
       aclk => aclk,
-      arb_gnt_i(2 downto 0) => arb_gnt_i(2 downto 0),
       \busy_r_reg[0]_0\ => \busy_r_reg[0]\,
       \busy_r_reg[0]_1\ => \busy_r_reg[0]_0\,
       \busy_r_reg[1]_0\ => \busy_r_reg[1]\,
-      \busy_r_reg[2]_0\ => \busy_r_reg[2]\,
-      \gen_tdest_router.busy_r\(2 downto 0) => \gen_tdest_router.busy_r\(2 downto 0),
-      m_axis_tready(0) => m_axis_tready(0),
-      s_axis_tready(2 downto 0) => s_axis_tready(2 downto 0),
-      s_axis_tvalid(2 downto 0) => s_axis_tvalid(2 downto 0)
+      \gen_tdest_router.busy_r\(1 downto 0) => \gen_tdest_router.busy_r\(1 downto 0)
     );
 end STRUCTURE;
 library IEEE;
@@ -1782,15 +1450,15 @@ entity design_1_xbar_3_axis_switch_v1_1_31_axis_switch is
     aclk : in STD_LOGIC;
     aresetn : in STD_LOGIC;
     aclken : in STD_LOGIC;
-    s_axis_tvalid : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    s_axis_tready : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    s_axis_tdata : in STD_LOGIC_VECTOR ( 191 downto 0 );
-    s_axis_tstrb : in STD_LOGIC_VECTOR ( 23 downto 0 );
-    s_axis_tkeep : in STD_LOGIC_VECTOR ( 23 downto 0 );
-    s_axis_tlast : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    s_axis_tid : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    s_axis_tdest : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    s_axis_tuser : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axis_tvalid : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axis_tready : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axis_tdata : in STD_LOGIC_VECTOR ( 127 downto 0 );
+    s_axis_tstrb : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    s_axis_tkeep : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    s_axis_tlast : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axis_tid : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axis_tdest : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axis_tuser : in STD_LOGIC_VECTOR ( 1 downto 0 );
     m_axis_tvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
     m_axis_tready : in STD_LOGIC_VECTOR ( 0 to 0 );
     m_axis_tdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
@@ -1800,15 +1468,15 @@ entity design_1_xbar_3_axis_switch_v1_1_31_axis_switch is
     m_axis_tid : out STD_LOGIC_VECTOR ( 0 to 0 );
     m_axis_tdest : out STD_LOGIC_VECTOR ( 0 to 0 );
     m_axis_tuser : out STD_LOGIC_VECTOR ( 0 to 0 );
-    arb_req : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    arb_req : out STD_LOGIC_VECTOR ( 1 downto 0 );
     arb_done : out STD_LOGIC_VECTOR ( 0 to 0 );
-    arb_gnt : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    arb_sel : in STD_LOGIC_VECTOR ( 1 downto 0 );
-    arb_last : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    arb_id : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    arb_dest : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    arb_user : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    s_req_suppress : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    arb_gnt : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    arb_sel : in STD_LOGIC_VECTOR ( 0 to 0 );
+    arb_last : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    arb_id : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    arb_dest : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    arb_user : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_req_suppress : in STD_LOGIC_VECTOR ( 1 downto 0 );
     s_axi_ctrl_aclk : in STD_LOGIC;
     s_axi_ctrl_aresetn : in STD_LOGIC;
     s_axi_ctrl_awvalid : in STD_LOGIC;
@@ -1827,7 +1495,7 @@ entity design_1_xbar_3_axis_switch_v1_1_31_axis_switch is
     s_axi_ctrl_rready : in STD_LOGIC;
     s_axi_ctrl_rdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
     s_axi_ctrl_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
-    s_decode_err : out STD_LOGIC_VECTOR ( 2 downto 0 )
+    s_decode_err : out STD_LOGIC_VECTOR ( 1 downto 0 )
   );
   attribute C_ARB_ALGORITHM : integer;
   attribute C_ARB_ALGORITHM of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is 0;
@@ -1856,17 +1524,17 @@ entity design_1_xbar_3_axis_switch_v1_1_31_axis_switch is
   attribute C_INCLUDE_ARBITER : integer;
   attribute C_INCLUDE_ARBITER of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is 1;
   attribute C_LOG_SI_SLOTS : integer;
-  attribute C_LOG_SI_SLOTS of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is 2;
+  attribute C_LOG_SI_SLOTS of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is 1;
   attribute C_M_AXIS_BASETDEST_ARRAY : string;
   attribute C_M_AXIS_BASETDEST_ARRAY of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is "1'b0";
   attribute C_M_AXIS_CONNECTIVITY_ARRAY : string;
-  attribute C_M_AXIS_CONNECTIVITY_ARRAY of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is "3'b111";
+  attribute C_M_AXIS_CONNECTIVITY_ARRAY of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is "2'b11";
   attribute C_M_AXIS_HIGHTDEST_ARRAY : string;
   attribute C_M_AXIS_HIGHTDEST_ARRAY of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is "1'b0";
   attribute C_NUM_MI_SLOTS : integer;
   attribute C_NUM_MI_SLOTS of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is 1;
   attribute C_NUM_SI_SLOTS : integer;
-  attribute C_NUM_SI_SLOTS of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is 3;
+  attribute C_NUM_SI_SLOTS of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is 2;
   attribute C_OUTPUT_REG : integer;
   attribute C_OUTPUT_REG of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is 0;
   attribute C_ROUTING_MODE : integer;
@@ -1916,15 +1584,13 @@ entity design_1_xbar_3_axis_switch_v1_1_31_axis_switch is
   attribute G_TASK_SEVERITY_WARNING : integer;
   attribute G_TASK_SEVERITY_WARNING of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is 1;
   attribute LP_CTRL_REG_WIDTH : integer;
-  attribute LP_CTRL_REG_WIDTH of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is 20;
+  attribute LP_CTRL_REG_WIDTH of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is 15;
   attribute LP_MERGEDOWN_MUX : integer;
   attribute LP_MERGEDOWN_MUX of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is 0;
   attribute LP_NUM_SYNCHRONIZER_STAGES : integer;
   attribute LP_NUM_SYNCHRONIZER_STAGES of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is 4;
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is "axis_switch_v1_1_31_axis_switch";
   attribute P_DECODER_CONNECTIVITY_ARRAY : string;
-  attribute P_DECODER_CONNECTIVITY_ARRAY of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is "3'b111";
+  attribute P_DECODER_CONNECTIVITY_ARRAY of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is "2'b11";
   attribute P_SINGLE_SLAVE_CONNECTIVITY_ARRAY : string;
   attribute P_SINGLE_SLAVE_CONNECTIVITY_ARRAY of design_1_xbar_3_axis_switch_v1_1_31_axis_switch : entity is "1'b0";
   attribute P_TPAYLOAD_WIDTH : integer;
@@ -1933,34 +1599,28 @@ end design_1_xbar_3_axis_switch_v1_1_31_axis_switch;
 
 architecture STRUCTURE of design_1_xbar_3_axis_switch_v1_1_31_axis_switch is
   signal \<const0>\ : STD_LOGIC;
-  signal arb_gnt_i : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal arb_gnt_i : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal areset : STD_LOGIC;
   signal \gen_decoder[0].axisc_decoder_0_n_0\ : STD_LOGIC;
   signal \gen_decoder[1].axisc_decoder_0_n_0\ : STD_LOGIC;
-  signal \gen_decoder[2].axisc_decoder_0_n_0\ : STD_LOGIC;
-  signal \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_10\ : STD_LOGIC;
-  signal \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_11\ : STD_LOGIC;
-  signal \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_7\ : STD_LOGIC;
+  signal \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_5\ : STD_LOGIC;
+  signal \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_8\ : STD_LOGIC;
   signal \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_9\ : STD_LOGIC;
-  signal \gen_tdest_router.busy_r\ : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal \gen_mi_arb[0].gen_arb_algorithm.gen_round_robin.inst_arb_rr_0/arb_req_i__1\ : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal \gen_mi_arb[0].gen_arb_algorithm.gen_round_robin.inst_arb_rr_0/valid_i\ : STD_LOGIC;
+  signal \gen_tdest_router.busy_r\ : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal \gen_tdest_routing.busy_ns\ : STD_LOGIC;
   signal \gen_tdest_routing.busy_ns_0\ : STD_LOGIC;
-  signal \gen_tdest_routing.busy_ns_1\ : STD_LOGIC;
 begin
-  arb_dest(2) <= \<const0>\;
   arb_dest(1) <= \<const0>\;
   arb_dest(0) <= \<const0>\;
   arb_done(0) <= \<const0>\;
-  arb_id(2) <= \<const0>\;
   arb_id(1) <= \<const0>\;
   arb_id(0) <= \<const0>\;
-  arb_last(2) <= \<const0>\;
   arb_last(1) <= \<const0>\;
   arb_last(0) <= \<const0>\;
-  arb_req(2) <= \<const0>\;
   arb_req(1) <= \<const0>\;
   arb_req(0) <= \<const0>\;
-  arb_user(2) <= \<const0>\;
   arb_user(1) <= \<const0>\;
   arb_user(0) <= \<const0>\;
   m_axis_tdest(0) <= \<const0>\;
@@ -2007,7 +1667,6 @@ begin
   s_axi_ctrl_rresp(0) <= \<const0>\;
   s_axi_ctrl_rvalid <= \<const0>\;
   s_axi_ctrl_wready <= \<const0>\;
-  s_decode_err(2) <= \<const0>\;
   s_decode_err(1) <= \<const0>\;
   s_decode_err(0) <= \<const0>\;
 GND: unisim.vcomponents.GND
@@ -2017,66 +1676,63 @@ GND: unisim.vcomponents.GND
 \gen_decoder[0].axisc_decoder_0\: entity work.design_1_xbar_3_axis_switch_v1_1_31_axisc_decoder
      port map (
       aclk => aclk,
+      arb_gnt_i(0) => arb_gnt_i(0),
+      \arb_req_i__1\(0) => \gen_mi_arb[0].gen_arb_algorithm.gen_round_robin.inst_arb_rr_0/arb_req_i__1\(0),
       areset => areset,
       \gen_tdest_routing.busy_ns\ => \gen_tdest_routing.busy_ns\,
-      \gen_tdest_routing.busy_r_reg[0]_0\ => \gen_decoder[0].axisc_decoder_0_n_0\
+      \gen_tdest_routing.busy_r_reg[0]_0\ => \gen_decoder[0].axisc_decoder_0_n_0\,
+      s_axis_tvalid(0) => s_axis_tvalid(0),
+      s_req_suppress(0) => s_req_suppress(0)
     );
 \gen_decoder[1].axisc_decoder_0\: entity work.design_1_xbar_3_axis_switch_v1_1_31_axisc_decoder_0
      port map (
       aclk => aclk,
+      arb_busy_r_reg => \gen_decoder[0].axisc_decoder_0_n_0\,
+      arb_gnt_i(1 downto 0) => arb_gnt_i(1 downto 0),
+      \arb_req_i__1\(0) => \gen_mi_arb[0].gen_arb_algorithm.gen_round_robin.inst_arb_rr_0/arb_req_i__1\(1),
       areset => areset,
       \gen_tdest_routing.busy_ns\ => \gen_tdest_routing.busy_ns_0\,
-      \gen_tdest_routing.busy_r_reg[0]_0\ => \gen_decoder[1].axisc_decoder_0_n_0\
-    );
-\gen_decoder[2].axisc_decoder_0\: entity work.design_1_xbar_3_axis_switch_v1_1_31_axisc_decoder_1
-     port map (
-      aclk => aclk,
-      areset => areset,
-      \gen_tdest_routing.busy_ns\ => \gen_tdest_routing.busy_ns_1\,
-      \gen_tdest_routing.busy_r_reg[0]_0\ => \gen_decoder[2].axisc_decoder_0_n_0\
+      \gen_tdest_routing.busy_r_reg[0]_0\ => \gen_decoder[1].axisc_decoder_0_n_0\,
+      s_axis_tvalid(1 downto 0) => s_axis_tvalid(1 downto 0),
+      s_req_suppress(1 downto 0) => s_req_suppress(1 downto 0),
+      valid_i => \gen_mi_arb[0].gen_arb_algorithm.gen_round_robin.inst_arb_rr_0/valid_i\
     );
 \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter\: entity work.design_1_xbar_3_axis_switch_v1_1_31_axis_switch_arbiter
      port map (
       aclk => aclk,
-      arb_gnt_i(2 downto 0) => arb_gnt_i(2 downto 0),
-      \arb_gnt_r_reg[0]\ => \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_11\,
-      \arb_gnt_r_reg[1]\ => \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_10\,
-      \arb_gnt_r_reg[2]\ => \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_9\,
+      arb_gnt_i(1 downto 0) => arb_gnt_i(1 downto 0),
+      \arb_gnt_r_reg[0]\ => \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_8\,
+      \arb_gnt_r_reg[1]\ => \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_9\,
+      \arb_req_i__1\(1 downto 0) => \gen_mi_arb[0].gen_arb_algorithm.gen_round_robin.inst_arb_rr_0/arb_req_i__1\(1 downto 0),
       areset => areset,
-      areset_reg_0 => \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_7\,
+      areset_reg_0 => \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_5\,
       aresetn => aresetn,
-      \gen_tdest_router.busy_r\(2 downto 0) => \gen_tdest_router.busy_r\(2 downto 0),
-      \gen_tdest_routing.busy_ns\ => \gen_tdest_routing.busy_ns_1\,
-      \gen_tdest_routing.busy_ns_0\ => \gen_tdest_routing.busy_ns_0\,
-      \gen_tdest_routing.busy_ns_1\ => \gen_tdest_routing.busy_ns\,
-      \gen_tdest_routing.busy_r_reg[0]\ => \gen_decoder[2].axisc_decoder_0_n_0\,
-      \gen_tdest_routing.busy_r_reg[0]_0\ => \gen_decoder[1].axisc_decoder_0_n_0\,
-      \gen_tdest_routing.busy_r_reg[0]_1\ => \gen_decoder[0].axisc_decoder_0_n_0\,
+      \gen_tdest_router.busy_r\(1 downto 0) => \gen_tdest_router.busy_r\(1 downto 0),
+      \gen_tdest_routing.busy_ns\ => \gen_tdest_routing.busy_ns_0\,
+      \gen_tdest_routing.busy_ns_0\ => \gen_tdest_routing.busy_ns\,
+      \gen_tdest_routing.busy_r_reg[0]\ => \gen_decoder[1].axisc_decoder_0_n_0\,
+      \gen_tdest_routing.busy_r_reg[0]_0\ => \gen_decoder[0].axisc_decoder_0_n_0\,
       m_axis_tdata(63 downto 0) => m_axis_tdata(63 downto 0),
       m_axis_tkeep(7 downto 0) => m_axis_tkeep(7 downto 0),
       m_axis_tlast(0) => m_axis_tlast(0),
       m_axis_tready(0) => m_axis_tready(0),
       m_axis_tstrb(7 downto 0) => m_axis_tstrb(7 downto 0),
       m_axis_tvalid(0) => m_axis_tvalid(0),
-      s_axis_tdata(191 downto 0) => s_axis_tdata(191 downto 0),
-      s_axis_tkeep(23 downto 0) => s_axis_tkeep(23 downto 0),
-      s_axis_tlast(2 downto 0) => s_axis_tlast(2 downto 0),
-      s_axis_tstrb(23 downto 0) => s_axis_tstrb(23 downto 0),
-      s_axis_tvalid(2 downto 0) => s_axis_tvalid(2 downto 0),
-      s_req_suppress(2 downto 0) => s_req_suppress(2 downto 0)
+      s_axis_tdata(127 downto 0) => s_axis_tdata(127 downto 0),
+      s_axis_tkeep(15 downto 0) => s_axis_tkeep(15 downto 0),
+      s_axis_tlast(1 downto 0) => s_axis_tlast(1 downto 0),
+      s_axis_tready(1 downto 0) => s_axis_tready(1 downto 0),
+      s_axis_tstrb(15 downto 0) => s_axis_tstrb(15 downto 0),
+      s_axis_tvalid(1 downto 0) => s_axis_tvalid(1 downto 0),
+      valid_i => \gen_mi_arb[0].gen_arb_algorithm.gen_round_robin.inst_arb_rr_0/valid_i\
     );
 \gen_transfer_mux[0].axisc_transfer_mux_0\: entity work.design_1_xbar_3_axis_switch_v1_1_31_axisc_transfer_mux
      port map (
       aclk => aclk,
-      arb_gnt_i(2 downto 0) => arb_gnt_i(2 downto 0),
-      \busy_r_reg[0]\ => \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_7\,
-      \busy_r_reg[0]_0\ => \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_11\,
-      \busy_r_reg[1]\ => \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_10\,
-      \busy_r_reg[2]\ => \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_9\,
-      \gen_tdest_router.busy_r\(2 downto 0) => \gen_tdest_router.busy_r\(2 downto 0),
-      m_axis_tready(0) => m_axis_tready(0),
-      s_axis_tready(2 downto 0) => s_axis_tready(2 downto 0),
-      s_axis_tvalid(2 downto 0) => s_axis_tvalid(2 downto 0)
+      \busy_r_reg[0]\ => \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_5\,
+      \busy_r_reg[0]_0\ => \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_8\,
+      \busy_r_reg[1]\ => \gen_int_arbiter.gen_arbiter.axis_switch_v1_1_31_axis_switch_arbiter_n_9\,
+      \gen_tdest_router.busy_r\(1 downto 0) => \gen_tdest_router.busy_r\(1 downto 0)
     );
 end STRUCTURE;
 library IEEE;
@@ -2087,20 +1743,20 @@ entity design_1_xbar_3 is
   port (
     aclk : in STD_LOGIC;
     aresetn : in STD_LOGIC;
-    s_axis_tvalid : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    s_axis_tready : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    s_axis_tdata : in STD_LOGIC_VECTOR ( 191 downto 0 );
-    s_axis_tstrb : in STD_LOGIC_VECTOR ( 23 downto 0 );
-    s_axis_tkeep : in STD_LOGIC_VECTOR ( 23 downto 0 );
-    s_axis_tlast : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axis_tvalid : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axis_tready : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axis_tdata : in STD_LOGIC_VECTOR ( 127 downto 0 );
+    s_axis_tstrb : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    s_axis_tkeep : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    s_axis_tlast : in STD_LOGIC_VECTOR ( 1 downto 0 );
     m_axis_tvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
     m_axis_tready : in STD_LOGIC_VECTOR ( 0 to 0 );
     m_axis_tdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
     m_axis_tstrb : out STD_LOGIC_VECTOR ( 7 downto 0 );
     m_axis_tkeep : out STD_LOGIC_VECTOR ( 7 downto 0 );
     m_axis_tlast : out STD_LOGIC_VECTOR ( 0 to 0 );
-    s_req_suppress : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    s_decode_err : out STD_LOGIC_VECTOR ( 2 downto 0 )
+    s_req_suppress : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_decode_err : out STD_LOGIC_VECTOR ( 1 downto 0 )
   );
   attribute NotValidForBitStream : boolean;
   attribute NotValidForBitStream of design_1_xbar_3 : entity is true;
@@ -2119,19 +1775,19 @@ architecture STRUCTURE of design_1_xbar_3 is
   signal NLW_inst_s_axi_ctrl_bvalid_UNCONNECTED : STD_LOGIC;
   signal NLW_inst_s_axi_ctrl_rvalid_UNCONNECTED : STD_LOGIC;
   signal NLW_inst_s_axi_ctrl_wready_UNCONNECTED : STD_LOGIC;
-  signal NLW_inst_arb_dest_UNCONNECTED : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal NLW_inst_arb_dest_UNCONNECTED : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal NLW_inst_arb_done_UNCONNECTED : STD_LOGIC_VECTOR ( 0 to 0 );
-  signal NLW_inst_arb_id_UNCONNECTED : STD_LOGIC_VECTOR ( 2 downto 0 );
-  signal NLW_inst_arb_last_UNCONNECTED : STD_LOGIC_VECTOR ( 2 downto 0 );
-  signal NLW_inst_arb_req_UNCONNECTED : STD_LOGIC_VECTOR ( 2 downto 0 );
-  signal NLW_inst_arb_user_UNCONNECTED : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal NLW_inst_arb_id_UNCONNECTED : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal NLW_inst_arb_last_UNCONNECTED : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal NLW_inst_arb_req_UNCONNECTED : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal NLW_inst_arb_user_UNCONNECTED : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal NLW_inst_m_axis_tdest_UNCONNECTED : STD_LOGIC_VECTOR ( 0 to 0 );
   signal NLW_inst_m_axis_tid_UNCONNECTED : STD_LOGIC_VECTOR ( 0 to 0 );
   signal NLW_inst_m_axis_tuser_UNCONNECTED : STD_LOGIC_VECTOR ( 0 to 0 );
   signal NLW_inst_s_axi_ctrl_bresp_UNCONNECTED : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal NLW_inst_s_axi_ctrl_rdata_UNCONNECTED : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal NLW_inst_s_axi_ctrl_rresp_UNCONNECTED : STD_LOGIC_VECTOR ( 1 downto 0 );
-  signal NLW_inst_s_decode_err_UNCONNECTED : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal NLW_inst_s_decode_err_UNCONNECTED : STD_LOGIC_VECTOR ( 1 downto 0 );
   attribute C_ARB_ALGORITHM : integer;
   attribute C_ARB_ALGORITHM of inst : label is 0;
   attribute C_ARB_ON_MAX_XFERS : integer;
@@ -2159,17 +1815,17 @@ architecture STRUCTURE of design_1_xbar_3 is
   attribute C_INCLUDE_ARBITER : integer;
   attribute C_INCLUDE_ARBITER of inst : label is 1;
   attribute C_LOG_SI_SLOTS : integer;
-  attribute C_LOG_SI_SLOTS of inst : label is 2;
+  attribute C_LOG_SI_SLOTS of inst : label is 1;
   attribute C_M_AXIS_BASETDEST_ARRAY : string;
   attribute C_M_AXIS_BASETDEST_ARRAY of inst : label is "1'b0";
   attribute C_M_AXIS_CONNECTIVITY_ARRAY : string;
-  attribute C_M_AXIS_CONNECTIVITY_ARRAY of inst : label is "3'b111";
+  attribute C_M_AXIS_CONNECTIVITY_ARRAY of inst : label is "2'b11";
   attribute C_M_AXIS_HIGHTDEST_ARRAY : string;
   attribute C_M_AXIS_HIGHTDEST_ARRAY of inst : label is "1'b0";
   attribute C_NUM_MI_SLOTS : integer;
   attribute C_NUM_MI_SLOTS of inst : label is 1;
   attribute C_NUM_SI_SLOTS : integer;
-  attribute C_NUM_SI_SLOTS of inst : label is 3;
+  attribute C_NUM_SI_SLOTS of inst : label is 2;
   attribute C_OUTPUT_REG : integer;
   attribute C_OUTPUT_REG of inst : label is 0;
   attribute C_ROUTING_MODE : integer;
@@ -2218,13 +1874,13 @@ architecture STRUCTURE of design_1_xbar_3 is
   attribute G_TASK_SEVERITY_WARNING : integer;
   attribute G_TASK_SEVERITY_WARNING of inst : label is 1;
   attribute LP_CTRL_REG_WIDTH : integer;
-  attribute LP_CTRL_REG_WIDTH of inst : label is 20;
+  attribute LP_CTRL_REG_WIDTH of inst : label is 15;
   attribute LP_MERGEDOWN_MUX : integer;
   attribute LP_MERGEDOWN_MUX of inst : label is 0;
   attribute LP_NUM_SYNCHRONIZER_STAGES : integer;
   attribute LP_NUM_SYNCHRONIZER_STAGES of inst : label is 4;
   attribute P_DECODER_CONNECTIVITY_ARRAY : string;
-  attribute P_DECODER_CONNECTIVITY_ARRAY of inst : label is "3'b111";
+  attribute P_DECODER_CONNECTIVITY_ARRAY of inst : label is "2'b11";
   attribute P_SINGLE_SLAVE_CONNECTIVITY_ARRAY : string;
   attribute P_SINGLE_SLAVE_CONNECTIVITY_ARRAY of inst : label is "1'b0";
   attribute P_TPAYLOAD_WIDTH : integer;
@@ -2242,15 +1898,14 @@ architecture STRUCTURE of design_1_xbar_3 is
   attribute X_INTERFACE_INFO of m_axis_tready : signal is "xilinx.com:interface:axis:1.0 M00_AXIS TREADY";
   attribute X_INTERFACE_INFO of m_axis_tstrb : signal is "xilinx.com:interface:axis:1.0 M00_AXIS TSTRB";
   attribute X_INTERFACE_INFO of m_axis_tvalid : signal is "xilinx.com:interface:axis:1.0 M00_AXIS TVALID";
-  attribute X_INTERFACE_INFO of s_axis_tdata : signal is "xilinx.com:interface:axis:1.0 S00_AXIS TDATA [63:0] [63:0], xilinx.com:interface:axis:1.0 S01_AXIS TDATA [63:0] [127:64], xilinx.com:interface:axis:1.0 S02_AXIS TDATA [63:0] [191:128]";
-  attribute X_INTERFACE_INFO of s_axis_tkeep : signal is "xilinx.com:interface:axis:1.0 S00_AXIS TKEEP [7:0] [7:0], xilinx.com:interface:axis:1.0 S01_AXIS TKEEP [7:0] [15:8], xilinx.com:interface:axis:1.0 S02_AXIS TKEEP [7:0] [23:16]";
-  attribute X_INTERFACE_INFO of s_axis_tlast : signal is "xilinx.com:interface:axis:1.0 S00_AXIS TLAST [0:0] [0:0], xilinx.com:interface:axis:1.0 S01_AXIS TLAST [0:0] [1:1], xilinx.com:interface:axis:1.0 S02_AXIS TLAST [0:0] [2:2]";
-  attribute X_INTERFACE_PARAMETER of s_axis_tlast : signal is "XIL_INTERFACENAME S00_AXIS, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0, XIL_INTERFACENAME S01_AXIS, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0, XIL_INTERFACENAME S02_AXIS, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0";
-  attribute X_INTERFACE_INFO of s_axis_tready : signal is "xilinx.com:interface:axis:1.0 S00_AXIS TREADY [0:0] [0:0], xilinx.com:interface:axis:1.0 S01_AXIS TREADY [0:0] [1:1], xilinx.com:interface:axis:1.0 S02_AXIS TREADY [0:0] [2:2]";
-  attribute X_INTERFACE_INFO of s_axis_tstrb : signal is "xilinx.com:interface:axis:1.0 S00_AXIS TSTRB [7:0] [7:0], xilinx.com:interface:axis:1.0 S01_AXIS TSTRB [7:0] [15:8], xilinx.com:interface:axis:1.0 S02_AXIS TSTRB [7:0] [23:16]";
-  attribute X_INTERFACE_INFO of s_axis_tvalid : signal is "xilinx.com:interface:axis:1.0 S00_AXIS TVALID [0:0] [0:0], xilinx.com:interface:axis:1.0 S01_AXIS TVALID [0:0] [1:1], xilinx.com:interface:axis:1.0 S02_AXIS TVALID [0:0] [2:2]";
+  attribute X_INTERFACE_INFO of s_axis_tdata : signal is "xilinx.com:interface:axis:1.0 S00_AXIS TDATA [63:0] [63:0], xilinx.com:interface:axis:1.0 S01_AXIS TDATA [63:0] [127:64]";
+  attribute X_INTERFACE_INFO of s_axis_tkeep : signal is "xilinx.com:interface:axis:1.0 S00_AXIS TKEEP [7:0] [7:0], xilinx.com:interface:axis:1.0 S01_AXIS TKEEP [7:0] [15:8]";
+  attribute X_INTERFACE_INFO of s_axis_tlast : signal is "xilinx.com:interface:axis:1.0 S00_AXIS TLAST [0:0] [0:0], xilinx.com:interface:axis:1.0 S01_AXIS TLAST [0:0] [1:1]";
+  attribute X_INTERFACE_PARAMETER of s_axis_tlast : signal is "XIL_INTERFACENAME S00_AXIS, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0, XIL_INTERFACENAME S01_AXIS, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0";
+  attribute X_INTERFACE_INFO of s_axis_tready : signal is "xilinx.com:interface:axis:1.0 S00_AXIS TREADY [0:0] [0:0], xilinx.com:interface:axis:1.0 S01_AXIS TREADY [0:0] [1:1]";
+  attribute X_INTERFACE_INFO of s_axis_tstrb : signal is "xilinx.com:interface:axis:1.0 S00_AXIS TSTRB [7:0] [7:0], xilinx.com:interface:axis:1.0 S01_AXIS TSTRB [7:0] [15:8]";
+  attribute X_INTERFACE_INFO of s_axis_tvalid : signal is "xilinx.com:interface:axis:1.0 S00_AXIS TVALID [0:0] [0:0], xilinx.com:interface:axis:1.0 S01_AXIS TVALID [0:0] [1:1]";
 begin
-  s_decode_err(2) <= \<const0>\;
   s_decode_err(1) <= \<const0>\;
   s_decode_err(0) <= \<const0>\;
 GND: unisim.vcomponents.GND
@@ -2261,14 +1916,14 @@ inst: entity work.design_1_xbar_3_axis_switch_v1_1_31_axis_switch
      port map (
       aclk => aclk,
       aclken => '1',
-      arb_dest(2 downto 0) => NLW_inst_arb_dest_UNCONNECTED(2 downto 0),
+      arb_dest(1 downto 0) => NLW_inst_arb_dest_UNCONNECTED(1 downto 0),
       arb_done(0) => NLW_inst_arb_done_UNCONNECTED(0),
-      arb_gnt(2 downto 0) => B"000",
-      arb_id(2 downto 0) => NLW_inst_arb_id_UNCONNECTED(2 downto 0),
-      arb_last(2 downto 0) => NLW_inst_arb_last_UNCONNECTED(2 downto 0),
-      arb_req(2 downto 0) => NLW_inst_arb_req_UNCONNECTED(2 downto 0),
-      arb_sel(1 downto 0) => B"00",
-      arb_user(2 downto 0) => NLW_inst_arb_user_UNCONNECTED(2 downto 0),
+      arb_gnt(1 downto 0) => B"00",
+      arb_id(1 downto 0) => NLW_inst_arb_id_UNCONNECTED(1 downto 0),
+      arb_last(1 downto 0) => NLW_inst_arb_last_UNCONNECTED(1 downto 0),
+      arb_req(1 downto 0) => NLW_inst_arb_req_UNCONNECTED(1 downto 0),
+      arb_sel(0) => '0',
+      arb_user(1 downto 0) => NLW_inst_arb_user_UNCONNECTED(1 downto 0),
       aresetn => aresetn,
       m_axis_tdata(63 downto 0) => m_axis_tdata(63 downto 0),
       m_axis_tdest(0) => NLW_inst_m_axis_tdest_UNCONNECTED(0),
@@ -2297,16 +1952,16 @@ inst: entity work.design_1_xbar_3_axis_switch_v1_1_31_axis_switch
       s_axi_ctrl_wdata(31 downto 0) => B"00000000000000000000000000000000",
       s_axi_ctrl_wready => NLW_inst_s_axi_ctrl_wready_UNCONNECTED,
       s_axi_ctrl_wvalid => '0',
-      s_axis_tdata(191 downto 0) => s_axis_tdata(191 downto 0),
-      s_axis_tdest(2 downto 0) => B"000",
-      s_axis_tid(2 downto 0) => B"000",
-      s_axis_tkeep(23 downto 0) => s_axis_tkeep(23 downto 0),
-      s_axis_tlast(2 downto 0) => s_axis_tlast(2 downto 0),
-      s_axis_tready(2 downto 0) => s_axis_tready(2 downto 0),
-      s_axis_tstrb(23 downto 0) => s_axis_tstrb(23 downto 0),
-      s_axis_tuser(2 downto 0) => B"000",
-      s_axis_tvalid(2 downto 0) => s_axis_tvalid(2 downto 0),
-      s_decode_err(2 downto 0) => NLW_inst_s_decode_err_UNCONNECTED(2 downto 0),
-      s_req_suppress(2 downto 0) => s_req_suppress(2 downto 0)
+      s_axis_tdata(127 downto 0) => s_axis_tdata(127 downto 0),
+      s_axis_tdest(1 downto 0) => B"00",
+      s_axis_tid(1 downto 0) => B"00",
+      s_axis_tkeep(15 downto 0) => s_axis_tkeep(15 downto 0),
+      s_axis_tlast(1 downto 0) => s_axis_tlast(1 downto 0),
+      s_axis_tready(1 downto 0) => s_axis_tready(1 downto 0),
+      s_axis_tstrb(15 downto 0) => s_axis_tstrb(15 downto 0),
+      s_axis_tuser(1 downto 0) => B"00",
+      s_axis_tvalid(1 downto 0) => s_axis_tvalid(1 downto 0),
+      s_decode_err(1 downto 0) => NLW_inst_s_decode_err_UNCONNECTED(1 downto 0),
+      s_req_suppress(1 downto 0) => s_req_suppress(1 downto 0)
     );
 end STRUCTURE;

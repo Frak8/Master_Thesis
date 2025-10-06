@@ -2,8 +2,8 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Fri Aug 29 18:59:37 2025
--- Host        : amir running 64-bit Ubuntu 22.04.5 LTS
+-- Date        : Fri Sep 26 13:47:31 2025
+-- Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 -- Command     : write_vhdl -force -mode funcsim -rename_top design_1_auto_ss_slidr_0 -prefix
 --               design_1_auto_ss_slidr_0_ design_1_auto_ss_slidr_0_sim_netlist.vhdl
 -- Design      : design_1_auto_ss_slidr_0
@@ -46,7 +46,7 @@ entity design_1_auto_ss_slidr_0_top_design_1_auto_ss_slidr_0 is
   attribute C_FAMILY : string;
   attribute C_FAMILY of design_1_auto_ss_slidr_0_top_design_1_auto_ss_slidr_0 : entity is "zynquplus";
   attribute C_M_AXIS_SIGNAL_SET : integer;
-  attribute C_M_AXIS_SIGNAL_SET of design_1_auto_ss_slidr_0_top_design_1_auto_ss_slidr_0 : entity is 11;
+  attribute C_M_AXIS_SIGNAL_SET of design_1_auto_ss_slidr_0_top_design_1_auto_ss_slidr_0 : entity is 27;
   attribute C_M_AXIS_TDATA_WIDTH : integer;
   attribute C_M_AXIS_TDATA_WIDTH of design_1_auto_ss_slidr_0_top_design_1_auto_ss_slidr_0 : entity is 64;
   attribute C_M_AXIS_TDEST_WIDTH : integer;
@@ -110,17 +110,19 @@ architecture STRUCTURE of design_1_auto_ss_slidr_0_top_design_1_auto_ss_slidr_0 
   signal \^m_axis_tready\ : STD_LOGIC;
   signal \^s_axis_tdata\ : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal \^s_axis_tkeep\ : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal \^s_axis_tlast\ : STD_LOGIC;
   signal \^s_axis_tvalid\ : STD_LOGIC;
 begin
   \^m_axis_tready\ <= m_axis_tready;
   \^s_axis_tdata\(63 downto 0) <= s_axis_tdata(63 downto 0);
   \^s_axis_tkeep\(7 downto 0) <= s_axis_tkeep(7 downto 0);
+  \^s_axis_tlast\ <= s_axis_tlast;
   \^s_axis_tvalid\ <= s_axis_tvalid;
   m_axis_tdata(63 downto 0) <= \^s_axis_tdata\(63 downto 0);
   m_axis_tdest(0) <= \<const0>\;
   m_axis_tid(0) <= \<const0>\;
   m_axis_tkeep(7 downto 0) <= \^s_axis_tkeep\(7 downto 0);
-  m_axis_tlast <= \<const0>\;
+  m_axis_tlast <= \^s_axis_tlast\;
   m_axis_tstrb(7) <= \<const0>\;
   m_axis_tstrb(6) <= \<const0>\;
   m_axis_tstrb(5) <= \<const0>\;
@@ -156,7 +158,8 @@ entity design_1_auto_ss_slidr_0 is
     m_axis_tvalid : out STD_LOGIC;
     m_axis_tready : in STD_LOGIC;
     m_axis_tdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
-    m_axis_tkeep : out STD_LOGIC_VECTOR ( 7 downto 0 )
+    m_axis_tkeep : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    m_axis_tlast : out STD_LOGIC
   );
   attribute NotValidForBitStream : boolean;
   attribute NotValidForBitStream of design_1_auto_ss_slidr_0 : entity is true;
@@ -169,7 +172,6 @@ entity design_1_auto_ss_slidr_0 is
 end design_1_auto_ss_slidr_0;
 
 architecture STRUCTURE of design_1_auto_ss_slidr_0 is
-  signal NLW_inst_m_axis_tlast_UNCONNECTED : STD_LOGIC;
   signal NLW_inst_sparse_tkeep_removed_UNCONNECTED : STD_LOGIC;
   signal NLW_inst_transfer_dropped_UNCONNECTED : STD_LOGIC;
   signal NLW_inst_m_axis_tdest_UNCONNECTED : STD_LOGIC_VECTOR ( 0 to 0 );
@@ -181,7 +183,7 @@ architecture STRUCTURE of design_1_auto_ss_slidr_0 is
   attribute C_FAMILY : string;
   attribute C_FAMILY of inst : label is "zynquplus";
   attribute C_M_AXIS_SIGNAL_SET : integer;
-  attribute C_M_AXIS_SIGNAL_SET of inst : label is 11;
+  attribute C_M_AXIS_SIGNAL_SET of inst : label is 27;
   attribute C_M_AXIS_TDATA_WIDTH : integer;
   attribute C_M_AXIS_TDATA_WIDTH of inst : label is 64;
   attribute C_M_AXIS_TDEST_WIDTH : integer;
@@ -244,6 +246,8 @@ architecture STRUCTURE of design_1_auto_ss_slidr_0 is
   attribute X_INTERFACE_PARAMETER of aclk : signal is "XIL_INTERFACENAME CLKIF, ASSOCIATED_BUSIF S_AXIS:M_AXIS, ASSOCIATED_RESET aresetn, ASSOCIATED_CLKEN aclken, FREQ_HZ 99999001, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, INSERT_VIP 0";
   attribute X_INTERFACE_INFO of aresetn : signal is "xilinx.com:signal:reset:1.0 RSTIF RST";
   attribute X_INTERFACE_PARAMETER of aresetn : signal is "XIL_INTERFACENAME RSTIF, POLARITY ACTIVE_LOW, INSERT_VIP 0, TYPE INTERCONNECT";
+  attribute X_INTERFACE_INFO of m_axis_tlast : signal is "xilinx.com:interface:axis:1.0 M_AXIS TLAST";
+  attribute X_INTERFACE_PARAMETER of m_axis_tlast : signal is "XIL_INTERFACENAME M_AXIS, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0";
   attribute X_INTERFACE_INFO of m_axis_tready : signal is "xilinx.com:interface:axis:1.0 M_AXIS TREADY";
   attribute X_INTERFACE_INFO of m_axis_tvalid : signal is "xilinx.com:interface:axis:1.0 M_AXIS TVALID";
   attribute X_INTERFACE_INFO of s_axis_tlast : signal is "xilinx.com:interface:axis:1.0 S_AXIS TLAST";
@@ -252,7 +256,6 @@ architecture STRUCTURE of design_1_auto_ss_slidr_0 is
   attribute X_INTERFACE_INFO of s_axis_tvalid : signal is "xilinx.com:interface:axis:1.0 S_AXIS TVALID";
   attribute X_INTERFACE_INFO of m_axis_tdata : signal is "xilinx.com:interface:axis:1.0 M_AXIS TDATA";
   attribute X_INTERFACE_INFO of m_axis_tkeep : signal is "xilinx.com:interface:axis:1.0 M_AXIS TKEEP";
-  attribute X_INTERFACE_PARAMETER of m_axis_tkeep : signal is "XIL_INTERFACENAME M_AXIS, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 1, HAS_TLAST 0, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0";
   attribute X_INTERFACE_INFO of s_axis_tdata : signal is "xilinx.com:interface:axis:1.0 S_AXIS TDATA";
   attribute X_INTERFACE_INFO of s_axis_tkeep : signal is "xilinx.com:interface:axis:1.0 S_AXIS TKEEP";
   attribute X_INTERFACE_INFO of s_axis_tstrb : signal is "xilinx.com:interface:axis:1.0 S_AXIS TSTRB";
@@ -266,7 +269,7 @@ inst: entity work.design_1_auto_ss_slidr_0_top_design_1_auto_ss_slidr_0
       m_axis_tdest(0) => NLW_inst_m_axis_tdest_UNCONNECTED(0),
       m_axis_tid(0) => NLW_inst_m_axis_tid_UNCONNECTED(0),
       m_axis_tkeep(7 downto 0) => m_axis_tkeep(7 downto 0),
-      m_axis_tlast => NLW_inst_m_axis_tlast_UNCONNECTED,
+      m_axis_tlast => m_axis_tlast,
       m_axis_tready => m_axis_tready,
       m_axis_tstrb(7 downto 0) => NLW_inst_m_axis_tstrb_UNCONNECTED(7 downto 0),
       m_axis_tuser(0) => NLW_inst_m_axis_tuser_UNCONNECTED(0),
@@ -275,7 +278,7 @@ inst: entity work.design_1_auto_ss_slidr_0_top_design_1_auto_ss_slidr_0
       s_axis_tdest(0) => '0',
       s_axis_tid(0) => '0',
       s_axis_tkeep(7 downto 0) => s_axis_tkeep(7 downto 0),
-      s_axis_tlast => '0',
+      s_axis_tlast => s_axis_tlast,
       s_axis_tready => s_axis_tready,
       s_axis_tstrb(7 downto 0) => B"00000000",
       s_axis_tuser(0) => '0',

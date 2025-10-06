@@ -2,11 +2,11 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Fri Aug 29 18:55:55 2025
--- Host        : amir running 64-bit Ubuntu 22.04.5 LTS
--- Command     : write_vhdl -force -mode funcsim -rename_top design_1_axis_register_slice_0_1 -prefix
---               design_1_axis_register_slice_0_1_ design_1_axis_register_slice_0_3_sim_netlist.vhdl
--- Design      : design_1_axis_register_slice_0_3
+-- Date        : Fri Sep 26 13:48:53 2025
+-- Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
+-- Command     : write_vhdl -force -mode funcsim
+--               /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_1/design_1_axis_register_slice_0_1_sim_netlist.vhdl
+-- Design      : design_1_axis_register_slice_0_1
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
 -- Device      : xczu3eg-sfvc784-1-i
@@ -29,6 +29,8 @@ entity design_1_axis_register_slice_0_1_axis_register_slice_v1_1_31_axisc_regist
     s_axis_tvalid : in STD_LOGIC;
     D : in STD_LOGIC_VECTOR ( 80 downto 0 )
   );
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axis_register_slice_0_1_axis_register_slice_v1_1_31_axisc_register_slice : entity is "axis_register_slice_v1_1_31_axisc_register_slice";
 end design_1_axis_register_slice_0_1_axis_register_slice_v1_1_31_axisc_register_slice;
 
 architecture STRUCTURE of design_1_axis_register_slice_0_1_axis_register_slice_v1_1_31_axisc_register_slice is
@@ -2439,6 +2441,8 @@ entity design_1_axis_register_slice_0_1_axis_register_slice_v1_1_31_axis_registe
   attribute G_TASK_SEVERITY_INFO of design_1_axis_register_slice_0_1_axis_register_slice_v1_1_31_axis_register_slice : entity is 0;
   attribute G_TASK_SEVERITY_WARNING : integer;
   attribute G_TASK_SEVERITY_WARNING of design_1_axis_register_slice_0_1_axis_register_slice_v1_1_31_axis_register_slice : entity is 1;
+  attribute ORIG_REF_NAME : string;
+  attribute ORIG_REF_NAME of design_1_axis_register_slice_0_1_axis_register_slice_v1_1_31_axis_register_slice : entity is "axis_register_slice_v1_1_31_axis_register_slice";
   attribute P_TPAYLOAD_WIDTH : integer;
   attribute P_TPAYLOAD_WIDTH of design_1_axis_register_slice_0_1_axis_register_slice_v1_1_31_axis_register_slice : entity is 81;
 end design_1_axis_register_slice_0_1_axis_register_slice_v1_1_31_axis_register_slice;
@@ -2516,7 +2520,7 @@ entity design_1_axis_register_slice_0_1 is
   attribute NotValidForBitStream : boolean;
   attribute NotValidForBitStream of design_1_axis_register_slice_0_1 : entity is true;
   attribute CHECK_LICENSE_TYPE : string;
-  attribute CHECK_LICENSE_TYPE of design_1_axis_register_slice_0_1 : entity is "design_1_axis_register_slice_0_3,axis_register_slice_v1_1_31_axis_register_slice,{}";
+  attribute CHECK_LICENSE_TYPE of design_1_axis_register_slice_0_1 : entity is "design_1_axis_register_slice_0_1,axis_register_slice_v1_1_31_axis_register_slice,{}";
   attribute DowngradeIPIdentifiedWarnings : string;
   attribute DowngradeIPIdentifiedWarnings of design_1_axis_register_slice_0_1 : entity is "yes";
   attribute X_CORE_INFO : string;

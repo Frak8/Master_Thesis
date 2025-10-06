@@ -5,5 +5,5 @@ KernelCommandLine=!nfsroot
 KernelCommandLine=!ip
 
 [Network]
-Address=192.168.1.10/24
-Gateway=192.168.1.1
+Address=192.168.99.150/24
+Gateway=192.168.99.1

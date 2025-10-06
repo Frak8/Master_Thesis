@@ -21,10 +21,11 @@
 
 };
 };
+/*
 &axi_bram_ctrl_0 {
     status = "disabled";
 };
-
+*/
 
 &sdhci1{
 disable-wp;

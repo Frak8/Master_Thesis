@@ -7,7 +7,7 @@
   **** SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
   **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
   **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-  **** Start of session at: Mon Sep  1 23:48:04 2025
+  **** Start of session at: Fri Sep 26 16:34:54 2025
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 
@@ -19,9 +19,6 @@ Command: link_design -top design_1_wrapper -part xczu3eg-sfvc784-1-i
 Design is defaulting to srcset: sources_1
 Design is defaulting to constrset: constrs_1
 INFO: [Device 21-403] Loading part xczu3eg-sfvc784-1-i
-INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0.dcp' for cell 'design_1_i/axi_dma_0'
-INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_hash_table_0_0/design_1_hash_table_0_0.dcp' for cell 'design_1_i/hash_table_0'
-INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_toe_0_0/design_1_toe_0_0.dcp' for cell 'design_1_i/toe_0'
 INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_arp_server_subnet_0_0/design_1_arp_server_subnet_0_0.dcp' for cell 'design_1_i/ARP/arp_server_subnet_0'
 INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_icmp_server_0_0/design_1_icmp_server_0_0.dcp' for cell 'design_1_i/ICMP/icmp_server_0'
 INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_vio_0_0/design_1_vio_0_0.dcp' for cell 'design_1_i/IP_Handler/MAC_IP'
@@ -32,9 +29,8 @@ INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesi
 INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_ip_handler_0_0/design_1_ip_handler_0_0.dcp' for cell 'design_1_i/IP_Handler/ip_handler_0'
 INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_xbar_3/design_1_xbar_3.dcp' for cell 'design_1_i/IP_Merge/axis_interconnect_0/xbar'
 INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_m00_regslice_0/design_1_m00_regslice_0.dcp' for cell 'design_1_i/IP_Merge/axis_interconnect_0/m00_couplers/m00_regslice'
-INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s00_regslice_7/design_1_s00_regslice_7.dcp' for cell 'design_1_i/IP_Merge/axis_interconnect_0/s00_couplers/s00_regslice'
-INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s01_regslice_7/design_1_s01_regslice_7.dcp' for cell 'design_1_i/IP_Merge/axis_interconnect_0/s01_couplers/s01_regslice'
-INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s02_regslice_0/design_1_s02_regslice_0.dcp' for cell 'design_1_i/IP_Merge/axis_interconnect_0/s02_couplers/s02_regslice'
+INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s00_regslice_15/design_1_s00_regslice_15.dcp' for cell 'design_1_i/IP_Merge/axis_interconnect_0/s00_couplers/s00_regslice'
+INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s01_regslice_15/design_1_s01_regslice_15.dcp' for cell 'design_1_i/IP_Merge/axis_interconnect_0/s01_couplers/s01_regslice'
 INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/design_1_axi_ethernet_0_0.dcp' for cell 'design_1_i/MAC_Unit/axi_ethernet_0'
 INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_stream_sender_0_0/design_1_axi_stream_sender_0_0.dcp' for cell 'design_1_i/MAC_Unit/axi_stream_sender_0'
 INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_dwidth_converter_0_1/design_1_axis_dwidth_converter_0_1.dcp' for cell 'design_1_i/MAC_Unit/axis_dwidth_converter_mac_tx'
@@ -43,8 +39,8 @@ INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesi
 INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_fifo_generator_0_0/design_1_fifo_generator_0_0.dcp' for cell 'design_1_i/MAC_Unit/fifo_generator_0'
 INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_xbar_2/design_1_xbar_2.dcp' for cell 'design_1_i/MAC_Unit/axis_interconnect_0/xbar'
 INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_auto_ss_slidr_0/design_1_auto_ss_slidr_0.dcp' for cell 'design_1_i/MAC_Unit/axis_interconnect_0/m00_couplers/auto_ss_slidr'
-INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s00_regslice_6/design_1_s00_regslice_6.dcp' for cell 'design_1_i/MAC_Unit/axis_interconnect_0/s00_couplers/s00_regslice'
-INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s01_regslice_6/design_1_s01_regslice_6.dcp' for cell 'design_1_i/MAC_Unit/axis_interconnect_0/s01_couplers/s01_regslice'
+INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s00_regslice_14/design_1_s00_regslice_14.dcp' for cell 'design_1_i/MAC_Unit/axis_interconnect_0/s00_couplers/s00_regslice'
+INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s01_regslice_14/design_1_s01_regslice_14.dcp' for cell 'design_1_i/MAC_Unit/axis_interconnect_0/s01_couplers/s01_regslice'
 INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_4/design_1_axis_register_slice_0_4.dcp' for cell 'design_1_i/Mac_Encode/axis_register_slice_0'
 INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_5/design_1_axis_register_slice_0_5.dcp' for cell 'design_1_i/Mac_Encode/axis_register_slice_1'
 INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_mac_ip_encode_0_0/design_1_mac_ip_encode_0_0.dcp' for cell 'design_1_i/Mac_Encode/mac_ip_encode_0'
@@ -61,8 +57,8 @@ INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesi
 INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/ip/ip_0/bd_929b_eth_buf_0.dcp' for cell 'design_1_i/MAC_Unit/axi_ethernet_0/inst/eth_buf'
 INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/ip/ip_1/bd_929b_mac_0.dcp' for cell 'design_1_i/MAC_Unit/axi_ethernet_0/inst/mac'
 INFO: [Project 1-454] Reading design checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/ip/ip_5/bd_929b_util_vector_logic_0_0.dcp' for cell 'design_1_i/MAC_Unit/axi_ethernet_0/inst/util_vector_logic_0'
-Netlist sorting complete. Time (s): cpu = 00:00:00.5 ; elapsed = 00:00:00.5 . Memory (MB): peak = 2440.977 ; gain = 0.000 ; free physical = 20996 ; free virtual = 33249
-INFO: [Netlist 29-17] Analyzing 1082 Unisim elements for replacement
+Netlist sorting complete. Time (s): cpu = 00:00:00.24 ; elapsed = 00:00:00.24 . Memory (MB): peak = 2360.750 ; gain = 0.000 ; free physical = 26570 ; free virtual = 35204
+INFO: [Netlist 29-17] Analyzing 388 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-479] Netlist was created with Vivado 2024.1
 INFO: [Project 1-570] Preparing netlist for logic optimization
@@ -95,11 +91,8 @@ Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedSta
 Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0.xdc] for cell 'design_1_i/Processor_Clock/clk_wiz_0/inst'
 INFO: [Timing 38-35] Done setting XDC timing constraints. [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0.xdc:54]
 INFO: [Timing 38-2] Deriving generated clocks [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0.xdc:54]
-get_clocks: Time (s): cpu = 00:00:15 ; elapsed = 00:00:08 . Memory (MB): peak = 3581.723 ; gain = 928.773 ; free physical = 20109 ; free virtual = 32362
+get_clocks: Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 3404.785 ; gain = 863.133 ; free physical = 25785 ; free virtual = 34422
 Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0.xdc] for cell 'design_1_i/Processor_Clock/clk_wiz_0/inst'
-Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0.xdc] for cell 'design_1_i/axi_dma_0/U0'
-WARNING: [Vivado_Tcl 4-919] Waiver ID 'CDC-1' -from list should not be empty. [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0.xdc:61]
-Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0.xdc] for cell 'design_1_i/axi_dma_0/U0'
 Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.srcs/constrs_1/new/Master_imp.xdc]
 WARNING: [Vivado 12-584] No ports matched 'led_0'. [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.srcs/constrs_1/new/Master_imp.xdc:6]
 CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.srcs/constrs_1/new/Master_imp.xdc:6]
@@ -120,10 +113,10 @@ INFO: [Vivado 12-3272] Current instance is the top level cell 'design_1_i/MAC_Un
 Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_929b_mac_0_clocks.xdc] for cell 'design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst'
 Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_0/design_1_axis_register_slice_0_0_clocks.xdc] for cell 'design_1_i/MAC_Unit/axis_register_slice_mac_rx/inst'
 Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_0/design_1_axis_register_slice_0_0_clocks.xdc] for cell 'design_1_i/MAC_Unit/axis_register_slice_mac_rx/inst'
-Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s00_regslice_6/design_1_s00_regslice_6_clocks.xdc] for cell 'design_1_i/MAC_Unit/axis_interconnect_0/s00_couplers/s00_regslice/inst'
-Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s00_regslice_6/design_1_s00_regslice_6_clocks.xdc] for cell 'design_1_i/MAC_Unit/axis_interconnect_0/s00_couplers/s00_regslice/inst'
-Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s01_regslice_6/design_1_s01_regslice_6_clocks.xdc] for cell 'design_1_i/MAC_Unit/axis_interconnect_0/s01_couplers/s01_regslice/inst'
-Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s01_regslice_6/design_1_s01_regslice_6_clocks.xdc] for cell 'design_1_i/MAC_Unit/axis_interconnect_0/s01_couplers/s01_regslice/inst'
+Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s00_regslice_14/design_1_s00_regslice_14_clocks.xdc] for cell 'design_1_i/MAC_Unit/axis_interconnect_0/s00_couplers/s00_regslice/inst'
+Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s00_regslice_14/design_1_s00_regslice_14_clocks.xdc] for cell 'design_1_i/MAC_Unit/axis_interconnect_0/s00_couplers/s00_regslice/inst'
+Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s01_regslice_14/design_1_s01_regslice_14_clocks.xdc] for cell 'design_1_i/MAC_Unit/axis_interconnect_0/s01_couplers/s01_regslice/inst'
+Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s01_regslice_14/design_1_s01_regslice_14_clocks.xdc] for cell 'design_1_i/MAC_Unit/axis_interconnect_0/s01_couplers/s01_regslice/inst'
 Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_3/design_1_axis_register_slice_0_3_clocks.xdc] for cell 'design_1_i/IP_Handler/axis_register_slice_arp/inst'
 Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_3/design_1_axis_register_slice_0_3_clocks.xdc] for cell 'design_1_i/IP_Handler/axis_register_slice_arp/inst'
 Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_1/design_1_axis_register_slice_0_1_clocks.xdc] for cell 'design_1_i/IP_Handler/axis_register_slice_icmp/inst'
@@ -136,44 +129,34 @@ Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master
 Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_4/design_1_axis_register_slice_0_4_clocks.xdc] for cell 'design_1_i/Mac_Encode/axis_register_slice_0/inst'
 Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_5/design_1_axis_register_slice_0_5_clocks.xdc] for cell 'design_1_i/Mac_Encode/axis_register_slice_1/inst'
 Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_5/design_1_axis_register_slice_0_5_clocks.xdc] for cell 'design_1_i/Mac_Encode/axis_register_slice_1/inst'
-Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s00_regslice_7/design_1_s00_regslice_7_clocks.xdc] for cell 'design_1_i/IP_Merge/axis_interconnect_0/s00_couplers/s00_regslice/inst'
-Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s00_regslice_7/design_1_s00_regslice_7_clocks.xdc] for cell 'design_1_i/IP_Merge/axis_interconnect_0/s00_couplers/s00_regslice/inst'
-Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s01_regslice_7/design_1_s01_regslice_7_clocks.xdc] for cell 'design_1_i/IP_Merge/axis_interconnect_0/s01_couplers/s01_regslice/inst'
-Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s01_regslice_7/design_1_s01_regslice_7_clocks.xdc] for cell 'design_1_i/IP_Merge/axis_interconnect_0/s01_couplers/s01_regslice/inst'
-Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s02_regslice_0/design_1_s02_regslice_0_clocks.xdc] for cell 'design_1_i/IP_Merge/axis_interconnect_0/s02_couplers/s02_regslice/inst'
-Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s02_regslice_0/design_1_s02_regslice_0_clocks.xdc] for cell 'design_1_i/IP_Merge/axis_interconnect_0/s02_couplers/s02_regslice/inst'
+Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s00_regslice_15/design_1_s00_regslice_15_clocks.xdc] for cell 'design_1_i/IP_Merge/axis_interconnect_0/s00_couplers/s00_regslice/inst'
+Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s00_regslice_15/design_1_s00_regslice_15_clocks.xdc] for cell 'design_1_i/IP_Merge/axis_interconnect_0/s00_couplers/s00_regslice/inst'
+Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s01_regslice_15/design_1_s01_regslice_15_clocks.xdc] for cell 'design_1_i/IP_Merge/axis_interconnect_0/s01_couplers/s01_regslice/inst'
+Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_s01_regslice_15/design_1_s01_regslice_15_clocks.xdc] for cell 'design_1_i/IP_Merge/axis_interconnect_0/s01_couplers/s01_regslice/inst'
 Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_m00_regslice_0/design_1_m00_regslice_0_clocks.xdc] for cell 'design_1_i/IP_Merge/axis_interconnect_0/m00_couplers/m00_regslice/inst'
 Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_m00_regslice_0/design_1_m00_regslice_0_clocks.xdc] for cell 'design_1_i/IP_Merge/axis_interconnect_0/m00_couplers/m00_regslice/inst'
 Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_7/design_1_axis_register_slice_0_7_clocks.xdc] for cell 'design_1_i/UDP/axis_register_slice_1/inst'
 Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_7/design_1_axis_register_slice_0_7_clocks.xdc] for cell 'design_1_i/UDP/axis_register_slice_1/inst'
 Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_9/design_1_axis_register_slice_0_9_clocks.xdc] for cell 'design_1_i/UDP/axis_register_slice_3/inst'
 Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_9/design_1_axis_register_slice_0_9_clocks.xdc] for cell 'design_1_i/UDP/axis_register_slice_3/inst'
-Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0_clocks.xdc] for cell 'design_1_i/axi_dma_0/U0'
-Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0_clocks.xdc] for cell 'design_1_i/axi_dma_0/U0'
-INFO: [Project 1-1714] 10 XPM XDC files have been applied to the design.
+INFO: [Project 1-1714] 6 XPM XDC files have been applied to the design.
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
 INFO: [Project 1-1687] 53 scoped IP constraints or related sub-commands were skipped due to synthesis logic optimizations usually triggered by constant connectivity or unconnected output pins. To review the skipped constraints and messages, run the command 'set_param netlist.IPMsgFiltering false' before opening the design.
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 20092 ; free virtual = 32345
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25736 ; free virtual = 34412
 INFO: [Project 1-111] Unisim Transformation Summary:
-  A total of 325 instances were transformed.
+  A total of 141 instances were transformed.
   IBUF => IBUF (IBUFCTRL, INBUF): 6 instances
   IBUFDS => IBUFDS (DIFFINBUF, IBUFCTRL): 1 instance 
   IOBUF => IOBUF (IBUFCTRL, INBUF, OBUFT): 1 instance 
-  RAM128X1S => RAM128X1S (MUXF7, RAMS64E(x2)): 1 instance 
-  RAM16X1S => RAM32X1S (RAMS32): 1 instance 
-  RAM256X1S => RAM256X1S (MUXF7(x2), MUXF8, RAMS64E(x4)): 1 instance 
-  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 6 instances
-  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 82 instances
-  RAM32X1S => RAM32X1S (RAMS32): 1 instance 
-  RAM512X1S => RAM512X1S (MUXF7(x4), MUXF8(x2), MUXF9, RAMS64E1(x8)): 1 instance 
-  RAM64M => RAM64M (RAMD64E(x4)): 6 instances
-  RAM64M8 => RAM64M8 (RAMD64E(x8)): 136 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 1 instance 
+  RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 20 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 2 instances
+  RAM64M8 => RAM64M8 (RAMD64E(x8)): 29 instances
   RAM64X1D => RAM64X1D (RAMD64E(x2)): 81 instances
-  RAM64X1S => RAM64X1S (RAMS64E): 1 instance 
 
-63 Infos, 3 Warnings, 3 Critical Warnings and 0 Errors encountered.
+59 Infos, 2 Warnings, 3 Critical Warnings and 0 Errors encountered.
 link_design completed successfully
-link_design: Time (s): cpu = 00:00:42 ; elapsed = 00:00:30 . Memory (MB): peak = 4008.926 ; gain = 2553.105 ; free physical = 20092 ; free virtual = 32345
+link_design: Time (s): cpu = 00:00:27 ; elapsed = 00:00:24 . Memory (MB): peak = 3772.965 ; gain = 2325.934 ; free physical = 25736 ; free virtual = 34412
 Command: opt_design
 Attempting to get a license for feature 'Implementation' and/or device 'xczu3eg'
 INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xczu3eg'
@@ -184,14 +167,14 @@ INFO: [DRC 23-27] Running DRC with 8 threads
 INFO: [Project 1-461] DRC finished with 0 Errors
 INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
 
-Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.77 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 20086 ; free virtual = 32339
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25726 ; free virtual = 34403
 
 Starting Cache Timing Information Task
 INFO: [Constraints 18-483] create_clock: no pin(s)/port(s)/net(s) specified as objects, only virtual clock 'design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst_rgmii_rx_clk' will be created. If you don't want this, please specify pin(s)/ports(s)/net(s) as objects to the command. [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_929b_mac_0_clocks.xdc:28]
 INFO: [Timing 38-35] Done setting XDC timing constraints.
-Ending Cache Timing Information Task | Checksum: 28340f95b
+Ending Cache Timing Information Task | Checksum: 1e82a45c9
 
-Time (s): cpu = 00:00:08 ; elapsed = 00:00:02 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 20072 ; free virtual = 32325
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.96 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25716 ; free virtual = 34394
 
 Starting Logic Optimization Task
 
@@ -203,110 +186,110 @@ Phase 1.1.1 Generate And Synthesize Debug Cores
 INFO: [Chipscope 16-329] Generating Script for core instance : dbg_hub 
 INFO: [IP_Flow 19-3806] Processing IP xilinx.com:ip:xsdbm:3.0 for cell dbg_hub_CV.
 INFO: [Chipscope 16-469] Using cached IP synthesis design for IP xilinx.com:ip:xsdbm:3.0, cache-ID = ecc807917c8a3ccd.
-Done building netlist checker database: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19768 ; free virtual = 32024
-Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.04 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19763 ; free virtual = 32019
-Phase 1.1.1 Generate And Synthesize Debug Cores | Checksum: 1e3d470f8
+Done building netlist checker database: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25358 ; free virtual = 34081
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25356 ; free virtual = 34079
+Phase 1.1.1 Generate And Synthesize Debug Cores | Checksum: 228c53288
 
-Time (s): cpu = 00:00:23 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19763 ; free virtual = 32019
-Phase 1.1 Core Generation And Design Setup | Checksum: 1e3d470f8
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:25 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25356 ; free virtual = 34079
+Phase 1.1 Core Generation And Design Setup | Checksum: 228c53288
 
-Time (s): cpu = 00:00:23 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19763 ; free virtual = 32019
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:25 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25356 ; free virtual = 34079
 
 Phase 1.2 Setup Constraints And Sort Netlist
-Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 1e3d470f8
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: 228c53288
 
-Time (s): cpu = 00:00:23 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19763 ; free virtual = 32019
-Phase 1 Initialization | Checksum: 1e3d470f8
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:25 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25356 ; free virtual = 34079
+Phase 1 Initialization | Checksum: 228c53288
 
-Time (s): cpu = 00:00:23 ; elapsed = 00:00:27 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19763 ; free virtual = 32019
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:25 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25356 ; free virtual = 34079
 
 Phase 2 Timer Update And Timing Data Collection
 
 Phase 2.1 Timer Update
-Phase 2.1 Timer Update | Checksum: 1e3d470f8
+Phase 2.1 Timer Update | Checksum: 228c53288
 
-Time (s): cpu = 00:00:28 ; elapsed = 00:00:28 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19761 ; free virtual = 32017
+Time (s): cpu = 00:00:19 ; elapsed = 00:00:26 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25356 ; free virtual = 34079
 
 Phase 2.2 Timing Data Collection
-Phase 2.2 Timing Data Collection | Checksum: 1e3d470f8
+Phase 2.2 Timing Data Collection | Checksum: 228c53288
 
-Time (s): cpu = 00:00:28 ; elapsed = 00:00:28 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19751 ; free virtual = 32008
-Phase 2 Timer Update And Timing Data Collection | Checksum: 1e3d470f8
+Time (s): cpu = 00:00:19 ; elapsed = 00:00:26 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25355 ; free virtual = 34077
+Phase 2 Timer Update And Timing Data Collection | Checksum: 228c53288
 
-Time (s): cpu = 00:00:28 ; elapsed = 00:00:28 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19751 ; free virtual = 32008
+Time (s): cpu = 00:00:19 ; elapsed = 00:00:26 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25355 ; free virtual = 34077
 
 Phase 3 Retarget
 INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 0 AND Number of Transformed insts Created are: 0
-INFO: [Opt 31-1566] Pulled 36 inverters resulting in an inversion of 436 pins
-INFO: [Opt 31-138] Pushed 40 inverter(s) to 6095 load pin(s).
+INFO: [Opt 31-1566] Pulled 14 inverters resulting in an inversion of 119 pins
+INFO: [Opt 31-138] Pushed 24 inverter(s) to 1734 load pin(s).
 INFO: [Opt 31-49] Retargeted 0 cell(s).
-Phase 3 Retarget | Checksum: 1beda780e
+Phase 3 Retarget | Checksum: 1dfa7186f
 
-Time (s): cpu = 00:00:30 ; elapsed = 00:00:30 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19751 ; free virtual = 32007
-Retarget | Checksum: 1beda780e
-INFO: [Opt 31-389] Phase Retarget created 1543 cells and removed 2533 cells
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:27 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25354 ; free virtual = 34076
+Retarget | Checksum: 1dfa7186f
+INFO: [Opt 31-389] Phase Retarget created 539 cells and removed 1444 cells
 INFO: [Opt 31-1021] In phase Retarget, 75 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
 
 Phase 4 Constant propagation
-INFO: [Opt 31-138] Pushed 4 inverter(s) to 7 load pin(s).
-Phase 4 Constant propagation | Checksum: 1084de729
+INFO: [Opt 31-138] Pushed 1 inverter(s) to 1 load pin(s).
+Phase 4 Constant propagation | Checksum: 22b1fb4de
 
-Time (s): cpu = 00:00:32 ; elapsed = 00:00:32 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19751 ; free virtual = 32007
-Constant propagation | Checksum: 1084de729
-INFO: [Opt 31-389] Phase Constant propagation created 2424 cells and removed 17674 cells
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:27 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25354 ; free virtual = 34076
+Constant propagation | Checksum: 22b1fb4de
+INFO: [Opt 31-389] Phase Constant propagation created 296 cells and removed 6037 cells
 INFO: [Opt 31-1021] In phase Constant propagation, 315 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
 
 Phase 5 Sweep
-Phase 5 Sweep | Checksum: 11b38e142
+Phase 5 Sweep | Checksum: 1e288cfb3
 
-Time (s): cpu = 00:00:34 ; elapsed = 00:00:34 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19751 ; free virtual = 32008
-Sweep | Checksum: 11b38e142
-INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 24637 cells
-INFO: [Opt 31-1021] In phase Sweep, 1596 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+Time (s): cpu = 00:00:22 ; elapsed = 00:00:29 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25354 ; free virtual = 34076
+Sweep | Checksum: 1e288cfb3
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 9385 cells
+INFO: [Opt 31-1021] In phase Sweep, 1595 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
 
 Phase 6 BUFG optimization
 INFO: [Opt 31-1077] Phase BUFG optimization inserted 0 global clock buffer(s) for CLOCK_LOW_FANOUT.
-Phase 6 BUFG optimization | Checksum: 11b38e142
+Phase 6 BUFG optimization | Checksum: 1e288cfb3
 
-Time (s): cpu = 00:00:35 ; elapsed = 00:00:35 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19751 ; free virtual = 32008
-BUFG optimization | Checksum: 11b38e142
+Time (s): cpu = 00:00:22 ; elapsed = 00:00:29 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25354 ; free virtual = 34076
+BUFG optimization | Checksum: 1e288cfb3
 INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
 INFO: [Opt 31-1021] In phase BUFG optimization, 2 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
 
 Phase 7 Shift Register Optimization
 INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
-Phase 7 Shift Register Optimization | Checksum: 11b38e142
+Phase 7 Shift Register Optimization | Checksum: 1e288cfb3
 
-Time (s): cpu = 00:00:35 ; elapsed = 00:00:35 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19751 ; free virtual = 32008
-Shift Register Optimization | Checksum: 11b38e142
+Time (s): cpu = 00:00:22 ; elapsed = 00:00:29 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25354 ; free virtual = 34076
+Shift Register Optimization | Checksum: 1e288cfb3
 INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
 
 Phase 8 Post Processing Netlist
-Phase 8 Post Processing Netlist | Checksum: 11b38e142
+Phase 8 Post Processing Netlist | Checksum: 1e288cfb3
 
-Time (s): cpu = 00:00:35 ; elapsed = 00:00:35 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19751 ; free virtual = 32007
-Post Processing Netlist | Checksum: 11b38e142
+Time (s): cpu = 00:00:22 ; elapsed = 00:00:29 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25354 ; free virtual = 34076
+Post Processing Netlist | Checksum: 1e288cfb3
 INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
 INFO: [Opt 31-1021] In phase Post Processing Netlist, 65 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
 
 Phase 9 Finalization
 
 Phase 9.1 Finalizing Design Cores and Updating Shapes
-Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: 1db83a1b3
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: 2460a1f31
 
-Time (s): cpu = 00:00:36 ; elapsed = 00:00:35 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19751 ; free virtual = 32007
+Time (s): cpu = 00:00:22 ; elapsed = 00:00:29 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25354 ; free virtual = 34076
 
 Phase 9.2 Verifying Netlist Connectivity
 
 Starting Connectivity Check Task
 
-Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19751 ; free virtual = 32007
-Phase 9.2 Verifying Netlist Connectivity | Checksum: 1db83a1b3
+Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25354 ; free virtual = 34076
+Phase 9.2 Verifying Netlist Connectivity | Checksum: 2460a1f31
 
-Time (s): cpu = 00:00:36 ; elapsed = 00:00:36 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19751 ; free virtual = 32007
-Phase 9 Finalization | Checksum: 1db83a1b3
+Time (s): cpu = 00:00:22 ; elapsed = 00:00:29 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25354 ; free virtual = 34076
+Phase 9 Finalization | Checksum: 2460a1f31
 
-Time (s): cpu = 00:00:36 ; elapsed = 00:00:36 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19751 ; free virtual = 32007
+Time (s): cpu = 00:00:22 ; elapsed = 00:00:29 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25354 ; free virtual = 34076
 Opt_design Change Summary
 =========================
 
@@ -314,18 +297,18 @@ Opt_design Change Summary
 -------------------------------------------------------------------------------------------------------------------------
 |  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
 -------------------------------------------------------------------------------------------------------------------------
-|  Retarget                     |            1543  |            2533  |                                             75  |
-|  Constant propagation         |            2424  |           17674  |                                            315  |
-|  Sweep                        |               0  |           24637  |                                           1596  |
+|  Retarget                     |             539  |            1444  |                                             75  |
+|  Constant propagation         |             296  |            6037  |                                            315  |
+|  Sweep                        |               0  |            9385  |                                           1595  |
 |  BUFG optimization            |               0  |               0  |                                              2  |
 |  Shift Register Optimization  |               0  |               0  |                                              0  |
 |  Post Processing Netlist      |               0  |               0  |                                             65  |
 -------------------------------------------------------------------------------------------------------------------------
 
 
-Ending Logic Optimization Task | Checksum: 1db83a1b3
+Ending Logic Optimization Task | Checksum: 2460a1f31
 
-Time (s): cpu = 00:00:36 ; elapsed = 00:00:36 . Memory (MB): peak = 4008.926 ; gain = 0.000 ; free physical = 19751 ; free virtual = 32007
+Time (s): cpu = 00:00:22 ; elapsed = 00:00:29 . Memory (MB): peak = 3772.965 ; gain = 0.000 ; free physical = 25354 ; free virtual = 34076
 
 Starting Power Optimization Task
 INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
@@ -339,39 +322,39 @@ Finished Running Vector-less Activity Propagation
 
 
 Starting PowerOpt Patch Enables Task
-INFO: [Pwropt 34-162] WRITE_MODE attribute of 1 BRAM(s) out of a total of 51 has been updated to save power. Run report_power_opt to get a complete listing of the BRAMs updated.
+INFO: [Pwropt 34-162] WRITE_MODE attribute of 1 BRAM(s) out of a total of 10 has been updated to save power. Run report_power_opt to get a complete listing of the BRAMs updated.
 INFO: [Constraints 18-483] create_clock: no pin(s)/port(s)/net(s) specified as objects, only virtual clock 'design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst_rgmii_rx_clk' will be created. If you don't want this, please specify pin(s)/ports(s)/net(s) as objects to the command. [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_929b_mac_0_clocks.xdc:28]
 INFO: [Timing 38-35] Done setting XDC timing constraints.
-INFO: [Pwropt 34-201] Structural ODC has moved 22 WE to EN ports
-Number of BRAM Ports augmented: 17 newly gated: 26 Total Ports: 102
-Ending PowerOpt Patch Enables Task | Checksum: 1f899a3a8
+INFO: [Pwropt 34-201] Structural ODC has moved 5 WE to EN ports
+Number of BRAM Ports augmented: 3 newly gated: 5 Total Ports: 20
+Ending PowerOpt Patch Enables Task | Checksum: 23bdd1c7d
 
-Time (s): cpu = 00:00:06 ; elapsed = 00:00:02 . Memory (MB): peak = 4538.871 ; gain = 0.000 ; free physical = 19279 ; free virtual = 31536
-Ending Power Optimization Task | Checksum: 1f899a3a8
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.9 . Memory (MB): peak = 4111.664 ; gain = 0.000 ; free physical = 25118 ; free virtual = 33845
+Ending Power Optimization Task | Checksum: 23bdd1c7d
 
-Time (s): cpu = 00:00:24 ; elapsed = 00:00:09 . Memory (MB): peak = 4538.871 ; gain = 529.945 ; free physical = 19279 ; free virtual = 31536
+Time (s): cpu = 00:00:11 ; elapsed = 00:00:05 . Memory (MB): peak = 4111.664 ; gain = 338.699 ; free physical = 25118 ; free virtual = 33845
 
 Starting Final Cleanup Task
 
 Starting Logic Optimization Task
 INFO: [Constraints 18-483] create_clock: no pin(s)/port(s)/net(s) specified as objects, only virtual clock 'design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst_rgmii_rx_clk' will be created. If you don't want this, please specify pin(s)/ports(s)/net(s) as objects to the command. [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_929b_mac_0_clocks.xdc:28]
 INFO: [Timing 38-35] Done setting XDC timing constraints.
-Ending Logic Optimization Task | Checksum: 16be4dc54
+Ending Logic Optimization Task | Checksum: 1829ae35f
 
-Time (s): cpu = 00:00:09 ; elapsed = 00:00:03 . Memory (MB): peak = 4538.871 ; gain = 0.000 ; free physical = 19274 ; free virtual = 31531
-Ending Final Cleanup Task | Checksum: 16be4dc54
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:01 . Memory (MB): peak = 4111.664 ; gain = 0.000 ; free physical = 25113 ; free virtual = 33840
+Ending Final Cleanup Task | Checksum: 1829ae35f
 
-Time (s): cpu = 00:00:10 ; elapsed = 00:00:04 . Memory (MB): peak = 4538.871 ; gain = 0.000 ; free physical = 19274 ; free virtual = 31531
+Time (s): cpu = 00:00:05 ; elapsed = 00:00:03 . Memory (MB): peak = 4111.664 ; gain = 0.000 ; free physical = 25113 ; free virtual = 33840
 
 Starting Netlist Obfuscation Task
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4538.871 ; gain = 0.000 ; free physical = 19274 ; free virtual = 31531
-Ending Netlist Obfuscation Task | Checksum: 16be4dc54
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4111.664 ; gain = 0.000 ; free physical = 25113 ; free virtual = 33840
+Ending Netlist Obfuscation Task | Checksum: 1829ae35f
 
-Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4538.871 ; gain = 0.000 ; free physical = 19274 ; free virtual = 31531
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4111.664 ; gain = 0.000 ; free physical = 25113 ; free virtual = 33840
 INFO: [Common 17-83] Releasing license: Implementation
-107 Infos, 3 Warnings, 3 Critical Warnings and 0 Errors encountered.
+103 Infos, 2 Warnings, 3 Critical Warnings and 0 Errors encountered.
 opt_design completed successfully
-opt_design: Time (s): cpu = 00:01:22 ; elapsed = 00:00:53 . Memory (MB): peak = 4538.871 ; gain = 529.945 ; free physical = 19274 ; free virtual = 31531
+opt_design: Time (s): cpu = 00:00:45 ; elapsed = 00:00:40 . Memory (MB): peak = 4111.664 ; gain = 338.699 ; free physical = 25113 ; free virtual = 33840
 INFO: [Vivado 12-24828] Executing command : report_drc -file design_1_wrapper_drc_opted.rpt -pb design_1_wrapper_drc_opted.pb -rpx design_1_wrapper_drc_opted.rpx
 Command: report_drc -file design_1_wrapper_drc_opted.rpt -pb design_1_wrapper_drc_opted.pb -rpx design_1_wrapper_drc_opted.rpx
 INFO: [IP_Flow 19-1839] IP Catalog is up to date.
@@ -381,16 +364,16 @@ report_drc completed successfully
 INFO: [Constraints 18-483] create_clock: no pin(s)/port(s)/net(s) specified as objects, only virtual clock 'design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst_rgmii_rx_clk' will be created. If you don't want this, please specify pin(s)/ports(s)/net(s) as objects to the command. [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_929b_mac_0_clocks.xdc:28]
 INFO: [Timing 38-35] Done setting XDC timing constraints.
 INFO: [Timing 38-480] Writing timing data to binary archive.
-Wrote PlaceDB: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4570.887 ; gain = 0.000 ; free physical = 19272 ; free virtual = 31528
-Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4570.887 ; gain = 0.000 ; free physical = 19272 ; free virtual = 31528
+Wrote PlaceDB: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4134.777 ; gain = 0.000 ; free physical = 25103 ; free virtual = 33832
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4134.777 ; gain = 0.000 ; free physical = 25103 ; free virtual = 33832
 Writing XDEF routing.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.21 ; elapsed = 00:00:00.05 . Memory (MB): peak = 4570.887 ; gain = 0.000 ; free physical = 19269 ; free virtual = 31529
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.11 ; elapsed = 00:00:00.03 . Memory (MB): peak = 4134.777 ; gain = 0.000 ; free physical = 25102 ; free virtual = 33832
 Writing XDEF routing logical nets.
 Writing XDEF routing special nets.
-Wrote RouteStorage: Time (s): cpu = 00:00:00.36 ; elapsed = 00:00:00.09 . Memory (MB): peak = 4570.887 ; gain = 0.000 ; free physical = 19269 ; free virtual = 31531
-Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4570.887 ; gain = 0.000 ; free physical = 19269 ; free virtual = 31531
-Wrote Device Cache: Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4570.887 ; gain = 0.000 ; free physical = 19266 ; free virtual = 31531
-Write Physdb Complete: Time (s): cpu = 00:00:00.44 ; elapsed = 00:00:00.12 . Memory (MB): peak = 4570.887 ; gain = 0.000 ; free physical = 19266 ; free virtual = 31531
+Wrote RouteStorage: Time (s): cpu = 00:00:00.28 ; elapsed = 00:00:00.07 . Memory (MB): peak = 4134.777 ; gain = 0.000 ; free physical = 25101 ; free virtual = 33832
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4134.777 ; gain = 0.000 ; free physical = 25101 ; free virtual = 33832
+Wrote Device Cache: Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.02 . Memory (MB): peak = 4134.777 ; gain = 0.000 ; free physical = 25098 ; free virtual = 33833
+Write Physdb Complete: Time (s): cpu = 00:00:00.36 ; elapsed = 00:00:00.1 . Memory (MB): peak = 4134.777 ; gain = 0.000 ; free physical = 25098 ; free virtual = 33833
 INFO: [Common 17-1381] The checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/impl_1/design_1_wrapper_opt.dcp' has been generated.
 INFO: [Chipscope 16-240] Debug cores have already been implemented
 Command: place_design
@@ -411,11 +394,11 @@ Starting Placer Task
 Phase 1 Placer Initialization
 
 Phase 1.1 Placer Initialization Netlist Sorting
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4570.887 ; gain = 0.000 ; free physical = 19256 ; free virtual = 31526
-Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 15525b87a
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4134.777 ; gain = 0.000 ; free physical = 25090 ; free virtual = 33828
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: e52b120e
 
-Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 4570.887 ; gain = 0.000 ; free physical = 19256 ; free virtual = 31526
-Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4570.887 ; gain = 0.000 ; free physical = 19256 ; free virtual = 31526
+Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.03 . Memory (MB): peak = 4134.777 ; gain = 0.000 ; free physical = 25090 ; free virtual = 33828
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4134.777 ; gain = 0.000 ; free physical = 25090 ; free virtual = 33828
 
 Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
 WARNING: [Device 21-9073] RSS factor Speedmodel not found for intent code NODE_GLOBAL_VDISTR
@@ -428,22 +411,22 @@ INFO: [Place 30-1907] design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_
 INFO: [Place 30-1907] design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_idelayctrl_common_i_REPLICATED_0_1 replication was created for design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_idelayctrl_common_i IDELAYCTRL
 INFO: [Constraints 18-483] create_clock: no pin(s)/port(s)/net(s) specified as objects, only virtual clock 'design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst_rgmii_rx_clk' will be created. If you don't want this, please specify pin(s)/ports(s)/net(s) as objects to the command. [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_929b_mac_0_clocks.xdc:28]
 INFO: [Timing 38-35] Done setting XDC timing constraints.
-Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: 128bcb98f
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: 18820cfd7
 
-Time (s): cpu = 00:00:13 ; elapsed = 00:00:11 . Memory (MB): peak = 4805.242 ; gain = 234.355 ; free physical = 18865 ; free virtual = 31136
+Time (s): cpu = 00:00:11 ; elapsed = 00:00:10 . Memory (MB): peak = 4566.820 ; gain = 432.043 ; free physical = 24390 ; free virtual = 33263
 
 Phase 1.3 Build Placer Netlist Model
-Phase 1.3 Build Placer Netlist Model | Checksum: 1657d408c
+Phase 1.3 Build Placer Netlist Model | Checksum: 20ae513dd
 
-Time (s): cpu = 00:00:30 ; elapsed = 00:00:18 . Memory (MB): peak = 4837.258 ; gain = 266.371 ; free physical = 18864 ; free virtual = 31135
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:13 . Memory (MB): peak = 4598.836 ; gain = 464.059 ; free physical = 24388 ; free virtual = 33262
 
 Phase 1.4 Constrain Clocks/Macros
-Phase 1.4 Constrain Clocks/Macros | Checksum: 1657d408c
+Phase 1.4 Constrain Clocks/Macros | Checksum: 20ae513dd
 
-Time (s): cpu = 00:00:30 ; elapsed = 00:00:18 . Memory (MB): peak = 4837.258 ; gain = 266.371 ; free physical = 18864 ; free virtual = 31135
-Phase 1 Placer Initialization | Checksum: 1657d408c
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:13 . Memory (MB): peak = 4598.836 ; gain = 464.059 ; free physical = 24388 ; free virtual = 33262
+Phase 1 Placer Initialization | Checksum: 20ae513dd
 
-Time (s): cpu = 00:00:30 ; elapsed = 00:00:18 . Memory (MB): peak = 4837.258 ; gain = 266.371 ; free physical = 18864 ; free virtual = 31135
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:13 . Memory (MB): peak = 4598.836 ; gain = 464.059 ; free physical = 24388 ; free virtual = 33262
 
 Phase 2 Global Placement
 
@@ -452,62 +435,62 @@ Phase 2.1 Floorplanning
 Phase 2.1.1 Partition Driven Placement
 
 Phase 2.1.1.1 PBP: Partition Driven Placement
-Phase 2.1.1.1 PBP: Partition Driven Placement | Checksum: 20d1c6a3c
+Phase 2.1.1.1 PBP: Partition Driven Placement | Checksum: 209981829
 
-Time (s): cpu = 00:00:49 ; elapsed = 00:00:25 . Memory (MB): peak = 4837.258 ; gain = 266.371 ; free physical = 18850 ; free virtual = 31121
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:16 . Memory (MB): peak = 4598.836 ; gain = 464.059 ; free physical = 24372 ; free virtual = 33248
 
 Phase 2.1.1.2 PBP: Clock Region Placement
 INFO: [Place 30-3162] Check ILP status : ILP-based clock placer completed successfully.
-Phase 2.1.1.2 PBP: Clock Region Placement | Checksum: 20d1c6a3c
+Phase 2.1.1.2 PBP: Clock Region Placement | Checksum: 209981829
 
-Time (s): cpu = 00:00:50 ; elapsed = 00:00:26 . Memory (MB): peak = 4837.258 ; gain = 266.371 ; free physical = 18850 ; free virtual = 31121
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:16 . Memory (MB): peak = 4598.836 ; gain = 464.059 ; free physical = 24370 ; free virtual = 33248
 
 Phase 2.1.1.3 PBP: Compute Congestion
-Phase 2.1.1.3 PBP: Compute Congestion | Checksum: 20d1c6a3c
+Phase 2.1.1.3 PBP: Compute Congestion | Checksum: 209981829
 
-Time (s): cpu = 00:00:59 ; elapsed = 00:00:29 . Memory (MB): peak = 5060.242 ; gain = 489.355 ; free physical = 18602 ; free virtual = 30873
+Time (s): cpu = 00:00:36 ; elapsed = 00:00:19 . Memory (MB): peak = 4831.820 ; gain = 697.043 ; free physical = 23675 ; free virtual = 32980
 
 Phase 2.1.1.4 PBP: UpdateTiming
-Phase 2.1.1.4 PBP: UpdateTiming | Checksum: 13713c903
+Phase 2.1.1.4 PBP: UpdateTiming | Checksum: 24335ebc5
 
-Time (s): cpu = 00:01:02 ; elapsed = 00:00:30 . Memory (MB): peak = 5092.258 ; gain = 521.371 ; free physical = 18602 ; free virtual = 30873
+Time (s): cpu = 00:00:37 ; elapsed = 00:00:20 . Memory (MB): peak = 4863.836 ; gain = 729.059 ; free physical = 23674 ; free virtual = 32980
 
 Phase 2.1.1.5 PBP: Add part constraints
-Phase 2.1.1.5 PBP: Add part constraints | Checksum: 13713c903
+Phase 2.1.1.5 PBP: Add part constraints | Checksum: 24335ebc5
 
-Time (s): cpu = 00:01:02 ; elapsed = 00:00:30 . Memory (MB): peak = 5092.258 ; gain = 521.371 ; free physical = 18602 ; free virtual = 30873
-Phase 2.1.1 Partition Driven Placement | Checksum: 13713c903
+Time (s): cpu = 00:00:37 ; elapsed = 00:00:20 . Memory (MB): peak = 4863.836 ; gain = 729.059 ; free physical = 23674 ; free virtual = 32980
+Phase 2.1.1 Partition Driven Placement | Checksum: 24335ebc5
 
-Time (s): cpu = 00:01:02 ; elapsed = 00:00:30 . Memory (MB): peak = 5092.258 ; gain = 521.371 ; free physical = 18602 ; free virtual = 30873
-Phase 2.1 Floorplanning | Checksum: 13713c903
+Time (s): cpu = 00:00:37 ; elapsed = 00:00:20 . Memory (MB): peak = 4863.836 ; gain = 729.059 ; free physical = 23674 ; free virtual = 32980
+Phase 2.1 Floorplanning | Checksum: 24335ebc5
 
-Time (s): cpu = 00:01:02 ; elapsed = 00:00:30 . Memory (MB): peak = 5092.258 ; gain = 521.371 ; free physical = 18602 ; free virtual = 30873
+Time (s): cpu = 00:00:37 ; elapsed = 00:00:20 . Memory (MB): peak = 4863.836 ; gain = 729.059 ; free physical = 23674 ; free virtual = 32980
 
 Phase 2.2 Update Timing before SLR Path Opt
-Phase 2.2 Update Timing before SLR Path Opt | Checksum: 13713c903
+Phase 2.2 Update Timing before SLR Path Opt | Checksum: 24335ebc5
 
-Time (s): cpu = 00:01:03 ; elapsed = 00:00:30 . Memory (MB): peak = 5092.258 ; gain = 521.371 ; free physical = 18602 ; free virtual = 30873
+Time (s): cpu = 00:00:37 ; elapsed = 00:00:20 . Memory (MB): peak = 4863.836 ; gain = 729.059 ; free physical = 23674 ; free virtual = 32980
 
 Phase 2.3 Post-Processing in Floorplanning
-Phase 2.3 Post-Processing in Floorplanning | Checksum: 13713c903
+Phase 2.3 Post-Processing in Floorplanning | Checksum: 24335ebc5
 
-Time (s): cpu = 00:01:03 ; elapsed = 00:00:30 . Memory (MB): peak = 5092.258 ; gain = 521.371 ; free physical = 18602 ; free virtual = 30873
+Time (s): cpu = 00:00:37 ; elapsed = 00:00:20 . Memory (MB): peak = 4863.836 ; gain = 729.059 ; free physical = 23674 ; free virtual = 32980
 
 Phase 2.4 Global Placement Core
 
 Phase 2.4.1 UpdateTiming Before Physical Synthesis
-Phase 2.4.1 UpdateTiming Before Physical Synthesis | Checksum: ccd45129
+Phase 2.4.1 UpdateTiming Before Physical Synthesis | Checksum: 22eb24ae2
 
-Time (s): cpu = 00:02:13 ; elapsed = 00:00:54 . Memory (MB): peak = 5161.258 ; gain = 590.371 ; free physical = 18515 ; free virtual = 30785
+Time (s): cpu = 00:01:19 ; elapsed = 00:00:33 . Memory (MB): peak = 4909.836 ; gain = 775.059 ; free physical = 23619 ; free virtual = 32926
 
 Phase 2.4.2 Physical Synthesis In Placer
-INFO: [Physopt 32-1035] Found 0 LUTNM shape to break, 1447 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1035] Found 0 LUTNM shape to break, 594 LUT instances to create LUTNM shape
 INFO: [Physopt 32-1044] Break lutnm for timing: one critical 0, two critical 0, total 0, new lutff created 0
-INFO: [Physopt 32-1138] End 1 Pass. Optimized 590 nets or LUTs. Breaked 0 LUT, combined 590 existing LUTs and moved 0 existing LUT
-INFO: [Physopt 32-1030] Pass 1. Identified 20 candidate driver sets for equivalent driver rewiring.
-INFO: [Physopt 32-661] Optimized 10 nets.  Re-placed 60 instances.
-INFO: [Physopt 32-775] End 1 Pass. Optimized 10 nets or cells. Created 1 new cell, deleted 1 existing cell and moved 60 existing cells
-Netlist sorting complete. Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:00.08 . Memory (MB): peak = 5161.258 ; gain = 0.000 ; free physical = 18514 ; free virtual = 30785
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 265 nets or LUTs. Breaked 0 LUT, combined 265 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-1030] Pass 1. Identified 3 candidate driver sets for equivalent driver rewiring.
+INFO: [Physopt 32-661] Optimized 2 nets.  Re-placed 5 instances.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 2 nets or cells. Created 1 new cell, deleted 1 existing cell and moved 5 existing cells
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4909.836 ; gain = 0.000 ; free physical = 23619 ; free virtual = 32927
 INFO: [Physopt 32-65] No nets found for high-fanout optimization.
 INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
 INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
@@ -526,7 +509,7 @@ INFO: [Physopt 32-846] No candidate cells for URAM register optimization found i
 INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
 INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
 INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
-Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 5161.258 ; gain = 0.000 ; free physical = 18515 ; free virtual = 30786
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4909.836 ; gain = 0.000 ; free physical = 23619 ; free virtual = 32927
 
 Summary of Physical Synthesis Optimizations
 ============================================
@@ -535,9 +518,9 @@ Summary of Physical Synthesis Optimizations
 -----------------------------------------------------------------------------------------------------------------------------------------------------------
 |  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
 -----------------------------------------------------------------------------------------------------------------------------------------------------------
-|  LUT Combining                                    |            0  |            590  |                   590  |           0  |           1  |  00:00:01  |
+|  LUT Combining                                    |            0  |            265  |                   265  |           0  |           1  |  00:00:00  |
 |  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
-|  Equivalent Driver Rewiring                       |            1  |              1  |                    10  |           0  |           1  |  00:00:01  |
+|  Equivalent Driver Rewiring                       |            1  |              1  |                     2  |           0  |           1  |  00:00:00  |
 |  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
 |  DSP Register                                     |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
 |  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
@@ -545,64 +528,64 @@ Summary of Physical Synthesis Optimizations
 |  BRAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
 |  URAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
 |  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
-|  Total                                            |            1  |            591  |                   600  |           0  |          10  |  00:00:02  |
+|  Total                                            |            1  |            266  |                   267  |           0  |          10  |  00:00:01  |
 -----------------------------------------------------------------------------------------------------------------------------------------------------------
 
 
-Phase 2.4.2 Physical Synthesis In Placer | Checksum: ef5d72e5
+Phase 2.4.2 Physical Synthesis In Placer | Checksum: 2394372ac
 
-Time (s): cpu = 00:02:18 ; elapsed = 00:00:58 . Memory (MB): peak = 5161.258 ; gain = 590.371 ; free physical = 18515 ; free virtual = 30786
-Phase 2.4 Global Placement Core | Checksum: 157f87906
+Time (s): cpu = 00:01:21 ; elapsed = 00:00:35 . Memory (MB): peak = 4909.836 ; gain = 775.059 ; free physical = 23619 ; free virtual = 32927
+Phase 2.4 Global Placement Core | Checksum: 16b892e0c
 
-Time (s): cpu = 00:02:31 ; elapsed = 00:01:02 . Memory (MB): peak = 5161.258 ; gain = 590.371 ; free physical = 18515 ; free virtual = 30786
-Phase 2 Global Placement | Checksum: 157f87906
+Time (s): cpu = 00:01:32 ; elapsed = 00:00:38 . Memory (MB): peak = 4909.836 ; gain = 775.059 ; free physical = 23616 ; free virtual = 32925
+Phase 2 Global Placement | Checksum: 16b892e0c
 
-Time (s): cpu = 00:02:31 ; elapsed = 00:01:02 . Memory (MB): peak = 5161.258 ; gain = 590.371 ; free physical = 18515 ; free virtual = 30786
+Time (s): cpu = 00:01:32 ; elapsed = 00:00:38 . Memory (MB): peak = 4909.836 ; gain = 775.059 ; free physical = 23616 ; free virtual = 32925
 
 Phase 3 Detail Placement
 
 Phase 3.1 Commit Multi Column Macros
-Phase 3.1 Commit Multi Column Macros | Checksum: 1f391670d
+Phase 3.1 Commit Multi Column Macros | Checksum: 17310404b
 
-Time (s): cpu = 00:02:43 ; elapsed = 00:01:05 . Memory (MB): peak = 5161.258 ; gain = 590.371 ; free physical = 18515 ; free virtual = 30786
+Time (s): cpu = 00:01:43 ; elapsed = 00:00:41 . Memory (MB): peak = 4909.836 ; gain = 775.059 ; free physical = 23615 ; free virtual = 32924
 
 Phase 3.2 Commit Most Macros & LUTRAMs
-Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 1fc7d929b
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 221e28545
 
-Time (s): cpu = 00:02:48 ; elapsed = 00:01:07 . Memory (MB): peak = 5161.258 ; gain = 590.371 ; free physical = 18514 ; free virtual = 30785
+Time (s): cpu = 00:01:45 ; elapsed = 00:00:42 . Memory (MB): peak = 4909.836 ; gain = 775.059 ; free physical = 23614 ; free virtual = 32923
 
 Phase 3.3 Small Shape DP
 
 Phase 3.3.1 Small Shape Clustering
-Phase 3.3.1 Small Shape Clustering | Checksum: 1e5cb3eea
+Phase 3.3.1 Small Shape Clustering | Checksum: 20f9c44fe
 
-Time (s): cpu = 00:03:08 ; elapsed = 00:01:13 . Memory (MB): peak = 5161.258 ; gain = 590.371 ; free physical = 18583 ; free virtual = 30854
+Time (s): cpu = 00:02:00 ; elapsed = 00:00:46 . Memory (MB): peak = 4909.836 ; gain = 775.059 ; free physical = 23612 ; free virtual = 32921
 
 Phase 3.3.2 Slice Area Swap
 
 Phase 3.3.2.1 Slice Area Swap Initial
-Phase 3.3.2.1 Slice Area Swap Initial | Checksum: 279d7bc30
+Phase 3.3.2.1 Slice Area Swap Initial | Checksum: 1dad47db9
 
-Time (s): cpu = 00:03:11 ; elapsed = 00:01:16 . Memory (MB): peak = 5161.258 ; gain = 590.371 ; free physical = 18583 ; free virtual = 30854
-Phase 3.3.2 Slice Area Swap | Checksum: 279d7bc30
+Time (s): cpu = 00:02:01 ; elapsed = 00:00:48 . Memory (MB): peak = 4909.836 ; gain = 775.059 ; free physical = 23612 ; free virtual = 32921
+Phase 3.3.2 Slice Area Swap | Checksum: 1dad47db9
 
-Time (s): cpu = 00:03:11 ; elapsed = 00:01:16 . Memory (MB): peak = 5161.258 ; gain = 590.371 ; free physical = 18583 ; free virtual = 30854
-Phase 3.3 Small Shape DP | Checksum: 270dbf12d
+Time (s): cpu = 00:02:01 ; elapsed = 00:00:48 . Memory (MB): peak = 4909.836 ; gain = 775.059 ; free physical = 23612 ; free virtual = 32921
+Phase 3.3 Small Shape DP | Checksum: 243d10de7
 
-Time (s): cpu = 00:03:21 ; elapsed = 00:01:19 . Memory (MB): peak = 5161.258 ; gain = 590.371 ; free physical = 18583 ; free virtual = 30854
+Time (s): cpu = 00:02:07 ; elapsed = 00:00:49 . Memory (MB): peak = 4909.836 ; gain = 775.059 ; free physical = 23611 ; free virtual = 32921
 
 Phase 3.4 Re-assign LUT pins
-Phase 3.4 Re-assign LUT pins | Checksum: 249b7dd9d
+Phase 3.4 Re-assign LUT pins | Checksum: 1d0b7cb24
 
-Time (s): cpu = 00:03:22 ; elapsed = 00:01:21 . Memory (MB): peak = 5161.258 ; gain = 590.371 ; free physical = 18583 ; free virtual = 30854
+Time (s): cpu = 00:02:07 ; elapsed = 00:00:50 . Memory (MB): peak = 4909.836 ; gain = 775.059 ; free physical = 23611 ; free virtual = 32921
 
 Phase 3.5 Pipeline Register Optimization
-Phase 3.5 Pipeline Register Optimization | Checksum: 287a6aebc
+Phase 3.5 Pipeline Register Optimization | Checksum: 1ebd03c8a
 
-Time (s): cpu = 00:03:22 ; elapsed = 00:01:21 . Memory (MB): peak = 5161.258 ; gain = 590.371 ; free physical = 18583 ; free virtual = 30854
-Phase 3 Detail Placement | Checksum: 287a6aebc
+Time (s): cpu = 00:02:08 ; elapsed = 00:00:50 . Memory (MB): peak = 4909.836 ; gain = 775.059 ; free physical = 23611 ; free virtual = 32921
+Phase 3 Detail Placement | Checksum: 1ebd03c8a
 
-Time (s): cpu = 00:03:23 ; elapsed = 00:01:21 . Memory (MB): peak = 5161.258 ; gain = 590.371 ; free physical = 18583 ; free virtual = 30854
+Time (s): cpu = 00:02:08 ; elapsed = 00:00:51 . Memory (MB): peak = 4909.836 ; gain = 775.059 ; free physical = 23611 ; free virtual = 32921
 
 Phase 4 Post Placement Optimization and Clean-Up
 
@@ -611,7 +594,7 @@ INFO: [Constraints 18-483] create_clock: no pin(s)/port(s)/net(s) specified as o
 INFO: [Timing 38-35] Done setting XDC timing constraints.
 
 Phase 4.1.1 Post Placement Optimization
-Post Placement Optimization Initialization | Checksum: 1999fd025
+Post Placement Optimization Initialization | Checksum: 107c078d9
 
 Phase 4.1.1.1 BUFG Insertion
 
@@ -620,33 +603,33 @@ Starting Physical Synthesis Task
 Phase 1 Physical Synthesis Initialization
 INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 8 CPUs
 INFO: [Physopt 32-619] Estimated Timing Summary | WNS=0.048 | TNS=0.000 |
-Phase 1 Physical Synthesis Initialization | Checksum: 11d53aaf4
+Phase 1 Physical Synthesis Initialization | Checksum: 12a2f30b6
 
-Time (s): cpu = 00:00:03 ; elapsed = 00:00:00.58 . Memory (MB): peak = 5161.258 ; gain = 0.000 ; free physical = 18583 ; free virtual = 30854
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.29 . Memory (MB): peak = 4909.836 ; gain = 0.000 ; free physical = 23613 ; free virtual = 32923
 INFO: [Place 46-56] BUFG insertion identified 0 candidate nets. Inserted BUFG: 0, Replicated BUFG Driver: 0, Skipped due to Placement/Routing Conflicts: 0, Skipped due to Timing Degradation: 0, Skipped due to netlist editing failed: 0.
-Ending Physical Synthesis Task | Checksum: 1f1635564
+Ending Physical Synthesis Task | Checksum: 123181b7d
 
-Time (s): cpu = 00:00:04 ; elapsed = 00:00:00.97 . Memory (MB): peak = 5161.258 ; gain = 0.000 ; free physical = 18583 ; free virtual = 30854
-Phase 4.1.1.1 BUFG Insertion | Checksum: 1999fd025
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.47 . Memory (MB): peak = 4909.836 ; gain = 0.000 ; free physical = 23613 ; free virtual = 32923
+Phase 4.1.1.1 BUFG Insertion | Checksum: 107c078d9
 
-Time (s): cpu = 00:04:00 ; elapsed = 00:01:31 . Memory (MB): peak = 5161.258 ; gain = 590.371 ; free physical = 18583 ; free virtual = 30854
+Time (s): cpu = 00:02:30 ; elapsed = 00:00:57 . Memory (MB): peak = 4909.836 ; gain = 775.059 ; free physical = 23613 ; free virtual = 32923
 
 Phase 4.1.1.2 Post Placement Timing Optimization
 INFO: [Place 30-746] Post Placement Timing Summary WNS=0.048. For the most accurate timing information please run report_timing.
-Phase 4.1.1.2 Post Placement Timing Optimization | Checksum: 225e465e9
+Phase 4.1.1.2 Post Placement Timing Optimization | Checksum: 1093bbe4e
 
-Time (s): cpu = 00:04:01 ; elapsed = 00:01:33 . Memory (MB): peak = 5161.258 ; gain = 590.371 ; free physical = 18583 ; free virtual = 30854
+Time (s): cpu = 00:02:30 ; elapsed = 00:00:58 . Memory (MB): peak = 4909.836 ; gain = 775.059 ; free physical = 23613 ; free virtual = 32923
 
-Time (s): cpu = 00:04:01 ; elapsed = 00:01:33 . Memory (MB): peak = 5161.258 ; gain = 590.371 ; free physical = 18583 ; free virtual = 30854
-Phase 4.1 Post Commit Optimization | Checksum: 225e465e9
+Time (s): cpu = 00:02:30 ; elapsed = 00:00:58 . Memory (MB): peak = 4909.836 ; gain = 775.059 ; free physical = 23613 ; free virtual = 32923
+Phase 4.1 Post Commit Optimization | Checksum: 1093bbe4e
 
-Time (s): cpu = 00:04:02 ; elapsed = 00:01:33 . Memory (MB): peak = 5161.258 ; gain = 590.371 ; free physical = 18583 ; free virtual = 30854
-Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 5173.242 ; gain = 0.000 ; free physical = 18472 ; free virtual = 30743
+Time (s): cpu = 00:02:31 ; elapsed = 00:00:58 . Memory (MB): peak = 4909.836 ; gain = 775.059 ; free physical = 23613 ; free virtual = 32923
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4914.820 ; gain = 0.000 ; free physical = 23578 ; free virtual = 32888
 
 Phase 4.2 Post Placement Cleanup
-Phase 4.2 Post Placement Cleanup | Checksum: 2fcc65b52
+Phase 4.2 Post Placement Cleanup | Checksum: f8af953a
 
-Time (s): cpu = 00:04:13 ; elapsed = 00:01:37 . Memory (MB): peak = 5173.242 ; gain = 602.355 ; free physical = 18472 ; free virtual = 30743
+Time (s): cpu = 00:02:41 ; elapsed = 00:01:01 . Memory (MB): peak = 4914.820 ; gain = 780.043 ; free physical = 23578 ; free virtual = 32888
 
 Phase 4.3 Placer Reporting
 
@@ -656,53 +639,53 @@ INFO: [Place 30-612] Post-Placement Estimated Congestion
 |           | Global Congestion | Long Congestion   | Short Congestion  |
 | Direction | Region Size       | Region Size       | Region Size       |
 |___________|___________________|___________________|___________________|
-|      North|                1x1|                1x1|                2x2|
+|      North|                1x1|                1x1|                1x1|
 |___________|___________________|___________________|___________________|
 |      South|                1x1|                1x1|                1x1|
 |___________|___________________|___________________|___________________|
-|       East|                1x1|                1x1|                2x2|
+|       East|                1x1|                1x1|                1x1|
 |___________|___________________|___________________|___________________|
-|       West|                1x1|                1x1|                4x4|
+|       West|                1x1|                1x1|                2x2|
 |___________|___________________|___________________|___________________|
 
-Phase 4.3.1 Print Estimated Congestion | Checksum: 2fcc65b52
+Phase 4.3.1 Print Estimated Congestion | Checksum: f8af953a
 
-Time (s): cpu = 00:04:13 ; elapsed = 00:01:37 . Memory (MB): peak = 5173.242 ; gain = 602.355 ; free physical = 18472 ; free virtual = 30743
-Phase 4.3 Placer Reporting | Checksum: 2fcc65b52
+Time (s): cpu = 00:02:41 ; elapsed = 00:01:01 . Memory (MB): peak = 4914.820 ; gain = 780.043 ; free physical = 23578 ; free virtual = 32888
+Phase 4.3 Placer Reporting | Checksum: f8af953a
 
-Time (s): cpu = 00:04:13 ; elapsed = 00:01:37 . Memory (MB): peak = 5173.242 ; gain = 602.355 ; free physical = 18471 ; free virtual = 30742
+Time (s): cpu = 00:02:42 ; elapsed = 00:01:02 . Memory (MB): peak = 4914.820 ; gain = 780.043 ; free physical = 23578 ; free virtual = 32888
 
 Phase 4.4 Final Placement Cleanup
-Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 5173.242 ; gain = 0.000 ; free physical = 18471 ; free virtual = 30742
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4914.820 ; gain = 0.000 ; free physical = 23578 ; free virtual = 32888
 
-Time (s): cpu = 00:04:13 ; elapsed = 00:01:37 . Memory (MB): peak = 5173.242 ; gain = 602.355 ; free physical = 18471 ; free virtual = 30742
-Phase 4 Post Placement Optimization and Clean-Up | Checksum: 251c1be76
+Time (s): cpu = 00:02:42 ; elapsed = 00:01:02 . Memory (MB): peak = 4914.820 ; gain = 780.043 ; free physical = 23578 ; free virtual = 32888
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: fb58b1f1
 
-Time (s): cpu = 00:04:13 ; elapsed = 00:01:37 . Memory (MB): peak = 5173.242 ; gain = 602.355 ; free physical = 18472 ; free virtual = 30743
-Ending Placer Task | Checksum: 1c12b84bb
+Time (s): cpu = 00:02:42 ; elapsed = 00:01:02 . Memory (MB): peak = 4914.820 ; gain = 780.043 ; free physical = 23578 ; free virtual = 32888
+Ending Placer Task | Checksum: 96862dda
 
-Time (s): cpu = 00:04:13 ; elapsed = 00:01:38 . Memory (MB): peak = 5173.242 ; gain = 602.355 ; free physical = 18472 ; free virtual = 30743
-161 Infos, 9 Warnings, 3 Critical Warnings and 0 Errors encountered.
+Time (s): cpu = 00:02:42 ; elapsed = 00:01:02 . Memory (MB): peak = 4914.820 ; gain = 780.043 ; free physical = 23578 ; free virtual = 32888
+157 Infos, 8 Warnings, 3 Critical Warnings and 0 Errors encountered.
 place_design completed successfully
-place_design: Time (s): cpu = 00:04:19 ; elapsed = 00:01:39 . Memory (MB): peak = 5173.242 ; gain = 602.355 ; free physical = 18472 ; free virtual = 30743
+place_design: Time (s): cpu = 00:02:46 ; elapsed = 00:01:03 . Memory (MB): peak = 4914.820 ; gain = 780.043 ; free physical = 23578 ; free virtual = 32888
 INFO: [Vivado 12-24838] Running report commands "report_control_sets, report_io, report_utilization" in parallel.
 Running report generation with 3 threads.
-INFO: [Vivado 12-24828] Executing command : report_io -file design_1_wrapper_io_placed.rpt
-report_io: Time (s): cpu = 00:00:00.42 ; elapsed = 00:00:00.25 . Memory (MB): peak = 5173.242 ; gain = 0.000 ; free physical = 18445 ; free virtual = 30716
 INFO: [Vivado 12-24828] Executing command : report_control_sets -verbose -file design_1_wrapper_control_sets_placed.rpt
-report_control_sets: Time (s): cpu = 00:00:00.55 ; elapsed = 00:00:00.33 . Memory (MB): peak = 5173.242 ; gain = 0.000 ; free physical = 18472 ; free virtual = 30744
+report_control_sets: Time (s): cpu = 00:00:00.41 ; elapsed = 00:00:00.34 . Memory (MB): peak = 4914.820 ; gain = 0.000 ; free physical = 23546 ; free virtual = 32856
 INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_wrapper_utilization_placed.rpt -pb design_1_wrapper_utilization_placed.pb
+INFO: [Vivado 12-24828] Executing command : report_io -file design_1_wrapper_io_placed.rpt
+report_io: Time (s): cpu = 00:00:00.47 ; elapsed = 00:00:00.45 . Memory (MB): peak = 4914.820 ; gain = 0.000 ; free physical = 23575 ; free virtual = 32886
 INFO: [Timing 38-480] Writing timing data to binary archive.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.47 ; elapsed = 00:00:00.11 . Memory (MB): peak = 5173.242 ; gain = 0.000 ; free physical = 18465 ; free virtual = 30749
-Wrote PlaceDB: Time (s): cpu = 00:00:04 ; elapsed = 00:00:01 . Memory (MB): peak = 5173.242 ; gain = 0.000 ; free physical = 18422 ; free virtual = 30748
-Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5173.242 ; gain = 0.000 ; free physical = 18422 ; free virtual = 30748
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.24 ; elapsed = 00:00:00.05 . Memory (MB): peak = 4914.820 ; gain = 0.000 ; free physical = 23571 ; free virtual = 32887
+Wrote PlaceDB: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.7 . Memory (MB): peak = 4914.820 ; gain = 0.000 ; free physical = 23551 ; free virtual = 32888
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4914.820 ; gain = 0.000 ; free physical = 23551 ; free virtual = 32888
 Writing XDEF routing.
 Writing XDEF routing logical nets.
 Writing XDEF routing special nets.
-Wrote RouteStorage: Time (s): cpu = 00:00:00.15 ; elapsed = 00:00:00.09 . Memory (MB): peak = 5173.242 ; gain = 0.000 ; free physical = 18421 ; free virtual = 30748
-Wrote Netlist Cache: Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:00.05 . Memory (MB): peak = 5173.242 ; gain = 0.000 ; free physical = 18416 ; free virtual = 30748
-Wrote Device Cache: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5173.242 ; gain = 0.000 ; free physical = 18413 ; free virtual = 30748
-Write Physdb Complete: Time (s): cpu = 00:00:04 ; elapsed = 00:00:01 . Memory (MB): peak = 5173.242 ; gain = 0.000 ; free physical = 18413 ; free virtual = 30748
+Wrote RouteStorage: Time (s): cpu = 00:00:00.12 ; elapsed = 00:00:00.07 . Memory (MB): peak = 4914.820 ; gain = 0.000 ; free physical = 23550 ; free virtual = 32888
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.03 . Memory (MB): peak = 4914.820 ; gain = 0.000 ; free physical = 23548 ; free virtual = 32888
+Wrote Device Cache: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 4914.820 ; gain = 0.000 ; free physical = 23545 ; free virtual = 32888
+Write Physdb Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.83 . Memory (MB): peak = 4914.820 ; gain = 0.000 ; free physical = 23545 ; free virtual = 32888
 INFO: [Common 17-1381] The checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/impl_1/design_1_wrapper_placed.dcp' has been generated.
 Command: phys_opt_design
 Attempting to get a license for feature 'Implementation' and/or device 'xczu3eg'
@@ -710,24 +693,24 @@ INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc
 
 Starting Initial Update Timing Task
 
-Time (s): cpu = 00:00:17 ; elapsed = 00:00:04 . Memory (MB): peak = 5197.254 ; gain = 0.000 ; free physical = 18454 ; free virtual = 30745
+Time (s): cpu = 00:00:08 ; elapsed = 00:00:02 . Memory (MB): peak = 4938.832 ; gain = 0.000 ; free physical = 23571 ; free virtual = 32891
 INFO: [Vivado_Tcl 4-2279] Estimated Timing Summary | WNS= 0.048 | TNS= 0.000 | 
 INFO: [Vivado_Tcl 4-383] Design worst setup slack (WNS) is greater than or equal to 0.000 ns. All physical synthesis setup optimizations will be skipped.
 INFO: [Vivado_Tcl 4-232] No setup violation found. The netlist was not modified.
 INFO: [Common 17-83] Releasing license: Implementation
-172 Infos, 9 Warnings, 3 Critical Warnings and 0 Errors encountered.
+168 Infos, 8 Warnings, 3 Critical Warnings and 0 Errors encountered.
 phys_opt_design completed successfully
 INFO: [Timing 38-480] Writing timing data to binary archive.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.42 ; elapsed = 00:00:00.09 . Memory (MB): peak = 5197.254 ; gain = 0.000 ; free physical = 18444 ; free virtual = 30746
-Wrote PlaceDB: Time (s): cpu = 00:00:04 ; elapsed = 00:00:01 . Memory (MB): peak = 5197.254 ; gain = 0.000 ; free physical = 18401 ; free virtual = 30745
-Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5197.254 ; gain = 0.000 ; free physical = 18401 ; free virtual = 30745
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.21 ; elapsed = 00:00:00.04 . Memory (MB): peak = 4938.832 ; gain = 0.000 ; free physical = 23566 ; free virtual = 32891
+Wrote PlaceDB: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.67 . Memory (MB): peak = 4938.832 ; gain = 0.000 ; free physical = 23546 ; free virtual = 32893
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4938.832 ; gain = 0.000 ; free physical = 23546 ; free virtual = 32893
 Writing XDEF routing.
 Writing XDEF routing logical nets.
 Writing XDEF routing special nets.
-Wrote RouteStorage: Time (s): cpu = 00:00:00.14 ; elapsed = 00:00:00.08 . Memory (MB): peak = 5197.254 ; gain = 0.000 ; free physical = 18401 ; free virtual = 30745
-Wrote Netlist Cache: Time (s): cpu = 00:00:00.1 ; elapsed = 00:00:00.05 . Memory (MB): peak = 5197.254 ; gain = 0.000 ; free physical = 18395 ; free virtual = 30745
-Wrote Device Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5197.254 ; gain = 0.000 ; free physical = 18392 ; free virtual = 30745
-Write Physdb Complete: Time (s): cpu = 00:00:04 ; elapsed = 00:00:01 . Memory (MB): peak = 5197.254 ; gain = 0.000 ; free physical = 18392 ; free virtual = 30745
+Wrote RouteStorage: Time (s): cpu = 00:00:00.12 ; elapsed = 00:00:00.07 . Memory (MB): peak = 4938.832 ; gain = 0.000 ; free physical = 23545 ; free virtual = 32893
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.02 . Memory (MB): peak = 4938.832 ; gain = 0.000 ; free physical = 23543 ; free virtual = 32893
+Wrote Device Cache: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 4938.832 ; gain = 0.000 ; free physical = 23540 ; free virtual = 32893
+Write Physdb Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.79 . Memory (MB): peak = 4938.832 ; gain = 0.000 ; free physical = 23540 ; free virtual = 32893
 INFO: [Common 17-1381] The checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/impl_1/design_1_wrapper_physopt.dcp' has been generated.
 Command: route_design
 Attempting to get a license for feature 'Implementation' and/or device 'xczu3eg'
@@ -742,49 +725,49 @@ Starting Routing Task
 INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 8 CPUs
 
 Phase 1 Build RT Design
-Checksum: PlaceDB: b8ced6a9 ConstDB: 0 ShapeSum: 11e840eb RouteDB: f6746d27
-Nodegraph reading from file.  Time (s): cpu = 00:00:00.29 ; elapsed = 00:00:00.31 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18439 ; free virtual = 30748
-Post Restoration Checksum: NetGraph: b2403eaa | NumContArr: 61c62891 | Constraints: 1bb13a87 | Timing: c2a8fa9d
-Phase 1 Build RT Design | Checksum: 1f2609c5f
+Checksum: PlaceDB: 3cadb1ab ConstDB: 0 ShapeSum: 4ad22d85 RouteDB: f064eaa
+Nodegraph reading from file.  Time (s): cpu = 00:00:00.33 ; elapsed = 00:00:00.34 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23554 ; free virtual = 32889
+Post Restoration Checksum: NetGraph: 8b461f39 | NumContArr: 8995889f | Constraints: 719b532f | Timing: c2a8fa9d
+Phase 1 Build RT Design | Checksum: 2491ff5a4
 
-Time (s): cpu = 00:00:19 ; elapsed = 00:00:04 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18439 ; free virtual = 30748
+Time (s): cpu = 00:00:10 ; elapsed = 00:00:02 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23553 ; free virtual = 32889
 
 Phase 2 Router Initialization
 
 Phase 2.1 Fix Topology Constraints
-Phase 2.1 Fix Topology Constraints | Checksum: 1f2609c5f
+Phase 2.1 Fix Topology Constraints | Checksum: 2491ff5a4
 
-Time (s): cpu = 00:00:19 ; elapsed = 00:00:04 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18439 ; free virtual = 30748
+Time (s): cpu = 00:00:10 ; elapsed = 00:00:02 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23552 ; free virtual = 32888
 
 Phase 2.2 Pre Route Cleanup
-Phase 2.2 Pre Route Cleanup | Checksum: 1f2609c5f
+Phase 2.2 Pre Route Cleanup | Checksum: 2491ff5a4
 
-Time (s): cpu = 00:00:19 ; elapsed = 00:00:04 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18439 ; free virtual = 30748
+Time (s): cpu = 00:00:10 ; elapsed = 00:00:02 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23552 ; free virtual = 32889
 
 Phase 2.3 Global Clock Net Routing
  Number of Nodes with overlaps = 0
-Phase 2.3 Global Clock Net Routing | Checksum: 228b5f553
+Phase 2.3 Global Clock Net Routing | Checksum: 1c55e78d4
 
-Time (s): cpu = 00:00:21 ; elapsed = 00:00:05 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18439 ; free virtual = 30748
+Time (s): cpu = 00:00:12 ; elapsed = 00:00:03 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23552 ; free virtual = 32889
 
 Phase 2.4 Update Timing
-Phase 2.4 Update Timing | Checksum: 1037f4467
+Phase 2.4 Update Timing | Checksum: 204497c8a
 
-Time (s): cpu = 00:00:33 ; elapsed = 00:00:08 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18438 ; free virtual = 30748
-INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.099  | TNS=0.000  | WHS=-0.085 | THS=-25.196|
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:05 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23551 ; free virtual = 32889
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.099  | TNS=0.000  | WHS=-0.073 | THS=-10.677|
 
 
 Phase 2.5 Update Timing for Bus Skew
 
 Phase 2.5.1 Update Timing
-Phase 2.5.1 Update Timing | Checksum: 1a64cd4b3
+Phase 2.5.1 Update Timing | Checksum: 2a28ad186
 
-Time (s): cpu = 00:01:02 ; elapsed = 00:00:14 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18439 ; free virtual = 30748
-INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.099  | TNS=0.000  | WHS=-0.146 | THS=-25.878|
+Time (s): cpu = 00:00:31 ; elapsed = 00:00:08 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23552 ; free virtual = 32889
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.099  | TNS=0.000  | WHS=-0.100 | THS=-10.529|
 
-Phase 2.5 Update Timing for Bus Skew | Checksum: 1dd0101d2
+Phase 2.5 Update Timing for Bus Skew | Checksum: 304527b89
 
-Time (s): cpu = 00:01:02 ; elapsed = 00:00:14 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18439 ; free virtual = 30748
+Time (s): cpu = 00:00:31 ; elapsed = 00:00:08 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23552 ; free virtual = 32889
 
 Router Utilization Summary
   Global Vertical Routing Utilization    = 0.000476785 %
@@ -792,101 +775,89 @@ Router Utilization Summary
   Routable Net Status*
   *Does not include unroutable nets such as driverless and loadless.
   Run report_route_status for detailed report.
-  Number of Failed Nets               = 52931
+  Number of Failed Nets               = 25448
     (Failed Nets is the sum of unrouted and partially routed nets)
-  Number of Unrouted Nets             = 47843
-  Number of Partially Routed Nets     = 5088
+  Number of Unrouted Nets             = 23605
+  Number of Partially Routed Nets     = 1843
   Number of Node Overlaps             = 0
 
-Phase 2 Router Initialization | Checksum: 202095d9c
+Phase 2 Router Initialization | Checksum: 247bdc271
 
-Time (s): cpu = 00:01:03 ; elapsed = 00:00:14 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18439 ; free virtual = 30748
+Time (s): cpu = 00:00:32 ; elapsed = 00:00:08 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23552 ; free virtual = 32889
 
 Phase 3 Global Routing
-Phase 3 Global Routing | Checksum: 202095d9c
+Phase 3 Global Routing | Checksum: 247bdc271
 
-Time (s): cpu = 00:01:03 ; elapsed = 00:00:14 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18439 ; free virtual = 30748
+Time (s): cpu = 00:00:32 ; elapsed = 00:00:08 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23551 ; free virtual = 32889
 
 Phase 4 Initial Routing
 
 Phase 4.1 Initial Net Routing Pass
-Phase 4.1 Initial Net Routing Pass | Checksum: 2f0e388c1
+Phase 4.1 Initial Net Routing Pass | Checksum: 1b0dbc17b
 
-Time (s): cpu = 00:01:15 ; elapsed = 00:00:18 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18438 ; free virtual = 30747
-Phase 4 Initial Routing | Checksum: 2eaaa23ac
+Time (s): cpu = 00:00:37 ; elapsed = 00:00:10 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23551 ; free virtual = 32889
+Phase 4 Initial Routing | Checksum: 1fbb00f0c
 
-Time (s): cpu = 00:01:16 ; elapsed = 00:00:18 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18438 ; free virtual = 30747
+Time (s): cpu = 00:00:38 ; elapsed = 00:00:10 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23551 ; free virtual = 32889
 
 Phase 5 Rip-up And Reroute
 
 Phase 5.1 Global Iteration 0
- Number of Nodes with overlaps = 10020
- Number of Nodes with overlaps = 609
- Number of Nodes with overlaps = 11
- Number of Nodes with overlaps = 3
- Number of Nodes with overlaps = 2
- Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 3337
+ Number of Nodes with overlaps = 191
+ Number of Nodes with overlaps = 6
  Number of Nodes with overlaps = 1
  Number of Nodes with overlaps = 0
-INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.044  | TNS=0.000  | WHS=-0.035 | THS=-0.040 |
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.044  | TNS=0.000  | WHS=-0.013 | THS=-0.042 |
 
-Phase 5.1 Global Iteration 0 | Checksum: 1ea2972a6
+Phase 5.1 Global Iteration 0 | Checksum: 2029cd33b
 
-Time (s): cpu = 00:02:38 ; elapsed = 00:00:44 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18438 ; free virtual = 30748
+Time (s): cpu = 00:01:10 ; elapsed = 00:00:19 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23551 ; free virtual = 32889
 
-Phase 5.2 Global Iteration 1
- Number of Nodes with overlaps = 34
- Number of Nodes with overlaps = 1
- Number of Nodes with overlaps = 0
-INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.044  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+Phase 5.2 Additional Iteration for Hold
+Phase 5.2 Additional Iteration for Hold | Checksum: 1b5cf9762
 
-Phase 5.2 Global Iteration 1 | Checksum: 2098cff93
+Time (s): cpu = 00:01:11 ; elapsed = 00:00:19 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23551 ; free virtual = 32889
+Phase 5 Rip-up And Reroute | Checksum: 1b5cf9762
 
-Time (s): cpu = 00:02:47 ; elapsed = 00:00:47 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18438 ; free virtual = 30747
-
-Phase 5.3 Global Iteration 2
- Number of Nodes with overlaps = 0
-INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.044  | TNS=0.000  | WHS=N/A    | THS=N/A    |
-
-Phase 5.3 Global Iteration 2 | Checksum: 1fe1510ce
-
-Time (s): cpu = 00:02:51 ; elapsed = 00:00:48 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18439 ; free virtual = 30748
-Phase 5 Rip-up And Reroute | Checksum: 1fe1510ce
-
-Time (s): cpu = 00:02:51 ; elapsed = 00:00:48 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18439 ; free virtual = 30748
+Time (s): cpu = 00:01:11 ; elapsed = 00:00:19 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23551 ; free virtual = 32889
 
 Phase 6 Delay and Skew Optimization
 
 Phase 6.1 Delay CleanUp
-Phase 6.1 Delay CleanUp | Checksum: 14607d52c
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.044  | TNS=0.000  | WHS=0.010  | THS=0.000  |
 
-Time (s): cpu = 00:02:51 ; elapsed = 00:00:48 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18439 ; free virtual = 30748
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.044  | TNS=0.000  | WHS=0.010  | THS=0.000  |
+
+Phase 6.1 Delay CleanUp | Checksum: 1c4ee9d36
+
+Time (s): cpu = 00:01:16 ; elapsed = 00:00:20 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23551 ; free virtual = 32889
 
 Phase 6.2 Clock Skew Optimization
-Phase 6.2 Clock Skew Optimization | Checksum: 14607d52c
+Phase 6.2 Clock Skew Optimization | Checksum: 1c4ee9d36
 
-Time (s): cpu = 00:02:51 ; elapsed = 00:00:48 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18439 ; free virtual = 30748
-Phase 6 Delay and Skew Optimization | Checksum: 14607d52c
+Time (s): cpu = 00:01:17 ; elapsed = 00:00:20 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23551 ; free virtual = 32889
+Phase 6 Delay and Skew Optimization | Checksum: 1c4ee9d36
 
-Time (s): cpu = 00:02:51 ; elapsed = 00:00:48 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18439 ; free virtual = 30748
+Time (s): cpu = 00:01:17 ; elapsed = 00:00:20 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23551 ; free virtual = 32889
 
 Phase 7 Post Hold Fix
 
 Phase 7.1 Hold Fix Iter
-INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.044  | TNS=0.000  | WHS=0.013  | THS=0.000  |
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.044  | TNS=0.000  | WHS=0.010  | THS=0.000  |
 
-Phase 7.1 Hold Fix Iter | Checksum: 1bb1654c4
+Phase 7.1 Hold Fix Iter | Checksum: 236a5e8e5
 
-Time (s): cpu = 00:03:02 ; elapsed = 00:00:50 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18438 ; free virtual = 30747
-Phase 7 Post Hold Fix | Checksum: 1bb1654c4
+Time (s): cpu = 00:01:21 ; elapsed = 00:00:21 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23551 ; free virtual = 32889
+Phase 7 Post Hold Fix | Checksum: 236a5e8e5
 
-Time (s): cpu = 00:03:02 ; elapsed = 00:00:50 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18438 ; free virtual = 30747
+Time (s): cpu = 00:01:21 ; elapsed = 00:00:21 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23551 ; free virtual = 32889
 
 Phase 8 Route finalize
 
 Router Utilization Summary
-  Global Vertical Routing Utilization    = 6.06756 %
-  Global Horizontal Routing Utilization  = 8.95587 %
+  Global Vertical Routing Utilization    = 2.53872 %
+  Global Horizontal Routing Utilization  = 3.73925 %
   Routable Net Status*
   *Does not include unroutable nets such as driverless and loadless.
   Run report_route_status for detailed report.
@@ -896,55 +867,55 @@ Router Utilization Summary
   Number of Partially Routed Nets     = 0
   Number of Node Overlaps             = 0
 
-Phase 8 Route finalize | Checksum: 1bb1654c4
+Phase 8 Route finalize | Checksum: 236a5e8e5
 
-Time (s): cpu = 00:03:03 ; elapsed = 00:00:50 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18438 ; free virtual = 30747
+Time (s): cpu = 00:01:22 ; elapsed = 00:00:21 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23551 ; free virtual = 32889
 
 Phase 9 Verifying routed nets
 
  Verification completed successfully
-Phase 9 Verifying routed nets | Checksum: 1bb1654c4
+Phase 9 Verifying routed nets | Checksum: 236a5e8e5
 
-Time (s): cpu = 00:03:04 ; elapsed = 00:00:50 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18438 ; free virtual = 30747
+Time (s): cpu = 00:01:22 ; elapsed = 00:00:22 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23551 ; free virtual = 32889
 
 Phase 10 Depositing Routes
-Phase 10 Depositing Routes | Checksum: 1bb1654c4
+Phase 10 Depositing Routes | Checksum: 236a5e8e5
 
-Time (s): cpu = 00:03:07 ; elapsed = 00:00:52 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18438 ; free virtual = 30747
+Time (s): cpu = 00:01:23 ; elapsed = 00:00:22 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23550 ; free virtual = 32888
 
 Phase 11 Resolve XTalk
-Phase 11 Resolve XTalk | Checksum: 1bb1654c4
+Phase 11 Resolve XTalk | Checksum: 236a5e8e5
 
-Time (s): cpu = 00:03:07 ; elapsed = 00:00:52 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18438 ; free virtual = 30747
+Time (s): cpu = 00:01:23 ; elapsed = 00:00:23 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23550 ; free virtual = 32888
 
 Phase 12 Post Process Routing
-Phase 12 Post Process Routing | Checksum: 1bb1654c4
+Phase 12 Post Process Routing | Checksum: 236a5e8e5
 
-Time (s): cpu = 00:03:07 ; elapsed = 00:00:53 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18438 ; free virtual = 30747
+Time (s): cpu = 00:01:24 ; elapsed = 00:00:23 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23550 ; free virtual = 32888
 
 Phase 13 Post Router Timing
-INFO: [Route 35-57] Estimated Timing Summary | WNS=0.044  | TNS=0.000  | WHS=0.013  | THS=0.000  |
+INFO: [Route 35-57] Estimated Timing Summary | WNS=0.044  | TNS=0.000  | WHS=0.010  | THS=0.000  |
 
 INFO: [Route 35-327] The final timing numbers are based on the router estimated timing analysis. For a complete and accurate timing signoff, please run report_timing_summary.
-Phase 13 Post Router Timing | Checksum: 1bb1654c4
+Phase 13 Post Router Timing | Checksum: 236a5e8e5
 
-Time (s): cpu = 00:03:08 ; elapsed = 00:00:53 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18438 ; free virtual = 30747
-Total Elapsed time in route_design: 52.64 secs
+Time (s): cpu = 00:01:24 ; elapsed = 00:00:23 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23550 ; free virtual = 32888
+Total Elapsed time in route_design: 22.62 secs
 
 Phase 14 Post-Route Event Processing
-Phase 14 Post-Route Event Processing | Checksum: 7ebd6572
+Phase 14 Post-Route Event Processing | Checksum: 1bb022ef0
 
-Time (s): cpu = 00:03:08 ; elapsed = 00:00:53 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18438 ; free virtual = 30747
+Time (s): cpu = 00:01:24 ; elapsed = 00:00:23 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23550 ; free virtual = 32888
 INFO: [Route 35-16] Router Completed Successfully
-Ending Routing Task | Checksum: 7ebd6572
+Ending Routing Task | Checksum: 1bb022ef0
 
-Time (s): cpu = 00:03:08 ; elapsed = 00:00:53 . Memory (MB): peak = 5205.258 ; gain = 0.000 ; free physical = 18438 ; free virtual = 30747
+Time (s): cpu = 00:01:24 ; elapsed = 00:00:23 . Memory (MB): peak = 4946.836 ; gain = 0.000 ; free physical = 23550 ; free virtual = 32888
 
 Routing Is Done.
 INFO: [Common 17-83] Releasing license: Implementation
-189 Infos, 9 Warnings, 3 Critical Warnings and 0 Errors encountered.
+185 Infos, 8 Warnings, 3 Critical Warnings and 0 Errors encountered.
 route_design completed successfully
-route_design: Time (s): cpu = 00:03:14 ; elapsed = 00:00:55 . Memory (MB): peak = 5205.258 ; gain = 8.004 ; free physical = 18438 ; free virtual = 30747
+route_design: Time (s): cpu = 00:01:28 ; elapsed = 00:00:24 . Memory (MB): peak = 4946.836 ; gain = 8.004 ; free physical = 23550 ; free virtual = 32888
 INFO: [Vivado 12-24828] Executing command : report_drc -file design_1_wrapper_drc_routed.rpt -pb design_1_wrapper_drc_routed.pb -rpx design_1_wrapper_drc_routed.rpx
 Command: report_drc -file design_1_wrapper_drc_routed.rpt -pb design_1_wrapper_drc_routed.pb -rpx design_1_wrapper_drc_routed.rpx
 INFO: [IP_Flow 19-1839] IP Catalog is up to date.
@@ -958,18 +929,11 @@ INFO: [Timing 38-35] Done setting XDC timing constraints.
 INFO: [DRC 23-133] Running Methodology with 8 threads
 INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/impl_1/design_1_wrapper_methodology_drc_routed.rpt.
 report_methodology completed successfully
-report_methodology: Time (s): cpu = 00:00:37 ; elapsed = 00:00:08 . Memory (MB): peak = 5261.285 ; gain = 0.000 ; free physical = 18437 ; free virtual = 30746
 INFO: [Vivado 12-24828] Executing command : report_timing_summary -max_paths 10 -report_unconstrained -file design_1_wrapper_timing_summary_routed.rpt -pb design_1_wrapper_timing_summary_routed.pb -rpx design_1_wrapper_timing_summary_routed.rpx -warn_on_violation 
 INFO: [Constraints 18-483] create_clock: no pin(s)/port(s)/net(s) specified as objects, only virtual clock 'design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst_rgmii_rx_clk' will be created. If you don't want this, please specify pin(s)/ports(s)/net(s) as objects to the command. [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_929b_mac_0_clocks.xdc:28]
 INFO: [Timing 38-35] Done setting XDC timing constraints.
 INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Temperature grade: I, Delay Type: min_max.
 INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
-CRITICAL WARNING: [Timing 38-470] The REFCLK pin of IDELAYCTRL design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_idelayctrl_common_i_REPLICATED_0_1 has a clock period of 3.333 ns (frequency 300.000 Mhz) and IDELAYE3 design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/rxdata_bus[2].delay_rgmii_rxd within its nibble has DELAY_FORMAT set to TIME with REFCLK_FREQUENCY of 333.333 Mhz (period 3.000 ns). The IDELAYCTRL REFCLK pin frequency must match the IDELAYE3 REFCLK_FREQUENCY property value when DELAY_FORMAT TIME is used.
-Resolution: Check that the IDELAYCTRL REFCLK pin is receiving a clock and that the period of the clock matches the REFCLK_FREQUENCY property of the <IDELAYE3/ODELAYE3>.
-CRITICAL WARNING: [Timing 38-470] The REFCLK pin of IDELAYCTRL design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_idelayctrl_common_i_REPLICATED_0_1 has a clock period of 3.333 ns (frequency 300.000 Mhz) and ODELAYE3 design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/txdata_out_bus[0].delay_rgmii_txd within its nibble has DELAY_FORMAT set to TIME with REFCLK_FREQUENCY of 333.333 Mhz (period 3.000 ns). The IDELAYCTRL REFCLK pin frequency must match the ODELAYE3 REFCLK_FREQUENCY property value when DELAY_FORMAT TIME is used.
-Resolution: Check that the IDELAYCTRL REFCLK pin is receiving a clock and that the period of the clock matches the REFCLK_FREQUENCY property of the <IDELAYE3/ODELAYE3>.
-CRITICAL WARNING: [Timing 38-470] The REFCLK pin of IDELAYCTRL design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_idelayctrl_common_i_REPLICATED_0_1 has a clock period of 3.333 ns (frequency 300.000 Mhz) and ODELAYE3 design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/txdata_out_bus[1].delay_rgmii_txd within its nibble has DELAY_FORMAT set to TIME with REFCLK_FREQUENCY of 333.333 Mhz (period 3.000 ns). The IDELAYCTRL REFCLK pin frequency must match the ODELAYE3 REFCLK_FREQUENCY property value when DELAY_FORMAT TIME is used.
-Resolution: Check that the IDELAYCTRL REFCLK pin is receiving a clock and that the period of the clock matches the REFCLK_FREQUENCY property of the <IDELAYE3/ODELAYE3>.
 CRITICAL WARNING: [Timing 38-470] The REFCLK pin of IDELAYCTRL design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_idelayctrl_common_i has a clock period of 3.333 ns (frequency 300.000 Mhz) and IDELAYE3 design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/delay_rgmii_rx_ctl within its nibble has DELAY_FORMAT set to TIME with REFCLK_FREQUENCY of 333.333 Mhz (period 3.000 ns). The IDELAYCTRL REFCLK pin frequency must match the IDELAYE3 REFCLK_FREQUENCY property value when DELAY_FORMAT TIME is used.
 Resolution: Check that the IDELAYCTRL REFCLK pin is receiving a clock and that the period of the clock matches the REFCLK_FREQUENCY property of the <IDELAYE3/ODELAYE3>.
 CRITICAL WARNING: [Timing 38-470] The REFCLK pin of IDELAYCTRL design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_idelayctrl_common_i has a clock period of 3.333 ns (frequency 300.000 Mhz) and ODELAYE3 design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/delay_rgmii_tx_clk within its nibble has DELAY_FORMAT set to TIME with REFCLK_FREQUENCY of 333.333 Mhz (period 3.000 ns). The IDELAYCTRL REFCLK pin frequency must match the ODELAYE3 REFCLK_FREQUENCY property value when DELAY_FORMAT TIME is used.
@@ -1002,38 +966,44 @@ CRITICAL WARNING: [Timing 38-470] The REFCLK pin of IDELAYCTRL design_1_i/MAC_Un
 Resolution: Check that the IDELAYCTRL REFCLK pin is receiving a clock and that the period of the clock matches the REFCLK_FREQUENCY property of the <IDELAYE3/ODELAYE3>.
 CRITICAL WARNING: [Timing 38-470] The REFCLK pin of IDELAYCTRL design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_idelayctrl_common_i_REPLICATED_0 has a clock period of 3.333 ns (frequency 300.000 Mhz) and IDELAYE3 design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/rxdata_bus[1].delay_rgmii_rxd within its nibble has DELAY_FORMAT set to TIME with REFCLK_FREQUENCY of 333.333 Mhz (period 3.000 ns). The IDELAYCTRL REFCLK pin frequency must match the IDELAYE3 REFCLK_FREQUENCY property value when DELAY_FORMAT TIME is used.
 Resolution: Check that the IDELAYCTRL REFCLK pin is receiving a clock and that the period of the clock matches the REFCLK_FREQUENCY property of the <IDELAYE3/ODELAYE3>.
+CRITICAL WARNING: [Timing 38-470] The REFCLK pin of IDELAYCTRL design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_idelayctrl_common_i_REPLICATED_0_1 has a clock period of 3.333 ns (frequency 300.000 Mhz) and IDELAYE3 design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/rxdata_bus[2].delay_rgmii_rxd within its nibble has DELAY_FORMAT set to TIME with REFCLK_FREQUENCY of 333.333 Mhz (period 3.000 ns). The IDELAYCTRL REFCLK pin frequency must match the IDELAYE3 REFCLK_FREQUENCY property value when DELAY_FORMAT TIME is used.
+Resolution: Check that the IDELAYCTRL REFCLK pin is receiving a clock and that the period of the clock matches the REFCLK_FREQUENCY property of the <IDELAYE3/ODELAYE3>.
+CRITICAL WARNING: [Timing 38-470] The REFCLK pin of IDELAYCTRL design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_idelayctrl_common_i_REPLICATED_0_1 has a clock period of 3.333 ns (frequency 300.000 Mhz) and ODELAYE3 design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/txdata_out_bus[0].delay_rgmii_txd within its nibble has DELAY_FORMAT set to TIME with REFCLK_FREQUENCY of 333.333 Mhz (period 3.000 ns). The IDELAYCTRL REFCLK pin frequency must match the ODELAYE3 REFCLK_FREQUENCY property value when DELAY_FORMAT TIME is used.
+Resolution: Check that the IDELAYCTRL REFCLK pin is receiving a clock and that the period of the clock matches the REFCLK_FREQUENCY property of the <IDELAYE3/ODELAYE3>.
+CRITICAL WARNING: [Timing 38-470] The REFCLK pin of IDELAYCTRL design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_idelayctrl_common_i_REPLICATED_0_1 has a clock period of 3.333 ns (frequency 300.000 Mhz) and ODELAYE3 design_1_i/MAC_Unit/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/txdata_out_bus[1].delay_rgmii_txd within its nibble has DELAY_FORMAT set to TIME with REFCLK_FREQUENCY of 333.333 Mhz (period 3.000 ns). The IDELAYCTRL REFCLK pin frequency must match the ODELAYE3 REFCLK_FREQUENCY property value when DELAY_FORMAT TIME is used.
+Resolution: Check that the IDELAYCTRL REFCLK pin is receiving a clock and that the period of the clock matches the REFCLK_FREQUENCY property of the <IDELAYE3/ODELAYE3>.
 WARNING: [Timing 38-436] There are set_bus_skew constraint(s) in this design. Please run report_bus_skew to ensure that bus skew requirements are met.
 INFO: [Vivado 12-24838] Running report commands "report_bus_skew, report_incremental_reuse, report_route_status" in parallel.
 Running report generation with 3 threads.
 INFO: [Vivado 12-24828] Executing command : report_incremental_reuse -file design_1_wrapper_incremental_reuse_routed.rpt
 INFO: [Vivado_Tcl 4-1062] Incremental flow is disabled. No incremental reuse Info to report.
+INFO: [Vivado 12-24828] Executing command : report_route_status -file design_1_wrapper_route_status.rpt -pb design_1_wrapper_route_status.pb
 INFO: [Vivado 12-24828] Executing command : report_bus_skew -warn_on_violation -file design_1_wrapper_bus_skew_routed.rpt -pb design_1_wrapper_bus_skew_routed.pb -rpx design_1_wrapper_bus_skew_routed.rpx
 INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Temperature grade: I, Delay Type: min_max.
 INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
-INFO: [Vivado 12-24828] Executing command : report_route_status -file design_1_wrapper_route_status.rpt -pb design_1_wrapper_route_status.pb
 INFO: [Vivado 12-24828] Executing command : report_power -file design_1_wrapper_power_routed.rpt -pb design_1_wrapper_power_summary_routed.pb -rpx design_1_wrapper_power_routed.rpx
 Command: report_power -file design_1_wrapper_power_routed.rpt -pb design_1_wrapper_power_summary_routed.pb -rpx design_1_wrapper_power_routed.rpx
 Running Vector-less Activity Propagation...
 
 Finished Running Vector-less Activity Propagation
-211 Infos, 10 Warnings, 22 Critical Warnings and 0 Errors encountered.
+207 Infos, 9 Warnings, 22 Critical Warnings and 0 Errors encountered.
 report_power completed successfully
-report_power: Time (s): cpu = 00:00:16 ; elapsed = 00:00:08 . Memory (MB): peak = 5261.285 ; gain = 0.000 ; free physical = 18420 ; free virtual = 30746
+report_power: Time (s): cpu = 00:00:10 ; elapsed = 00:00:06 . Memory (MB): peak = 5002.863 ; gain = 0.000 ; free physical = 23530 ; free virtual = 32886
 INFO: [Vivado 12-24828] Executing command : report_clock_utilization -file design_1_wrapper_clock_utilization_routed.rpt
 WARNING: [Device 21-9320] Failed to find the Oracle tile group with name 'HSR_BOUNDARY_TOP'. This is required for Clock regions and Virtual grid.
 WARNING: [Device 21-2174] Failed to initialize Virtual grid.
-generate_parallel_reports: Time (s): cpu = 00:01:19 ; elapsed = 00:00:24 . Memory (MB): peak = 5261.285 ; gain = 56.027 ; free physical = 18418 ; free virtual = 30744
+generate_parallel_reports: Time (s): cpu = 00:00:43 ; elapsed = 00:00:16 . Memory (MB): peak = 5002.863 ; gain = 56.027 ; free physical = 23529 ; free virtual = 32885
 INFO: [Timing 38-480] Writing timing data to binary archive.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.43 ; elapsed = 00:00:00.09 . Memory (MB): peak = 5261.285 ; gain = 0.000 ; free physical = 18407 ; free virtual = 30745
-Wrote PlaceDB: Time (s): cpu = 00:00:04 ; elapsed = 00:00:01 . Memory (MB): peak = 5261.285 ; gain = 0.000 ; free physical = 18367 ; free virtual = 30746
-Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5261.285 ; gain = 0.000 ; free physical = 18367 ; free virtual = 30746
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.2 ; elapsed = 00:00:00.04 . Memory (MB): peak = 5002.863 ; gain = 0.000 ; free physical = 23525 ; free virtual = 32887
+Wrote PlaceDB: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.64 . Memory (MB): peak = 5002.863 ; gain = 0.000 ; free physical = 23507 ; free virtual = 32890
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 5002.863 ; gain = 0.000 ; free physical = 23507 ; free virtual = 32890
 Writing XDEF routing.
 Writing XDEF routing logical nets.
 Writing XDEF routing special nets.
-Wrote RouteStorage: Time (s): cpu = 00:00:00.96 ; elapsed = 00:00:00.38 . Memory (MB): peak = 5261.285 ; gain = 0.000 ; free physical = 18359 ; free virtual = 30747
-Wrote Netlist Cache: Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.05 . Memory (MB): peak = 5261.285 ; gain = 0.000 ; free physical = 18353 ; free virtual = 30748
-Wrote Device Cache: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5261.285 ; gain = 0.000 ; free physical = 18350 ; free virtual = 30748
-Write Physdb Complete: Time (s): cpu = 00:00:05 ; elapsed = 00:00:02 . Memory (MB): peak = 5261.285 ; gain = 0.000 ; free physical = 18350 ; free virtual = 30748
+Wrote RouteStorage: Time (s): cpu = 00:00:00.5 ; elapsed = 00:00:00.2 . Memory (MB): peak = 5002.863 ; gain = 0.000 ; free physical = 23504 ; free virtual = 32890
+Wrote Netlist Cache: Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.03 . Memory (MB): peak = 5002.863 ; gain = 0.000 ; free physical = 23501 ; free virtual = 32890
+Wrote Device Cache: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 5002.863 ; gain = 0.000 ; free physical = 23498 ; free virtual = 32890
+Write Physdb Complete: Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.9 . Memory (MB): peak = 5002.863 ; gain = 0.000 ; free physical = 23498 ; free virtual = 32890
 INFO: [Common 17-1381] The checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/impl_1/design_1_wrapper_routed.dcp' has been generated.
 INFO: [Memdata 28-208] The XPM instance: <design_1_i/MAC_Unit/axi_ethernet_0/inst/eth_buf/U0/TX_INTFCE_I/TX_MEM_INTERFACE/TXD_MEM/xpm_memory_base_inst> is part of IP: <design_1_i/MAC_Unit/axi_ethernet_0/inst/eth_buf>. This XPM instance will be excluded from the .mmi because updatemem is prohibited from making changes to an XPM that is part of an IP.
 INFO: [Memdata 28-208] The XPM instance: <design_1_i/MAC_Unit/axi_ethernet_0/inst/eth_buf/U0/TX_INTFCE_I/TX_MEM_INTERFACE/TXC_MEM/xpm_memory_base_inst> is part of IP: <design_1_i/MAC_Unit/axi_ethernet_0/inst/eth_buf>. This XPM instance will be excluded from the .mmi because updatemem is prohibited from making changes to an XPM that is part of an IP.
@@ -1047,12 +1017,12 @@ Running DRC as a precondition to command write_bitstream
 INFO: [IP_Flow 19-1839] IP Catalog is up to date.
 INFO: [DRC 23-27] Running DRC with 8 threads
 WARNING: [DRC BUFC-1] Input Buffer Connections: Input buffer mdio_0_mdio_iobuf/IBUFCTRL_INST has no loads. It is recommended to have an input buffer drive an internal load.
-WARNING: [DRC PDCN-1569] LUT equation term check: Used physical LUT pin 'A1' of cell dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/temp_curid[31]_i_1 (pin dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/temp_curid[31]_i_1/I0) is not included in the LUT equation: 'O5=(A4*A2)+(A4*(~A2)*(~A3))+((~A4))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
-WARNING: [DRC PDCN-1569] LUT equation term check: Used physical LUT pin 'A1' of cell dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.id_state[0]_i_1 (pin dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.id_state[0]_i_1/I0) is not included in the LUT equation: 'O6=(A6+~A6)*((A3))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
-WARNING: [DRC PDCN-1569] LUT equation term check: Used physical LUT pin 'A1' of cell design_1_i/MAC_Unit/fifo_generator_0/U0/inst_fifo_gen/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_i_1 (pin design_1_i/MAC_Unit/fifo_generator_0/U0/inst_fifo_gen/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_i_1/I1) is not included in the LUT equation: 'O5=(A5)+((~A5)*(~A2)*A4)'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
-WARNING: [DRC PDCN-1569] LUT equation term check: Used physical LUT pin 'A5' of cell dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/temp_curid[31]_i_1 (pin dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/temp_curid[31]_i_1/I1) is not included in the LUT equation: 'O5=(A4*A2)+(A4*(~A2)*(~A3))+((~A4))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+WARNING: [DRC PDCN-1569] LUT equation term check: Used physical LUT pin 'A1' of cell design_1_i/MAC_Unit/fifo_generator_0/U0/inst_fifo_gen/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_i_1 (pin design_1_i/MAC_Unit/fifo_generator_0/U0/inst_fifo_gen/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_i_1/I1) is not included in the LUT equation: 'O5=(A4)+((~A4)*(~A5)*A2)'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+WARNING: [DRC PDCN-1569] LUT equation term check: Used physical LUT pin 'A2' of cell dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/temp_curid[31]_i_1 (pin dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/temp_curid[31]_i_1/I1) is not included in the LUT equation: 'O5=(A1*A5)+(A1*(~A5)*(~A4))+((~A1))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+WARNING: [DRC PDCN-1569] LUT equation term check: Used physical LUT pin 'A3' of cell dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/temp_curid[31]_i_1 (pin dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/temp_curid[31]_i_1/I0) is not included in the LUT equation: 'O5=(A1*A5)+(A1*(~A5)*(~A4))+((~A1))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+WARNING: [DRC PDCN-1569] LUT equation term check: Used physical LUT pin 'A4' of cell dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.id_state[0]_i_1 (pin dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.id_state[0]_i_1/I0) is not included in the LUT equation: 'O6=(A6+~A6)*((A3))'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
 WARNING: [DRC REQP-1858] RAMB36E2_writefirst_collision_advisory: Synchronous clocking is detected for BRAM (design_1_i/MAC_Unit/fifo_generator_0/U0/inst_fifo_gen/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.mem/gbm.gbmg.gbmga.ngecc.bmg/inst_blk_mem_gen/gnbram.gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_8SERIES.NO_BMM_INFO.SDP.WIDE_PRIM36_NO_ECC.ram) in SDP mode with WRITE_FIRST write-mode. It is strongly suggested to change this mode to NO_CHANGE for best power characteristics. However, both WRITE_FIRST and NO_CHANGE may exhibit address collisions if the same address appears on both read and write ports resulting in unknown or corrupted read data. It is suggested to confirm via simulation that an address collision never occurs and if so it is suggested to try and avoid this situation. If address collisions cannot be avoided, the write-mode may be set to READ_FIRST which guarantees that the read data is the prior contents of the memory at the cost of additional power in the design. See the FPGA Memory Resources User Guide for additional information.
-WARNING: [DRC RTSTAT-10] No routable loads: 30 net(s) have no routable loads. The problem bus(es) and/or net(s) are dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/TMS, design_1_i/MAC_Unit/fifo_generator_0/U0/inst_fifo_gen/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD7_CTL/ctl_reg[2:0], dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD7_CTL/ctl_reg_en_2[1], dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD1/ctl_reg_en_2[1], dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/m_bscan_capture[0], dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/m_bscan_drck[0], dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/m_bscan_runtest[0], design_1_i/MAC_Unit/fifo_generator_0/U0/inst_fifo_gen/gaxis_fifo.gaxisf.axisf/grf.rf/rstblk/ngwrdrst.grst.rd_rst_reg[2:0], dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.rd_rst_reg[0], design_1_i/MAC_Unit/fifo_generator_0/U0/inst_fifo_gen/gaxis_fifo.gaxisf.axisf/grf.rf/rstblk/ngwrdrst.grst.wr_rst_reg[2:0], dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.wr_rst_reg[2], dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.wr_rst_reg[2], dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/gwhf.whf/overflow... and (the first 15 of 24 listed).
+WARNING: [DRC RTSTAT-10] No routable loads: 30 net(s) have no routable loads. The problem bus(es) and/or net(s) are dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/TMS, design_1_i/MAC_Unit/fifo_generator_0/U0/inst_fifo_gen/gaxis_fifo.gaxisf.axisf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD7_CTL/ctl_reg[2:0], dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD7_CTL/ctl_reg_en_2[1], dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD1/ctl_reg_en_2[1], dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/m_bscan_capture[0], dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/m_bscan_drck[0], dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/m_bscan_runtest[0], design_1_i/MAC_Unit/fifo_generator_0/U0/inst_fifo_gen/gaxis_fifo.gaxisf.axisf/grf.rf/rstblk/ngwrdrst.grst.rd_rst_reg[2:0], dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.rd_rst_reg[0], design_1_i/MAC_Unit/fifo_generator_0/U0/inst_fifo_gen/gaxis_fifo.gaxisf.axisf/grf.rf/rstblk/ngwrdrst.grst.wr_rst_reg[2:0], dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.wr_rst_reg[2], dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.wr_rst_reg[2], dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/gwhf.whf/overflow... and (the first 15 of 24 listed).
 INFO: [Vivado 12-3199] DRC finished with 0 Errors, 7 Warnings
 INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
 INFO: [Designutils 20-2272] Running write_bitstream with 8 threads.
@@ -1066,7 +1036,7 @@ Writing bitstream ./design_1_wrapper.bit...
 INFO: [Vivado 12-1842] Bitgen Completed Successfully.
 INFO: [Project 1-1876] WebTalk data collection is mandatory when using a ULT device. To see the specific WebTalk data collected for your design, open the usage_statistics_webtalk.html or usage_statistics_webtalk.xml file in the implementation directory.
 INFO: [Common 17-83] Releasing license: Implementation
-228 Infos, 19 Warnings, 22 Critical Warnings and 0 Errors encountered.
+224 Infos, 18 Warnings, 22 Critical Warnings and 0 Errors encountered.
 write_bitstream completed successfully
-write_bitstream: Time (s): cpu = 00:00:18 ; elapsed = 00:00:17 . Memory (MB): peak = 5261.285 ; gain = 0.000 ; free physical = 18394 ; free virtual = 30748
-INFO: [Common 17-206] Exiting Vivado at Mon Sep  1 23:53:11 2025...
+write_bitstream: Time (s): cpu = 00:00:13 ; elapsed = 00:00:15 . Memory (MB): peak = 5002.863 ; gain = 0.000 ; free physical = 23515 ; free virtual = 32892
+INFO: [Common 17-206] Exiting Vivado at Fri Sep 26 16:38:17 2025...

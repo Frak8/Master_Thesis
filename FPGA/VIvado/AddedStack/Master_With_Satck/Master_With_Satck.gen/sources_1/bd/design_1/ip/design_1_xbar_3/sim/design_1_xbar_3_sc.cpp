@@ -61,8 +61,8 @@ design_1_xbar_3_sc::design_1_xbar_3_sc(const sc_core::sc_module_name& nm) : sc_c
 
   // initialize module
     xsc::common_cpp::properties model_param_props;
-    model_param_props.addLong("C_NUM_SI_SLOTS", "3");
-    model_param_props.addLong("C_LOG_SI_SLOTS", "2");
+    model_param_props.addLong("C_NUM_SI_SLOTS", "2");
+    model_param_props.addLong("C_LOG_SI_SLOTS", "1");
     model_param_props.addLong("C_NUM_MI_SLOTS", "1");
     model_param_props.addLong("C_AXIS_TDATA_WIDTH", "64");
     model_param_props.addLong("C_AXIS_TID_WIDTH", "1");
@@ -81,7 +81,7 @@ design_1_xbar_3_sc::design_1_xbar_3_sc(const sc_core::sc_module_name& nm) : sc_c
     model_param_props.addLong("C_COMMON_CLOCK", "0");
     model_param_props.addString("C_FAMILY", "zynquplus");
     model_param_props.addBitString("C_AXIS_SIGNAL_SET", "00000000000000000000000000011111", 32);
-    model_param_props.addBitString("C_M_AXIS_CONNECTIVITY_ARRAY", "111", 3);
+    model_param_props.addBitString("C_M_AXIS_CONNECTIVITY_ARRAY", "11", 2);
     model_param_props.addBitString("C_M_AXIS_BASETDEST_ARRAY", "0", 1);
     model_param_props.addBitString("C_M_AXIS_HIGHTDEST_ARRAY", "0", 1);
     model_param_props.addString("COMPONENT_NAME", "design_1_xbar_3");
@@ -92,7 +92,6 @@ design_1_xbar_3_sc::design_1_xbar_3_sc(const sc_core::sc_module_name& nm) : sc_c
   S00_AXIS_TARGET_SOCKET = mp_impl->S00_AXIS_TARGET_SOCKET;
   M00_AXIS_INITIATOR_SOCKET = mp_impl->M00_AXIS_INITIATOR_SOCKET;
   S01_AXIS_TARGET_SOCKET = mp_impl->S01_AXIS_TARGET_SOCKET;
-  S02_AXIS_TARGET_SOCKET = mp_impl->S02_AXIS_TARGET_SOCKET;
 }
 
 design_1_xbar_3_sc::~design_1_xbar_3_sc()

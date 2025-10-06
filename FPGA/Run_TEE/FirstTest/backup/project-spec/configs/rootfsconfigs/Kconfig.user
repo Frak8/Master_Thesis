@@ -1,0 +1,26 @@
+menu "user packages " 
+config gpio-demo  
+	 bool "gpio-demo"
+	 help
+	
+config hello-world-Linux  
+	 bool "hello-world-Linux"
+	 help
+	
+config optee-examples  
+	 bool "optee-examples"
+	 help
+	
+config optee-ta1  
+	 bool "optee-ta1"
+	 help
+	
+config optee-test  
+	 bool "optee-test"
+	 help
+	
+config peekpoke  
+	 bool "peekpoke"
+	 help
+	
+endmenu

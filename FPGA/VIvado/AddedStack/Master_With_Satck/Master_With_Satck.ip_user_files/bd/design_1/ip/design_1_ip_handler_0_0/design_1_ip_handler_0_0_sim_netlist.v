@@ -2,10 +2,10 @@
 // Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-// Date        : Fri Aug 29 18:56:52 2025
-// Host        : amir running 64-bit Ubuntu 22.04.5 LTS
+// Date        : Mon Sep  1 17:11:21 2025
+// Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 // Command     : write_verilog -force -mode funcsim
-//               /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_ip_handler_0_0/design_1_ip_handler_0_0_sim_netlist.v
+//               /home/user/Project/Master_Thesis/FPGA/VIvado/Backups/Backup_Zynq_MAC_ARP/Backup_Zynq_MAC_ARP.gen/sources_1/bd/design_1/ip/design_1_ip_handler_0_0/design_1_ip_handler_0_0_sim_netlist.v
 // Design      : design_1_ip_handler_0_0
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -73,51 +73,51 @@ module design_1_ip_handler_0_0
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_raw TLAST" *) input [0:0]s_axis_raw_TLAST;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_raw TREADY" *) output s_axis_raw_TREADY;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_raw TSTRB" *) input [7:0]s_axis_raw_TSTRB;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_raw TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axis_raw, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) input s_axis_raw_TVALID;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 s_axis_raw TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME s_axis_raw, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0" *) input s_axis_raw_TVALID;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_arp TDATA" *) output [63:0]m_axis_arp_TDATA;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_arp TKEEP" *) output [7:0]m_axis_arp_TKEEP;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_arp TLAST" *) output [0:0]m_axis_arp_TLAST;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_arp TREADY" *) input m_axis_arp_TREADY;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_arp TSTRB" *) output [7:0]m_axis_arp_TSTRB;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_arp TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_arp, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_arp_TVALID;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_arp TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_arp, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_arp_TVALID;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_icmpv6 TDATA" *) output [63:0]m_axis_icmpv6_TDATA;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_icmpv6 TKEEP" *) output [7:0]m_axis_icmpv6_TKEEP;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_icmpv6 TLAST" *) output [0:0]m_axis_icmpv6_TLAST;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_icmpv6 TREADY" *) input m_axis_icmpv6_TREADY;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_icmpv6 TSTRB" *) output [7:0]m_axis_icmpv6_TSTRB;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_icmpv6 TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_icmpv6, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_icmpv6_TVALID;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_icmpv6 TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_icmpv6, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_icmpv6_TVALID;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_ipv6udp TDATA" *) output [63:0]m_axis_ipv6udp_TDATA;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_ipv6udp TKEEP" *) output [7:0]m_axis_ipv6udp_TKEEP;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_ipv6udp TLAST" *) output [0:0]m_axis_ipv6udp_TLAST;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_ipv6udp TREADY" *) input m_axis_ipv6udp_TREADY;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_ipv6udp TSTRB" *) output [7:0]m_axis_ipv6udp_TSTRB;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_ipv6udp TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_ipv6udp, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_ipv6udp_TVALID;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_ipv6udp TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_ipv6udp, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_ipv6udp_TVALID;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_icmp TDATA" *) output [63:0]m_axis_icmp_TDATA;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_icmp TKEEP" *) output [7:0]m_axis_icmp_TKEEP;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_icmp TLAST" *) output [0:0]m_axis_icmp_TLAST;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_icmp TREADY" *) input m_axis_icmp_TREADY;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_icmp TSTRB" *) output [7:0]m_axis_icmp_TSTRB;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_icmp TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_icmp, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_icmp_TVALID;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_icmp TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_icmp, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_icmp_TVALID;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_udp TDATA" *) output [63:0]m_axis_udp_TDATA;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_udp TKEEP" *) output [7:0]m_axis_udp_TKEEP;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_udp TLAST" *) output [0:0]m_axis_udp_TLAST;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_udp TREADY" *) input m_axis_udp_TREADY;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_udp TSTRB" *) output [7:0]m_axis_udp_TSTRB;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_udp TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_udp, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_udp_TVALID;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_udp TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_udp, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_udp_TVALID;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_tcp TDATA" *) output [63:0]m_axis_tcp_TDATA;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_tcp TKEEP" *) output [7:0]m_axis_tcp_TKEEP;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_tcp TLAST" *) output [0:0]m_axis_tcp_TLAST;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_tcp TREADY" *) input m_axis_tcp_TREADY;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_tcp TSTRB" *) output [7:0]m_axis_tcp_TSTRB;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_tcp TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_tcp, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_tcp_TVALID;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_tcp TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_tcp, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_tcp_TVALID;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_roce TDATA" *) output [63:0]m_axis_roce_TDATA;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_roce TKEEP" *) output [7:0]m_axis_roce_TKEEP;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_roce TLAST" *) output [0:0]m_axis_roce_TLAST;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_roce TREADY" *) input m_axis_roce_TREADY;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_roce TSTRB" *) output [7:0]m_axis_roce_TSTRB;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_roce TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_roce, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_roce_TVALID;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 m_axis_roce TVALID" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME m_axis_roce, TUSER_WIDTH 0, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, LAYERED_METADATA undef, INSERT_VIP 0" *) output m_axis_roce_TVALID;
   (* X_INTERFACE_INFO = "xilinx.com:signal:data:1.0 myIpAddress DATA" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME myIpAddress, LAYERED_METADATA undef" *) input [31:0]myIpAddress;
-  (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 ap_clk CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME ap_clk, ASSOCIATED_BUSIF s_axis_raw:m_axis_arp:m_axis_icmpv6:m_axis_ipv6udp:m_axis_icmp:m_axis_udp:m_axis_tcp:m_axis_roce, ASSOCIATED_RESET ap_rst_n, FREQ_HZ 99999001, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, INSERT_VIP 0" *) input ap_clk;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 ap_clk CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME ap_clk, ASSOCIATED_BUSIF s_axis_raw:m_axis_arp:m_axis_icmpv6:m_axis_ipv6udp:m_axis_icmp:m_axis_udp:m_axis_tcp:m_axis_roce, ASSOCIATED_RESET ap_rst_n, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_0_0_clk_100MHZ, INSERT_VIP 0" *) input ap_clk;
   (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 ap_rst_n RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME ap_rst_n, POLARITY ACTIVE_LOW, INSERT_VIP 0" *) input ap_rst_n;
 
   wire \<const0> ;

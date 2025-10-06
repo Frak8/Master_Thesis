@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xE3B98E896AD93A49",
+      "boundary_crc": "0xE3B98E89B35E4881",
       "design_src": "SBD",
       "device": "xczu3eg-sfvc784-1-i",
       "name": "bd_929b",
@@ -101,19 +101,19 @@
             "value_src": "default"
           },
           "NUM_READ_OUTSTANDING": {
-            "value": "2",
+            "value": "8",
             "value_src": "default_prop"
           },
           "NUM_READ_THREADS": {
-            "value": "1",
+            "value": "4",
             "value_src": "default"
           },
           "NUM_WRITE_OUTSTANDING": {
-            "value": "2",
+            "value": "8",
             "value_src": "default_prop"
           },
           "NUM_WRITE_THREADS": {
-            "value": "1",
+            "value": "4",
             "value_src": "default"
           },
           "PHASE": {
@@ -617,7 +617,7 @@
             "value_src": "ip_prop"
           },
           "FREQ_HZ": {
-            "value": "200000000",
+            "value": "300000000",
             "value_src": "ip_prop"
           },
           "FREQ_TOLERANCE_HZ": {

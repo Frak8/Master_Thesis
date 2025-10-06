@@ -2,7 +2,7 @@
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
     "xci_name": "design_1_axis_register_slice_icmp_0",
-    "cell_name": "axis_register_slice_udp",
+    "cell_name": "IP_Handler/axis_register_slice_udp",
     "component_reference": "xilinx.com:ip:axis_register_slice:1.1",
     "ip_revision": "31",
     "gen_directory": "../../../../../../Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_icmp_0",

@@ -2,10 +2,10 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Fri Aug 29 18:55:57 2025
--- Host        : amir running 64-bit Ubuntu 22.04.5 LTS
--- Command     : write_vhdl -force -mode funcsim
---               /home/amir/Project/Master_Thei/FPGA/VIvado/Master_Theises_Imp/Master_Theises_Imp.gen/sources_1/bd/design_1/ip/design_1_axis_dwidth_converter_0_1/design_1_axis_dwidth_converter_0_1_sim_netlist.vhdl
+-- Date        : Fri Sep 26 13:47:33 2025
+-- Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
+-- Command     : write_vhdl -force -mode funcsim -rename_top design_1_axis_dwidth_converter_0_1 -prefix
+--               design_1_axis_dwidth_converter_0_1_ design_1_axis_dwidth_converter_0_1_sim_netlist.vhdl
 -- Design      : design_1_axis_dwidth_converter_0_1
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -19,17 +19,17 @@ entity design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axisc_do
   port (
     \state_reg[1]_0\ : out STD_LOGIC;
     \state_reg[0]_0\ : out STD_LOGIC;
+    m_axis_tlast : out STD_LOGIC;
     m_axis_tdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
     m_axis_tkeep : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axis_tlast : in STD_LOGIC;
+    aclk : in STD_LOGIC;
     s_axis_tkeep : in STD_LOGIC_VECTOR ( 7 downto 0 );
     areset_r : in STD_LOGIC;
-    aclk : in STD_LOGIC;
     m_axis_tready : in STD_LOGIC;
     s_axis_tdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     s_axis_tvalid : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axisc_downsizer : entity is "axis_dwidth_converter_v1_1_30_axisc_downsizer";
 end design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axisc_downsizer;
 
 architecture STRUCTURE of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axisc_downsizer is
@@ -71,11 +71,13 @@ architecture STRUCTURE of design_1_axis_dwidth_converter_0_1_axis_dwidth_convert
   signal r0_is_null_r : STD_LOGIC;
   signal \r0_is_null_r[1]_i_1_n_0\ : STD_LOGIC;
   signal r0_keep : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal r0_last_reg_n_0 : STD_LOGIC;
   signal r0_load : STD_LOGIC;
   signal \r0_out_sel_r[0]_i_1_n_0\ : STD_LOGIC;
   signal \r0_out_sel_r_reg_n_0_[0]\ : STD_LOGIC;
   signal \r1_data[31]_i_1_n_0\ : STD_LOGIC;
   signal r1_keep : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal r1_last_reg_n_0 : STD_LOGIC;
   signal state : STD_LOGIC_VECTOR ( 2 downto 0 );
   signal \^state_reg[0]_0\ : STD_LOGIC;
   signal \^state_reg[1]_0\ : STD_LOGIC;
@@ -487,6 +489,19 @@ begin
       I1 => \r0_out_sel_r_reg_n_0_[0]\,
       I2 => r0_keep(3),
       O => m_axis_tkeep(3)
+    );
+m_axis_tlast_INST_0: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"FBBF088008800880"
+    )
+        port map (
+      I0 => r1_last_reg_n_0,
+      I1 => \^state_reg[1]_0\,
+      I2 => \state_reg_n_0_[2]\,
+      I3 => \^state_reg[0]_0\,
+      I4 => r0_last_reg_n_0,
+      I5 => r0_is_end(0),
+      O => m_axis_tlast
     );
 \r0_data[63]_i_1\: unisim.vcomponents.LUT2
     generic map(
@@ -1107,6 +1122,14 @@ begin
       Q => r0_keep(7),
       R => '0'
     );
+r0_last_reg: unisim.vcomponents.FDRE
+     port map (
+      C => aclk,
+      CE => r0_load,
+      D => s_axis_tlast,
+      Q => r0_last_reg_n_0,
+      R => '0'
+    );
 \r0_out_sel_r[0]_i_1\: unisim.vcomponents.LUT5
     generic map(
       INIT => X"00000046"
@@ -1438,6 +1461,14 @@ begin
       Q => r1_keep(3),
       R => '0'
     );
+r1_last_reg: unisim.vcomponents.FDRE
+     port map (
+      C => aclk,
+      CE => \r1_data[31]_i_1_n_0\,
+      D => r0_last_reg_n_0,
+      Q => r1_last_reg_n_0,
+      R => '0'
+    );
 \state[0]_i_1\: unisim.vcomponents.LUT5
     generic map(
       INIT => X"FF550FCF"
@@ -1538,7 +1569,7 @@ entity design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwi
     m_axis_tuser : out STD_LOGIC_VECTOR ( 0 to 0 )
   );
   attribute C_AXIS_SIGNAL_SET : integer;
-  attribute C_AXIS_SIGNAL_SET of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter : entity is 11;
+  attribute C_AXIS_SIGNAL_SET of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter : entity is 27;
   attribute C_AXIS_TDEST_WIDTH : integer;
   attribute C_AXIS_TDEST_WIDTH of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter : entity is 1;
   attribute C_AXIS_TID_WIDTH : integer;
@@ -1593,10 +1624,8 @@ entity design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwi
   attribute G_TASK_SEVERITY_INFO of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter : entity is 0;
   attribute G_TASK_SEVERITY_WARNING : integer;
   attribute G_TASK_SEVERITY_WARNING of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter : entity is 1;
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter : entity is "axis_dwidth_converter_v1_1_30_axis_dwidth_converter";
   attribute P_AXIS_SIGNAL_SET : string;
-  attribute P_AXIS_SIGNAL_SET of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter : entity is "32'b00000000000000000000000000001011";
+  attribute P_AXIS_SIGNAL_SET of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter : entity is "32'b00000000000000000000000000011011";
   attribute P_D1_REG_CONFIG : integer;
   attribute P_D1_REG_CONFIG of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter : entity is 0;
   attribute P_D1_TUSER_WIDTH : integer;
@@ -1612,7 +1641,7 @@ entity design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwi
   attribute P_M_RATIO : integer;
   attribute P_M_RATIO of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter : entity is 2;
   attribute P_SS_TKEEP_REQUIRED : integer;
-  attribute P_SS_TKEEP_REQUIRED of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter : entity is 0;
+  attribute P_SS_TKEEP_REQUIRED of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter : entity is 8;
   attribute P_S_RATIO : integer;
   attribute P_S_RATIO of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter : entity is 1;
 end design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter;
@@ -1624,7 +1653,6 @@ architecture STRUCTURE of design_1_axis_dwidth_converter_0_1_axis_dwidth_convert
 begin
   m_axis_tdest(0) <= \<const0>\;
   m_axis_tid(0) <= \<const0>\;
-  m_axis_tlast <= \<const0>\;
   m_axis_tstrb(3) <= \<const0>\;
   m_axis_tstrb(2) <= \<const0>\;
   m_axis_tstrb(1) <= \<const0>\;
@@ -1659,9 +1687,11 @@ areset_r_reg: unisim.vcomponents.FDRE
       areset_r => areset_r,
       m_axis_tdata(31 downto 0) => m_axis_tdata(31 downto 0),
       m_axis_tkeep(3 downto 0) => m_axis_tkeep(3 downto 0),
+      m_axis_tlast => m_axis_tlast,
       m_axis_tready => m_axis_tready,
       s_axis_tdata(63 downto 0) => s_axis_tdata(63 downto 0),
       s_axis_tkeep(7 downto 0) => s_axis_tkeep(7 downto 0),
+      s_axis_tlast => s_axis_tlast,
       s_axis_tvalid => s_axis_tvalid,
       \state_reg[0]_0\ => s_axis_tready,
       \state_reg[1]_0\ => m_axis_tvalid
@@ -1679,10 +1709,12 @@ entity design_1_axis_dwidth_converter_0_1 is
     s_axis_tready : out STD_LOGIC;
     s_axis_tdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     s_axis_tkeep : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    s_axis_tlast : in STD_LOGIC;
     m_axis_tvalid : out STD_LOGIC;
     m_axis_tready : in STD_LOGIC;
     m_axis_tdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
-    m_axis_tkeep : out STD_LOGIC_VECTOR ( 3 downto 0 )
+    m_axis_tkeep : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axis_tlast : out STD_LOGIC
   );
   attribute NotValidForBitStream : boolean;
   attribute NotValidForBitStream of design_1_axis_dwidth_converter_0_1 : entity is true;
@@ -1695,13 +1727,12 @@ entity design_1_axis_dwidth_converter_0_1 is
 end design_1_axis_dwidth_converter_0_1;
 
 architecture STRUCTURE of design_1_axis_dwidth_converter_0_1 is
-  signal NLW_inst_m_axis_tlast_UNCONNECTED : STD_LOGIC;
   signal NLW_inst_m_axis_tdest_UNCONNECTED : STD_LOGIC_VECTOR ( 0 to 0 );
   signal NLW_inst_m_axis_tid_UNCONNECTED : STD_LOGIC_VECTOR ( 0 to 0 );
   signal NLW_inst_m_axis_tstrb_UNCONNECTED : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal NLW_inst_m_axis_tuser_UNCONNECTED : STD_LOGIC_VECTOR ( 0 to 0 );
   attribute C_AXIS_SIGNAL_SET : integer;
-  attribute C_AXIS_SIGNAL_SET of inst : label is 11;
+  attribute C_AXIS_SIGNAL_SET of inst : label is 27;
   attribute C_AXIS_TDEST_WIDTH : integer;
   attribute C_AXIS_TDEST_WIDTH of inst : label is 1;
   attribute C_AXIS_TID_WIDTH : integer;
@@ -1756,7 +1787,7 @@ architecture STRUCTURE of design_1_axis_dwidth_converter_0_1 is
   attribute G_TASK_SEVERITY_WARNING : integer;
   attribute G_TASK_SEVERITY_WARNING of inst : label is 1;
   attribute P_AXIS_SIGNAL_SET : string;
-  attribute P_AXIS_SIGNAL_SET of inst : label is "32'b00000000000000000000000000001011";
+  attribute P_AXIS_SIGNAL_SET of inst : label is "32'b00000000000000000000000000011011";
   attribute P_D1_REG_CONFIG : integer;
   attribute P_D1_REG_CONFIG of inst : label is 0;
   attribute P_D1_TUSER_WIDTH : integer;
@@ -1772,7 +1803,7 @@ architecture STRUCTURE of design_1_axis_dwidth_converter_0_1 is
   attribute P_M_RATIO : integer;
   attribute P_M_RATIO of inst : label is 2;
   attribute P_SS_TKEEP_REQUIRED : integer;
-  attribute P_SS_TKEEP_REQUIRED of inst : label is 0;
+  attribute P_SS_TKEEP_REQUIRED of inst : label is 8;
   attribute P_S_RATIO : integer;
   attribute P_S_RATIO of inst : label is 1;
   attribute X_INTERFACE_INFO : string;
@@ -1781,16 +1812,18 @@ architecture STRUCTURE of design_1_axis_dwidth_converter_0_1 is
   attribute X_INTERFACE_PARAMETER of aclk : signal is "XIL_INTERFACENAME CLKIF, ASSOCIATED_BUSIF S_AXIS:M_AXIS, ASSOCIATED_RESET aresetn, ASSOCIATED_CLKEN aclken, FREQ_HZ 99999001, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, INSERT_VIP 0";
   attribute X_INTERFACE_INFO of aresetn : signal is "xilinx.com:signal:reset:1.0 RSTIF RST";
   attribute X_INTERFACE_PARAMETER of aresetn : signal is "XIL_INTERFACENAME RSTIF, POLARITY ACTIVE_LOW, INSERT_VIP 0, TYPE INTERCONNECT";
+  attribute X_INTERFACE_INFO of m_axis_tlast : signal is "xilinx.com:interface:axis:1.0 M_AXIS TLAST";
+  attribute X_INTERFACE_PARAMETER of m_axis_tlast : signal is "XIL_INTERFACENAME M_AXIS, TDATA_NUM_BYTES 4, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0";
   attribute X_INTERFACE_INFO of m_axis_tready : signal is "xilinx.com:interface:axis:1.0 M_AXIS TREADY";
   attribute X_INTERFACE_INFO of m_axis_tvalid : signal is "xilinx.com:interface:axis:1.0 M_AXIS TVALID";
+  attribute X_INTERFACE_INFO of s_axis_tlast : signal is "xilinx.com:interface:axis:1.0 S_AXIS TLAST";
+  attribute X_INTERFACE_PARAMETER of s_axis_tlast : signal is "XIL_INTERFACENAME S_AXIS, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0";
   attribute X_INTERFACE_INFO of s_axis_tready : signal is "xilinx.com:interface:axis:1.0 S_AXIS TREADY";
   attribute X_INTERFACE_INFO of s_axis_tvalid : signal is "xilinx.com:interface:axis:1.0 S_AXIS TVALID";
   attribute X_INTERFACE_INFO of m_axis_tdata : signal is "xilinx.com:interface:axis:1.0 M_AXIS TDATA";
   attribute X_INTERFACE_INFO of m_axis_tkeep : signal is "xilinx.com:interface:axis:1.0 M_AXIS TKEEP";
-  attribute X_INTERFACE_PARAMETER of m_axis_tkeep : signal is "XIL_INTERFACENAME M_AXIS, TDATA_NUM_BYTES 4, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 1, HAS_TLAST 0, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0";
   attribute X_INTERFACE_INFO of s_axis_tdata : signal is "xilinx.com:interface:axis:1.0 S_AXIS TDATA";
   attribute X_INTERFACE_INFO of s_axis_tkeep : signal is "xilinx.com:interface:axis:1.0 S_AXIS TKEEP";
-  attribute X_INTERFACE_PARAMETER of s_axis_tkeep : signal is "XIL_INTERFACENAME S_AXIS, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 1, HAS_TLAST 0, FREQ_HZ 99999001, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0";
 begin
 inst: entity work.design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter
      port map (
@@ -1801,7 +1834,7 @@ inst: entity work.design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_
       m_axis_tdest(0) => NLW_inst_m_axis_tdest_UNCONNECTED(0),
       m_axis_tid(0) => NLW_inst_m_axis_tid_UNCONNECTED(0),
       m_axis_tkeep(3 downto 0) => m_axis_tkeep(3 downto 0),
-      m_axis_tlast => NLW_inst_m_axis_tlast_UNCONNECTED,
+      m_axis_tlast => m_axis_tlast,
       m_axis_tready => m_axis_tready,
       m_axis_tstrb(3 downto 0) => NLW_inst_m_axis_tstrb_UNCONNECTED(3 downto 0),
       m_axis_tuser(0) => NLW_inst_m_axis_tuser_UNCONNECTED(0),
@@ -1810,7 +1843,7 @@ inst: entity work.design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_
       s_axis_tdest(0) => '0',
       s_axis_tid(0) => '0',
       s_axis_tkeep(7 downto 0) => s_axis_tkeep(7 downto 0),
-      s_axis_tlast => '1',
+      s_axis_tlast => s_axis_tlast,
       s_axis_tready => s_axis_tready,
       s_axis_tstrb(7 downto 0) => B"11111111",
       s_axis_tuser(0) => '0',

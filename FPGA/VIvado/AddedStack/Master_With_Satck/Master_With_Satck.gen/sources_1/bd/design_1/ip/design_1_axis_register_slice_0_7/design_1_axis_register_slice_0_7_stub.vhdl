@@ -2,10 +2,10 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Mon Sep  1 22:50:06 2025
+-- Date        : Mon Sep  1 22:50:05 2025
 -- Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
--- Command     : write_vhdl -force -mode synth_stub
---               /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_7/design_1_axis_register_slice_0_7_stub.vhdl
+-- Command     : write_vhdl -force -mode synth_stub -rename_top design_1_axis_register_slice_0_7 -prefix
+--               design_1_axis_register_slice_0_7_ design_1_axis_register_slice_0_7_stub.vhdl
 -- Design      : design_1_axis_register_slice_0_7
 -- Purpose     : Stub declaration of top-level module interface
 -- Device      : xczu3eg-sfvc784-1-i

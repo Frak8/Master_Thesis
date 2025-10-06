@@ -89,13 +89,6 @@ design_1_xbar_3::design_1_xbar_3(const sc_core::sc_module_name& nm) : design_1_x
   mp_s_axis_tstrb_converter_1 = NULL;
   mp_s_axis_tkeep_converter_1 = NULL;
   mp_s_axis_tlast_converter_1 = NULL;
-  mp_S02_AXIS_transactor = NULL;
-  mp_s_axis_tvalid_converter_2 = NULL;
-  mp_s_axis_tready_converter_2 = NULL;
-  mp_s_axis_tdata_converter_2 = NULL;
-  mp_s_axis_tstrb_converter_2 = NULL;
-  mp_s_axis_tkeep_converter_2 = NULL;
-  mp_s_axis_tlast_converter_2 = NULL;
 
   // initialize junctures
   mp_s_axis_concat_tready = NULL;
@@ -104,27 +97,27 @@ design_1_xbar_3::design_1_xbar_3(const sc_core::sc_module_name& nm) : design_1_x
   mp_s_axis_split_tlast = NULL;
   mp_s_axis_split_tstrb = NULL;
   mp_s_axis_split_tvalid = NULL;
-  mp_s_axis_split_tvalid = new xsc::xsc_split<3, 3>("s_axis_split_tvalid");
+  mp_s_axis_split_tvalid = new xsc::xsc_split<2, 2>("s_axis_split_tvalid");
   mp_s_axis_split_tvalid->in_port(s_axis_tvalid);
   mp_s_axis_split_tvalid->out_port[0](s_axis_split_tvalid_out_0);
     mp_s_axis_split_tvalid->add_mask(0,1,0);
-  mp_s_axis_concat_tready = new xsc::xsc_concatenator<3, 3>("s_axis_concat_tready");
+  mp_s_axis_concat_tready = new xsc::xsc_concatenator<2, 2>("s_axis_concat_tready");
   mp_s_axis_concat_tready->in_port[0](s_axis_concat_tready_out_0);
   mp_s_axis_concat_tready->out_port(s_axis_tready);
     mp_s_axis_concat_tready->offset_port(0, 0);
-  mp_s_axis_split_tdata = new xsc::xsc_split<192, 3>("s_axis_split_tdata");
+  mp_s_axis_split_tdata = new xsc::xsc_split<128, 2>("s_axis_split_tdata");
   mp_s_axis_split_tdata->in_port(s_axis_tdata);
   mp_s_axis_split_tdata->out_port[0](s_axis_split_tdata_out_0);
     mp_s_axis_split_tdata->add_mask(0,64,0);
-  mp_s_axis_split_tstrb = new xsc::xsc_split<24, 3>("s_axis_split_tstrb");
+  mp_s_axis_split_tstrb = new xsc::xsc_split<16, 2>("s_axis_split_tstrb");
   mp_s_axis_split_tstrb->in_port(s_axis_tstrb);
   mp_s_axis_split_tstrb->out_port[0](s_axis_split_tstrb_out_0);
     mp_s_axis_split_tstrb->add_mask(0,8,0);
-  mp_s_axis_split_tkeep = new xsc::xsc_split<24, 3>("s_axis_split_tkeep");
+  mp_s_axis_split_tkeep = new xsc::xsc_split<16, 2>("s_axis_split_tkeep");
   mp_s_axis_split_tkeep->in_port(s_axis_tkeep);
   mp_s_axis_split_tkeep->out_port[0](s_axis_split_tkeep_out_0);
     mp_s_axis_split_tkeep->add_mask(0,8,0);
-  mp_s_axis_split_tlast = new xsc::xsc_split<3, 3>("s_axis_split_tlast");
+  mp_s_axis_split_tlast = new xsc::xsc_split<2, 2>("s_axis_split_tlast");
   mp_s_axis_split_tlast->in_port(s_axis_tlast);
   mp_s_axis_split_tlast->out_port[0](s_axis_split_tlast_out_0);
     mp_s_axis_split_tlast->add_mask(0,1,0);
@@ -145,23 +138,6 @@ design_1_xbar_3::design_1_xbar_3(const sc_core::sc_module_name& nm) : design_1_x
   
   mp_s_axis_split_tlast->out_port[1](s_axis_split_tlast_out_1);
     mp_s_axis_split_tlast->add_mask(1,2,1);
-  
-  mp_s_axis_split_tvalid->out_port[2](s_axis_split_tvalid_out_2);
-    mp_s_axis_split_tvalid->add_mask(2,3,2);
-  mp_s_axis_concat_tready->in_port[2](s_axis_concat_tready_out_2);
-  mp_s_axis_concat_tready->offset_port(2, 2);
-  
-  mp_s_axis_split_tdata->out_port[2](s_axis_split_tdata_out_2);
-    mp_s_axis_split_tdata->add_mask(2,192,128);
-  
-  mp_s_axis_split_tstrb->out_port[2](s_axis_split_tstrb_out_2);
-    mp_s_axis_split_tstrb->add_mask(2,24,16);
-  
-  mp_s_axis_split_tkeep->out_port[2](s_axis_split_tkeep_out_2);
-    mp_s_axis_split_tkeep->add_mask(2,24,16);
-  
-  mp_s_axis_split_tlast->out_port[2](s_axis_split_tlast_out_2);
-    mp_s_axis_split_tlast->add_mask(2,3,2);
 
   // initialize socket stubs
 
@@ -193,31 +169,31 @@ void design_1_xbar_3::before_end_of_elaboration()
     S00_AXIS_transactor_param_props.addLong("TSIDE_BAND_1_WIDTH", "0");
     S00_AXIS_transactor_param_props.addLong("TSIDE_BAND_2_WIDTH", "0");
 
-    mp_S00_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<24,3,3,3,1,1>("S00_AXIS_transactor", S00_AXIS_transactor_param_props);
+    mp_S00_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>("S00_AXIS_transactor", S00_AXIS_transactor_param_props);
 
     // S00_AXIS' transactor ports
 
-    mp_s_axis_tvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tvalid_converter_0");
+    mp_s_axis_tvalid_converter_0 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tvalid_converter_0");
     mp_s_axis_tvalid_converter_0->vector_in(s_axis_split_tvalid_out_0);
     mp_s_axis_tvalid_converter_0->scalar_out(m_s_axis_tvalid_converter_0_signal);
     mp_S00_AXIS_transactor->TVALID(m_s_axis_tvalid_converter_0_signal);
-    mp_s_axis_tready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axis_tready_converter_0");
+    mp_s_axis_tready_converter_0 = new xsc::common::scalar2vectorN_converter<2>("s_axis_tready_converter_0");
     mp_s_axis_tready_converter_0->scalar_in(m_s_axis_tready_converter_0_signal);
     mp_s_axis_tready_converter_0->vector_out(s_axis_concat_tready_out_0);
     mp_S00_AXIS_transactor->TREADY(m_s_axis_tready_converter_0_signal);
-    mp_s_axis_tdata_converter_0 = new xsc::common::vector2vector_converter<192,192>("s_axis_tdata_converter_0");
+    mp_s_axis_tdata_converter_0 = new xsc::common::vector2vector_converter<128,128>("s_axis_tdata_converter_0");
     mp_s_axis_tdata_converter_0->vector_in(s_axis_split_tdata_out_0);
     mp_s_axis_tdata_converter_0->vector_out(m_s_axis_tdata_converter_0_signal);
     mp_S00_AXIS_transactor->TDATA(m_s_axis_tdata_converter_0_signal);
-    mp_s_axis_tstrb_converter_0 = new xsc::common::vector2vector_converter<24,24>("s_axis_tstrb_converter_0");
+    mp_s_axis_tstrb_converter_0 = new xsc::common::vector2vector_converter<16,16>("s_axis_tstrb_converter_0");
     mp_s_axis_tstrb_converter_0->vector_in(s_axis_split_tstrb_out_0);
     mp_s_axis_tstrb_converter_0->vector_out(m_s_axis_tstrb_converter_0_signal);
     mp_S00_AXIS_transactor->TSTRB(m_s_axis_tstrb_converter_0_signal);
-    mp_s_axis_tkeep_converter_0 = new xsc::common::vector2vector_converter<24,24>("s_axis_tkeep_converter_0");
+    mp_s_axis_tkeep_converter_0 = new xsc::common::vector2vector_converter<16,16>("s_axis_tkeep_converter_0");
     mp_s_axis_tkeep_converter_0->vector_in(s_axis_split_tkeep_out_0);
     mp_s_axis_tkeep_converter_0->vector_out(m_s_axis_tkeep_converter_0_signal);
     mp_S00_AXIS_transactor->TKEEP(m_s_axis_tkeep_converter_0_signal);
-    mp_s_axis_tlast_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tlast_converter_0");
+    mp_s_axis_tlast_converter_0 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tlast_converter_0");
     mp_s_axis_tlast_converter_0->vector_in(s_axis_split_tlast_out_0);
     mp_s_axis_tlast_converter_0->scalar_out(m_s_axis_tlast_converter_0_signal);
     mp_S00_AXIS_transactor->TLAST(m_s_axis_tlast_converter_0_signal);
@@ -310,31 +286,31 @@ void design_1_xbar_3::before_end_of_elaboration()
     S01_AXIS_transactor_param_props.addLong("TSIDE_BAND_1_WIDTH", "0");
     S01_AXIS_transactor_param_props.addLong("TSIDE_BAND_2_WIDTH", "0");
 
-    mp_S01_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<24,3,3,3,1,1>("S01_AXIS_transactor", S01_AXIS_transactor_param_props);
+    mp_S01_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>("S01_AXIS_transactor", S01_AXIS_transactor_param_props);
 
     // S01_AXIS' transactor ports
 
-    mp_s_axis_tvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tvalid_converter_1");
+    mp_s_axis_tvalid_converter_1 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tvalid_converter_1");
     mp_s_axis_tvalid_converter_1->vector_in(s_axis_split_tvalid_out_1);
     mp_s_axis_tvalid_converter_1->scalar_out(m_s_axis_tvalid_converter_1_signal);
     mp_S01_AXIS_transactor->TVALID(m_s_axis_tvalid_converter_1_signal);
-    mp_s_axis_tready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axis_tready_converter_1");
+    mp_s_axis_tready_converter_1 = new xsc::common::scalar2vectorN_converter<2>("s_axis_tready_converter_1");
     mp_s_axis_tready_converter_1->scalar_in(m_s_axis_tready_converter_1_signal);
     mp_s_axis_tready_converter_1->vector_out(s_axis_concat_tready_out_1);
     mp_S01_AXIS_transactor->TREADY(m_s_axis_tready_converter_1_signal);
-    mp_s_axis_tdata_converter_1 = new xsc::common::vector2vector_converter<192,192>("s_axis_tdata_converter_1");
+    mp_s_axis_tdata_converter_1 = new xsc::common::vector2vector_converter<128,128>("s_axis_tdata_converter_1");
     mp_s_axis_tdata_converter_1->vector_in(s_axis_split_tdata_out_1);
     mp_s_axis_tdata_converter_1->vector_out(m_s_axis_tdata_converter_1_signal);
     mp_S01_AXIS_transactor->TDATA(m_s_axis_tdata_converter_1_signal);
-    mp_s_axis_tstrb_converter_1 = new xsc::common::vector2vector_converter<24,24>("s_axis_tstrb_converter_1");
+    mp_s_axis_tstrb_converter_1 = new xsc::common::vector2vector_converter<16,16>("s_axis_tstrb_converter_1");
     mp_s_axis_tstrb_converter_1->vector_in(s_axis_split_tstrb_out_1);
     mp_s_axis_tstrb_converter_1->vector_out(m_s_axis_tstrb_converter_1_signal);
     mp_S01_AXIS_transactor->TSTRB(m_s_axis_tstrb_converter_1_signal);
-    mp_s_axis_tkeep_converter_1 = new xsc::common::vector2vector_converter<24,24>("s_axis_tkeep_converter_1");
+    mp_s_axis_tkeep_converter_1 = new xsc::common::vector2vector_converter<16,16>("s_axis_tkeep_converter_1");
     mp_s_axis_tkeep_converter_1->vector_in(s_axis_split_tkeep_out_1);
     mp_s_axis_tkeep_converter_1->vector_out(m_s_axis_tkeep_converter_1_signal);
     mp_S01_AXIS_transactor->TKEEP(m_s_axis_tkeep_converter_1_signal);
-    mp_s_axis_tlast_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tlast_converter_1");
+    mp_s_axis_tlast_converter_1 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tlast_converter_1");
     mp_s_axis_tlast_converter_1->vector_in(s_axis_split_tlast_out_1);
     mp_s_axis_tlast_converter_1->scalar_out(m_s_axis_tlast_converter_1_signal);
     mp_S01_AXIS_transactor->TLAST(m_s_axis_tlast_converter_1_signal);
@@ -344,69 +320,6 @@ void design_1_xbar_3::before_end_of_elaboration()
     // S01_AXIS' transactor sockets
 
     mp_impl->S01_AXIS_TARGET_SOCKET->bind(*(mp_S01_AXIS_transactor->socket));
-  }
-  else
-  {
-  }
-
-  // configure 'S02_AXIS' transactor
-
-  if (xsc::utils::xsc_sim_manager::getInstanceParameterInt("design_1_xbar_3", "S02_AXIS_TLM_MODE") != 1)
-  {
-    // Instantiate Socket Stubs
-
-  // 'S02_AXIS' transactor parameters
-    xsc::common_cpp::properties S02_AXIS_transactor_param_props;
-    S02_AXIS_transactor_param_props.addLong("TDATA_NUM_BYTES", "8");
-    S02_AXIS_transactor_param_props.addLong("TDEST_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("TID_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("TUSER_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("HAS_TREADY", "1");
-    S02_AXIS_transactor_param_props.addLong("HAS_TSTRB", "1");
-    S02_AXIS_transactor_param_props.addLong("HAS_TKEEP", "1");
-    S02_AXIS_transactor_param_props.addLong("HAS_TLAST", "1");
-    S02_AXIS_transactor_param_props.addLong("FREQ_HZ", "100000000");
-    S02_AXIS_transactor_param_props.addLong("HAS_RESET", "1");
-    S02_AXIS_transactor_param_props.addFloat("PHASE", "0.0");
-    S02_AXIS_transactor_param_props.addString("CLK_DOMAIN", "design_1_clk_wiz_0_0_clk_100MHZ");
-    S02_AXIS_transactor_param_props.addString("LAYERED_METADATA", "undef");
-    S02_AXIS_transactor_param_props.addLong("TSIDE_BAND_1_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("TSIDE_BAND_2_WIDTH", "0");
-
-    mp_S02_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<24,3,3,3,1,1>("S02_AXIS_transactor", S02_AXIS_transactor_param_props);
-
-    // S02_AXIS' transactor ports
-
-    mp_s_axis_tvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tvalid_converter_2");
-    mp_s_axis_tvalid_converter_2->vector_in(s_axis_split_tvalid_out_2);
-    mp_s_axis_tvalid_converter_2->scalar_out(m_s_axis_tvalid_converter_2_signal);
-    mp_S02_AXIS_transactor->TVALID(m_s_axis_tvalid_converter_2_signal);
-    mp_s_axis_tready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axis_tready_converter_2");
-    mp_s_axis_tready_converter_2->scalar_in(m_s_axis_tready_converter_2_signal);
-    mp_s_axis_tready_converter_2->vector_out(s_axis_concat_tready_out_2);
-    mp_S02_AXIS_transactor->TREADY(m_s_axis_tready_converter_2_signal);
-    mp_s_axis_tdata_converter_2 = new xsc::common::vector2vector_converter<192,192>("s_axis_tdata_converter_2");
-    mp_s_axis_tdata_converter_2->vector_in(s_axis_split_tdata_out_2);
-    mp_s_axis_tdata_converter_2->vector_out(m_s_axis_tdata_converter_2_signal);
-    mp_S02_AXIS_transactor->TDATA(m_s_axis_tdata_converter_2_signal);
-    mp_s_axis_tstrb_converter_2 = new xsc::common::vector2vector_converter<24,24>("s_axis_tstrb_converter_2");
-    mp_s_axis_tstrb_converter_2->vector_in(s_axis_split_tstrb_out_2);
-    mp_s_axis_tstrb_converter_2->vector_out(m_s_axis_tstrb_converter_2_signal);
-    mp_S02_AXIS_transactor->TSTRB(m_s_axis_tstrb_converter_2_signal);
-    mp_s_axis_tkeep_converter_2 = new xsc::common::vector2vector_converter<24,24>("s_axis_tkeep_converter_2");
-    mp_s_axis_tkeep_converter_2->vector_in(s_axis_split_tkeep_out_2);
-    mp_s_axis_tkeep_converter_2->vector_out(m_s_axis_tkeep_converter_2_signal);
-    mp_S02_AXIS_transactor->TKEEP(m_s_axis_tkeep_converter_2_signal);
-    mp_s_axis_tlast_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tlast_converter_2");
-    mp_s_axis_tlast_converter_2->vector_in(s_axis_split_tlast_out_2);
-    mp_s_axis_tlast_converter_2->scalar_out(m_s_axis_tlast_converter_2_signal);
-    mp_S02_AXIS_transactor->TLAST(m_s_axis_tlast_converter_2_signal);
-    mp_S02_AXIS_transactor->CLK(aclk);
-    mp_S02_AXIS_transactor->RST(aresetn);
-
-    // S02_AXIS' transactor sockets
-
-    mp_impl->S02_AXIS_TARGET_SOCKET->bind(*(mp_S02_AXIS_transactor->socket));
   }
   else
   {
@@ -448,13 +361,6 @@ design_1_xbar_3::design_1_xbar_3(const sc_core::sc_module_name& nm) : design_1_x
   mp_s_axis_tstrb_converter_1 = NULL;
   mp_s_axis_tkeep_converter_1 = NULL;
   mp_s_axis_tlast_converter_1 = NULL;
-  mp_S02_AXIS_transactor = NULL;
-  mp_s_axis_tvalid_converter_2 = NULL;
-  mp_s_axis_tready_converter_2 = NULL;
-  mp_s_axis_tdata_converter_2 = NULL;
-  mp_s_axis_tstrb_converter_2 = NULL;
-  mp_s_axis_tkeep_converter_2 = NULL;
-  mp_s_axis_tlast_converter_2 = NULL;
 
   // initialize junctures
   mp_s_axis_concat_tready = NULL;
@@ -463,27 +369,27 @@ design_1_xbar_3::design_1_xbar_3(const sc_core::sc_module_name& nm) : design_1_x
   mp_s_axis_split_tlast = NULL;
   mp_s_axis_split_tstrb = NULL;
   mp_s_axis_split_tvalid = NULL;
-  mp_s_axis_split_tvalid = new xsc::xsc_split<3, 3>("s_axis_split_tvalid");
+  mp_s_axis_split_tvalid = new xsc::xsc_split<2, 2>("s_axis_split_tvalid");
   mp_s_axis_split_tvalid->in_port(s_axis_tvalid);
   mp_s_axis_split_tvalid->out_port[0](s_axis_split_tvalid_out_0);
     mp_s_axis_split_tvalid->add_mask(0,1,0);
-  mp_s_axis_concat_tready = new xsc::xsc_concatenator<3, 3>("s_axis_concat_tready");
+  mp_s_axis_concat_tready = new xsc::xsc_concatenator<2, 2>("s_axis_concat_tready");
   mp_s_axis_concat_tready->in_port[0](s_axis_concat_tready_out_0);
   mp_s_axis_concat_tready->out_port(s_axis_tready);
     mp_s_axis_concat_tready->offset_port(0, 0);
-  mp_s_axis_split_tdata = new xsc::xsc_split<192, 3>("s_axis_split_tdata");
+  mp_s_axis_split_tdata = new xsc::xsc_split<128, 2>("s_axis_split_tdata");
   mp_s_axis_split_tdata->in_port(s_axis_tdata);
   mp_s_axis_split_tdata->out_port[0](s_axis_split_tdata_out_0);
     mp_s_axis_split_tdata->add_mask(0,64,0);
-  mp_s_axis_split_tstrb = new xsc::xsc_split<24, 3>("s_axis_split_tstrb");
+  mp_s_axis_split_tstrb = new xsc::xsc_split<16, 2>("s_axis_split_tstrb");
   mp_s_axis_split_tstrb->in_port(s_axis_tstrb);
   mp_s_axis_split_tstrb->out_port[0](s_axis_split_tstrb_out_0);
     mp_s_axis_split_tstrb->add_mask(0,8,0);
-  mp_s_axis_split_tkeep = new xsc::xsc_split<24, 3>("s_axis_split_tkeep");
+  mp_s_axis_split_tkeep = new xsc::xsc_split<16, 2>("s_axis_split_tkeep");
   mp_s_axis_split_tkeep->in_port(s_axis_tkeep);
   mp_s_axis_split_tkeep->out_port[0](s_axis_split_tkeep_out_0);
     mp_s_axis_split_tkeep->add_mask(0,8,0);
-  mp_s_axis_split_tlast = new xsc::xsc_split<3, 3>("s_axis_split_tlast");
+  mp_s_axis_split_tlast = new xsc::xsc_split<2, 2>("s_axis_split_tlast");
   mp_s_axis_split_tlast->in_port(s_axis_tlast);
   mp_s_axis_split_tlast->out_port[0](s_axis_split_tlast_out_0);
     mp_s_axis_split_tlast->add_mask(0,1,0);
@@ -504,23 +410,6 @@ design_1_xbar_3::design_1_xbar_3(const sc_core::sc_module_name& nm) : design_1_x
   
   mp_s_axis_split_tlast->out_port[1](s_axis_split_tlast_out_1);
     mp_s_axis_split_tlast->add_mask(1,2,1);
-  
-  mp_s_axis_split_tvalid->out_port[2](s_axis_split_tvalid_out_2);
-    mp_s_axis_split_tvalid->add_mask(2,3,2);
-  mp_s_axis_concat_tready->in_port[2](s_axis_concat_tready_out_2);
-  mp_s_axis_concat_tready->offset_port(2, 2);
-  
-  mp_s_axis_split_tdata->out_port[2](s_axis_split_tdata_out_2);
-    mp_s_axis_split_tdata->add_mask(2,192,128);
-  
-  mp_s_axis_split_tstrb->out_port[2](s_axis_split_tstrb_out_2);
-    mp_s_axis_split_tstrb->add_mask(2,24,16);
-  
-  mp_s_axis_split_tkeep->out_port[2](s_axis_split_tkeep_out_2);
-    mp_s_axis_split_tkeep->add_mask(2,24,16);
-  
-  mp_s_axis_split_tlast->out_port[2](s_axis_split_tlast_out_2);
-    mp_s_axis_split_tlast->add_mask(2,3,2);
 
   // initialize socket stubs
 
@@ -552,31 +441,31 @@ void design_1_xbar_3::before_end_of_elaboration()
     S00_AXIS_transactor_param_props.addLong("TSIDE_BAND_1_WIDTH", "0");
     S00_AXIS_transactor_param_props.addLong("TSIDE_BAND_2_WIDTH", "0");
 
-    mp_S00_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<24,3,3,3,1,1>("S00_AXIS_transactor", S00_AXIS_transactor_param_props);
+    mp_S00_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>("S00_AXIS_transactor", S00_AXIS_transactor_param_props);
 
     // S00_AXIS' transactor ports
 
-    mp_s_axis_tvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tvalid_converter_0");
+    mp_s_axis_tvalid_converter_0 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tvalid_converter_0");
     mp_s_axis_tvalid_converter_0->vector_in(s_axis_split_tvalid_out_0);
     mp_s_axis_tvalid_converter_0->scalar_out(m_s_axis_tvalid_converter_0_signal);
     mp_S00_AXIS_transactor->TVALID(m_s_axis_tvalid_converter_0_signal);
-    mp_s_axis_tready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axis_tready_converter_0");
+    mp_s_axis_tready_converter_0 = new xsc::common::scalar2vectorN_converter<2>("s_axis_tready_converter_0");
     mp_s_axis_tready_converter_0->scalar_in(m_s_axis_tready_converter_0_signal);
     mp_s_axis_tready_converter_0->vector_out(s_axis_concat_tready_out_0);
     mp_S00_AXIS_transactor->TREADY(m_s_axis_tready_converter_0_signal);
-    mp_s_axis_tdata_converter_0 = new xsc::common::vector2vector_converter<192,192>("s_axis_tdata_converter_0");
+    mp_s_axis_tdata_converter_0 = new xsc::common::vector2vector_converter<128,128>("s_axis_tdata_converter_0");
     mp_s_axis_tdata_converter_0->vector_in(s_axis_split_tdata_out_0);
     mp_s_axis_tdata_converter_0->vector_out(m_s_axis_tdata_converter_0_signal);
     mp_S00_AXIS_transactor->TDATA(m_s_axis_tdata_converter_0_signal);
-    mp_s_axis_tstrb_converter_0 = new xsc::common::vector2vector_converter<24,24>("s_axis_tstrb_converter_0");
+    mp_s_axis_tstrb_converter_0 = new xsc::common::vector2vector_converter<16,16>("s_axis_tstrb_converter_0");
     mp_s_axis_tstrb_converter_0->vector_in(s_axis_split_tstrb_out_0);
     mp_s_axis_tstrb_converter_0->vector_out(m_s_axis_tstrb_converter_0_signal);
     mp_S00_AXIS_transactor->TSTRB(m_s_axis_tstrb_converter_0_signal);
-    mp_s_axis_tkeep_converter_0 = new xsc::common::vector2vector_converter<24,24>("s_axis_tkeep_converter_0");
+    mp_s_axis_tkeep_converter_0 = new xsc::common::vector2vector_converter<16,16>("s_axis_tkeep_converter_0");
     mp_s_axis_tkeep_converter_0->vector_in(s_axis_split_tkeep_out_0);
     mp_s_axis_tkeep_converter_0->vector_out(m_s_axis_tkeep_converter_0_signal);
     mp_S00_AXIS_transactor->TKEEP(m_s_axis_tkeep_converter_0_signal);
-    mp_s_axis_tlast_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tlast_converter_0");
+    mp_s_axis_tlast_converter_0 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tlast_converter_0");
     mp_s_axis_tlast_converter_0->vector_in(s_axis_split_tlast_out_0);
     mp_s_axis_tlast_converter_0->scalar_out(m_s_axis_tlast_converter_0_signal);
     mp_S00_AXIS_transactor->TLAST(m_s_axis_tlast_converter_0_signal);
@@ -669,31 +558,31 @@ void design_1_xbar_3::before_end_of_elaboration()
     S01_AXIS_transactor_param_props.addLong("TSIDE_BAND_1_WIDTH", "0");
     S01_AXIS_transactor_param_props.addLong("TSIDE_BAND_2_WIDTH", "0");
 
-    mp_S01_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<24,3,3,3,1,1>("S01_AXIS_transactor", S01_AXIS_transactor_param_props);
+    mp_S01_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>("S01_AXIS_transactor", S01_AXIS_transactor_param_props);
 
     // S01_AXIS' transactor ports
 
-    mp_s_axis_tvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tvalid_converter_1");
+    mp_s_axis_tvalid_converter_1 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tvalid_converter_1");
     mp_s_axis_tvalid_converter_1->vector_in(s_axis_split_tvalid_out_1);
     mp_s_axis_tvalid_converter_1->scalar_out(m_s_axis_tvalid_converter_1_signal);
     mp_S01_AXIS_transactor->TVALID(m_s_axis_tvalid_converter_1_signal);
-    mp_s_axis_tready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axis_tready_converter_1");
+    mp_s_axis_tready_converter_1 = new xsc::common::scalar2vectorN_converter<2>("s_axis_tready_converter_1");
     mp_s_axis_tready_converter_1->scalar_in(m_s_axis_tready_converter_1_signal);
     mp_s_axis_tready_converter_1->vector_out(s_axis_concat_tready_out_1);
     mp_S01_AXIS_transactor->TREADY(m_s_axis_tready_converter_1_signal);
-    mp_s_axis_tdata_converter_1 = new xsc::common::vector2vector_converter<192,192>("s_axis_tdata_converter_1");
+    mp_s_axis_tdata_converter_1 = new xsc::common::vector2vector_converter<128,128>("s_axis_tdata_converter_1");
     mp_s_axis_tdata_converter_1->vector_in(s_axis_split_tdata_out_1);
     mp_s_axis_tdata_converter_1->vector_out(m_s_axis_tdata_converter_1_signal);
     mp_S01_AXIS_transactor->TDATA(m_s_axis_tdata_converter_1_signal);
-    mp_s_axis_tstrb_converter_1 = new xsc::common::vector2vector_converter<24,24>("s_axis_tstrb_converter_1");
+    mp_s_axis_tstrb_converter_1 = new xsc::common::vector2vector_converter<16,16>("s_axis_tstrb_converter_1");
     mp_s_axis_tstrb_converter_1->vector_in(s_axis_split_tstrb_out_1);
     mp_s_axis_tstrb_converter_1->vector_out(m_s_axis_tstrb_converter_1_signal);
     mp_S01_AXIS_transactor->TSTRB(m_s_axis_tstrb_converter_1_signal);
-    mp_s_axis_tkeep_converter_1 = new xsc::common::vector2vector_converter<24,24>("s_axis_tkeep_converter_1");
+    mp_s_axis_tkeep_converter_1 = new xsc::common::vector2vector_converter<16,16>("s_axis_tkeep_converter_1");
     mp_s_axis_tkeep_converter_1->vector_in(s_axis_split_tkeep_out_1);
     mp_s_axis_tkeep_converter_1->vector_out(m_s_axis_tkeep_converter_1_signal);
     mp_S01_AXIS_transactor->TKEEP(m_s_axis_tkeep_converter_1_signal);
-    mp_s_axis_tlast_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tlast_converter_1");
+    mp_s_axis_tlast_converter_1 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tlast_converter_1");
     mp_s_axis_tlast_converter_1->vector_in(s_axis_split_tlast_out_1);
     mp_s_axis_tlast_converter_1->scalar_out(m_s_axis_tlast_converter_1_signal);
     mp_S01_AXIS_transactor->TLAST(m_s_axis_tlast_converter_1_signal);
@@ -703,69 +592,6 @@ void design_1_xbar_3::before_end_of_elaboration()
     // S01_AXIS' transactor sockets
 
     mp_impl->S01_AXIS_TARGET_SOCKET->bind(*(mp_S01_AXIS_transactor->socket));
-  }
-  else
-  {
-  }
-
-  // configure 'S02_AXIS' transactor
-
-  if (xsc::utils::xsc_sim_manager::getInstanceParameterInt("design_1_xbar_3", "S02_AXIS_TLM_MODE") != 1)
-  {
-    // Instantiate Socket Stubs
-
-  // 'S02_AXIS' transactor parameters
-    xsc::common_cpp::properties S02_AXIS_transactor_param_props;
-    S02_AXIS_transactor_param_props.addLong("TDATA_NUM_BYTES", "8");
-    S02_AXIS_transactor_param_props.addLong("TDEST_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("TID_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("TUSER_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("HAS_TREADY", "1");
-    S02_AXIS_transactor_param_props.addLong("HAS_TSTRB", "1");
-    S02_AXIS_transactor_param_props.addLong("HAS_TKEEP", "1");
-    S02_AXIS_transactor_param_props.addLong("HAS_TLAST", "1");
-    S02_AXIS_transactor_param_props.addLong("FREQ_HZ", "100000000");
-    S02_AXIS_transactor_param_props.addLong("HAS_RESET", "1");
-    S02_AXIS_transactor_param_props.addFloat("PHASE", "0.0");
-    S02_AXIS_transactor_param_props.addString("CLK_DOMAIN", "design_1_clk_wiz_0_0_clk_100MHZ");
-    S02_AXIS_transactor_param_props.addString("LAYERED_METADATA", "undef");
-    S02_AXIS_transactor_param_props.addLong("TSIDE_BAND_1_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("TSIDE_BAND_2_WIDTH", "0");
-
-    mp_S02_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<24,3,3,3,1,1>("S02_AXIS_transactor", S02_AXIS_transactor_param_props);
-
-    // S02_AXIS' transactor ports
-
-    mp_s_axis_tvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tvalid_converter_2");
-    mp_s_axis_tvalid_converter_2->vector_in(s_axis_split_tvalid_out_2);
-    mp_s_axis_tvalid_converter_2->scalar_out(m_s_axis_tvalid_converter_2_signal);
-    mp_S02_AXIS_transactor->TVALID(m_s_axis_tvalid_converter_2_signal);
-    mp_s_axis_tready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axis_tready_converter_2");
-    mp_s_axis_tready_converter_2->scalar_in(m_s_axis_tready_converter_2_signal);
-    mp_s_axis_tready_converter_2->vector_out(s_axis_concat_tready_out_2);
-    mp_S02_AXIS_transactor->TREADY(m_s_axis_tready_converter_2_signal);
-    mp_s_axis_tdata_converter_2 = new xsc::common::vector2vector_converter<192,192>("s_axis_tdata_converter_2");
-    mp_s_axis_tdata_converter_2->vector_in(s_axis_split_tdata_out_2);
-    mp_s_axis_tdata_converter_2->vector_out(m_s_axis_tdata_converter_2_signal);
-    mp_S02_AXIS_transactor->TDATA(m_s_axis_tdata_converter_2_signal);
-    mp_s_axis_tstrb_converter_2 = new xsc::common::vector2vector_converter<24,24>("s_axis_tstrb_converter_2");
-    mp_s_axis_tstrb_converter_2->vector_in(s_axis_split_tstrb_out_2);
-    mp_s_axis_tstrb_converter_2->vector_out(m_s_axis_tstrb_converter_2_signal);
-    mp_S02_AXIS_transactor->TSTRB(m_s_axis_tstrb_converter_2_signal);
-    mp_s_axis_tkeep_converter_2 = new xsc::common::vector2vector_converter<24,24>("s_axis_tkeep_converter_2");
-    mp_s_axis_tkeep_converter_2->vector_in(s_axis_split_tkeep_out_2);
-    mp_s_axis_tkeep_converter_2->vector_out(m_s_axis_tkeep_converter_2_signal);
-    mp_S02_AXIS_transactor->TKEEP(m_s_axis_tkeep_converter_2_signal);
-    mp_s_axis_tlast_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tlast_converter_2");
-    mp_s_axis_tlast_converter_2->vector_in(s_axis_split_tlast_out_2);
-    mp_s_axis_tlast_converter_2->scalar_out(m_s_axis_tlast_converter_2_signal);
-    mp_S02_AXIS_transactor->TLAST(m_s_axis_tlast_converter_2_signal);
-    mp_S02_AXIS_transactor->CLK(aclk);
-    mp_S02_AXIS_transactor->RST(aresetn);
-
-    // S02_AXIS' transactor sockets
-
-    mp_impl->S02_AXIS_TARGET_SOCKET->bind(*(mp_S02_AXIS_transactor->socket));
   }
   else
   {
@@ -807,13 +633,6 @@ design_1_xbar_3::design_1_xbar_3(const sc_core::sc_module_name& nm) : design_1_x
   mp_s_axis_tstrb_converter_1 = NULL;
   mp_s_axis_tkeep_converter_1 = NULL;
   mp_s_axis_tlast_converter_1 = NULL;
-  mp_S02_AXIS_transactor = NULL;
-  mp_s_axis_tvalid_converter_2 = NULL;
-  mp_s_axis_tready_converter_2 = NULL;
-  mp_s_axis_tdata_converter_2 = NULL;
-  mp_s_axis_tstrb_converter_2 = NULL;
-  mp_s_axis_tkeep_converter_2 = NULL;
-  mp_s_axis_tlast_converter_2 = NULL;
 
   // initialize junctures
   mp_s_axis_concat_tready = NULL;
@@ -822,27 +641,27 @@ design_1_xbar_3::design_1_xbar_3(const sc_core::sc_module_name& nm) : design_1_x
   mp_s_axis_split_tlast = NULL;
   mp_s_axis_split_tstrb = NULL;
   mp_s_axis_split_tvalid = NULL;
-  mp_s_axis_split_tvalid = new xsc::xsc_split<3, 3>("s_axis_split_tvalid");
+  mp_s_axis_split_tvalid = new xsc::xsc_split<2, 2>("s_axis_split_tvalid");
   mp_s_axis_split_tvalid->in_port(s_axis_tvalid);
   mp_s_axis_split_tvalid->out_port[0](s_axis_split_tvalid_out_0);
     mp_s_axis_split_tvalid->add_mask(0,1,0);
-  mp_s_axis_concat_tready = new xsc::xsc_concatenator<3, 3>("s_axis_concat_tready");
+  mp_s_axis_concat_tready = new xsc::xsc_concatenator<2, 2>("s_axis_concat_tready");
   mp_s_axis_concat_tready->in_port[0](s_axis_concat_tready_out_0);
   mp_s_axis_concat_tready->out_port(s_axis_tready);
     mp_s_axis_concat_tready->offset_port(0, 0);
-  mp_s_axis_split_tdata = new xsc::xsc_split<192, 3>("s_axis_split_tdata");
+  mp_s_axis_split_tdata = new xsc::xsc_split<128, 2>("s_axis_split_tdata");
   mp_s_axis_split_tdata->in_port(s_axis_tdata);
   mp_s_axis_split_tdata->out_port[0](s_axis_split_tdata_out_0);
     mp_s_axis_split_tdata->add_mask(0,64,0);
-  mp_s_axis_split_tstrb = new xsc::xsc_split<24, 3>("s_axis_split_tstrb");
+  mp_s_axis_split_tstrb = new xsc::xsc_split<16, 2>("s_axis_split_tstrb");
   mp_s_axis_split_tstrb->in_port(s_axis_tstrb);
   mp_s_axis_split_tstrb->out_port[0](s_axis_split_tstrb_out_0);
     mp_s_axis_split_tstrb->add_mask(0,8,0);
-  mp_s_axis_split_tkeep = new xsc::xsc_split<24, 3>("s_axis_split_tkeep");
+  mp_s_axis_split_tkeep = new xsc::xsc_split<16, 2>("s_axis_split_tkeep");
   mp_s_axis_split_tkeep->in_port(s_axis_tkeep);
   mp_s_axis_split_tkeep->out_port[0](s_axis_split_tkeep_out_0);
     mp_s_axis_split_tkeep->add_mask(0,8,0);
-  mp_s_axis_split_tlast = new xsc::xsc_split<3, 3>("s_axis_split_tlast");
+  mp_s_axis_split_tlast = new xsc::xsc_split<2, 2>("s_axis_split_tlast");
   mp_s_axis_split_tlast->in_port(s_axis_tlast);
   mp_s_axis_split_tlast->out_port[0](s_axis_split_tlast_out_0);
     mp_s_axis_split_tlast->add_mask(0,1,0);
@@ -863,23 +682,6 @@ design_1_xbar_3::design_1_xbar_3(const sc_core::sc_module_name& nm) : design_1_x
   
   mp_s_axis_split_tlast->out_port[1](s_axis_split_tlast_out_1);
     mp_s_axis_split_tlast->add_mask(1,2,1);
-  
-  mp_s_axis_split_tvalid->out_port[2](s_axis_split_tvalid_out_2);
-    mp_s_axis_split_tvalid->add_mask(2,3,2);
-  mp_s_axis_concat_tready->in_port[2](s_axis_concat_tready_out_2);
-  mp_s_axis_concat_tready->offset_port(2, 2);
-  
-  mp_s_axis_split_tdata->out_port[2](s_axis_split_tdata_out_2);
-    mp_s_axis_split_tdata->add_mask(2,192,128);
-  
-  mp_s_axis_split_tstrb->out_port[2](s_axis_split_tstrb_out_2);
-    mp_s_axis_split_tstrb->add_mask(2,24,16);
-  
-  mp_s_axis_split_tkeep->out_port[2](s_axis_split_tkeep_out_2);
-    mp_s_axis_split_tkeep->add_mask(2,24,16);
-  
-  mp_s_axis_split_tlast->out_port[2](s_axis_split_tlast_out_2);
-    mp_s_axis_split_tlast->add_mask(2,3,2);
 
   // initialize socket stubs
 
@@ -911,31 +713,31 @@ void design_1_xbar_3::before_end_of_elaboration()
     S00_AXIS_transactor_param_props.addLong("TSIDE_BAND_1_WIDTH", "0");
     S00_AXIS_transactor_param_props.addLong("TSIDE_BAND_2_WIDTH", "0");
 
-    mp_S00_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<24,3,3,3,1,1>("S00_AXIS_transactor", S00_AXIS_transactor_param_props);
+    mp_S00_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>("S00_AXIS_transactor", S00_AXIS_transactor_param_props);
 
     // S00_AXIS' transactor ports
 
-    mp_s_axis_tvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tvalid_converter_0");
+    mp_s_axis_tvalid_converter_0 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tvalid_converter_0");
     mp_s_axis_tvalid_converter_0->vector_in(s_axis_split_tvalid_out_0);
     mp_s_axis_tvalid_converter_0->scalar_out(m_s_axis_tvalid_converter_0_signal);
     mp_S00_AXIS_transactor->TVALID(m_s_axis_tvalid_converter_0_signal);
-    mp_s_axis_tready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axis_tready_converter_0");
+    mp_s_axis_tready_converter_0 = new xsc::common::scalar2vectorN_converter<2>("s_axis_tready_converter_0");
     mp_s_axis_tready_converter_0->scalar_in(m_s_axis_tready_converter_0_signal);
     mp_s_axis_tready_converter_0->vector_out(s_axis_concat_tready_out_0);
     mp_S00_AXIS_transactor->TREADY(m_s_axis_tready_converter_0_signal);
-    mp_s_axis_tdata_converter_0 = new xsc::common::vector2vector_converter<192,192>("s_axis_tdata_converter_0");
+    mp_s_axis_tdata_converter_0 = new xsc::common::vector2vector_converter<128,128>("s_axis_tdata_converter_0");
     mp_s_axis_tdata_converter_0->vector_in(s_axis_split_tdata_out_0);
     mp_s_axis_tdata_converter_0->vector_out(m_s_axis_tdata_converter_0_signal);
     mp_S00_AXIS_transactor->TDATA(m_s_axis_tdata_converter_0_signal);
-    mp_s_axis_tstrb_converter_0 = new xsc::common::vector2vector_converter<24,24>("s_axis_tstrb_converter_0");
+    mp_s_axis_tstrb_converter_0 = new xsc::common::vector2vector_converter<16,16>("s_axis_tstrb_converter_0");
     mp_s_axis_tstrb_converter_0->vector_in(s_axis_split_tstrb_out_0);
     mp_s_axis_tstrb_converter_0->vector_out(m_s_axis_tstrb_converter_0_signal);
     mp_S00_AXIS_transactor->TSTRB(m_s_axis_tstrb_converter_0_signal);
-    mp_s_axis_tkeep_converter_0 = new xsc::common::vector2vector_converter<24,24>("s_axis_tkeep_converter_0");
+    mp_s_axis_tkeep_converter_0 = new xsc::common::vector2vector_converter<16,16>("s_axis_tkeep_converter_0");
     mp_s_axis_tkeep_converter_0->vector_in(s_axis_split_tkeep_out_0);
     mp_s_axis_tkeep_converter_0->vector_out(m_s_axis_tkeep_converter_0_signal);
     mp_S00_AXIS_transactor->TKEEP(m_s_axis_tkeep_converter_0_signal);
-    mp_s_axis_tlast_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tlast_converter_0");
+    mp_s_axis_tlast_converter_0 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tlast_converter_0");
     mp_s_axis_tlast_converter_0->vector_in(s_axis_split_tlast_out_0);
     mp_s_axis_tlast_converter_0->scalar_out(m_s_axis_tlast_converter_0_signal);
     mp_S00_AXIS_transactor->TLAST(m_s_axis_tlast_converter_0_signal);
@@ -1028,31 +830,31 @@ void design_1_xbar_3::before_end_of_elaboration()
     S01_AXIS_transactor_param_props.addLong("TSIDE_BAND_1_WIDTH", "0");
     S01_AXIS_transactor_param_props.addLong("TSIDE_BAND_2_WIDTH", "0");
 
-    mp_S01_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<24,3,3,3,1,1>("S01_AXIS_transactor", S01_AXIS_transactor_param_props);
+    mp_S01_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>("S01_AXIS_transactor", S01_AXIS_transactor_param_props);
 
     // S01_AXIS' transactor ports
 
-    mp_s_axis_tvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tvalid_converter_1");
+    mp_s_axis_tvalid_converter_1 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tvalid_converter_1");
     mp_s_axis_tvalid_converter_1->vector_in(s_axis_split_tvalid_out_1);
     mp_s_axis_tvalid_converter_1->scalar_out(m_s_axis_tvalid_converter_1_signal);
     mp_S01_AXIS_transactor->TVALID(m_s_axis_tvalid_converter_1_signal);
-    mp_s_axis_tready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axis_tready_converter_1");
+    mp_s_axis_tready_converter_1 = new xsc::common::scalar2vectorN_converter<2>("s_axis_tready_converter_1");
     mp_s_axis_tready_converter_1->scalar_in(m_s_axis_tready_converter_1_signal);
     mp_s_axis_tready_converter_1->vector_out(s_axis_concat_tready_out_1);
     mp_S01_AXIS_transactor->TREADY(m_s_axis_tready_converter_1_signal);
-    mp_s_axis_tdata_converter_1 = new xsc::common::vector2vector_converter<192,192>("s_axis_tdata_converter_1");
+    mp_s_axis_tdata_converter_1 = new xsc::common::vector2vector_converter<128,128>("s_axis_tdata_converter_1");
     mp_s_axis_tdata_converter_1->vector_in(s_axis_split_tdata_out_1);
     mp_s_axis_tdata_converter_1->vector_out(m_s_axis_tdata_converter_1_signal);
     mp_S01_AXIS_transactor->TDATA(m_s_axis_tdata_converter_1_signal);
-    mp_s_axis_tstrb_converter_1 = new xsc::common::vector2vector_converter<24,24>("s_axis_tstrb_converter_1");
+    mp_s_axis_tstrb_converter_1 = new xsc::common::vector2vector_converter<16,16>("s_axis_tstrb_converter_1");
     mp_s_axis_tstrb_converter_1->vector_in(s_axis_split_tstrb_out_1);
     mp_s_axis_tstrb_converter_1->vector_out(m_s_axis_tstrb_converter_1_signal);
     mp_S01_AXIS_transactor->TSTRB(m_s_axis_tstrb_converter_1_signal);
-    mp_s_axis_tkeep_converter_1 = new xsc::common::vector2vector_converter<24,24>("s_axis_tkeep_converter_1");
+    mp_s_axis_tkeep_converter_1 = new xsc::common::vector2vector_converter<16,16>("s_axis_tkeep_converter_1");
     mp_s_axis_tkeep_converter_1->vector_in(s_axis_split_tkeep_out_1);
     mp_s_axis_tkeep_converter_1->vector_out(m_s_axis_tkeep_converter_1_signal);
     mp_S01_AXIS_transactor->TKEEP(m_s_axis_tkeep_converter_1_signal);
-    mp_s_axis_tlast_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tlast_converter_1");
+    mp_s_axis_tlast_converter_1 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tlast_converter_1");
     mp_s_axis_tlast_converter_1->vector_in(s_axis_split_tlast_out_1);
     mp_s_axis_tlast_converter_1->scalar_out(m_s_axis_tlast_converter_1_signal);
     mp_S01_AXIS_transactor->TLAST(m_s_axis_tlast_converter_1_signal);
@@ -1062,69 +864,6 @@ void design_1_xbar_3::before_end_of_elaboration()
     // S01_AXIS' transactor sockets
 
     mp_impl->S01_AXIS_TARGET_SOCKET->bind(*(mp_S01_AXIS_transactor->socket));
-  }
-  else
-  {
-  }
-
-  // configure 'S02_AXIS' transactor
-
-  if (xsc::utils::xsc_sim_manager::getInstanceParameterInt("design_1_xbar_3", "S02_AXIS_TLM_MODE") != 1)
-  {
-    // Instantiate Socket Stubs
-
-  // 'S02_AXIS' transactor parameters
-    xsc::common_cpp::properties S02_AXIS_transactor_param_props;
-    S02_AXIS_transactor_param_props.addLong("TDATA_NUM_BYTES", "8");
-    S02_AXIS_transactor_param_props.addLong("TDEST_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("TID_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("TUSER_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("HAS_TREADY", "1");
-    S02_AXIS_transactor_param_props.addLong("HAS_TSTRB", "1");
-    S02_AXIS_transactor_param_props.addLong("HAS_TKEEP", "1");
-    S02_AXIS_transactor_param_props.addLong("HAS_TLAST", "1");
-    S02_AXIS_transactor_param_props.addLong("FREQ_HZ", "100000000");
-    S02_AXIS_transactor_param_props.addLong("HAS_RESET", "1");
-    S02_AXIS_transactor_param_props.addFloat("PHASE", "0.0");
-    S02_AXIS_transactor_param_props.addString("CLK_DOMAIN", "design_1_clk_wiz_0_0_clk_100MHZ");
-    S02_AXIS_transactor_param_props.addString("LAYERED_METADATA", "undef");
-    S02_AXIS_transactor_param_props.addLong("TSIDE_BAND_1_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("TSIDE_BAND_2_WIDTH", "0");
-
-    mp_S02_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<24,3,3,3,1,1>("S02_AXIS_transactor", S02_AXIS_transactor_param_props);
-
-    // S02_AXIS' transactor ports
-
-    mp_s_axis_tvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tvalid_converter_2");
-    mp_s_axis_tvalid_converter_2->vector_in(s_axis_split_tvalid_out_2);
-    mp_s_axis_tvalid_converter_2->scalar_out(m_s_axis_tvalid_converter_2_signal);
-    mp_S02_AXIS_transactor->TVALID(m_s_axis_tvalid_converter_2_signal);
-    mp_s_axis_tready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axis_tready_converter_2");
-    mp_s_axis_tready_converter_2->scalar_in(m_s_axis_tready_converter_2_signal);
-    mp_s_axis_tready_converter_2->vector_out(s_axis_concat_tready_out_2);
-    mp_S02_AXIS_transactor->TREADY(m_s_axis_tready_converter_2_signal);
-    mp_s_axis_tdata_converter_2 = new xsc::common::vector2vector_converter<192,192>("s_axis_tdata_converter_2");
-    mp_s_axis_tdata_converter_2->vector_in(s_axis_split_tdata_out_2);
-    mp_s_axis_tdata_converter_2->vector_out(m_s_axis_tdata_converter_2_signal);
-    mp_S02_AXIS_transactor->TDATA(m_s_axis_tdata_converter_2_signal);
-    mp_s_axis_tstrb_converter_2 = new xsc::common::vector2vector_converter<24,24>("s_axis_tstrb_converter_2");
-    mp_s_axis_tstrb_converter_2->vector_in(s_axis_split_tstrb_out_2);
-    mp_s_axis_tstrb_converter_2->vector_out(m_s_axis_tstrb_converter_2_signal);
-    mp_S02_AXIS_transactor->TSTRB(m_s_axis_tstrb_converter_2_signal);
-    mp_s_axis_tkeep_converter_2 = new xsc::common::vector2vector_converter<24,24>("s_axis_tkeep_converter_2");
-    mp_s_axis_tkeep_converter_2->vector_in(s_axis_split_tkeep_out_2);
-    mp_s_axis_tkeep_converter_2->vector_out(m_s_axis_tkeep_converter_2_signal);
-    mp_S02_AXIS_transactor->TKEEP(m_s_axis_tkeep_converter_2_signal);
-    mp_s_axis_tlast_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tlast_converter_2");
-    mp_s_axis_tlast_converter_2->vector_in(s_axis_split_tlast_out_2);
-    mp_s_axis_tlast_converter_2->scalar_out(m_s_axis_tlast_converter_2_signal);
-    mp_S02_AXIS_transactor->TLAST(m_s_axis_tlast_converter_2_signal);
-    mp_S02_AXIS_transactor->CLK(aclk);
-    mp_S02_AXIS_transactor->RST(aresetn);
-
-    // S02_AXIS' transactor sockets
-
-    mp_impl->S02_AXIS_TARGET_SOCKET->bind(*(mp_S02_AXIS_transactor->socket));
   }
   else
   {
@@ -1165,13 +904,6 @@ design_1_xbar_3::design_1_xbar_3(const sc_core::sc_module_name& nm) : design_1_x
   mp_s_axis_tstrb_converter_1 = NULL;
   mp_s_axis_tkeep_converter_1 = NULL;
   mp_s_axis_tlast_converter_1 = NULL;
-  mp_S02_AXIS_transactor = NULL;
-  mp_s_axis_tvalid_converter_2 = NULL;
-  mp_s_axis_tready_converter_2 = NULL;
-  mp_s_axis_tdata_converter_2 = NULL;
-  mp_s_axis_tstrb_converter_2 = NULL;
-  mp_s_axis_tkeep_converter_2 = NULL;
-  mp_s_axis_tlast_converter_2 = NULL;
 
   // initialize port junctures
   mp_s_axis_concat_tready = NULL;
@@ -1201,49 +933,49 @@ design_1_xbar_3::design_1_xbar_3(const sc_core::sc_module_name& nm) : design_1_x
     S00_AXIS_transactor_param_props.addLong("TSIDE_BAND_1_WIDTH", "0");
     S00_AXIS_transactor_param_props.addLong("TSIDE_BAND_2_WIDTH", "0");
 
-    mp_S00_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<24,3,3,3,1,1>("S00_AXIS_transactor", S00_AXIS_transactor_param_props);
-  mp_s_axis_tvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tvalid_converter_0");
-  mp_s_axis_split_tvalid = new xsc::xsc_split<3, 3>("s_axis_split_tvalid");
+    mp_S00_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>("S00_AXIS_transactor", S00_AXIS_transactor_param_props);
+  mp_s_axis_tvalid_converter_0 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tvalid_converter_0");
+  mp_s_axis_split_tvalid = new xsc::xsc_split<2, 2>("s_axis_split_tvalid");
   mp_s_axis_split_tvalid->in_port(s_axis_tvalid);
   mp_s_axis_split_tvalid->out_port[0](s_axis_split_tvalid_out_0);
     mp_s_axis_split_tvalid->add_mask(0,1,0);
   mp_s_axis_tvalid_converter_0->vector_in(s_axis_split_tvalid_out_0);
   mp_s_axis_tvalid_converter_0->scalar_out(m_s_axis_tvalid_converter_0_signal);
   mp_S00_AXIS_transactor->TVALID(m_s_axis_tvalid_converter_0_signal);
-  mp_s_axis_tready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axis_tready_converter_0");
-  mp_s_axis_concat_tready = new xsc::xsc_concatenator<3, 3>("s_axis_concat_tready");
+  mp_s_axis_tready_converter_0 = new xsc::common::scalar2vectorN_converter<2>("s_axis_tready_converter_0");
+  mp_s_axis_concat_tready = new xsc::xsc_concatenator<2, 2>("s_axis_concat_tready");
   mp_s_axis_concat_tready->in_port[0](s_axis_concat_tready_out_0);
   mp_s_axis_concat_tready->out_port(s_axis_tready);
     mp_s_axis_concat_tready->offset_port(0, 0);
   mp_s_axis_tready_converter_0->scalar_in(m_s_axis_tready_converter_0_signal);
   mp_s_axis_tready_converter_0->vector_out(s_axis_concat_tready_out_0);
   mp_S00_AXIS_transactor->TREADY(m_s_axis_tready_converter_0_signal);
-  mp_s_axis_tdata_converter_0 = new xsc::common::vector2vector_converter<192,192>("s_axis_tdata_converter_0");
-  mp_s_axis_split_tdata = new xsc::xsc_split<192, 3>("s_axis_split_tdata");
+  mp_s_axis_tdata_converter_0 = new xsc::common::vector2vector_converter<128,128>("s_axis_tdata_converter_0");
+  mp_s_axis_split_tdata = new xsc::xsc_split<128, 2>("s_axis_split_tdata");
   mp_s_axis_split_tdata->in_port(s_axis_tdata);
   mp_s_axis_split_tdata->out_port[0](s_axis_split_tdata_out_0);
     mp_s_axis_split_tdata->add_mask(0,64,0);
   mp_s_axis_tdata_converter_0->vector_in(s_axis_split_tdata_out_0);
   mp_s_axis_tdata_converter_0->vector_out(m_s_axis_tdata_converter_0_signal);
   mp_S00_AXIS_transactor->TDATA(m_s_axis_tdata_converter_0_signal);
-  mp_s_axis_tstrb_converter_0 = new xsc::common::vector2vector_converter<24,24>("s_axis_tstrb_converter_0");
-  mp_s_axis_split_tstrb = new xsc::xsc_split<24, 3>("s_axis_split_tstrb");
+  mp_s_axis_tstrb_converter_0 = new xsc::common::vector2vector_converter<16,16>("s_axis_tstrb_converter_0");
+  mp_s_axis_split_tstrb = new xsc::xsc_split<16, 2>("s_axis_split_tstrb");
   mp_s_axis_split_tstrb->in_port(s_axis_tstrb);
   mp_s_axis_split_tstrb->out_port[0](s_axis_split_tstrb_out_0);
     mp_s_axis_split_tstrb->add_mask(0,8,0);
   mp_s_axis_tstrb_converter_0->vector_in(s_axis_split_tstrb_out_0);
   mp_s_axis_tstrb_converter_0->vector_out(m_s_axis_tstrb_converter_0_signal);
   mp_S00_AXIS_transactor->TSTRB(m_s_axis_tstrb_converter_0_signal);
-  mp_s_axis_tkeep_converter_0 = new xsc::common::vector2vector_converter<24,24>("s_axis_tkeep_converter_0");
-  mp_s_axis_split_tkeep = new xsc::xsc_split<24, 3>("s_axis_split_tkeep");
+  mp_s_axis_tkeep_converter_0 = new xsc::common::vector2vector_converter<16,16>("s_axis_tkeep_converter_0");
+  mp_s_axis_split_tkeep = new xsc::xsc_split<16, 2>("s_axis_split_tkeep");
   mp_s_axis_split_tkeep->in_port(s_axis_tkeep);
   mp_s_axis_split_tkeep->out_port[0](s_axis_split_tkeep_out_0);
     mp_s_axis_split_tkeep->add_mask(0,8,0);
   mp_s_axis_tkeep_converter_0->vector_in(s_axis_split_tkeep_out_0);
   mp_s_axis_tkeep_converter_0->vector_out(m_s_axis_tkeep_converter_0_signal);
   mp_S00_AXIS_transactor->TKEEP(m_s_axis_tkeep_converter_0_signal);
-  mp_s_axis_tlast_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tlast_converter_0");
-  mp_s_axis_split_tlast = new xsc::xsc_split<3, 3>("s_axis_split_tlast");
+  mp_s_axis_tlast_converter_0 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tlast_converter_0");
+  mp_s_axis_split_tlast = new xsc::xsc_split<2, 2>("s_axis_split_tlast");
   mp_s_axis_split_tlast->in_port(s_axis_tlast);
   mp_s_axis_split_tlast->out_port[0](s_axis_split_tlast_out_0);
     mp_s_axis_split_tlast->add_mask(0,1,0);
@@ -1306,42 +1038,42 @@ design_1_xbar_3::design_1_xbar_3(const sc_core::sc_module_name& nm) : design_1_x
     S01_AXIS_transactor_param_props.addLong("TSIDE_BAND_1_WIDTH", "0");
     S01_AXIS_transactor_param_props.addLong("TSIDE_BAND_2_WIDTH", "0");
 
-    mp_S01_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<24,3,3,3,1,1>("S01_AXIS_transactor", S01_AXIS_transactor_param_props);
-  mp_s_axis_tvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tvalid_converter_1");
+    mp_S01_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>("S01_AXIS_transactor", S01_AXIS_transactor_param_props);
+  mp_s_axis_tvalid_converter_1 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tvalid_converter_1");
   
   mp_s_axis_split_tvalid->out_port[1](s_axis_split_tvalid_out_1);
     mp_s_axis_split_tvalid->add_mask(1,2,1);
   mp_s_axis_tvalid_converter_1->vector_in(s_axis_split_tvalid_out_1);
   mp_s_axis_tvalid_converter_1->scalar_out(m_s_axis_tvalid_converter_1_signal);
   mp_S01_AXIS_transactor->TVALID(m_s_axis_tvalid_converter_1_signal);
-  mp_s_axis_tready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axis_tready_converter_1");
+  mp_s_axis_tready_converter_1 = new xsc::common::scalar2vectorN_converter<2>("s_axis_tready_converter_1");
   mp_s_axis_concat_tready->in_port[1](s_axis_concat_tready_out_1);
   mp_s_axis_concat_tready->offset_port(1, 1);
   mp_s_axis_tready_converter_1->scalar_in(m_s_axis_tready_converter_1_signal);
   mp_s_axis_tready_converter_1->vector_out(s_axis_concat_tready_out_1);
   mp_S01_AXIS_transactor->TREADY(m_s_axis_tready_converter_1_signal);
-  mp_s_axis_tdata_converter_1 = new xsc::common::vector2vector_converter<192,192>("s_axis_tdata_converter_1");
+  mp_s_axis_tdata_converter_1 = new xsc::common::vector2vector_converter<128,128>("s_axis_tdata_converter_1");
   
   mp_s_axis_split_tdata->out_port[1](s_axis_split_tdata_out_1);
     mp_s_axis_split_tdata->add_mask(1,128,64);
   mp_s_axis_tdata_converter_1->vector_in(s_axis_split_tdata_out_1);
   mp_s_axis_tdata_converter_1->vector_out(m_s_axis_tdata_converter_1_signal);
   mp_S01_AXIS_transactor->TDATA(m_s_axis_tdata_converter_1_signal);
-  mp_s_axis_tstrb_converter_1 = new xsc::common::vector2vector_converter<24,24>("s_axis_tstrb_converter_1");
+  mp_s_axis_tstrb_converter_1 = new xsc::common::vector2vector_converter<16,16>("s_axis_tstrb_converter_1");
   
   mp_s_axis_split_tstrb->out_port[1](s_axis_split_tstrb_out_1);
     mp_s_axis_split_tstrb->add_mask(1,16,8);
   mp_s_axis_tstrb_converter_1->vector_in(s_axis_split_tstrb_out_1);
   mp_s_axis_tstrb_converter_1->vector_out(m_s_axis_tstrb_converter_1_signal);
   mp_S01_AXIS_transactor->TSTRB(m_s_axis_tstrb_converter_1_signal);
-  mp_s_axis_tkeep_converter_1 = new xsc::common::vector2vector_converter<24,24>("s_axis_tkeep_converter_1");
+  mp_s_axis_tkeep_converter_1 = new xsc::common::vector2vector_converter<16,16>("s_axis_tkeep_converter_1");
   
   mp_s_axis_split_tkeep->out_port[1](s_axis_split_tkeep_out_1);
     mp_s_axis_split_tkeep->add_mask(1,16,8);
   mp_s_axis_tkeep_converter_1->vector_in(s_axis_split_tkeep_out_1);
   mp_s_axis_tkeep_converter_1->vector_out(m_s_axis_tkeep_converter_1_signal);
   mp_S01_AXIS_transactor->TKEEP(m_s_axis_tkeep_converter_1_signal);
-  mp_s_axis_tlast_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tlast_converter_1");
+  mp_s_axis_tlast_converter_1 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tlast_converter_1");
   
   mp_s_axis_split_tlast->out_port[1](s_axis_split_tlast_out_1);
     mp_s_axis_split_tlast->add_mask(1,2,1);
@@ -1350,74 +1082,11 @@ design_1_xbar_3::design_1_xbar_3(const sc_core::sc_module_name& nm) : design_1_x
   mp_S01_AXIS_transactor->TLAST(m_s_axis_tlast_converter_1_signal);
   mp_S01_AXIS_transactor->CLK(aclk);
   mp_S01_AXIS_transactor->RST(aresetn);
-  // configure S02_AXIS_transactor
-    xsc::common_cpp::properties S02_AXIS_transactor_param_props;
-    S02_AXIS_transactor_param_props.addLong("TDATA_NUM_BYTES", "8");
-    S02_AXIS_transactor_param_props.addLong("TDEST_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("TID_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("TUSER_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("HAS_TREADY", "1");
-    S02_AXIS_transactor_param_props.addLong("HAS_TSTRB", "1");
-    S02_AXIS_transactor_param_props.addLong("HAS_TKEEP", "1");
-    S02_AXIS_transactor_param_props.addLong("HAS_TLAST", "1");
-    S02_AXIS_transactor_param_props.addLong("FREQ_HZ", "100000000");
-    S02_AXIS_transactor_param_props.addLong("HAS_RESET", "1");
-    S02_AXIS_transactor_param_props.addFloat("PHASE", "0.0");
-    S02_AXIS_transactor_param_props.addString("CLK_DOMAIN", "design_1_clk_wiz_0_0_clk_100MHZ");
-    S02_AXIS_transactor_param_props.addString("LAYERED_METADATA", "undef");
-    S02_AXIS_transactor_param_props.addLong("TSIDE_BAND_1_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("TSIDE_BAND_2_WIDTH", "0");
-
-    mp_S02_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<24,3,3,3,1,1>("S02_AXIS_transactor", S02_AXIS_transactor_param_props);
-  mp_s_axis_tvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tvalid_converter_2");
-  
-  mp_s_axis_split_tvalid->out_port[2](s_axis_split_tvalid_out_2);
-    mp_s_axis_split_tvalid->add_mask(2,3,2);
-  mp_s_axis_tvalid_converter_2->vector_in(s_axis_split_tvalid_out_2);
-  mp_s_axis_tvalid_converter_2->scalar_out(m_s_axis_tvalid_converter_2_signal);
-  mp_S02_AXIS_transactor->TVALID(m_s_axis_tvalid_converter_2_signal);
-  mp_s_axis_tready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axis_tready_converter_2");
-  mp_s_axis_concat_tready->in_port[2](s_axis_concat_tready_out_2);
-  mp_s_axis_concat_tready->offset_port(2, 2);
-  mp_s_axis_tready_converter_2->scalar_in(m_s_axis_tready_converter_2_signal);
-  mp_s_axis_tready_converter_2->vector_out(s_axis_concat_tready_out_2);
-  mp_S02_AXIS_transactor->TREADY(m_s_axis_tready_converter_2_signal);
-  mp_s_axis_tdata_converter_2 = new xsc::common::vector2vector_converter<192,192>("s_axis_tdata_converter_2");
-  
-  mp_s_axis_split_tdata->out_port[2](s_axis_split_tdata_out_2);
-    mp_s_axis_split_tdata->add_mask(2,192,128);
-  mp_s_axis_tdata_converter_2->vector_in(s_axis_split_tdata_out_2);
-  mp_s_axis_tdata_converter_2->vector_out(m_s_axis_tdata_converter_2_signal);
-  mp_S02_AXIS_transactor->TDATA(m_s_axis_tdata_converter_2_signal);
-  mp_s_axis_tstrb_converter_2 = new xsc::common::vector2vector_converter<24,24>("s_axis_tstrb_converter_2");
-  
-  mp_s_axis_split_tstrb->out_port[2](s_axis_split_tstrb_out_2);
-    mp_s_axis_split_tstrb->add_mask(2,24,16);
-  mp_s_axis_tstrb_converter_2->vector_in(s_axis_split_tstrb_out_2);
-  mp_s_axis_tstrb_converter_2->vector_out(m_s_axis_tstrb_converter_2_signal);
-  mp_S02_AXIS_transactor->TSTRB(m_s_axis_tstrb_converter_2_signal);
-  mp_s_axis_tkeep_converter_2 = new xsc::common::vector2vector_converter<24,24>("s_axis_tkeep_converter_2");
-  
-  mp_s_axis_split_tkeep->out_port[2](s_axis_split_tkeep_out_2);
-    mp_s_axis_split_tkeep->add_mask(2,24,16);
-  mp_s_axis_tkeep_converter_2->vector_in(s_axis_split_tkeep_out_2);
-  mp_s_axis_tkeep_converter_2->vector_out(m_s_axis_tkeep_converter_2_signal);
-  mp_S02_AXIS_transactor->TKEEP(m_s_axis_tkeep_converter_2_signal);
-  mp_s_axis_tlast_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tlast_converter_2");
-  
-  mp_s_axis_split_tlast->out_port[2](s_axis_split_tlast_out_2);
-    mp_s_axis_split_tlast->add_mask(2,3,2);
-  mp_s_axis_tlast_converter_2->vector_in(s_axis_split_tlast_out_2);
-  mp_s_axis_tlast_converter_2->scalar_out(m_s_axis_tlast_converter_2_signal);
-  mp_S02_AXIS_transactor->TLAST(m_s_axis_tlast_converter_2_signal);
-  mp_S02_AXIS_transactor->CLK(aclk);
-  mp_S02_AXIS_transactor->RST(aresetn);
 
   // initialize transactors stubs
   S00_AXIS_transactor_target_socket_stub = nullptr;
   M00_AXIS_transactor_initiator_socket_stub = nullptr;
   S01_AXIS_transactor_target_socket_stub = nullptr;
-  S02_AXIS_transactor_target_socket_stub = nullptr;
 
 }
 
@@ -1460,19 +1129,6 @@ void design_1_xbar_3::before_end_of_elaboration()
     S01_AXIS_transactor_target_socket_stub = new xtlm::xtlm_axis_target_stub("socket",0);
     S01_AXIS_transactor_target_socket_stub->bind(*(mp_S01_AXIS_transactor->socket));
     mp_S01_AXIS_transactor->disable_transactor();
-  }
-
-  // configure 'S02_AXIS' transactor
-  if (xsc::utils::xsc_sim_manager::getInstanceParameterInt("design_1_xbar_3", "S02_AXIS_TLM_MODE") != 1)
-  {
-    mp_impl->S02_AXIS_TARGET_SOCKET->bind(*(mp_S02_AXIS_transactor->socket));
-  
-  }
-  else
-  {
-    S02_AXIS_transactor_target_socket_stub = new xtlm::xtlm_axis_target_stub("socket",0);
-    S02_AXIS_transactor_target_socket_stub->bind(*(mp_S02_AXIS_transactor->socket));
-    mp_S02_AXIS_transactor->disable_transactor();
   }
 
 }
@@ -1510,13 +1166,6 @@ design_1_xbar_3::design_1_xbar_3(const sc_core::sc_module_name& nm) : design_1_x
   mp_s_axis_tstrb_converter_1 = NULL;
   mp_s_axis_tkeep_converter_1 = NULL;
   mp_s_axis_tlast_converter_1 = NULL;
-  mp_S02_AXIS_transactor = NULL;
-  mp_s_axis_tvalid_converter_2 = NULL;
-  mp_s_axis_tready_converter_2 = NULL;
-  mp_s_axis_tdata_converter_2 = NULL;
-  mp_s_axis_tstrb_converter_2 = NULL;
-  mp_s_axis_tkeep_converter_2 = NULL;
-  mp_s_axis_tlast_converter_2 = NULL;
 
   // initialize port junctures
   mp_s_axis_concat_tready = NULL;
@@ -1546,49 +1195,49 @@ design_1_xbar_3::design_1_xbar_3(const sc_core::sc_module_name& nm) : design_1_x
     S00_AXIS_transactor_param_props.addLong("TSIDE_BAND_1_WIDTH", "0");
     S00_AXIS_transactor_param_props.addLong("TSIDE_BAND_2_WIDTH", "0");
 
-    mp_S00_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<24,3,3,3,1,1>("S00_AXIS_transactor", S00_AXIS_transactor_param_props);
-  mp_s_axis_tvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tvalid_converter_0");
-  mp_s_axis_split_tvalid = new xsc::xsc_split<3, 3>("s_axis_split_tvalid");
+    mp_S00_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>("S00_AXIS_transactor", S00_AXIS_transactor_param_props);
+  mp_s_axis_tvalid_converter_0 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tvalid_converter_0");
+  mp_s_axis_split_tvalid = new xsc::xsc_split<2, 2>("s_axis_split_tvalid");
   mp_s_axis_split_tvalid->in_port(s_axis_tvalid);
   mp_s_axis_split_tvalid->out_port[0](s_axis_split_tvalid_out_0);
     mp_s_axis_split_tvalid->add_mask(0,1,0);
   mp_s_axis_tvalid_converter_0->vector_in(s_axis_split_tvalid_out_0);
   mp_s_axis_tvalid_converter_0->scalar_out(m_s_axis_tvalid_converter_0_signal);
   mp_S00_AXIS_transactor->TVALID(m_s_axis_tvalid_converter_0_signal);
-  mp_s_axis_tready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axis_tready_converter_0");
-  mp_s_axis_concat_tready = new xsc::xsc_concatenator<3, 3>("s_axis_concat_tready");
+  mp_s_axis_tready_converter_0 = new xsc::common::scalar2vectorN_converter<2>("s_axis_tready_converter_0");
+  mp_s_axis_concat_tready = new xsc::xsc_concatenator<2, 2>("s_axis_concat_tready");
   mp_s_axis_concat_tready->in_port[0](s_axis_concat_tready_out_0);
   mp_s_axis_concat_tready->out_port(s_axis_tready);
     mp_s_axis_concat_tready->offset_port(0, 0);
   mp_s_axis_tready_converter_0->scalar_in(m_s_axis_tready_converter_0_signal);
   mp_s_axis_tready_converter_0->vector_out(s_axis_concat_tready_out_0);
   mp_S00_AXIS_transactor->TREADY(m_s_axis_tready_converter_0_signal);
-  mp_s_axis_tdata_converter_0 = new xsc::common::vector2vector_converter<192,192>("s_axis_tdata_converter_0");
-  mp_s_axis_split_tdata = new xsc::xsc_split<192, 3>("s_axis_split_tdata");
+  mp_s_axis_tdata_converter_0 = new xsc::common::vector2vector_converter<128,128>("s_axis_tdata_converter_0");
+  mp_s_axis_split_tdata = new xsc::xsc_split<128, 2>("s_axis_split_tdata");
   mp_s_axis_split_tdata->in_port(s_axis_tdata);
   mp_s_axis_split_tdata->out_port[0](s_axis_split_tdata_out_0);
     mp_s_axis_split_tdata->add_mask(0,64,0);
   mp_s_axis_tdata_converter_0->vector_in(s_axis_split_tdata_out_0);
   mp_s_axis_tdata_converter_0->vector_out(m_s_axis_tdata_converter_0_signal);
   mp_S00_AXIS_transactor->TDATA(m_s_axis_tdata_converter_0_signal);
-  mp_s_axis_tstrb_converter_0 = new xsc::common::vector2vector_converter<24,24>("s_axis_tstrb_converter_0");
-  mp_s_axis_split_tstrb = new xsc::xsc_split<24, 3>("s_axis_split_tstrb");
+  mp_s_axis_tstrb_converter_0 = new xsc::common::vector2vector_converter<16,16>("s_axis_tstrb_converter_0");
+  mp_s_axis_split_tstrb = new xsc::xsc_split<16, 2>("s_axis_split_tstrb");
   mp_s_axis_split_tstrb->in_port(s_axis_tstrb);
   mp_s_axis_split_tstrb->out_port[0](s_axis_split_tstrb_out_0);
     mp_s_axis_split_tstrb->add_mask(0,8,0);
   mp_s_axis_tstrb_converter_0->vector_in(s_axis_split_tstrb_out_0);
   mp_s_axis_tstrb_converter_0->vector_out(m_s_axis_tstrb_converter_0_signal);
   mp_S00_AXIS_transactor->TSTRB(m_s_axis_tstrb_converter_0_signal);
-  mp_s_axis_tkeep_converter_0 = new xsc::common::vector2vector_converter<24,24>("s_axis_tkeep_converter_0");
-  mp_s_axis_split_tkeep = new xsc::xsc_split<24, 3>("s_axis_split_tkeep");
+  mp_s_axis_tkeep_converter_0 = new xsc::common::vector2vector_converter<16,16>("s_axis_tkeep_converter_0");
+  mp_s_axis_split_tkeep = new xsc::xsc_split<16, 2>("s_axis_split_tkeep");
   mp_s_axis_split_tkeep->in_port(s_axis_tkeep);
   mp_s_axis_split_tkeep->out_port[0](s_axis_split_tkeep_out_0);
     mp_s_axis_split_tkeep->add_mask(0,8,0);
   mp_s_axis_tkeep_converter_0->vector_in(s_axis_split_tkeep_out_0);
   mp_s_axis_tkeep_converter_0->vector_out(m_s_axis_tkeep_converter_0_signal);
   mp_S00_AXIS_transactor->TKEEP(m_s_axis_tkeep_converter_0_signal);
-  mp_s_axis_tlast_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tlast_converter_0");
-  mp_s_axis_split_tlast = new xsc::xsc_split<3, 3>("s_axis_split_tlast");
+  mp_s_axis_tlast_converter_0 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tlast_converter_0");
+  mp_s_axis_split_tlast = new xsc::xsc_split<2, 2>("s_axis_split_tlast");
   mp_s_axis_split_tlast->in_port(s_axis_tlast);
   mp_s_axis_split_tlast->out_port[0](s_axis_split_tlast_out_0);
     mp_s_axis_split_tlast->add_mask(0,1,0);
@@ -1651,42 +1300,42 @@ design_1_xbar_3::design_1_xbar_3(const sc_core::sc_module_name& nm) : design_1_x
     S01_AXIS_transactor_param_props.addLong("TSIDE_BAND_1_WIDTH", "0");
     S01_AXIS_transactor_param_props.addLong("TSIDE_BAND_2_WIDTH", "0");
 
-    mp_S01_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<24,3,3,3,1,1>("S01_AXIS_transactor", S01_AXIS_transactor_param_props);
-  mp_s_axis_tvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tvalid_converter_1");
+    mp_S01_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>("S01_AXIS_transactor", S01_AXIS_transactor_param_props);
+  mp_s_axis_tvalid_converter_1 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tvalid_converter_1");
   
   mp_s_axis_split_tvalid->out_port[1](s_axis_split_tvalid_out_1);
     mp_s_axis_split_tvalid->add_mask(1,2,1);
   mp_s_axis_tvalid_converter_1->vector_in(s_axis_split_tvalid_out_1);
   mp_s_axis_tvalid_converter_1->scalar_out(m_s_axis_tvalid_converter_1_signal);
   mp_S01_AXIS_transactor->TVALID(m_s_axis_tvalid_converter_1_signal);
-  mp_s_axis_tready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axis_tready_converter_1");
+  mp_s_axis_tready_converter_1 = new xsc::common::scalar2vectorN_converter<2>("s_axis_tready_converter_1");
   mp_s_axis_concat_tready->in_port[1](s_axis_concat_tready_out_1);
   mp_s_axis_concat_tready->offset_port(1, 1);
   mp_s_axis_tready_converter_1->scalar_in(m_s_axis_tready_converter_1_signal);
   mp_s_axis_tready_converter_1->vector_out(s_axis_concat_tready_out_1);
   mp_S01_AXIS_transactor->TREADY(m_s_axis_tready_converter_1_signal);
-  mp_s_axis_tdata_converter_1 = new xsc::common::vector2vector_converter<192,192>("s_axis_tdata_converter_1");
+  mp_s_axis_tdata_converter_1 = new xsc::common::vector2vector_converter<128,128>("s_axis_tdata_converter_1");
   
   mp_s_axis_split_tdata->out_port[1](s_axis_split_tdata_out_1);
     mp_s_axis_split_tdata->add_mask(1,128,64);
   mp_s_axis_tdata_converter_1->vector_in(s_axis_split_tdata_out_1);
   mp_s_axis_tdata_converter_1->vector_out(m_s_axis_tdata_converter_1_signal);
   mp_S01_AXIS_transactor->TDATA(m_s_axis_tdata_converter_1_signal);
-  mp_s_axis_tstrb_converter_1 = new xsc::common::vector2vector_converter<24,24>("s_axis_tstrb_converter_1");
+  mp_s_axis_tstrb_converter_1 = new xsc::common::vector2vector_converter<16,16>("s_axis_tstrb_converter_1");
   
   mp_s_axis_split_tstrb->out_port[1](s_axis_split_tstrb_out_1);
     mp_s_axis_split_tstrb->add_mask(1,16,8);
   mp_s_axis_tstrb_converter_1->vector_in(s_axis_split_tstrb_out_1);
   mp_s_axis_tstrb_converter_1->vector_out(m_s_axis_tstrb_converter_1_signal);
   mp_S01_AXIS_transactor->TSTRB(m_s_axis_tstrb_converter_1_signal);
-  mp_s_axis_tkeep_converter_1 = new xsc::common::vector2vector_converter<24,24>("s_axis_tkeep_converter_1");
+  mp_s_axis_tkeep_converter_1 = new xsc::common::vector2vector_converter<16,16>("s_axis_tkeep_converter_1");
   
   mp_s_axis_split_tkeep->out_port[1](s_axis_split_tkeep_out_1);
     mp_s_axis_split_tkeep->add_mask(1,16,8);
   mp_s_axis_tkeep_converter_1->vector_in(s_axis_split_tkeep_out_1);
   mp_s_axis_tkeep_converter_1->vector_out(m_s_axis_tkeep_converter_1_signal);
   mp_S01_AXIS_transactor->TKEEP(m_s_axis_tkeep_converter_1_signal);
-  mp_s_axis_tlast_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tlast_converter_1");
+  mp_s_axis_tlast_converter_1 = new xsc::common::vectorN2scalar_converter<2>("s_axis_tlast_converter_1");
   
   mp_s_axis_split_tlast->out_port[1](s_axis_split_tlast_out_1);
     mp_s_axis_split_tlast->add_mask(1,2,1);
@@ -1695,74 +1344,11 @@ design_1_xbar_3::design_1_xbar_3(const sc_core::sc_module_name& nm) : design_1_x
   mp_S01_AXIS_transactor->TLAST(m_s_axis_tlast_converter_1_signal);
   mp_S01_AXIS_transactor->CLK(aclk);
   mp_S01_AXIS_transactor->RST(aresetn);
-  // configure S02_AXIS_transactor
-    xsc::common_cpp::properties S02_AXIS_transactor_param_props;
-    S02_AXIS_transactor_param_props.addLong("TDATA_NUM_BYTES", "8");
-    S02_AXIS_transactor_param_props.addLong("TDEST_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("TID_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("TUSER_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("HAS_TREADY", "1");
-    S02_AXIS_transactor_param_props.addLong("HAS_TSTRB", "1");
-    S02_AXIS_transactor_param_props.addLong("HAS_TKEEP", "1");
-    S02_AXIS_transactor_param_props.addLong("HAS_TLAST", "1");
-    S02_AXIS_transactor_param_props.addLong("FREQ_HZ", "100000000");
-    S02_AXIS_transactor_param_props.addLong("HAS_RESET", "1");
-    S02_AXIS_transactor_param_props.addFloat("PHASE", "0.0");
-    S02_AXIS_transactor_param_props.addString("CLK_DOMAIN", "design_1_clk_wiz_0_0_clk_100MHZ");
-    S02_AXIS_transactor_param_props.addString("LAYERED_METADATA", "undef");
-    S02_AXIS_transactor_param_props.addLong("TSIDE_BAND_1_WIDTH", "0");
-    S02_AXIS_transactor_param_props.addLong("TSIDE_BAND_2_WIDTH", "0");
-
-    mp_S02_AXIS_transactor = new xtlm::xaxis_pin2xtlm_t<24,3,3,3,1,1>("S02_AXIS_transactor", S02_AXIS_transactor_param_props);
-  mp_s_axis_tvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tvalid_converter_2");
-  
-  mp_s_axis_split_tvalid->out_port[2](s_axis_split_tvalid_out_2);
-    mp_s_axis_split_tvalid->add_mask(2,3,2);
-  mp_s_axis_tvalid_converter_2->vector_in(s_axis_split_tvalid_out_2);
-  mp_s_axis_tvalid_converter_2->scalar_out(m_s_axis_tvalid_converter_2_signal);
-  mp_S02_AXIS_transactor->TVALID(m_s_axis_tvalid_converter_2_signal);
-  mp_s_axis_tready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axis_tready_converter_2");
-  mp_s_axis_concat_tready->in_port[2](s_axis_concat_tready_out_2);
-  mp_s_axis_concat_tready->offset_port(2, 2);
-  mp_s_axis_tready_converter_2->scalar_in(m_s_axis_tready_converter_2_signal);
-  mp_s_axis_tready_converter_2->vector_out(s_axis_concat_tready_out_2);
-  mp_S02_AXIS_transactor->TREADY(m_s_axis_tready_converter_2_signal);
-  mp_s_axis_tdata_converter_2 = new xsc::common::vector2vector_converter<192,192>("s_axis_tdata_converter_2");
-  
-  mp_s_axis_split_tdata->out_port[2](s_axis_split_tdata_out_2);
-    mp_s_axis_split_tdata->add_mask(2,192,128);
-  mp_s_axis_tdata_converter_2->vector_in(s_axis_split_tdata_out_2);
-  mp_s_axis_tdata_converter_2->vector_out(m_s_axis_tdata_converter_2_signal);
-  mp_S02_AXIS_transactor->TDATA(m_s_axis_tdata_converter_2_signal);
-  mp_s_axis_tstrb_converter_2 = new xsc::common::vector2vector_converter<24,24>("s_axis_tstrb_converter_2");
-  
-  mp_s_axis_split_tstrb->out_port[2](s_axis_split_tstrb_out_2);
-    mp_s_axis_split_tstrb->add_mask(2,24,16);
-  mp_s_axis_tstrb_converter_2->vector_in(s_axis_split_tstrb_out_2);
-  mp_s_axis_tstrb_converter_2->vector_out(m_s_axis_tstrb_converter_2_signal);
-  mp_S02_AXIS_transactor->TSTRB(m_s_axis_tstrb_converter_2_signal);
-  mp_s_axis_tkeep_converter_2 = new xsc::common::vector2vector_converter<24,24>("s_axis_tkeep_converter_2");
-  
-  mp_s_axis_split_tkeep->out_port[2](s_axis_split_tkeep_out_2);
-    mp_s_axis_split_tkeep->add_mask(2,24,16);
-  mp_s_axis_tkeep_converter_2->vector_in(s_axis_split_tkeep_out_2);
-  mp_s_axis_tkeep_converter_2->vector_out(m_s_axis_tkeep_converter_2_signal);
-  mp_S02_AXIS_transactor->TKEEP(m_s_axis_tkeep_converter_2_signal);
-  mp_s_axis_tlast_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axis_tlast_converter_2");
-  
-  mp_s_axis_split_tlast->out_port[2](s_axis_split_tlast_out_2);
-    mp_s_axis_split_tlast->add_mask(2,3,2);
-  mp_s_axis_tlast_converter_2->vector_in(s_axis_split_tlast_out_2);
-  mp_s_axis_tlast_converter_2->scalar_out(m_s_axis_tlast_converter_2_signal);
-  mp_S02_AXIS_transactor->TLAST(m_s_axis_tlast_converter_2_signal);
-  mp_S02_AXIS_transactor->CLK(aclk);
-  mp_S02_AXIS_transactor->RST(aresetn);
 
   // initialize transactors stubs
   S00_AXIS_transactor_target_socket_stub = nullptr;
   M00_AXIS_transactor_initiator_socket_stub = nullptr;
   S01_AXIS_transactor_target_socket_stub = nullptr;
-  S02_AXIS_transactor_target_socket_stub = nullptr;
 
 }
 
@@ -1807,19 +1393,6 @@ void design_1_xbar_3::before_end_of_elaboration()
     mp_S01_AXIS_transactor->disable_transactor();
   }
 
-  // configure 'S02_AXIS' transactor
-  if (xsc::utils::xsc_sim_manager::getInstanceParameterInt("design_1_xbar_3", "S02_AXIS_TLM_MODE") != 1)
-  {
-    mp_impl->S02_AXIS_TARGET_SOCKET->bind(*(mp_S02_AXIS_transactor->socket));
-  
-  }
-  else
-  {
-    S02_AXIS_transactor_target_socket_stub = new xtlm::xtlm_axis_target_stub("socket",0);
-    S02_AXIS_transactor_target_socket_stub->bind(*(mp_S02_AXIS_transactor->socket));
-    mp_S02_AXIS_transactor->disable_transactor();
-  }
-
 }
 
 #endif // MTI_SYSTEMC
@@ -1850,14 +1423,6 @@ design_1_xbar_3::~design_1_xbar_3()
   delete mp_s_axis_tkeep_converter_1;
   delete mp_s_axis_tlast_converter_1;
 
-  delete mp_S02_AXIS_transactor;
-  delete mp_s_axis_tvalid_converter_2;
-  delete mp_s_axis_tready_converter_2;
-  delete mp_s_axis_tdata_converter_2;
-  delete mp_s_axis_tstrb_converter_2;
-  delete mp_s_axis_tkeep_converter_2;
-  delete mp_s_axis_tlast_converter_2;
-
   delete mp_s_axis_concat_tready;
   delete mp_s_axis_split_tdata;
   delete mp_s_axis_split_tkeep;
@@ -1876,6 +1441,6 @@ XMSC_MODULE_EXPORT(design_1_xbar_3);
 
 #ifdef RIVIERA
 SC_MODULE_EXPORT(design_1_xbar_3);
-SC_REGISTER_BV(192);
+SC_REGISTER_BV(128);
 #endif
 

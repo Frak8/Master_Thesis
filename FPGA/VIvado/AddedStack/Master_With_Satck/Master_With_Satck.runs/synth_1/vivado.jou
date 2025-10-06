@@ -3,8 +3,8 @@
 # SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
 # IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
 # SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-# Start of session at: Mon Sep  1 23:47:18 2025
-# Process ID: 674805
+# Start of session at: Fri Sep 26 16:34:08 2025
+# Process ID: 1522219
 # Current directory: /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/synth_1
 # Command line: vivado -log design_1_wrapper.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_wrapper.tcl
 # Log file: /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/synth_1/design_1_wrapper.vds
@@ -19,6 +19,6 @@
 # Host memory       :33049 MB
 # Swap memory       :8589 MB
 # Total Virtual     :41639 MB
-# Available Virtual :36297 MB
+# Available Virtual :38271 MB
 #-----------------------------------------------------------
 source design_1_wrapper.tcl -notrace
