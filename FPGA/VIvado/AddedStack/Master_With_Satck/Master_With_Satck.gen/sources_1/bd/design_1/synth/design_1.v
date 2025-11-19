@@ -2,7 +2,7 @@
 //Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-//Date        : Fri Sep 26 16:32:02 2025
+//Date        : Wed Nov 19 11:48:16 2025
 //Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -1045,17 +1045,16 @@ module Processor_Clock_imp_1UEZ8KZ
   output clk_200MHZ;
   output [0:0]peripheral_aresetn;
 
-  wire CLK_IN1_D_0_1_CLK_N;
-  wire CLK_IN1_D_0_1_CLK_P;
+  wire Conn1_CLK_N;
+  wire Conn1_CLK_P;
   wire clk_wiz_0_clk_125MHZ;
   wire clk_wiz_0_clk_200MHZ;
   wire [0:0]rst_ps8_0_99M_peripheral_aresetn;
   wire zynq_ultra_ps_e_0_pl_clk0;
-  wire zynq_ultra_ps_e_0_pl_clk1;
   wire zynq_ultra_ps_e_0_pl_resetn0;
 
-  assign CLK_IN1_D_0_1_CLK_N = CLK_IN1_D_0_clk_n;
-  assign CLK_IN1_D_0_1_CLK_P = CLK_IN1_D_0_clk_p;
+  assign Conn1_CLK_N = CLK_IN1_D_0_clk_n;
+  assign Conn1_CLK_P = CLK_IN1_D_0_clk_p;
   assign clk_100MHZ = zynq_ultra_ps_e_0_pl_clk0;
   assign clk_125MHZ = clk_wiz_0_clk_125MHZ;
   assign clk_200MHZ = clk_wiz_0_clk_200MHZ;
@@ -1064,8 +1063,8 @@ module Processor_Clock_imp_1UEZ8KZ
        (.clk_100MHZ(zynq_ultra_ps_e_0_pl_clk0),
         .clk_125MHZ(clk_wiz_0_clk_125MHZ),
         .clk_200MHZ(clk_wiz_0_clk_200MHZ),
-        .clk_in1_n(CLK_IN1_D_0_1_CLK_N),
-        .clk_in1_p(CLK_IN1_D_0_1_CLK_P));
+        .clk_in1_n(Conn1_CLK_N),
+        .clk_in1_p(Conn1_CLK_P));
   design_1_proc_sys_reset_0_0 proc_sys_reset_0
        (.aux_reset_in(1'b1),
         .dcm_locked(1'b1),
@@ -1074,20 +1073,7 @@ module Processor_Clock_imp_1UEZ8KZ
         .peripheral_aresetn(rst_ps8_0_99M_peripheral_aresetn),
         .slowest_sync_clk(zynq_ultra_ps_e_0_pl_clk0));
   design_1_zynq_ultra_ps_e_0_0 zynq_ultra_ps_e_0
-       (.maxigp2_arready(1'b0),
-        .maxigp2_awready(1'b0),
-        .maxigp2_bid({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .maxigp2_bresp({1'b0,1'b0}),
-        .maxigp2_bvalid(1'b0),
-        .maxigp2_rdata({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .maxigp2_rid({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .maxigp2_rlast(1'b0),
-        .maxigp2_rresp({1'b0,1'b0}),
-        .maxigp2_rvalid(1'b0),
-        .maxigp2_wready(1'b0),
-        .maxihpm0_lpd_aclk(zynq_ultra_ps_e_0_pl_clk1),
-        .pl_clk0(zynq_ultra_ps_e_0_pl_clk1),
-        .pl_resetn0(zynq_ultra_ps_e_0_pl_resetn0));
+       (.pl_resetn0(zynq_ultra_ps_e_0_pl_resetn0));
 endmodule
 
 module UDP_imp_1QJEB0T
@@ -1727,7 +1713,7 @@ module design_1_axis_interconnect_0_0
         .S_AXIS_tready(axis_interconnect_0_to_s01_couplers_TREADY),
         .S_AXIS_tstrb(axis_interconnect_0_to_s01_couplers_TSTRB),
         .S_AXIS_tvalid(axis_interconnect_0_to_s01_couplers_TVALID));
-  design_1_s_arb_req_suppress_concat_14 s_arb_req_suppress_concat
+  design_1_s_arb_req_suppress_concat_18 s_arb_req_suppress_concat
        (.In0(s00_arb_req_suppress_to_s_arb_req_suppress_concat),
         .In1(s01_arb_req_suppress_to_s_arb_req_suppress_concat),
         .dout(s_arb_req_suppress_concat_dout));
@@ -1922,7 +1908,7 @@ module design_1_axis_interconnect_0_1
         .S_AXIS_tready(axis_interconnect_0_to_s01_couplers_TREADY),
         .S_AXIS_tstrb(axis_interconnect_0_to_s01_couplers_TSTRB),
         .S_AXIS_tvalid(axis_interconnect_0_to_s01_couplers_TVALID));
-  design_1_s_arb_req_suppress_concat_15 s_arb_req_suppress_concat
+  design_1_s_arb_req_suppress_concat_19 s_arb_req_suppress_concat
        (.In0(s00_arb_req_suppress_to_s_arb_req_suppress_concat),
         .In1(s01_arb_req_suppress_to_s_arb_req_suppress_concat),
         .dout(s_arb_req_suppress_concat_dout));
@@ -2158,7 +2144,7 @@ module s00_couplers_imp_163TABG
   assign s00_couplers_to_s00_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s00_couplers_to_s00_regslice_TVALID = S_AXIS_tvalid;
   assign s00_regslice_to_s00_couplers_TREADY = M_AXIS_tready;
-  design_1_s00_regslice_14 s00_regslice
+  design_1_s00_regslice_18 s00_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s00_regslice_to_s00_couplers_TDATA),
@@ -2236,7 +2222,7 @@ module s00_couplers_imp_N00TA5
   assign s00_couplers_to_s00_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s00_couplers_to_s00_regslice_TVALID = S_AXIS_tvalid;
   assign s00_regslice_to_s00_couplers_TREADY = M_AXIS_tready;
-  design_1_s00_regslice_15 s00_regslice
+  design_1_s00_regslice_19 s00_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s00_regslice_to_s00_couplers_TDATA),
@@ -2314,7 +2300,7 @@ module s01_couplers_imp_1GN1KV0
   assign s01_couplers_to_s01_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s01_couplers_to_s01_regslice_TVALID = S_AXIS_tvalid;
   assign s01_regslice_to_s01_couplers_TREADY = M_AXIS_tready;
-  design_1_s01_regslice_15 s01_regslice
+  design_1_s01_regslice_19 s01_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s01_regslice_to_s01_couplers_TDATA),
@@ -2392,7 +2378,7 @@ module s01_couplers_imp_XGCGIL
   assign s01_couplers_to_s01_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s01_couplers_to_s01_regslice_TVALID = S_AXIS_tvalid;
   assign s01_regslice_to_s01_couplers_TREADY = M_AXIS_tready;
-  design_1_s01_regslice_14 s01_regslice
+  design_1_s01_regslice_18 s01_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s01_regslice_to_s01_couplers_TDATA),

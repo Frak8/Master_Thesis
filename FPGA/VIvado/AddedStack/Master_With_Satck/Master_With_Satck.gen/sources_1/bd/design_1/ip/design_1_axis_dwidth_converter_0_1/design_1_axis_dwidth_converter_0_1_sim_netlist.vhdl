@@ -4,8 +4,8 @@
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
 -- Date        : Fri Sep 26 16:32:53 2025
 -- Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
--- Command     : write_vhdl -force -mode funcsim
---               /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_dwidth_converter_0_1/design_1_axis_dwidth_converter_0_1_sim_netlist.vhdl
+-- Command     : write_vhdl -force -mode funcsim -rename_top design_1_axis_dwidth_converter_0_1 -prefix
+--               design_1_axis_dwidth_converter_0_1_ design_1_axis_dwidth_converter_0_1_sim_netlist.vhdl
 -- Design      : design_1_axis_dwidth_converter_0_1
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -30,8 +30,6 @@ entity design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axisc_do
     s_axis_tdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     s_axis_tvalid : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axisc_downsizer : entity is "axis_dwidth_converter_v1_1_30_axisc_downsizer";
 end design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axisc_downsizer;
 
 architecture STRUCTURE of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axisc_downsizer is
@@ -1626,8 +1624,6 @@ entity design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwi
   attribute G_TASK_SEVERITY_INFO of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter : entity is 0;
   attribute G_TASK_SEVERITY_WARNING : integer;
   attribute G_TASK_SEVERITY_WARNING of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter : entity is 1;
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter : entity is "axis_dwidth_converter_v1_1_30_axis_dwidth_converter";
   attribute P_AXIS_SIGNAL_SET : string;
   attribute P_AXIS_SIGNAL_SET of design_1_axis_dwidth_converter_0_1_axis_dwidth_converter_v1_1_30_axis_dwidth_converter : entity is "32'b00000000000000000000000000011011";
   attribute P_D1_REG_CONFIG : integer;

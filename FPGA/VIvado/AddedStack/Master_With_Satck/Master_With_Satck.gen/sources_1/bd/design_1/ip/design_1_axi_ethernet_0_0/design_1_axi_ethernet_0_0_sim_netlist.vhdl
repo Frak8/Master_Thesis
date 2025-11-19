@@ -2,10 +2,10 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Fri Sep 26 16:33:56 2025
+-- Date        : Fri Sep 26 16:33:55 2025
 -- Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
--- Command     : write_vhdl -force -mode funcsim
---               /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axi_ethernet_0_0/design_1_axi_ethernet_0_0_sim_netlist.vhdl
+-- Command     : write_vhdl -force -mode funcsim -rename_top design_1_axi_ethernet_0_0 -prefix
+--               design_1_axi_ethernet_0_0_ design_1_axi_ethernet_0_0_sim_netlist.vhdl
 -- Design      : design_1_axi_ethernet_0_0
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -79,8 +79,6 @@ entity design_1_axi_ethernet_0_0_bd_929b is
   );
   attribute HW_HANDOFF : string;
   attribute HW_HANDOFF of design_1_axi_ethernet_0_0_bd_929b : entity is "design_1_axi_ethernet_0_0.hwdef";
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_axi_ethernet_0_0_bd_929b : entity is "bd_929b";
 end design_1_axi_ethernet_0_0_bd_929b;
 
 architecture STRUCTURE of design_1_axi_ethernet_0_0_bd_929b is

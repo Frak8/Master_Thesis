@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Fri Sep 26 16:32:06 2025" VIVADOVERSION="2024.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Wed Nov 19 11:48:19 2025" VIVADOVERSION="2024.1">
 
   <SYSTEMINFO ARCH="zynquplus" DEVICE="xczu3eg" NAME="design_1" PACKAGE="sfvc784" SPEEDGRADE="-1"/>
 
@@ -2535,7 +2535,7 @@
         <PARAMETER NAME="C_PIPELINES_MIDDLE" VALUE="0"/>
         <PARAMETER NAME="C_PIPELINES_SLAVE" VALUE="0"/>
         <PARAMETER NAME="C_REG_CONFIG" VALUE="1"/>
-        <PARAMETER NAME="Component_Name" VALUE="design_1_s00_regslice_15"/>
+        <PARAMETER NAME="Component_Name" VALUE="design_1_s00_regslice_19"/>
         <PARAMETER NAME="HAS_ACLKEN" VALUE="0"/>
         <PARAMETER NAME="HAS_TKEEP" VALUE="1"/>
         <PARAMETER NAME="HAS_TLAST" VALUE="1"/>
@@ -2689,7 +2689,7 @@
         <PARAMETER NAME="C_PIPELINES_MIDDLE" VALUE="0"/>
         <PARAMETER NAME="C_PIPELINES_SLAVE" VALUE="0"/>
         <PARAMETER NAME="C_REG_CONFIG" VALUE="1"/>
-        <PARAMETER NAME="Component_Name" VALUE="design_1_s01_regslice_15"/>
+        <PARAMETER NAME="Component_Name" VALUE="design_1_s01_regslice_19"/>
         <PARAMETER NAME="HAS_ACLKEN" VALUE="0"/>
         <PARAMETER NAME="HAS_TKEEP" VALUE="1"/>
         <PARAMETER NAME="HAS_TLAST" VALUE="1"/>
@@ -2960,7 +2960,7 @@
         <PARAMETER NAME="IN9_WIDTH" VALUE="1"/>
         <PARAMETER NAME="NUM_PORTS" VALUE="2"/>
         <PARAMETER NAME="dout_width" VALUE="2"/>
-        <PARAMETER NAME="Component_Name" VALUE="design_1_s_arb_req_suppress_concat_15"/>
+        <PARAMETER NAME="Component_Name" VALUE="design_1_s_arb_req_suppress_concat_19"/>
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
       </PARAMETERS>
       <PORTS>
@@ -4423,7 +4423,7 @@
         <PARAMETER NAME="C_PIPELINES_MIDDLE" VALUE="0"/>
         <PARAMETER NAME="C_PIPELINES_SLAVE" VALUE="0"/>
         <PARAMETER NAME="C_REG_CONFIG" VALUE="1"/>
-        <PARAMETER NAME="Component_Name" VALUE="design_1_s00_regslice_14"/>
+        <PARAMETER NAME="Component_Name" VALUE="design_1_s00_regslice_18"/>
         <PARAMETER NAME="HAS_ACLKEN" VALUE="0"/>
         <PARAMETER NAME="HAS_TKEEP" VALUE="1"/>
         <PARAMETER NAME="HAS_TLAST" VALUE="1"/>
@@ -4577,7 +4577,7 @@
         <PARAMETER NAME="C_PIPELINES_MIDDLE" VALUE="0"/>
         <PARAMETER NAME="C_PIPELINES_SLAVE" VALUE="0"/>
         <PARAMETER NAME="C_REG_CONFIG" VALUE="1"/>
-        <PARAMETER NAME="Component_Name" VALUE="design_1_s01_regslice_14"/>
+        <PARAMETER NAME="Component_Name" VALUE="design_1_s01_regslice_18"/>
         <PARAMETER NAME="HAS_ACLKEN" VALUE="0"/>
         <PARAMETER NAME="HAS_TKEEP" VALUE="1"/>
         <PARAMETER NAME="HAS_TLAST" VALUE="1"/>
@@ -4848,7 +4848,7 @@
         <PARAMETER NAME="IN9_WIDTH" VALUE="1"/>
         <PARAMETER NAME="NUM_PORTS" VALUE="2"/>
         <PARAMETER NAME="dout_width" VALUE="2"/>
-        <PARAMETER NAME="Component_Name" VALUE="design_1_s_arb_req_suppress_concat_14"/>
+        <PARAMETER NAME="Component_Name" VALUE="design_1_s_arb_req_suppress_concat_18"/>
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
       </PARAMETERS>
       <PORTS>
@@ -9677,7 +9677,7 @@
         <PARAMETER NAME="PSU__USE__IRQ1" VALUE="0"/>
         <PARAMETER NAME="PSU__USE__M_AXI_GP0" VALUE="0"/>
         <PARAMETER NAME="PSU__USE__M_AXI_GP1" VALUE="0"/>
-        <PARAMETER NAME="PSU__USE__M_AXI_GP2" VALUE="1"/>
+        <PARAMETER NAME="PSU__USE__M_AXI_GP2" VALUE="0"/>
         <PARAMETER NAME="PSU__USE__PROC_EVENT_BUS" VALUE="0"/>
         <PARAMETER NAME="PSU__USE__RPU_LEGACY_INTERRUPT" VALUE="0"/>
         <PARAMETER NAME="PSU__USE__RST0" VALUE="0"/>
@@ -9724,137 +9724,14 @@
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
       </PARAMETERS>
       <PORTS>
-        <PORT DIR="O" LEFT="39" NAME="maxigp2_araddr" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="1" NAME="maxigp2_arburst" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="3" NAME="maxigp2_arcache" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="15" NAME="maxigp2_arid" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="7" NAME="maxigp2_arlen" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" NAME="maxigp2_arlock" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="2" NAME="maxigp2_arprot" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="3" NAME="maxigp2_arqos" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="I" NAME="maxigp2_arready" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="2" NAME="maxigp2_arsize" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="15" NAME="maxigp2_aruser" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" NAME="maxigp2_arvalid" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="39" NAME="maxigp2_awaddr" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="1" NAME="maxigp2_awburst" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="3" NAME="maxigp2_awcache" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="15" NAME="maxigp2_awid" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="7" NAME="maxigp2_awlen" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" NAME="maxigp2_awlock" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="2" NAME="maxigp2_awprot" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="3" NAME="maxigp2_awqos" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="I" NAME="maxigp2_awready" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="2" NAME="maxigp2_awsize" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="15" NAME="maxigp2_awuser" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" NAME="maxigp2_awvalid" SIGIS="undef"/>
-        <PORT DIR="I" LEFT="15" NAME="maxigp2_bid" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" NAME="maxigp2_bready" SIGIS="undef"/>
-        <PORT DIR="I" LEFT="1" NAME="maxigp2_bresp" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="I" NAME="maxigp2_bvalid" SIGIS="undef"/>
-        <PORT DIR="I" LEFT="31" NAME="maxigp2_rdata" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="I" LEFT="15" NAME="maxigp2_rid" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="I" NAME="maxigp2_rlast" SIGIS="undef"/>
-        <PORT DIR="O" NAME="maxigp2_rready" SIGIS="undef"/>
-        <PORT DIR="I" LEFT="1" NAME="maxigp2_rresp" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="I" NAME="maxigp2_rvalid" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="31" NAME="maxigp2_wdata" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" NAME="maxigp2_wlast" SIGIS="undef"/>
-        <PORT DIR="I" NAME="maxigp2_wready" SIGIS="undef"/>
-        <PORT DIR="O" LEFT="3" NAME="maxigp2_wstrb" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="O" NAME="maxigp2_wvalid" SIGIS="undef"/>
-        <PORT CLKFREQUENCY="99999001" DIR="I" NAME="maxihpm0_lpd_aclk" SIGIS="clk" SIGNAME="Processor_Clock_zynq_ultra_ps_e_0_pl_clk0">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="Processor_Clock_zynq_ultra_ps_e_0" PORT="pl_clk0"/>
-          </CONNECTIONS>
-        </PORT>
-        <PORT CLKFREQUENCY="99999001" DIR="O" NAME="pl_clk0" SIGIS="clk" SIGNAME="Processor_Clock_zynq_ultra_ps_e_0_pl_clk0">
-          <CONNECTIONS>
-            <CONNECTION INSTANCE="Processor_Clock_zynq_ultra_ps_e_0" PORT="maxihpm0_lpd_aclk"/>
-          </CONNECTIONS>
-        </PORT>
+        <PORT CLKFREQUENCY="99999001" DIR="O" NAME="pl_clk0" SIGIS="clk"/>
         <PORT DIR="O" NAME="pl_resetn0" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="Processor_Clock_zynq_ultra_ps_e_0_pl_resetn0">
           <CONNECTIONS>
             <CONNECTION INSTANCE="Processor_Clock_proc_sys_reset_0" PORT="ext_reset_in"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
-      <BUSINTERFACES>
-        <BUSINTERFACE BUSNAME="__NOC__" DATAWIDTH="32" NAME="M_AXI_HPM0_LPD" TYPE="MASTER" VLNV="xilinx.com:interface:aximm:1.0">
-          <PARAMETER NAME="ADDR_WIDTH" VALUE="40"/>
-          <PARAMETER NAME="ARUSER_WIDTH" VALUE="16"/>
-          <PARAMETER NAME="AWUSER_WIDTH" VALUE="16"/>
-          <PARAMETER NAME="BUSER_WIDTH" VALUE="0"/>
-          <PARAMETER NAME="CLK_DOMAIN" VALUE="design_1_zynq_ultra_ps_e_0_0_pl_clk0"/>
-          <PARAMETER NAME="DATA_WIDTH" VALUE="32"/>
-          <PARAMETER NAME="FREQ_HZ" VALUE="99999001"/>
-          <PARAMETER NAME="HAS_BRESP" VALUE="1"/>
-          <PARAMETER NAME="HAS_BURST" VALUE="1"/>
-          <PARAMETER NAME="HAS_CACHE" VALUE="1"/>
-          <PARAMETER NAME="HAS_LOCK" VALUE="1"/>
-          <PARAMETER NAME="HAS_PROT" VALUE="1"/>
-          <PARAMETER NAME="HAS_QOS" VALUE="1"/>
-          <PARAMETER NAME="HAS_REGION" VALUE="0"/>
-          <PARAMETER NAME="HAS_RRESP" VALUE="1"/>
-          <PARAMETER NAME="HAS_WSTRB" VALUE="1"/>
-          <PARAMETER NAME="ID_WIDTH" VALUE="16"/>
-          <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
-          <PARAMETER NAME="MAX_BURST_LENGTH" VALUE="256"/>
-          <PARAMETER NAME="NUM_READ_OUTSTANDING" VALUE="8"/>
-          <PARAMETER NAME="NUM_READ_THREADS" VALUE="4"/>
-          <PARAMETER NAME="NUM_WRITE_OUTSTANDING" VALUE="8"/>
-          <PARAMETER NAME="NUM_WRITE_THREADS" VALUE="4"/>
-          <PARAMETER NAME="PHASE" VALUE="0.0"/>
-          <PARAMETER NAME="PROTOCOL" VALUE="AXI4"/>
-          <PARAMETER NAME="READ_WRITE_MODE" VALUE="READ_WRITE"/>
-          <PARAMETER NAME="RUSER_BITS_PER_BYTE" VALUE="0"/>
-          <PARAMETER NAME="RUSER_WIDTH" VALUE="0"/>
-          <PARAMETER NAME="SUPPORTS_NARROW_BURST" VALUE="1"/>
-          <PARAMETER NAME="WUSER_BITS_PER_BYTE" VALUE="0"/>
-          <PARAMETER NAME="WUSER_WIDTH" VALUE="0"/>
-          <PORTMAPS>
-            <PORTMAP LOGICAL="ARADDR" PHYSICAL="maxigp2_araddr"/>
-            <PORTMAP LOGICAL="ARBURST" PHYSICAL="maxigp2_arburst"/>
-            <PORTMAP LOGICAL="ARCACHE" PHYSICAL="maxigp2_arcache"/>
-            <PORTMAP LOGICAL="ARID" PHYSICAL="maxigp2_arid"/>
-            <PORTMAP LOGICAL="ARLEN" PHYSICAL="maxigp2_arlen"/>
-            <PORTMAP LOGICAL="ARLOCK" PHYSICAL="maxigp2_arlock"/>
-            <PORTMAP LOGICAL="ARPROT" PHYSICAL="maxigp2_arprot"/>
-            <PORTMAP LOGICAL="ARQOS" PHYSICAL="maxigp2_arqos"/>
-            <PORTMAP LOGICAL="ARREADY" PHYSICAL="maxigp2_arready"/>
-            <PORTMAP LOGICAL="ARSIZE" PHYSICAL="maxigp2_arsize"/>
-            <PORTMAP LOGICAL="ARUSER" PHYSICAL="maxigp2_aruser"/>
-            <PORTMAP LOGICAL="ARVALID" PHYSICAL="maxigp2_arvalid"/>
-            <PORTMAP LOGICAL="AWADDR" PHYSICAL="maxigp2_awaddr"/>
-            <PORTMAP LOGICAL="AWBURST" PHYSICAL="maxigp2_awburst"/>
-            <PORTMAP LOGICAL="AWCACHE" PHYSICAL="maxigp2_awcache"/>
-            <PORTMAP LOGICAL="AWID" PHYSICAL="maxigp2_awid"/>
-            <PORTMAP LOGICAL="AWLEN" PHYSICAL="maxigp2_awlen"/>
-            <PORTMAP LOGICAL="AWLOCK" PHYSICAL="maxigp2_awlock"/>
-            <PORTMAP LOGICAL="AWPROT" PHYSICAL="maxigp2_awprot"/>
-            <PORTMAP LOGICAL="AWQOS" PHYSICAL="maxigp2_awqos"/>
-            <PORTMAP LOGICAL="AWREADY" PHYSICAL="maxigp2_awready"/>
-            <PORTMAP LOGICAL="AWSIZE" PHYSICAL="maxigp2_awsize"/>
-            <PORTMAP LOGICAL="AWUSER" PHYSICAL="maxigp2_awuser"/>
-            <PORTMAP LOGICAL="AWVALID" PHYSICAL="maxigp2_awvalid"/>
-            <PORTMAP LOGICAL="BID" PHYSICAL="maxigp2_bid"/>
-            <PORTMAP LOGICAL="BREADY" PHYSICAL="maxigp2_bready"/>
-            <PORTMAP LOGICAL="BRESP" PHYSICAL="maxigp2_bresp"/>
-            <PORTMAP LOGICAL="BVALID" PHYSICAL="maxigp2_bvalid"/>
-            <PORTMAP LOGICAL="RDATA" PHYSICAL="maxigp2_rdata"/>
-            <PORTMAP LOGICAL="RID" PHYSICAL="maxigp2_rid"/>
-            <PORTMAP LOGICAL="RLAST" PHYSICAL="maxigp2_rlast"/>
-            <PORTMAP LOGICAL="RREADY" PHYSICAL="maxigp2_rready"/>
-            <PORTMAP LOGICAL="RRESP" PHYSICAL="maxigp2_rresp"/>
-            <PORTMAP LOGICAL="RVALID" PHYSICAL="maxigp2_rvalid"/>
-            <PORTMAP LOGICAL="WDATA" PHYSICAL="maxigp2_wdata"/>
-            <PORTMAP LOGICAL="WLAST" PHYSICAL="maxigp2_wlast"/>
-            <PORTMAP LOGICAL="WREADY" PHYSICAL="maxigp2_wready"/>
-            <PORTMAP LOGICAL="WSTRB" PHYSICAL="maxigp2_wstrb"/>
-            <PORTMAP LOGICAL="WVALID" PHYSICAL="maxigp2_wvalid"/>
-          </PORTMAPS>
-        </BUSINTERFACE>
-      </BUSINTERFACES>
+      <BUSINTERFACES/>
       <MEMORYMAP/>
       <PERIPHERALS/>
     </MODULE>

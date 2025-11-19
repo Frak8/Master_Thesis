@@ -3,8 +3,8 @@
 # SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
 # IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
 # SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-# Start of session at: Fri Sep 26 16:32:16 2025
-# Process ID: 1520796
+# Start of session at: Wed Nov 19 11:39:47 2025
+# Process ID: 212549
 # Current directory: /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/design_1_axis_register_slice_0_5_synth_1
 # Command line: vivado -log design_1_axis_register_slice_0_5.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_axis_register_slice_0_5.tcl
 # Log file: /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/design_1_axis_register_slice_0_5_synth_1/design_1_axis_register_slice_0_5.vds
@@ -13,274 +13,24 @@
 # Platform          :Ubuntu
 # Operating System  :Ubuntu 22.04.4 LTS
 # Processor Detail  :AMD Ryzen Threadripper PRO 5995WX 64-Cores
-# CPU Frequency     :2694.936 MHz
+# CPU Frequency     :2694.938 MHz
 # CPU Physical cores:32
 # CPU Logical cores :32
 # Host memory       :33049 MB
 # Swap memory       :8589 MB
 # Total Virtual     :41639 MB
-# Available Virtual :36173 MB
+# Available Virtual :35497 MB
 #-----------------------------------------------------------
 source design_1_axis_register_slice_0_5.tcl -notrace
 INFO: [IP_Flow 19-234] Refreshing IP repositories
 INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/user/Project/Master_Thesis/FPGA/fpga-network-stack/build/ip_repo'.
 INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/user/Install_Xilinx/2024.1/Vivado/2024.1/data/ip'.
 INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_axis_register_slice_0_5
-Command: synth_design -top design_1_axis_register_slice_0_5 -part xczu3eg-sfvc784-1-i -incremental_mode off -mode out_of_context
-Starting synth_design
-Attempting to get a license for feature 'Synthesis' and/or device 'xczu3eg'
-INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu3eg'
-INFO: [Device 21-403] Loading part xczu3eg-sfvc784-1-i
-INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
-INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 1520884
----------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2573.840 ; gain = 304.777 ; free physical = 387 ; free virtual = 13353
----------------------------------------------------------------------------------
-INFO: [Synth 8-6157] synthesizing module 'design_1_axis_register_slice_0_5' [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_5/synth/design_1_axis_register_slice_0_5.v:53]
-INFO: [Synth 8-6157] synthesizing module 'axis_register_slice_v1_1_31_axis_register_slice' [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ipshared/ca8d/hdl/axis_register_slice_v1_1_vl_rfs.v:2830]
-INFO: [Synth 8-6157] synthesizing module 'axis_infrastructure_v1_1_1_util_axis2vector' [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ipshared/434f/hdl/axis_infrastructure_v1_1_vl_rfs.v:805]
-INFO: [Synth 8-6155] done synthesizing module 'axis_infrastructure_v1_1_1_util_axis2vector' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ipshared/434f/hdl/axis_infrastructure_v1_1_vl_rfs.v:805]
-INFO: [Synth 8-6157] synthesizing module 'axis_register_slice_v1_1_31_axisc_register_slice' [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ipshared/ca8d/hdl/axis_register_slice_v1_1_vl_rfs.v:1929]
-INFO: [Synth 8-6155] done synthesizing module 'axis_register_slice_v1_1_31_axisc_register_slice' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ipshared/ca8d/hdl/axis_register_slice_v1_1_vl_rfs.v:1929]
-INFO: [Synth 8-6157] synthesizing module 'axis_infrastructure_v1_1_1_util_vector2axis' [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ipshared/434f/hdl/axis_infrastructure_v1_1_vl_rfs.v:986]
-INFO: [Synth 8-6155] done synthesizing module 'axis_infrastructure_v1_1_1_util_vector2axis' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ipshared/434f/hdl/axis_infrastructure_v1_1_vl_rfs.v:986]
-INFO: [Synth 8-6155] done synthesizing module 'axis_register_slice_v1_1_31_axis_register_slice' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ipshared/ca8d/hdl/axis_register_slice_v1_1_vl_rfs.v:2830]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_axis_register_slice_0_5' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_5/synth/design_1_axis_register_slice_0_5.v:53]
-WARNING: [Synth 8-7129] Port ACLK2X in module axis_register_slice_v1_1_31_axisc_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port TSTRB[6] in module axis_infrastructure_v1_1_1_util_axis2vector is either unconnected or has no load
-WARNING: [Synth 8-7129] Port TSTRB[5] in module axis_infrastructure_v1_1_1_util_axis2vector is either unconnected or has no load
-WARNING: [Synth 8-7129] Port TSTRB[4] in module axis_infrastructure_v1_1_1_util_axis2vector is either unconnected or has no load
-WARNING: [Synth 8-7129] Port TSTRB[3] in module axis_infrastructure_v1_1_1_util_axis2vector is either unconnected or has no load
-WARNING: [Synth 8-7129] Port TSTRB[2] in module axis_infrastructure_v1_1_1_util_axis2vector is either unconnected or has no load
-WARNING: [Synth 8-7129] Port TSTRB[1] in module axis_infrastructure_v1_1_1_util_axis2vector is either unconnected or has no load
-WARNING: [Synth 8-7129] Port TSTRB[0] in module axis_infrastructure_v1_1_1_util_axis2vector is either unconnected or has no load
-WARNING: [Synth 8-7129] Port TKEEP[6] in module axis_infrastructure_v1_1_1_util_axis2vector is either unconnected or has no load
-WARNING: [Synth 8-7129] Port TKEEP[5] in module axis_infrastructure_v1_1_1_util_axis2vector is either unconnected or has no load
-WARNING: [Synth 8-7129] Port TKEEP[4] in module axis_infrastructure_v1_1_1_util_axis2vector is either unconnected or has no load
-WARNING: [Synth 8-7129] Port TKEEP[3] in module axis_infrastructure_v1_1_1_util_axis2vector is either unconnected or has no load
-WARNING: [Synth 8-7129] Port TKEEP[2] in module axis_infrastructure_v1_1_1_util_axis2vector is either unconnected or has no load
-WARNING: [Synth 8-7129] Port TKEEP[1] in module axis_infrastructure_v1_1_1_util_axis2vector is either unconnected or has no load
-WARNING: [Synth 8-7129] Port TKEEP[0] in module axis_infrastructure_v1_1_1_util_axis2vector is either unconnected or has no load
-WARNING: [Synth 8-7129] Port TLAST in module axis_infrastructure_v1_1_1_util_axis2vector is either unconnected or has no load
-WARNING: [Synth 8-7129] Port TID[0] in module axis_infrastructure_v1_1_1_util_axis2vector is either unconnected or has no load
-WARNING: [Synth 8-7129] Port TDEST[0] in module axis_infrastructure_v1_1_1_util_axis2vector is either unconnected or has no load
-WARNING: [Synth 8-7129] Port TUSER[0] in module axis_infrastructure_v1_1_1_util_axis2vector is either unconnected or has no load
----------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2655.809 ; gain = 386.746 ; free physical = 378 ; free virtual = 12384
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start Handling Custom Attributes
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 2664.715 ; gain = 395.652 ; free physical = 372 ; free virtual = 12358
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 2664.715 ; gain = 395.652 ; free physical = 372 ; free virtual = 12357
----------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2664.715 ; gain = 0.000 ; free physical = 371 ; free virtual = 12348
-INFO: [Project 1-570] Preparing netlist for logic optimization
-
-Processing XDC Constraints
-Initializing timing engine
-Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_5/design_1_axis_register_slice_0_5_ooc.xdc] for cell 'inst'
-Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_5/design_1_axis_register_slice_0_5_ooc.xdc] for cell 'inst'
-Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/design_1_axis_register_slice_0_5_synth_1/dont_touch.xdc]
-Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/design_1_axis_register_slice_0_5_synth_1/dont_touch.xdc]
-Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_5/design_1_axis_register_slice_0_5_clocks.xdc] for cell 'inst'
-Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.gen/sources_1/bd/design_1/ip/design_1_axis_register_slice_0_5/design_1_axis_register_slice_0_5_clocks.xdc] for cell 'inst'
-Completed Processing XDC Constraints
-
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2777.559 ; gain = 0.000 ; free physical = 353 ; free virtual = 11820
-INFO: [Project 1-111] Unisim Transformation Summary:
-No Unisim elements were transformed.
-
-Constraint Validation Runtime : Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2777.559 ; gain = 0.000 ; free physical = 353 ; free virtual = 11819
-INFO: [Designutils 20-5008] Incremental synthesis strategy off
----------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 2777.559 ; gain = 508.496 ; free physical = 330 ; free virtual = 11698
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start Loading Part and Timing Information
----------------------------------------------------------------------------------
-Loading part: xczu3eg-sfvc784-1-i
-INFO: [Synth 8-6742] Reading net delay rules and data
----------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 2785.562 ; gain = 516.500 ; free physical = 330 ; free virtual = 11698
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start Applying 'set_property' XDC Constraints
----------------------------------------------------------------------------------
-Applied set_property KEEP_HIERARCHY = SOFT for inst. (constraint file  /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/design_1_axis_register_slice_0_5_synth_1/dont_touch.xdc, line 9).
----------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 2785.562 ; gain = 516.500 ; free physical = 330 ; free virtual = 11700
----------------------------------------------------------------------------------
-INFO: [Synth 8-4490] FSM extraction disabled for register 'gen_AB_reg_slice.state_reg' through user attribute
----------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 2785.562 ; gain = 516.500 ; free physical = 329 ; free virtual = 11692
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start RTL Component Statistics 
----------------------------------------------------------------------------------
-Detailed RTL Component Info : 
-+---Registers : 
-	               56 Bit    Registers := 2     
-	                2 Bit    Registers := 1     
-	                1 Bit    Registers := 3     
-+---Muxes : 
-	   2 Input   56 Bit        Muxes := 1     
-	   5 Input    2 Bit        Muxes := 1     
-	   2 Input    1 Bit        Muxes := 1     
-	   4 Input    1 Bit        Muxes := 1     
----------------------------------------------------------------------------------
-Finished RTL Component Statistics 
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start Part Resource Summary
----------------------------------------------------------------------------------
-Part Resources:
-DSPs: 360 (col length:72)
-BRAMs: 432 (col length: RAMB18 72 RAMB36 36)
----------------------------------------------------------------------------------
-Finished Part Resource Summary
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start Cross Boundary and Area Optimization
----------------------------------------------------------------------------------
-WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
-WARNING: [Synth 8-7129] Port aclk2x in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port s_axis_tstrb[6] in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port s_axis_tstrb[5] in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port s_axis_tstrb[4] in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port s_axis_tstrb[3] in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port s_axis_tstrb[2] in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port s_axis_tstrb[1] in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port s_axis_tstrb[0] in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port s_axis_tkeep[6] in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port s_axis_tkeep[5] in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port s_axis_tkeep[4] in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port s_axis_tkeep[3] in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port s_axis_tkeep[2] in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port s_axis_tkeep[1] in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port s_axis_tkeep[0] in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port s_axis_tlast in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port s_axis_tid[0] in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port s_axis_tdest[0] in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
-WARNING: [Synth 8-7129] Port s_axis_tuser[0] in module axis_register_slice_v1_1_31_axis_register_slice is either unconnected or has no load
----------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 2785.562 ; gain = 516.500 ; free physical = 324 ; free virtual = 11667
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start Applying XDC Timing Constraints
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 3215.711 ; gain = 946.648 ; free physical = 287 ; free virtual = 8796
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start Timing Optimization
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 3225.727 ; gain = 956.664 ; free physical = 288 ; free virtual = 8775
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start Technology Mapping
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 3226.734 ; gain = 957.672 ; free physical = 285 ; free virtual = 8754
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start IO Insertion
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start Flattening Before IO Insertion
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Finished Flattening Before IO Insertion
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start Final Netlist Cleanup
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Finished Final Netlist Cleanup
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 3240.609 ; gain = 971.547 ; free physical = 325 ; free virtual = 8218
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start Renaming Generated Instances
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 3240.609 ; gain = 971.547 ; free physical = 325 ; free virtual = 8218
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start Rebuilding User Hierarchy
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 3240.609 ; gain = 971.547 ; free physical = 325 ; free virtual = 8218
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start Renaming Generated Ports
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 3240.609 ; gain = 971.547 ; free physical = 325 ; free virtual = 8218
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start Handling Custom Attributes
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 3240.609 ; gain = 971.547 ; free physical = 325 ; free virtual = 8218
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start Renaming Generated Nets
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 3240.609 ; gain = 971.547 ; free physical = 325 ; free virtual = 8218
----------------------------------------------------------------------------------
----------------------------------------------------------------------------------
-Start Writing Synthesis Report
----------------------------------------------------------------------------------
-
-Report BlackBoxes: 
-+-+--------------+----------+
-| |BlackBox name |Instances |
-+-+--------------+----------+
-+-+--------------+----------+
-
-Report Cell Usage: 
-+------+-----+------+
-|      |Cell |Count |
-+------+-----+------+
-|1     |LUT1 |     1|
-|2     |LUT3 |    60|
-|3     |LUT4 |     2|
-|4     |FDRE |   117|
-+------+-----+------+
----------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 3240.609 ; gain = 971.547 ; free physical = 325 ; free virtual = 8218
----------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 20 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 3240.609 ; gain = 858.703 ; free physical = 897 ; free virtual = 8810
-Synthesis Optimization Complete : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 3240.609 ; gain = 971.547 ; free physical = 897 ; free virtual = 8810
-INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3240.609 ; gain = 0.000 ; free physical = 1482 ; free virtual = 9395
-INFO: [Project 1-570] Preparing netlist for logic optimization
-INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3240.609 ; gain = 0.000 ; free physical = 2589 ; free virtual = 10518
-INFO: [Project 1-111] Unisim Transformation Summary:
-No Unisim elements were transformed.
-
-Synth Design complete | Checksum: 689d6d45
-INFO: [Common 17-83] Releasing license: Synthesis
-29 Infos, 39 Warnings, 0 Critical Warnings and 0 Errors encountered.
-synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:28 ; elapsed = 00:00:28 . Memory (MB): peak = 3240.609 ; gain = 1813.555 ; free physical = 2576 ; free virtual = 10506
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2448.762; main = 2151.989; forked = 305.373
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4250.402; main = 3226.738; forked = 1023.664
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3246.945 ; gain = 0.000 ; free physical = 2859 ; free virtual = 10789
-INFO: [Common 17-1381] The checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/design_1_axis_register_slice_0_5_synth_1/design_1_axis_register_slice_0_5.dcp' has been generated.
-INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_axis_register_slice_0_5, cache-ID = a53fb92da2a4fba5
-INFO: [Coretcl 2-1174] Renamed 2 cell refs.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3246.945 ; gain = 0.000 ; free physical = 3046 ; free virtual = 10980
-INFO: [Common 17-1381] The checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/design_1_axis_register_slice_0_5_synth_1/design_1_axis_register_slice_0_5.dcp' has been generated.
-INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_axis_register_slice_0_5_utilization_synth.rpt -pb design_1_axis_register_slice_0_5_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Fri Sep 26 16:32:54 2025...
+INFO: [IP_Flow 19-6922] IPCACHE: Exporting cached entry a53fb92da2a4fba5 to dir: /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/design_1_axis_register_slice_0_5_synth_1
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.cache/ip/2024.1/a/5/a53fb92da2a4fba5/design_1_axis_register_slice_0_5_sim_netlist.vhdl to /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/design_1_axis_register_slice_0_5_synth_1/design_1_axis_register_slice_0_5_sim_netlist.vhdl.
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.cache/ip/2024.1/a/5/a53fb92da2a4fba5/design_1_axis_register_slice_0_5.dcp to /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/design_1_axis_register_slice_0_5_synth_1/design_1_axis_register_slice_0_5.dcp.
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.cache/ip/2024.1/a/5/a53fb92da2a4fba5/design_1_axis_register_slice_0_5_stub.vhdl to /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/design_1_axis_register_slice_0_5_synth_1/design_1_axis_register_slice_0_5_stub.vhdl.
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.cache/ip/2024.1/a/5/a53fb92da2a4fba5/design_1_axis_register_slice_0_5_sim_netlist.v to /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/design_1_axis_register_slice_0_5_synth_1/design_1_axis_register_slice_0_5_sim_netlist.v.
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.cache/ip/2024.1/a/5/a53fb92da2a4fba5/design_1_axis_register_slice_0_5_stub.v to /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/design_1_axis_register_slice_0_5_synth_1/design_1_axis_register_slice_0_5_stub.v.
+INFO: [IP_Flow 19-4838] Using cached IP synthesis design for IP design_1_axis_register_slice_0_5, cache-ID = a53fb92da2a4fba5.
+INFO: [Common 17-206] Exiting Vivado at Wed Nov 19 11:39:56 2025...

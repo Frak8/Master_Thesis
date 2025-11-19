@@ -3,8 +3,8 @@
 # SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
 # IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
 # SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-# Start of session at: Fri Sep 26 16:32:16 2025
-# Process ID: 1520797
+# Start of session at: Wed Nov 19 11:39:47 2025
+# Process ID: 212546
 # Current directory: /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/design_1_fifo_generator_0_0_synth_1
 # Command line: vivado -log design_1_fifo_generator_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_fifo_generator_0_0.tcl
 # Log file: /home/user/Project/Master_Thesis/FPGA/VIvado/AddedStack/Master_With_Satck/Master_With_Satck.runs/design_1_fifo_generator_0_0_synth_1/design_1_fifo_generator_0_0.vds
@@ -13,12 +13,12 @@
 # Platform          :Ubuntu
 # Operating System  :Ubuntu 22.04.4 LTS
 # Processor Detail  :AMD Ryzen Threadripper PRO 5995WX 64-Cores
-# CPU Frequency     :2694.936 MHz
+# CPU Frequency     :2694.938 MHz
 # CPU Physical cores:32
 # CPU Logical cores :32
 # Host memory       :33049 MB
 # Swap memory       :8589 MB
 # Total Virtual     :41639 MB
-# Available Virtual :36170 MB
+# Available Virtual :35413 MB
 #-----------------------------------------------------------
 source design_1_fifo_generator_0_0.tcl -notrace
