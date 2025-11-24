@@ -1,0 +1,27 @@
+From 2d2d2ff26db3e53a74c79fe4e59add3850592e99 Mon Sep 17 00:00:00 2001
+From: Amir farahani Khojasteh <farahaniamir08@gmail.com>
+Date: Fri, 21 Nov 2025 15:32:17 +0000
+Subject: [PATCH] Add_make_logfile_putt
+
+---
+ device_tree/data/common_proc.tcl | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/device_tree/data/common_proc.tcl b/device_tree/data/common_proc.tcl
+index 51638384..b3d96d2f 100644
+--- a/device_tree/data/common_proc.tcl
++++ b/device_tree/data/common_proc.tcl
+@@ -3520,7 +3520,9 @@ proc get_connect_ip {ip intfpins} {
+ }
+ 
+ proc get_in_connect_ip {ip intfpins} {
+-        dtg_verbose "get_in_con_ip:$ip pins:$intfpins"
++		set fileId [open dtg.log "a+"]
++        puts $fileId  "get_in_con_ip:$ip pins:$intfpins"
++		close $fileId
+ 	if {[llength $intfpins]== 0} {
+ 		return
+ 	}
+-- 
+2.34.1
+

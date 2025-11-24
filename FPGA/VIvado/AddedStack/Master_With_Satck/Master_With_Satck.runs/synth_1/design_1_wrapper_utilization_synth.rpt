@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-| Date         : Wed Nov 19 11:49:54 2025
+| Date         : Thu Nov 20 16:25:32 2025
 | Host         : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 | Command      : report_utilization -file design_1_wrapper_utilization_synth.rpt -pb design_1_wrapper_utilization_synth.pb
 | Design       : design_1_wrapper
@@ -162,16 +162,16 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +-------------------------------------+------+
 |               Ref Name              | Used |
 +-------------------------------------+------+
-| design_1_zynq_ultra_ps_e_0_0        |    1 |
+| design_1_zynq_ultra_ps_e_0_1        |    1 |
 | design_1_xbar_3                     |    1 |
 | design_1_xbar_2                     |    1 |
 | design_1_vio_0_1                    |    1 |
 | design_1_vio_0_0                    |    1 |
 | design_1_udp_top_0_0                |    1 |
-| design_1_s01_regslice_19            |    1 |
-| design_1_s01_regslice_18            |    1 |
-| design_1_s00_regslice_19            |    1 |
-| design_1_s00_regslice_18            |    1 |
+| design_1_s01_regslice_27            |    1 |
+| design_1_s01_regslice_26            |    1 |
+| design_1_s00_regslice_27            |    1 |
+| design_1_s00_regslice_26            |    1 |
 | design_1_proc_sys_reset_0_0         |    1 |
 | design_1_mac_ip_encode_0_0          |    1 |
 | design_1_m00_regslice_0             |    1 |
@@ -180,6 +180,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | design_1_icmp_server_0_0            |    1 |
 | design_1_fifo_generator_0_0         |    1 |
 | design_1_clk_wiz_0_0                |    1 |
+| design_1_blk_mem_gen_0_0            |    1 |
 | design_1_axis_register_slice_udp_0  |    1 |
 | design_1_axis_register_slice_icmp_0 |    1 |
 | design_1_axis_register_slice_0_9    |    1 |
@@ -193,6 +194,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | design_1_axis_dwidth_converter_0_0  |    1 |
 | design_1_axi_stream_sender_0_0      |    1 |
 | design_1_axi_ethernet_0_0           |    1 |
+| design_1_axi_bram_ctrl_0_0          |    1 |
 | design_1_auto_ss_slidr_0            |    1 |
 | design_1_arp_server_subnet_0_0      |    1 |
 +-------------------------------------+------+

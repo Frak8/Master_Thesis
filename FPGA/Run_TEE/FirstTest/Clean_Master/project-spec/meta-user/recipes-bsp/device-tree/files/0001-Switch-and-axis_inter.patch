@@ -1,0 +1,25 @@
+From a525c86eaf2fd1bd6bfbbdf8bf224465bb880229 Mon Sep 17 00:00:00 2001
+From: Amir farahani Khojasteh <farahaniamir08@gmail.com>
+Date: Fri, 21 Nov 2025 15:51:01 +0000
+Subject: [PATCH] Switch and axis_inter
+
+---
+ device_tree/data/common_proc.tcl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/device_tree/data/common_proc.tcl b/device_tree/data/common_proc.tcl
+index b3d96d2f..bbd12af9 100644
+--- a/device_tree/data/common_proc.tcl
++++ b/device_tree/data/common_proc.tcl
+@@ -3534,7 +3534,7 @@ proc get_in_connect_ip {ip intfpins} {
+ 			set connectip [get_connected_stream_ip [get_cells -hier $ip] $intf]
+ 			if {[llength $connectip]} {
+ 			set extip [get_property IP_NAME $connectip]
+-			if {[string match -nocase $extip "dfe_glitch_protect"] || [string match -nocase $extip "axi_interconnect"] || [string match -nocase $extip "axi_crossbar"]} {
++			if {[string match -nocase $extip "dfe_glitch_protect"] || [string match -nocase $extip "axi_interconnect"] || [string match -nocase $extip "axi_crossbar"] || [string match -nocase $extip "axis_switch"] || [string match -nocase $extip "axis_interconnect"]} {
+ 				return
+ 			}
+ 			}
+-- 
+2.34.1
+

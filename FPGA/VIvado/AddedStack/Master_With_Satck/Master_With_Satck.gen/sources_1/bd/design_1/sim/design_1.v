@@ -2,7 +2,7 @@
 //Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-//Date        : Wed Nov 19 11:48:17 2025
+//Date        : Thu Nov 20 16:24:05 2025
 //Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -1031,51 +1031,6 @@ module Mac_Encode_imp_1ES7QZH
         .probe_out1(vio_0_probe_out1));
 endmodule
 
-module Processor_Clock_imp_1UEZ8KZ
-   (CLK_IN1_D_0_clk_n,
-    CLK_IN1_D_0_clk_p,
-    clk_100MHZ,
-    clk_125MHZ,
-    clk_200MHZ,
-    peripheral_aresetn);
-  input CLK_IN1_D_0_clk_n;
-  input CLK_IN1_D_0_clk_p;
-  output clk_100MHZ;
-  output clk_125MHZ;
-  output clk_200MHZ;
-  output [0:0]peripheral_aresetn;
-
-  wire Conn1_CLK_N;
-  wire Conn1_CLK_P;
-  wire clk_wiz_0_clk_125MHZ;
-  wire clk_wiz_0_clk_200MHZ;
-  wire [0:0]rst_ps8_0_99M_peripheral_aresetn;
-  wire zynq_ultra_ps_e_0_pl_clk0;
-  wire zynq_ultra_ps_e_0_pl_resetn0;
-
-  assign Conn1_CLK_N = CLK_IN1_D_0_clk_n;
-  assign Conn1_CLK_P = CLK_IN1_D_0_clk_p;
-  assign clk_100MHZ = zynq_ultra_ps_e_0_pl_clk0;
-  assign clk_125MHZ = clk_wiz_0_clk_125MHZ;
-  assign clk_200MHZ = clk_wiz_0_clk_200MHZ;
-  assign peripheral_aresetn[0] = rst_ps8_0_99M_peripheral_aresetn;
-  design_1_clk_wiz_0_0 clk_wiz_0
-       (.clk_100MHZ(zynq_ultra_ps_e_0_pl_clk0),
-        .clk_125MHZ(clk_wiz_0_clk_125MHZ),
-        .clk_200MHZ(clk_wiz_0_clk_200MHZ),
-        .clk_in1_n(Conn1_CLK_N),
-        .clk_in1_p(Conn1_CLK_P));
-  design_1_proc_sys_reset_0_0 proc_sys_reset_0
-       (.aux_reset_in(1'b1),
-        .dcm_locked(1'b1),
-        .ext_reset_in(zynq_ultra_ps_e_0_pl_resetn0),
-        .mb_debug_sys_rst(1'b0),
-        .peripheral_aresetn(rst_ps8_0_99M_peripheral_aresetn),
-        .slowest_sync_clk(zynq_ultra_ps_e_0_pl_clk0));
-  design_1_zynq_ultra_ps_e_0_0 zynq_ultra_ps_e_0
-       (.pl_resetn0(zynq_ultra_ps_e_0_pl_resetn0));
-endmodule
-
 module UDP_imp_1QJEB0T
    (ap_clk,
     ap_rst_n,
@@ -1250,7 +1205,7 @@ module UDP_imp_1QJEB0T
         .s_axis_tx_meta_TVALID(1'b0));
 endmodule
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=52,numReposBlks=36,numNonXlnxBlks=6,numHierBlks=16,maxHierDepth=1,numSysgenBlks=0,numHlsBlks=6,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=5,da_clkrst_cnt=5,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=53,numReposBlks=38,numNonXlnxBlks=6,numHierBlks=15,maxHierDepth=1,numSysgenBlks=0,numHlsBlks=6,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=5,da_clkrst_cnt=5,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (CLK_IN1_D_0_clk_n,
     CLK_IN1_D_0_clk_p,
@@ -1312,6 +1267,13 @@ module design_1
   wire [55:0]arp_server_subnet_0_m_axis_arp_lookup_reply_TDATA;
   wire arp_server_subnet_0_m_axis_arp_lookup_reply_TREADY;
   wire arp_server_subnet_0_m_axis_arp_lookup_reply_TVALID;
+  wire [12:0]axi_bram_ctrl_0_BRAM_PORTA_ADDR;
+  wire axi_bram_ctrl_0_BRAM_PORTA_CLK;
+  wire [31:0]axi_bram_ctrl_0_BRAM_PORTA_DIN;
+  wire [31:0]axi_bram_ctrl_0_BRAM_PORTA_DOUT;
+  wire axi_bram_ctrl_0_BRAM_PORTA_EN;
+  wire axi_bram_ctrl_0_BRAM_PORTA_RST;
+  wire [3:0]axi_bram_ctrl_0_BRAM_PORTA_WE;
   wire axi_ethernet_0_mdio_MDC;
   wire axi_ethernet_0_mdio_MDIO_I;
   wire axi_ethernet_0_mdio_MDIO_O;
@@ -1359,7 +1321,44 @@ module design_1
   wire ipv4_top_0_m_axis_tx_data_TVALID;
   wire [0:0]rst_ps8_0_99M_peripheral_aresetn;
   wire [0:0]xlconstant_0_dout;
+  wire [39:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARADDR;
+  wire [1:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARBURST;
+  wire [3:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARCACHE;
+  wire [15:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARID;
+  wire [7:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARLEN;
+  wire zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARLOCK;
+  wire [2:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARPROT;
+  wire zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARREADY;
+  wire [2:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARSIZE;
+  wire zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARVALID;
+  wire [39:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWADDR;
+  wire [1:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWBURST;
+  wire [3:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWCACHE;
+  wire [15:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWID;
+  wire [7:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWLEN;
+  wire zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWLOCK;
+  wire [2:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWPROT;
+  wire zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWREADY;
+  wire [2:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWSIZE;
+  wire zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWVALID;
+  wire [15:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BID;
+  wire zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BREADY;
+  wire [1:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BRESP;
+  wire zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BVALID;
+  wire [31:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RDATA;
+  wire [15:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RID;
+  wire zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RLAST;
+  wire zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RREADY;
+  wire [1:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RRESP;
+  wire zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RVALID;
+  wire [31:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WDATA;
+  wire zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WLAST;
+  wire zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WREADY;
+  wire [3:0]zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WSTRB;
+  wire zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WVALID;
   wire zynq_ultra_ps_e_0_pl_clk1;
+  wire zynq_ultra_ps_e_0_pl_clk2;
+  wire zynq_ultra_ps_e_0_pl_resetn0;
 
   assign CLK_IN1_D_0_1_CLK_N = CLK_IN1_D_0_clk_n;
   assign CLK_IN1_D_0_1_CLK_P = CLK_IN1_D_0_clk_p;
@@ -1520,13 +1519,6 @@ module design_1
         .s_axis_ip_tready(axis_interconnect_0_M00_AXIS_TREADY),
         .s_axis_ip_tstrb(axis_interconnect_0_M00_AXIS_TSTRB),
         .s_axis_ip_tvalid(axis_interconnect_0_M00_AXIS_TVALID));
-  Processor_Clock_imp_1UEZ8KZ Processor_Clock
-       (.CLK_IN1_D_0_clk_n(CLK_IN1_D_0_1_CLK_N),
-        .CLK_IN1_D_0_clk_p(CLK_IN1_D_0_1_CLK_P),
-        .clk_100MHZ(zynq_ultra_ps_e_0_pl_clk1),
-        .clk_125MHZ(clk_wiz_0_clk_125MHZ),
-        .clk_200MHZ(clk_wiz_0_clk_200MHZ),
-        .peripheral_aresetn(rst_ps8_0_99M_peripheral_aresetn));
   UDP_imp_1QJEB0T UDP
        (.ap_clk(zynq_ultra_ps_e_0_pl_clk1),
         .ap_rst_n(rst_ps8_0_99M_peripheral_aresetn),
@@ -1543,6 +1535,111 @@ module design_1
         .s_axis_rx_data_tready(IP_Handler_M_AXIS2_TREADY),
         .s_axis_rx_data_tstrb(IP_Handler_M_AXIS2_TSTRB),
         .s_axis_rx_data_tvalid(IP_Handler_M_AXIS2_TVALID));
+  design_1_axi_bram_ctrl_0_0 axi_bram_ctrl_0
+       (.bram_addr_a(axi_bram_ctrl_0_BRAM_PORTA_ADDR),
+        .bram_clk_a(axi_bram_ctrl_0_BRAM_PORTA_CLK),
+        .bram_en_a(axi_bram_ctrl_0_BRAM_PORTA_EN),
+        .bram_rddata_a(axi_bram_ctrl_0_BRAM_PORTA_DOUT),
+        .bram_rst_a(axi_bram_ctrl_0_BRAM_PORTA_RST),
+        .bram_we_a(axi_bram_ctrl_0_BRAM_PORTA_WE),
+        .bram_wrdata_a(axi_bram_ctrl_0_BRAM_PORTA_DIN),
+        .s_axi_aclk(zynq_ultra_ps_e_0_pl_clk2),
+        .s_axi_araddr(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARADDR[12:0]),
+        .s_axi_arburst(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARBURST),
+        .s_axi_arcache(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARCACHE),
+        .s_axi_aresetn(zynq_ultra_ps_e_0_pl_resetn0),
+        .s_axi_arid(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARID),
+        .s_axi_arlen(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARLEN),
+        .s_axi_arlock(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARLOCK),
+        .s_axi_arprot(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARPROT),
+        .s_axi_arready(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARREADY),
+        .s_axi_arsize(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARSIZE),
+        .s_axi_arvalid(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARVALID),
+        .s_axi_awaddr(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWADDR[12:0]),
+        .s_axi_awburst(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWBURST),
+        .s_axi_awcache(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWCACHE),
+        .s_axi_awid(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWID),
+        .s_axi_awlen(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWLEN),
+        .s_axi_awlock(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWLOCK),
+        .s_axi_awprot(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWPROT),
+        .s_axi_awready(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWREADY),
+        .s_axi_awsize(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWSIZE),
+        .s_axi_awvalid(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWVALID),
+        .s_axi_bid(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BID),
+        .s_axi_bready(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BREADY),
+        .s_axi_bresp(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BRESP),
+        .s_axi_bvalid(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BVALID),
+        .s_axi_rdata(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RDATA),
+        .s_axi_rid(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RID),
+        .s_axi_rlast(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RLAST),
+        .s_axi_rready(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RREADY),
+        .s_axi_rresp(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RRESP),
+        .s_axi_rvalid(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RVALID),
+        .s_axi_wdata(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WDATA),
+        .s_axi_wlast(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WLAST),
+        .s_axi_wready(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WREADY),
+        .s_axi_wstrb(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WSTRB),
+        .s_axi_wvalid(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WVALID));
+  design_1_blk_mem_gen_0_0 blk_mem_gen_0
+       (.addra({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,axi_bram_ctrl_0_BRAM_PORTA_ADDR}),
+        .clka(axi_bram_ctrl_0_BRAM_PORTA_CLK),
+        .dina(axi_bram_ctrl_0_BRAM_PORTA_DIN),
+        .douta(axi_bram_ctrl_0_BRAM_PORTA_DOUT),
+        .ena(axi_bram_ctrl_0_BRAM_PORTA_EN),
+        .rsta(axi_bram_ctrl_0_BRAM_PORTA_RST),
+        .wea(axi_bram_ctrl_0_BRAM_PORTA_WE));
+  design_1_clk_wiz_0_0 clk_wiz_0
+       (.clk_100MHZ(zynq_ultra_ps_e_0_pl_clk1),
+        .clk_125MHZ(clk_wiz_0_clk_125MHZ),
+        .clk_200MHZ(clk_wiz_0_clk_200MHZ),
+        .clk_in1_n(CLK_IN1_D_0_1_CLK_N),
+        .clk_in1_p(CLK_IN1_D_0_1_CLK_P));
+  design_1_proc_sys_reset_0_0 proc_sys_reset_0
+       (.aux_reset_in(1'b1),
+        .dcm_locked(1'b1),
+        .ext_reset_in(zynq_ultra_ps_e_0_pl_resetn0),
+        .mb_debug_sys_rst(1'b0),
+        .peripheral_aresetn(rst_ps8_0_99M_peripheral_aresetn),
+        .slowest_sync_clk(zynq_ultra_ps_e_0_pl_clk1));
+  design_1_zynq_ultra_ps_e_0_1 zynq_ultra_ps_e_0
+       (.maxigp2_araddr(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARADDR),
+        .maxigp2_arburst(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARBURST),
+        .maxigp2_arcache(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARCACHE),
+        .maxigp2_arid(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARID),
+        .maxigp2_arlen(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARLEN),
+        .maxigp2_arlock(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARLOCK),
+        .maxigp2_arprot(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARPROT),
+        .maxigp2_arready(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARREADY),
+        .maxigp2_arsize(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARSIZE),
+        .maxigp2_arvalid(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARVALID),
+        .maxigp2_awaddr(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWADDR),
+        .maxigp2_awburst(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWBURST),
+        .maxigp2_awcache(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWCACHE),
+        .maxigp2_awid(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWID),
+        .maxigp2_awlen(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWLEN),
+        .maxigp2_awlock(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWLOCK),
+        .maxigp2_awprot(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWPROT),
+        .maxigp2_awready(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWREADY),
+        .maxigp2_awsize(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWSIZE),
+        .maxigp2_awvalid(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_AWVALID),
+        .maxigp2_bid(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BID),
+        .maxigp2_bready(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BREADY),
+        .maxigp2_bresp(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BRESP),
+        .maxigp2_bvalid(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BVALID),
+        .maxigp2_rdata(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RDATA),
+        .maxigp2_rid(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RID),
+        .maxigp2_rlast(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RLAST),
+        .maxigp2_rready(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RREADY),
+        .maxigp2_rresp(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RRESP),
+        .maxigp2_rvalid(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RVALID),
+        .maxigp2_wdata(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WDATA),
+        .maxigp2_wlast(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WLAST),
+        .maxigp2_wready(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WREADY),
+        .maxigp2_wstrb(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WSTRB),
+        .maxigp2_wvalid(zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WVALID),
+        .maxihpm0_lpd_aclk(zynq_ultra_ps_e_0_pl_clk2),
+        .pl_clk0(zynq_ultra_ps_e_0_pl_clk2),
+        .pl_resetn0(zynq_ultra_ps_e_0_pl_resetn0));
 endmodule
 
 module design_1_axis_interconnect_0_0
@@ -1713,7 +1810,7 @@ module design_1_axis_interconnect_0_0
         .S_AXIS_tready(axis_interconnect_0_to_s01_couplers_TREADY),
         .S_AXIS_tstrb(axis_interconnect_0_to_s01_couplers_TSTRB),
         .S_AXIS_tvalid(axis_interconnect_0_to_s01_couplers_TVALID));
-  design_1_s_arb_req_suppress_concat_18 s_arb_req_suppress_concat
+  design_1_s_arb_req_suppress_concat_26 s_arb_req_suppress_concat
        (.In0(s00_arb_req_suppress_to_s_arb_req_suppress_concat),
         .In1(s01_arb_req_suppress_to_s_arb_req_suppress_concat),
         .dout(s_arb_req_suppress_concat_dout));
@@ -1908,7 +2005,7 @@ module design_1_axis_interconnect_0_1
         .S_AXIS_tready(axis_interconnect_0_to_s01_couplers_TREADY),
         .S_AXIS_tstrb(axis_interconnect_0_to_s01_couplers_TSTRB),
         .S_AXIS_tvalid(axis_interconnect_0_to_s01_couplers_TVALID));
-  design_1_s_arb_req_suppress_concat_19 s_arb_req_suppress_concat
+  design_1_s_arb_req_suppress_concat_27 s_arb_req_suppress_concat
        (.In0(s00_arb_req_suppress_to_s_arb_req_suppress_concat),
         .In1(s01_arb_req_suppress_to_s_arb_req_suppress_concat),
         .dout(s_arb_req_suppress_concat_dout));
@@ -2144,7 +2241,7 @@ module s00_couplers_imp_163TABG
   assign s00_couplers_to_s00_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s00_couplers_to_s00_regslice_TVALID = S_AXIS_tvalid;
   assign s00_regslice_to_s00_couplers_TREADY = M_AXIS_tready;
-  design_1_s00_regslice_18 s00_regslice
+  design_1_s00_regslice_26 s00_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s00_regslice_to_s00_couplers_TDATA),
@@ -2222,7 +2319,7 @@ module s00_couplers_imp_N00TA5
   assign s00_couplers_to_s00_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s00_couplers_to_s00_regslice_TVALID = S_AXIS_tvalid;
   assign s00_regslice_to_s00_couplers_TREADY = M_AXIS_tready;
-  design_1_s00_regslice_19 s00_regslice
+  design_1_s00_regslice_27 s00_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s00_regslice_to_s00_couplers_TDATA),
@@ -2300,7 +2397,7 @@ module s01_couplers_imp_1GN1KV0
   assign s01_couplers_to_s01_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s01_couplers_to_s01_regslice_TVALID = S_AXIS_tvalid;
   assign s01_regslice_to_s01_couplers_TREADY = M_AXIS_tready;
-  design_1_s01_regslice_19 s01_regslice
+  design_1_s01_regslice_27 s01_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s01_regslice_to_s01_couplers_TDATA),
@@ -2378,7 +2475,7 @@ module s01_couplers_imp_XGCGIL
   assign s01_couplers_to_s01_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s01_couplers_to_s01_regslice_TVALID = S_AXIS_tvalid;
   assign s01_regslice_to_s01_couplers_TREADY = M_AXIS_tready;
-  design_1_s01_regslice_18 s01_regslice
+  design_1_s01_regslice_26 s01_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s01_regslice_to_s01_couplers_TDATA),

@@ -34855,6 +34855,17 @@
 #define SERDES_L0_L1_REF_CLK_SEL_L1_REF_CLK_LCL_SEL_MASK       0x00000080U
 
 /*
+* Bit 3 of lane 1 ref clock mux one hot sel. Set to 1 to select lane 3 sli
+    * cer output from ref clock network
+*/
+#undef SERDES_L0_L1_REF_CLK_SEL_L1_REF_CLK_SEL_3_DEFVAL 
+#undef SERDES_L0_L1_REF_CLK_SEL_L1_REF_CLK_SEL_3_SHIFT 
+#undef SERDES_L0_L1_REF_CLK_SEL_L1_REF_CLK_SEL_3_MASK 
+#define SERDES_L0_L1_REF_CLK_SEL_L1_REF_CLK_SEL_3_DEFVAL       0x00000080
+#define SERDES_L0_L1_REF_CLK_SEL_L1_REF_CLK_SEL_3_SHIFT        3
+#define SERDES_L0_L1_REF_CLK_SEL_L1_REF_CLK_SEL_3_MASK         0x00000008U
+
+/*
 * Sel of lane 2 ref clock local mux. Set to 1 to select lane 1 slicer outp
     * ut. Set to 0 to select lane2 ref clock mux output.
 */
@@ -37627,10 +37638,10 @@
 #define CRL_APB_RST_LPD_TOP_OFFSET                                                 0XFF5E023C
 #undef LPD_SLCR_AFI_FS_OFFSET 
 #define LPD_SLCR_AFI_FS_OFFSET                                                     0XFF419000
-#undef AFIFM1_AFIFM_RDCTRL_OFFSET 
-#define AFIFM1_AFIFM_RDCTRL_OFFSET                                                 0XFD370000
-#undef AFIFM1_AFIFM_WRCTRL_OFFSET 
-#define AFIFM1_AFIFM_WRCTRL_OFFSET                                                 0XFD370014
+#undef AFIFM3_AFIFM_RDCTRL_OFFSET 
+#define AFIFM3_AFIFM_RDCTRL_OFFSET                                                 0XFD390000
+#undef AFIFM3_AFIFM_WRCTRL_OFFSET 
+#define AFIFM3_AFIFM_WRCTRL_OFFSET                                                 0XFD390014
 
 /*
 * AF_FM0 block level reset
@@ -37718,23 +37729,23 @@
 * Configures the Read Channel Fabric interface width. 2'b11 : Reserved 2'b
     * 10 : 32-bit Fabric 2'b01 : 64-bit enabled 2'b00 : 128-bit enabled
 */
-#undef AFIFM1_AFIFM_RDCTRL_FABRIC_WIDTH_DEFVAL 
-#undef AFIFM1_AFIFM_RDCTRL_FABRIC_WIDTH_SHIFT 
-#undef AFIFM1_AFIFM_RDCTRL_FABRIC_WIDTH_MASK 
-#define AFIFM1_AFIFM_RDCTRL_FABRIC_WIDTH_DEFVAL                0x000003B0
-#define AFIFM1_AFIFM_RDCTRL_FABRIC_WIDTH_SHIFT                 0
-#define AFIFM1_AFIFM_RDCTRL_FABRIC_WIDTH_MASK                  0x00000003U
+#undef AFIFM3_AFIFM_RDCTRL_FABRIC_WIDTH_DEFVAL 
+#undef AFIFM3_AFIFM_RDCTRL_FABRIC_WIDTH_SHIFT 
+#undef AFIFM3_AFIFM_RDCTRL_FABRIC_WIDTH_MASK 
+#define AFIFM3_AFIFM_RDCTRL_FABRIC_WIDTH_DEFVAL                0x000003B0
+#define AFIFM3_AFIFM_RDCTRL_FABRIC_WIDTH_SHIFT                 0
+#define AFIFM3_AFIFM_RDCTRL_FABRIC_WIDTH_MASK                  0x00000003U
 
 /*
 * Configures the Write Channel Fabric interface width. 2'b11 : Reserved 2'
     * b10 : 32-bit Fabric 2'b01 : 64-bit enabled 2'b00 : 128-bit enabled
 */
-#undef AFIFM1_AFIFM_WRCTRL_FABRIC_WIDTH_DEFVAL 
-#undef AFIFM1_AFIFM_WRCTRL_FABRIC_WIDTH_SHIFT 
-#undef AFIFM1_AFIFM_WRCTRL_FABRIC_WIDTH_MASK 
-#define AFIFM1_AFIFM_WRCTRL_FABRIC_WIDTH_DEFVAL                0x000003B0
-#define AFIFM1_AFIFM_WRCTRL_FABRIC_WIDTH_SHIFT                 0
-#define AFIFM1_AFIFM_WRCTRL_FABRIC_WIDTH_MASK                  0x00000003U
+#undef AFIFM3_AFIFM_WRCTRL_FABRIC_WIDTH_DEFVAL 
+#undef AFIFM3_AFIFM_WRCTRL_FABRIC_WIDTH_SHIFT 
+#undef AFIFM3_AFIFM_WRCTRL_FABRIC_WIDTH_MASK 
+#define AFIFM3_AFIFM_WRCTRL_FABRIC_WIDTH_DEFVAL                0x000003B0
+#define AFIFM3_AFIFM_WRCTRL_FABRIC_WIDTH_SHIFT                 0
+#define AFIFM3_AFIFM_WRCTRL_FABRIC_WIDTH_MASK                  0x00000003U
 #undef GPIO_MASK_DATA_5_MSW_OFFSET 
 #define GPIO_MASK_DATA_5_MSW_OFFSET                                                0XFF0A002C
 #undef GPIO_DIRM_5_OFFSET 

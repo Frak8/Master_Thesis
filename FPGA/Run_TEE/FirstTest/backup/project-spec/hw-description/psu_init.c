@@ -18736,13 +18736,17 @@ unsigned long psu_serdes_init_data(void)
 
     * Sel of lane 1 ref clock local mux. Set to 1 to select lane 1 slicer outp
     * ut. Set to 0 to select lane1 ref clock mux output.
-    *  PSU_SERDES_L0_L1_REF_CLK_SEL_L1_REF_CLK_LCL_SEL             0x1
+    *  PSU_SERDES_L0_L1_REF_CLK_SEL_L1_REF_CLK_LCL_SEL             0x0
+
+    * Bit 3 of lane 1 ref clock mux one hot sel. Set to 1 to select lane 3 sli
+    * cer output from ref clock network
+    *  PSU_SERDES_L0_L1_REF_CLK_SEL_L1_REF_CLK_SEL_3               0x1
 
     * Lane1 Ref Clock Selection Register
-    * (OFFSET, MASK, VALUE)      (0XFD402864, 0x00000080U ,0x00000080U)
+    * (OFFSET, MASK, VALUE)      (0XFD402864, 0x00000088U ,0x00000008U)
     */
 	PSU_Mask_Write(SERDES_L0_L1_REF_CLK_SEL_OFFSET,
-		0x00000080U, 0x00000080U);
+		0x00000088U, 0x00000008U);
 /*##################################################################### */
 
     /*
@@ -21099,16 +21103,16 @@ unsigned long psu_resetout_init_data(void)
 
     * Code identifying basic function, subclass and applicable programming int
     * erface. Transferred to the Class Code register.; EP=0x0005; RP=0x0006
-    *  PSU_PCIE_ATTRIB_ATTR_25_ATTR_CLASS_CODE                     0x5
+    *  PSU_PCIE_ATTRIB_ATTR_25_ATTR_CLASS_CODE                     0x6
 
     * INTX Interrupt Generation Capable. If FALSE, this will cause Command[10]
     *  to be hardwired to 0.; EP=0x0001; RP=0x0001
     *  PSU_PCIE_ATTRIB_ATTR_25_ATTR_CMD_INTX_IMPLEMENTED           0
 
     * ATTR_25
-    * (OFFSET, MASK, VALUE)      (0XFD480064, 0x000001FFU ,0x00000005U)
+    * (OFFSET, MASK, VALUE)      (0XFD480064, 0x000001FFU ,0x00000006U)
     */
-	PSU_Mask_Write(PCIE_ATTRIB_ATTR_25_OFFSET, 0x000001FFU, 0x00000005U);
+	PSU_Mask_Write(PCIE_ATTRIB_ATTR_25_OFFSET, 0x000001FFU, 0x00000006U);
 /*##################################################################### */
 
     /*
@@ -21593,29 +21597,29 @@ unsigned long psu_afi_config(void)
 /*##################################################################### */
 
     /*
-    * Register : AFIFM_RDCTRL @ 0XFD370000
+    * Register : AFIFM_RDCTRL @ 0XFD390000
 
     * Configures the Read Channel Fabric interface width. 2'b11 : Reserved 2'b
     * 10 : 32-bit Fabric 2'b01 : 64-bit enabled 2'b00 : 128-bit enabled
-    *  PSU_AFIFM1_AFIFM_RDCTRL_FABRIC_WIDTH                        0x0
+    *  PSU_AFIFM3_AFIFM_RDCTRL_FABRIC_WIDTH                        0x1
 
     * Read Channel Control Register
-    * (OFFSET, MASK, VALUE)      (0XFD370000, 0x00000003U ,0x00000000U)
+    * (OFFSET, MASK, VALUE)      (0XFD390000, 0x00000003U ,0x00000001U)
     */
-	PSU_Mask_Write(AFIFM1_AFIFM_RDCTRL_OFFSET, 0x00000003U, 0x00000000U);
+	PSU_Mask_Write(AFIFM3_AFIFM_RDCTRL_OFFSET, 0x00000003U, 0x00000001U);
 /*##################################################################### */
 
     /*
-    * Register : AFIFM_WRCTRL @ 0XFD370014
+    * Register : AFIFM_WRCTRL @ 0XFD390014
 
     * Configures the Write Channel Fabric interface width. 2'b11 : Reserved 2'
     * b10 : 32-bit Fabric 2'b01 : 64-bit enabled 2'b00 : 128-bit enabled
-    *  PSU_AFIFM1_AFIFM_WRCTRL_FABRIC_WIDTH                        0x0
+    *  PSU_AFIFM3_AFIFM_WRCTRL_FABRIC_WIDTH                        0x1
 
     * Write Channel Control Register
-    * (OFFSET, MASK, VALUE)      (0XFD370014, 0x00000003U ,0x00000000U)
+    * (OFFSET, MASK, VALUE)      (0XFD390014, 0x00000003U ,0x00000001U)
     */
-	PSU_Mask_Write(AFIFM1_AFIFM_WRCTRL_OFFSET, 0x00000003U, 0x00000000U);
+	PSU_Mask_Write(AFIFM3_AFIFM_WRCTRL_OFFSET, 0x00000003U, 0x00000001U);
 /*##################################################################### */
 
 

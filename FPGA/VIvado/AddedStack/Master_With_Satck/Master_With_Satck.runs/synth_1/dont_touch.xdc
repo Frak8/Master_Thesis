@@ -69,14 +69,20 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_ax
 # IP: bd/design_1/ip/design_1_arp_server_subnet_0_0/design_1_arp_server_subnet_0_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_arp_server_subnet_0_0 || ORIG_REF_NAME==design_1_arp_server_subnet_0_0} -quiet] -quiet
 
-# IP: bd/design_1/ip/design_1_zynq_ultra_ps_e_0_0/design_1_zynq_ultra_ps_e_0_0.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_zynq_ultra_ps_e_0_0 || ORIG_REF_NAME==design_1_zynq_ultra_ps_e_0_0} -quiet] -quiet
-
 # IP: bd/design_1/ip/design_1_proc_sys_reset_0_0/design_1_proc_sys_reset_0_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_proc_sys_reset_0_0 || ORIG_REF_NAME==design_1_proc_sys_reset_0_0} -quiet] -quiet
 
 # IP: bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_clk_wiz_0_0 || ORIG_REF_NAME==design_1_clk_wiz_0_0} -quiet] -quiet
+
+# IP: bd/design_1/ip/design_1_zynq_ultra_ps_e_0_1/design_1_zynq_ultra_ps_e_0_1.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_zynq_ultra_ps_e_0_1 || ORIG_REF_NAME==design_1_zynq_ultra_ps_e_0_1} -quiet] -quiet
+
+# IP: bd/design_1/ip/design_1_axi_bram_ctrl_0_0/design_1_axi_bram_ctrl_0_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_axi_bram_ctrl_0_0 || ORIG_REF_NAME==design_1_axi_bram_ctrl_0_0} -quiet] -quiet
+
+# IP: bd/design_1/ip/design_1_blk_mem_gen_0_0/design_1_blk_mem_gen_0_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_blk_mem_gen_0_0 || ORIG_REF_NAME==design_1_blk_mem_gen_0_0} -quiet] -quiet
 
 # IP: bd/design_1/ip/design_1_xbar_3/design_1_xbar_3.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_xbar_3 || ORIG_REF_NAME==design_1_xbar_3} -quiet] -quiet
@@ -96,26 +102,26 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_ax
 # IP: bd/design_1/ip/design_1_udp_top_0_0/design_1_udp_top_0_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_udp_top_0_0 || ORIG_REF_NAME==design_1_udp_top_0_0} -quiet] -quiet
 
-# IP: bd/design_1/ip/design_1_s_arb_req_suppress_concat_18/design_1_s_arb_req_suppress_concat_18.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_s_arb_req_suppress_concat_18 || ORIG_REF_NAME==design_1_s_arb_req_suppress_concat_18} -quiet] -quiet
+# IP: bd/design_1/ip/design_1_s_arb_req_suppress_concat_26/design_1_s_arb_req_suppress_concat_26.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_s_arb_req_suppress_concat_26 || ORIG_REF_NAME==design_1_s_arb_req_suppress_concat_26} -quiet] -quiet
 
-# IP: bd/design_1/ip/design_1_s00_regslice_18/design_1_s00_regslice_18.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_s00_regslice_18 || ORIG_REF_NAME==design_1_s00_regslice_18} -quiet] -quiet
+# IP: bd/design_1/ip/design_1_s00_regslice_26/design_1_s00_regslice_26.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_s00_regslice_26 || ORIG_REF_NAME==design_1_s00_regslice_26} -quiet] -quiet
 
-# IP: bd/design_1/ip/design_1_s01_regslice_18/design_1_s01_regslice_18.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_s01_regslice_18 || ORIG_REF_NAME==design_1_s01_regslice_18} -quiet] -quiet
+# IP: bd/design_1/ip/design_1_s01_regslice_26/design_1_s01_regslice_26.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_s01_regslice_26 || ORIG_REF_NAME==design_1_s01_regslice_26} -quiet] -quiet
 
 # IP: bd/design_1/ip/design_1_auto_ss_slidr_0/design_1_auto_ss_slidr_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_auto_ss_slidr_0 || ORIG_REF_NAME==design_1_auto_ss_slidr_0} -quiet] -quiet
 
-# IP: bd/design_1/ip/design_1_s_arb_req_suppress_concat_19/design_1_s_arb_req_suppress_concat_19.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_s_arb_req_suppress_concat_19 || ORIG_REF_NAME==design_1_s_arb_req_suppress_concat_19} -quiet] -quiet
+# IP: bd/design_1/ip/design_1_s_arb_req_suppress_concat_27/design_1_s_arb_req_suppress_concat_27.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_s_arb_req_suppress_concat_27 || ORIG_REF_NAME==design_1_s_arb_req_suppress_concat_27} -quiet] -quiet
 
-# IP: bd/design_1/ip/design_1_s00_regslice_19/design_1_s00_regslice_19.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_s00_regslice_19 || ORIG_REF_NAME==design_1_s00_regslice_19} -quiet] -quiet
+# IP: bd/design_1/ip/design_1_s00_regslice_27/design_1_s00_regslice_27.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_s00_regslice_27 || ORIG_REF_NAME==design_1_s00_regslice_27} -quiet] -quiet
 
-# IP: bd/design_1/ip/design_1_s01_regslice_19/design_1_s01_regslice_19.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_s01_regslice_19 || ORIG_REF_NAME==design_1_s01_regslice_19} -quiet] -quiet
+# IP: bd/design_1/ip/design_1_s01_regslice_27/design_1_s01_regslice_27.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_s01_regslice_27 || ORIG_REF_NAME==design_1_s01_regslice_27} -quiet] -quiet
 
 # IP: bd/design_1/ip/design_1_m00_regslice_0/design_1_m00_regslice_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==design_1_m00_regslice_0 || ORIG_REF_NAME==design_1_m00_regslice_0} -quiet] -quiet

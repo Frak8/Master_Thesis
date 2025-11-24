@@ -1,0 +1,25 @@
+From 6e45baaf8c2cb4071cee51328eea12efa8479502 Mon Sep 17 00:00:00 2001
+From: Amir farahani Khojasteh <farahaniamir08@gmail.com>
+Date: Fri, 21 Nov 2025 14:39:35 +0000
+Subject: [PATCH] Modify Common_proc with axi switch
+
+---
+ device_tree/data/common_proc.tcl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/device_tree/data/common_proc.tcl b/device_tree/data/common_proc.tcl
+index 4449b3b9..46d0bae4 100644
+--- a/device_tree/data/common_proc.tcl
++++ b/device_tree/data/common_proc.tcl
+@@ -3529,7 +3529,7 @@ proc get_in_connect_ip {ip intfpins} {
+ 			set connectip [get_connected_stream_ip [get_cells -hier $ip] $intf]
+ 			if {[llength $connectip]} {
+ 			set extip [get_property IP_NAME $connectip]
+-			if {[string match -nocase $extip "dfe_glitch_protect"] || [string match -nocase $extip "axi_interconnect"] || [string match -nocase $extip "axi_crossbar"]} {
++			if {[string match -nocase $extip "dfe_glitch_protect"] || [string match -nocase $extip "axi_interconnect"] || [string match -nocase $extip "axi_crossbar"] || [string match -nocase $extip "axis_switch"]} {
+ 				return
+ 			}
+ 			}
+-- 
+2.34.1
+

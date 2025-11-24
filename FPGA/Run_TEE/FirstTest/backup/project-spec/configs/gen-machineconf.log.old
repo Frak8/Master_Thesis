@@ -5,16 +5,12 @@
 [DEBUG] WARNING: sdtgen package cannot be loaded. System Device tree commands will not 
  be available
 INFO: [Hsi 55-2053] elapsed time for repository (/opt/pkg/petalinux/petalinux_2023/tools/xsct/data/embeddedsw) loading 0 seconds
-hsi::open_hw_design: Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 733.883 ; gain = 138.617 ; free physical = 23530 ; free virtual = 38036
 
 [INFO] Menuconfig project
 [DEBUG] Running CMD: env KCONFIG_CONFIG=/home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/config mconf -s /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/configs/Kconfig
-[DEBUG] Running CMD: xsct -sdx -nodisp /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/components/yocto/layers/meta-xilinx/meta-xilinx-core/gen-machine-conf/gen-machine-scripts/petalinux_hsm.tcl get_flash_width_parts /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/config /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/components/yocto/layers/meta-xilinx/meta-xilinx-core/gen-machine-conf/gen-machine-scripts/data/ipinfo.yaml /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/hw-description/system.xsa /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/flash_parts.txt
-[DEBUG] WARNING: sdtgen package cannot be loaded. System Device tree commands will not 
- be available
-INFO: [Hsi 55-2053] elapsed time for repository (/opt/pkg/petalinux/petalinux_2023/tools/xsct/data/embeddedsw) loading 0 seconds
-hsi::open_hw_design: Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 670.012 ; gain = 138.605 ; free physical = 23529 ; free virtual = 38035
-
+[INFO] Generating kconfig for rootfs
+[DEBUG] Running CMD: python3 /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/components/yocto/layers/meta-xilinx/meta-xilinx-core/gen-machine-conf/gen-machine-scripts/rootfsconfigs/rootfs_config.py --generate_kconfig /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/meta-user/conf/user-rootfsconfig /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/rootfsconfigs
+[DEBUG] 
 [INFO] Silentconfig rootfs
 [DEBUG] Running CMD: yes "" | env KCONFIG_CONFIG=/home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/rootfs_config conf /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/rootfsconfigs/Kconfig
 [DEBUG] *
@@ -3575,6 +3571,12 @@ Add Users to Sudo users (ADD_USERS_TO_SUDOERS) [petalinux]
 #
 # configuration written to /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/configs/rootfs_config
 #
+[INFO] Adding user layers
+[DEBUG] Adding layer: /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/meta-user
+[DEBUG] Running CMD: bitbake-layers -F add-layer /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/project-spec/meta-user
+[DEBUG] NOTE: Starting bitbake server...
+NOTE: Started PRServer with DBfile: /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/backup/build/cache/prserv.sqlite3, Address: 127.0.0.1:33493, PID: 2433939
+
 [INFO] Generating machine conf file
 [INFO] Generating plnxtool conf file
 [DEBUG] Running CMD: nslookup -timeout=10 gitenterprise.xilinx.com | grep "Address" |                 awk '{print $2}' | sed -n 2p
