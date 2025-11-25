@@ -6,6 +6,8 @@ Here all docus and explination of my master theises will apper in the begining i
 Here you can find baisc of [PetaLinux Basics](/Docs/developmnet/Petalinux.md) and important command lines.
 ## Issues 
 during developnet we solve [here](/Docs/developmnet/issues.md)
+## DMA
+DMA start documnetion is [here](/Docs/developmnet/DMA.md) 
 
 
 
