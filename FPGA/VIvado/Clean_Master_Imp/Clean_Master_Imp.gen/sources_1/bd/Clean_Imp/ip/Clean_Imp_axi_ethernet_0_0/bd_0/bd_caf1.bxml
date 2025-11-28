@@ -5,7 +5,7 @@
     <Generation Name="SYNTHESIS" State="STALE" Timestamp="1764034048"/>
     <Generation Name="SIMULATION" State="STALE" Timestamp="1764034048"/>
     <Generation Name="IMPLEMENTATION" State="STALE" Timestamp="1764034048"/>
-    <Generation Name="HW_HANDOFF" State="GENERATED" Timestamp="1763683355"/>
+    <Generation Name="HW_HANDOFF" State="STALE" Timestamp="1764367762"/>
     <FileCollection Name="SOURCES" Type="SOURCES">
       <File Name="synth/bd_caf1.v" Type="Verilog">
         <Properties IsEditable="false" IsVisible="true" IsNetlistSimulation="false" Timestamp="0" IsTrackable="false" IsStatusTracked="false"/>
