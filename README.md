@@ -7,7 +7,9 @@ Here you can find baisc of [PetaLinux Basics](/Docs/developmnet/Petalinux.md) an
 ## Issues 
 during developnet we solve [here](/Docs/developmnet/issues.md)
 ## DMA
-DMA start documnetion is [here](/Docs/developmnet/DMA.md) 
+DMA start documnetion is [here](/Docs/developmnet/DMA.md)
+## TCP/IP stack 
+Some Infos about stack and how compile is [Here](/Docs/developmnet/Stack.md)
 
 
 
