@@ -2,7 +2,7 @@
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
     "xci_name": "Clean_Imp_mac_ip_encode_0_0",
-    "cell_name": "mac_ip_encode_0",
+    "cell_name": "my_stack_block/Mac_Encode/mac_ip_encode_0",
     "component_reference": "ethz.systems.fpga:hls:mac_ip_encode:2.0",
     "ip_revision": "2114368510",
     "gen_directory": "../../../../../../Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_mac_ip_encode_0_0",

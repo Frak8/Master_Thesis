@@ -2,7 +2,7 @@
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
     "xci_name": "Clean_Imp_ipv4_top_0_0",
-    "cell_name": "ipv4_top_0",
+    "cell_name": "my_stack_block/UDP/ipv4_top_0",
     "component_reference": "ethz.systems.fpga:hls:ipv4_top:0.1",
     "ip_revision": "2114368510",
     "gen_directory": "../../../../../../Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_ipv4_top_0_0",
