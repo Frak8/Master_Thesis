@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Fri Nov 28 22:19:51 2025" VIVADOVERSION="2024.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Sat Nov 29 19:48:20 2025" VIVADOVERSION="2024.1">
 
   <SYSTEMINFO ARCH="zynquplus" DEVICE="xczu3eg" NAME="bd_caf1" PACKAGE="sfvc784" SPEEDGRADE="-1"/>
 
@@ -123,7 +123,7 @@
         <CONNECTION INSTANCE="c_shift_ram_0" PORT="Q"/>
       </CONNECTIONS>
     </PORT>
-    <PORT CLKFREQUENCY="200000000" DIR="I" NAME="ref_clk" SIGIS="clk" SIGNAME="External_Ports_ref_clk">
+    <PORT CLKFREQUENCY="300000000" DIR="I" NAME="ref_clk" SIGIS="clk" SIGNAME="External_Ports_ref_clk">
       <CONNECTIONS>
         <CONNECTION INSTANCE="mac" PORT="refclk"/>
       </CONNECTIONS>
@@ -1507,7 +1507,7 @@
             <CONNECTION INSTANCE="eth_buf" PORT="pause_val"/>
           </CONNECTIONS>
         </PORT>
-        <PORT CLKFREQUENCY="200000000" DIR="I" NAME="refclk" SIGIS="clk" SIGNAME="External_Ports_ref_clk">
+        <PORT CLKFREQUENCY="300000000" DIR="I" NAME="refclk" SIGIS="clk" SIGNAME="External_Ports_ref_clk">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="ref_clk"/>
           </CONNECTIONS>

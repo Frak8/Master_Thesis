@@ -7,7 +7,8 @@
       "name": "Clean_Imp",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "Hierarchical",
-      "tool_version": "2024.1"
+      "tool_version": "2024.1",
+      "validated": "true"
     },
     "design_tree": {
       "zynq_ultra_ps_e_0": "",
@@ -30,8 +31,7 @@
             "s01_regslice": ""
           },
           "m00_couplers": {
-            "auto_ss_slidr": "",
-            "auto_ss_u": ""
+            "auto_ss_slidr": ""
           }
         }
       },
@@ -188,7 +188,17 @@
         "type": "rst",
         "direction": "O",
         "left": "0",
-        "right": "0"
+        "right": "0",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_LOW",
+            "value_src": "user_prop"
+          }
+        }
       },
       "fan_pin_0": {
         "direction": "O",
@@ -1494,7 +1504,7 @@
                       "width": "18",
                       "usage": "register",
                       "bank_blocks": {
-                        "SEG_eth_buf_REG;Reg;xilinx.com:ip:axi_ethernet_buffer:2.0;eth_buf;S_AXI;NONE;NONE": {
+                        "SEG_eth_buf_REG;/eth_buf/S_AXI/Reg;xilinx.com:ip:axi_ethernet_buffer:2.0;/eth_buf;S_AXI;NONE;NONE": {
                           "base_address": "0",
                           "range": "256K",
                           "width": "18",
@@ -1689,8 +1699,8 @@
               "s_arb_req_suppress_concat": {
                 "vlnv": "xilinx.com:ip:xlconcat:2.1",
                 "ip_revision": "6",
-                "xci_name": "Clean_Imp_s_arb_req_suppress_concat_8",
-                "xci_path": "ip/Clean_Imp_s_arb_req_suppress_concat_8/Clean_Imp_s_arb_req_suppress_concat_8.xci",
+                "xci_name": "Clean_Imp_s_arb_req_suppress_concat_10",
+                "xci_path": "ip/Clean_Imp_s_arb_req_suppress_concat_10/Clean_Imp_s_arb_req_suppress_concat_10.xci",
                 "inst_hier_path": "MAC_UNIT/axis_interconnect_0/s_arb_req_suppress_concat",
                 "parameters": {
                   "IN0_WIDTH": {
@@ -1755,8 +1765,8 @@
                   "s00_regslice": {
                     "vlnv": "xilinx.com:ip:axis_register_slice:1.1",
                     "ip_revision": "31",
-                    "xci_name": "Clean_Imp_s00_regslice_8",
-                    "xci_path": "ip/Clean_Imp_s00_regslice_8/Clean_Imp_s00_regslice_8.xci",
+                    "xci_name": "Clean_Imp_s00_regslice_10",
+                    "xci_path": "ip/Clean_Imp_s00_regslice_10/Clean_Imp_s00_regslice_10.xci",
                     "inst_hier_path": "MAC_UNIT/axis_interconnect_0/s00_couplers/s00_regslice",
                     "interface_ports": {
                       "S_AXIS": {
@@ -1849,8 +1859,8 @@
                   "s01_regslice": {
                     "vlnv": "xilinx.com:ip:axis_register_slice:1.1",
                     "ip_revision": "31",
-                    "xci_name": "Clean_Imp_s01_regslice_8",
-                    "xci_path": "ip/Clean_Imp_s01_regslice_8/Clean_Imp_s01_regslice_8.xci",
+                    "xci_name": "Clean_Imp_s01_regslice_10",
+                    "xci_path": "ip/Clean_Imp_s01_regslice_10/Clean_Imp_s01_regslice_10.xci",
                     "inst_hier_path": "MAC_UNIT/axis_interconnect_0/s01_couplers/s01_regslice",
                     "interface_ports": {
                       "S_AXIS": {
@@ -1963,40 +1973,13 @@
                         ]
                       }
                     }
-                  },
-                  "auto_ss_u": {
-                    "vlnv": "xilinx.com:ip:axis_subset_converter:1.1",
-                    "ip_revision": "31",
-                    "xci_name": "Clean_Imp_auto_ss_u_0",
-                    "xci_path": "ip/Clean_Imp_auto_ss_u_0/Clean_Imp_auto_ss_u_0.xci",
-                    "inst_hier_path": "MAC_UNIT/axis_interconnect_0/m00_couplers/auto_ss_u",
-                    "parameters": {
-                      "M_TUSER_WIDTH": {
-                        "value": "4"
-                      }
-                    },
-                    "interface_ports": {
-                      "S_AXIS": {
-                        "vlnv": "xilinx.com:interface:axis_rtl:1.0",
-                        "mode": "Slave",
-                        "bridges": [
-                          "M_AXIS"
-                        ]
-                      }
-                    }
                   }
                 },
                 "interface_nets": {
-                  "auto_ss_slidr_to_auto_ss_u": {
-                    "interface_ports": [
-                      "auto_ss_slidr/M_AXIS",
-                      "auto_ss_u/S_AXIS"
-                    ]
-                  },
-                  "auto_ss_u_to_m00_couplers": {
+                  "auto_ss_slidr_to_m00_couplers": {
                     "interface_ports": [
                       "M_AXIS",
-                      "auto_ss_u/M_AXIS"
+                      "auto_ss_slidr/M_AXIS"
                     ]
                   },
                   "m00_couplers_to_auto_ss_slidr": {
@@ -2010,15 +1993,13 @@
                   "S_AXIS_ACLK_1": {
                     "ports": [
                       "S_AXIS_ACLK",
-                      "auto_ss_slidr/aclk",
-                      "auto_ss_u/aclk"
+                      "auto_ss_slidr/aclk"
                     ]
                   },
                   "S_AXIS_ARESETN_1": {
                     "ports": [
                       "S_AXIS_ARESETN",
-                      "auto_ss_slidr/aresetn",
-                      "auto_ss_u/aresetn"
+                      "auto_ss_slidr/aresetn"
                     ]
                   }
                 }
@@ -3286,8 +3267,8 @@
                   "s_arb_req_suppress_concat": {
                     "vlnv": "xilinx.com:ip:xlconcat:2.1",
                     "ip_revision": "6",
-                    "xci_name": "Clean_Imp_s_arb_req_suppress_concat_9",
-                    "xci_path": "ip/Clean_Imp_s_arb_req_suppress_concat_9/Clean_Imp_s_arb_req_suppress_concat_9.xci",
+                    "xci_name": "Clean_Imp_s_arb_req_suppress_concat_11",
+                    "xci_path": "ip/Clean_Imp_s_arb_req_suppress_concat_11/Clean_Imp_s_arb_req_suppress_concat_11.xci",
                     "inst_hier_path": "my_stack_block/IP_Merge/axis_interconnect_0/s_arb_req_suppress_concat",
                     "parameters": {
                       "IN0_WIDTH": {
@@ -3352,8 +3333,8 @@
                       "s00_regslice": {
                         "vlnv": "xilinx.com:ip:axis_register_slice:1.1",
                         "ip_revision": "31",
-                        "xci_name": "Clean_Imp_s00_regslice_9",
-                        "xci_path": "ip/Clean_Imp_s00_regslice_9/Clean_Imp_s00_regslice_9.xci",
+                        "xci_name": "Clean_Imp_s00_regslice_11",
+                        "xci_path": "ip/Clean_Imp_s00_regslice_11/Clean_Imp_s00_regslice_11.xci",
                         "inst_hier_path": "my_stack_block/IP_Merge/axis_interconnect_0/s00_couplers/s00_regslice",
                         "interface_ports": {
                           "S_AXIS": {
@@ -3446,8 +3427,8 @@
                       "s01_regslice": {
                         "vlnv": "xilinx.com:ip:axis_register_slice:1.1",
                         "ip_revision": "31",
-                        "xci_name": "Clean_Imp_s01_regslice_9",
-                        "xci_path": "ip/Clean_Imp_s01_regslice_9/Clean_Imp_s01_regslice_9.xci",
+                        "xci_name": "Clean_Imp_s01_regslice_11",
+                        "xci_path": "ip/Clean_Imp_s01_regslice_11/Clean_Imp_s01_regslice_11.xci",
                         "inst_hier_path": "my_stack_block/IP_Merge/axis_interconnect_0/s01_couplers/s01_regslice",
                         "interface_ports": {
                           "S_AXIS": {

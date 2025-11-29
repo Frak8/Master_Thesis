@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xE3B98E89F9A5F2BB",
+      "boundary_crc": "0xE3B98E8992D931AA",
       "design_src": "SBD",
       "device": "xczu3eg-sfvc784-1-i",
       "name": "bd_caf1",
@@ -617,7 +617,7 @@
             "value_src": "ip_prop"
           },
           "FREQ_HZ": {
-            "value": "200000000",
+            "value": "300000000",
             "value_src": "ip_prop"
           },
           "FREQ_TOLERANCE_HZ": {

@@ -2,7 +2,7 @@
 //Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-//Date        : Fri Nov 28 22:19:47 2025
+//Date        : Sat Nov 29 19:48:17 2025
 //Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 //Command     : generate_target Clean_Imp.bd
 //Design      : Clean_Imp
@@ -129,7 +129,7 @@ module ARP_imp_HNC1RR
         .s_axis_host_arp_lookup_request_TVALID(1'b0));
 endmodule
 
-(* CORE_GENERATION_INFO = "Clean_Imp,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=Clean_Imp,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=63,numReposBlks=42,numNonXlnxBlks=6,numHierBlks=21,maxHierDepth=1,numSysgenBlks=0,numHlsBlks=6,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "Clean_Imp.hwdef" *) 
+(* CORE_GENERATION_INFO = "Clean_Imp,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=Clean_Imp,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=62,numReposBlks=41,numNonXlnxBlks=6,numHierBlks=21,maxHierDepth=1,numSysgenBlks=0,numHlsBlks=6,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "Clean_Imp.hwdef" *) 
 module Clean_Imp
    (CLK_IN1_D_0_clk_n,
     CLK_IN1_D_0_clk_p,
@@ -1330,7 +1330,7 @@ module Clean_Imp_axis_interconnect_0_0
         .S_AXIS_tready(axis_interconnect_0_to_s01_couplers_TREADY),
         .S_AXIS_tstrb(axis_interconnect_0_to_s01_couplers_TSTRB),
         .S_AXIS_tvalid(axis_interconnect_0_to_s01_couplers_TVALID));
-  Clean_Imp_s_arb_req_suppress_concat_8 s_arb_req_suppress_concat
+  Clean_Imp_s_arb_req_suppress_concat_10 s_arb_req_suppress_concat
        (.In0(s00_arb_req_suppress_to_s_arb_req_suppress_concat),
         .In1(s01_arb_req_suppress_to_s_arb_req_suppress_concat),
         .dout(s_arb_req_suppress_concat_dout));
@@ -1525,7 +1525,7 @@ module Clean_Imp_axis_interconnect_0_1
         .S_AXIS_tready(axis_interconnect_0_to_s01_couplers_TREADY),
         .S_AXIS_tstrb(axis_interconnect_0_to_s01_couplers_TSTRB),
         .S_AXIS_tvalid(axis_interconnect_0_to_s01_couplers_TVALID));
-  Clean_Imp_s_arb_req_suppress_concat_9 s_arb_req_suppress_concat
+  Clean_Imp_s_arb_req_suppress_concat_11 s_arb_req_suppress_concat
        (.In0(s00_arb_req_suppress_to_s_arb_req_suppress_concat),
         .In1(s01_arb_req_suppress_to_s_arb_req_suppress_concat),
         .dout(s_arb_req_suppress_concat_dout));
@@ -2303,7 +2303,6 @@ module MAC_UNIT_imp_KHH9T5
         .s_axis_tkeep(axis_dwidth_converter_0_M_AXIS_TKEEP),
         .s_axis_tlast(axis_dwidth_converter_0_M_AXIS_TLAST),
         .s_axis_tready(axis_dwidth_converter_0_M_AXIS_TREADY),
-        .s_axis_tuser({1'b0,1'b0,1'b0,1'b0}),
         .s_axis_tvalid(axis_dwidth_converter_0_M_AXIS_TVALID));
 endmodule
 
@@ -2839,16 +2838,11 @@ module m00_couplers_imp_18FJ3XB
 
   wire S_AXIS_ACLK_1;
   wire S_AXIS_ARESETN_1;
-  wire [63:0]auto_ss_slidr_to_auto_ss_u_TDATA;
-  wire [7:0]auto_ss_slidr_to_auto_ss_u_TKEEP;
-  wire auto_ss_slidr_to_auto_ss_u_TLAST;
-  wire auto_ss_slidr_to_auto_ss_u_TREADY;
-  wire auto_ss_slidr_to_auto_ss_u_TVALID;
-  wire [63:0]auto_ss_u_to_m00_couplers_TDATA;
-  wire [7:0]auto_ss_u_to_m00_couplers_TKEEP;
-  wire auto_ss_u_to_m00_couplers_TLAST;
-  wire auto_ss_u_to_m00_couplers_TREADY;
-  wire auto_ss_u_to_m00_couplers_TVALID;
+  wire [63:0]auto_ss_slidr_to_m00_couplers_TDATA;
+  wire [7:0]auto_ss_slidr_to_m00_couplers_TKEEP;
+  wire auto_ss_slidr_to_m00_couplers_TLAST;
+  wire auto_ss_slidr_to_m00_couplers_TREADY;
+  wire auto_ss_slidr_to_m00_couplers_TVALID;
   wire [63:0]m00_couplers_to_auto_ss_slidr_TDATA;
   wire [7:0]m00_couplers_to_auto_ss_slidr_TKEEP;
   wire m00_couplers_to_auto_ss_slidr_TLAST;
@@ -2856,14 +2850,14 @@ module m00_couplers_imp_18FJ3XB
   wire [7:0]m00_couplers_to_auto_ss_slidr_TSTRB;
   wire m00_couplers_to_auto_ss_slidr_TVALID;
 
-  assign M_AXIS_tdata[63:0] = auto_ss_u_to_m00_couplers_TDATA;
-  assign M_AXIS_tkeep[7:0] = auto_ss_u_to_m00_couplers_TKEEP;
-  assign M_AXIS_tlast = auto_ss_u_to_m00_couplers_TLAST;
-  assign M_AXIS_tvalid = auto_ss_u_to_m00_couplers_TVALID;
+  assign M_AXIS_tdata[63:0] = auto_ss_slidr_to_m00_couplers_TDATA;
+  assign M_AXIS_tkeep[7:0] = auto_ss_slidr_to_m00_couplers_TKEEP;
+  assign M_AXIS_tlast = auto_ss_slidr_to_m00_couplers_TLAST;
+  assign M_AXIS_tvalid = auto_ss_slidr_to_m00_couplers_TVALID;
   assign S_AXIS_ACLK_1 = S_AXIS_ACLK;
   assign S_AXIS_ARESETN_1 = S_AXIS_ARESETN;
   assign S_AXIS_tready = m00_couplers_to_auto_ss_slidr_TREADY;
-  assign auto_ss_u_to_m00_couplers_TREADY = M_AXIS_tready;
+  assign auto_ss_slidr_to_m00_couplers_TREADY = M_AXIS_tready;
   assign m00_couplers_to_auto_ss_slidr_TDATA = S_AXIS_tdata[63:0];
   assign m00_couplers_to_auto_ss_slidr_TKEEP = S_AXIS_tkeep[7:0];
   assign m00_couplers_to_auto_ss_slidr_TLAST = S_AXIS_tlast;
@@ -2872,30 +2866,17 @@ module m00_couplers_imp_18FJ3XB
   Clean_Imp_auto_ss_slidr_0 auto_ss_slidr
        (.aclk(S_AXIS_ACLK_1),
         .aresetn(S_AXIS_ARESETN_1),
-        .m_axis_tdata(auto_ss_slidr_to_auto_ss_u_TDATA),
-        .m_axis_tkeep(auto_ss_slidr_to_auto_ss_u_TKEEP),
-        .m_axis_tlast(auto_ss_slidr_to_auto_ss_u_TLAST),
-        .m_axis_tready(auto_ss_slidr_to_auto_ss_u_TREADY),
-        .m_axis_tvalid(auto_ss_slidr_to_auto_ss_u_TVALID),
+        .m_axis_tdata(auto_ss_slidr_to_m00_couplers_TDATA),
+        .m_axis_tkeep(auto_ss_slidr_to_m00_couplers_TKEEP),
+        .m_axis_tlast(auto_ss_slidr_to_m00_couplers_TLAST),
+        .m_axis_tready(auto_ss_slidr_to_m00_couplers_TREADY),
+        .m_axis_tvalid(auto_ss_slidr_to_m00_couplers_TVALID),
         .s_axis_tdata(m00_couplers_to_auto_ss_slidr_TDATA),
         .s_axis_tkeep(m00_couplers_to_auto_ss_slidr_TKEEP),
         .s_axis_tlast(m00_couplers_to_auto_ss_slidr_TLAST),
         .s_axis_tready(m00_couplers_to_auto_ss_slidr_TREADY),
         .s_axis_tstrb(m00_couplers_to_auto_ss_slidr_TSTRB),
         .s_axis_tvalid(m00_couplers_to_auto_ss_slidr_TVALID));
-  Clean_Imp_auto_ss_u_0 auto_ss_u
-       (.aclk(S_AXIS_ACLK_1),
-        .aresetn(S_AXIS_ARESETN_1),
-        .m_axis_tdata(auto_ss_u_to_m00_couplers_TDATA),
-        .m_axis_tkeep(auto_ss_u_to_m00_couplers_TKEEP),
-        .m_axis_tlast(auto_ss_u_to_m00_couplers_TLAST),
-        .m_axis_tready(auto_ss_u_to_m00_couplers_TREADY),
-        .m_axis_tvalid(auto_ss_u_to_m00_couplers_TVALID),
-        .s_axis_tdata(auto_ss_slidr_to_auto_ss_u_TDATA),
-        .s_axis_tkeep(auto_ss_slidr_to_auto_ss_u_TKEEP),
-        .s_axis_tlast(auto_ss_slidr_to_auto_ss_u_TLAST),
-        .s_axis_tready(auto_ss_slidr_to_auto_ss_u_TREADY),
-        .s_axis_tvalid(auto_ss_slidr_to_auto_ss_u_TVALID));
 endmodule
 
 module m00_couplers_imp_1FFRBHB
@@ -3467,7 +3448,7 @@ module s00_couplers_imp_5PA1YC
   assign s00_couplers_to_s00_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s00_couplers_to_s00_regslice_TVALID = S_AXIS_tvalid;
   assign s00_regslice_to_s00_couplers_TREADY = M_AXIS_tready;
-  Clean_Imp_s00_regslice_9 s00_regslice
+  Clean_Imp_s00_regslice_11 s00_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s00_regslice_to_s00_couplers_TDATA),
@@ -3847,7 +3828,7 @@ module s00_couplers_imp_FJQ4EB
   assign s00_couplers_to_s00_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s00_couplers_to_s00_regslice_TVALID = S_AXIS_tvalid;
   assign s00_regslice_to_s00_couplers_TREADY = M_AXIS_tready;
-  Clean_Imp_s00_regslice_8 s00_regslice
+  Clean_Imp_s00_regslice_10 s00_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s00_regslice_to_s00_couplers_TDATA),
@@ -3925,7 +3906,7 @@ module s01_couplers_imp_1I85K58
   assign s01_couplers_to_s01_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s01_couplers_to_s01_regslice_TVALID = S_AXIS_tvalid;
   assign s01_regslice_to_s01_couplers_TREADY = M_AXIS_tready;
-  Clean_Imp_s01_regslice_9 s01_regslice
+  Clean_Imp_s01_regslice_11 s01_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s01_regslice_to_s01_couplers_TDATA),
@@ -4003,7 +3984,7 @@ module s01_couplers_imp_1UKHZ17
   assign s01_couplers_to_s01_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s01_couplers_to_s01_regslice_TVALID = S_AXIS_tvalid;
   assign s01_regslice_to_s01_couplers_TREADY = M_AXIS_tready;
-  Clean_Imp_s01_regslice_8 s01_regslice
+  Clean_Imp_s01_regslice_10 s01_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s01_regslice_to_s01_couplers_TDATA),
