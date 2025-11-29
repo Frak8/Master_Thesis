@@ -3,6 +3,44 @@
 	"modules": {
 		"Clean_Imp": {
 			"proto_instances": {
+				"/MAC_UNIT/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "S00_AXIS_ACLK"},
+						"ARESETN": { "actual": "S01_AXIS_ARESETN"},
+						"TDATA": { "actual": "M_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "M_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "M_AXIS_tlast[0:0]"},
+						"TREADY": { "actual": "M_AXIS_tready"},
+						"TVALID": { "actual": "M_AXIS_tvalid"}
+					}
+				},
+				"/MAC_UNIT/S00_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "S00_AXIS_ACLK"},
+						"ARESETN": { "actual": "S01_AXIS_ARESETN"},
+						"TDATA": { "actual": "S00_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "S00_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "S00_AXIS_tlast[0:0]"},
+						"TREADY": { "actual": "S00_AXIS_tready"},
+						"TSTRB": { "actual": "S00_AXIS_tstrb[7:0]"},
+						"TVALID": { "actual": "S00_AXIS_tvalid"}
+					}
+				},
+				"/MAC_UNIT/S01_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "S00_AXIS_ACLK"},
+						"ARESETN": { "actual": "S01_AXIS_ARESETN"},
+						"TDATA": { "actual": "S01_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "S01_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "S01_AXIS_tlast[0:0]"},
+						"TREADY": { "actual": "S01_AXIS_tready"},
+						"TSTRB": { "actual": "S01_AXIS_tstrb[7:0]"},
+						"TVALID": { "actual": "S01_AXIS_tvalid"}
+					}
+				},
 				"/MAC_UNIT/axi_ethernet_0/m_axis_rxd": {
 					"interface": "xilinx.com:interface:axis:1.0",
 					"ports": {
@@ -59,7 +97,6 @@
 						"TKEEP": { "actual": "m_axis_tkeep[3:0]"},
 						"TLAST": { "actual": "m_axis_tlast"},
 						"TREADY": { "actual": "m_axis_tready"},
-						"TUSER": { "actual": "m_axis_tuser[15:0]"},
 						"TVALID": { "actual": "m_axis_tvalid"}
 					}
 				},
@@ -68,11 +105,10 @@
 					"ports": {
 						"ACLK": { "actual": "aclk"},
 						"ARESETN": { "actual": "aresetn"},
-						"TDATA": { "actual": "s_axis_tdata[7:0]"},
-						"TKEEP": { "actual": "s_axis_tkeep[0:0]"},
+						"TDATA": { "actual": "s_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_tkeep[7:0]"},
 						"TLAST": { "actual": "s_axis_tlast"},
 						"TREADY": { "actual": "s_axis_tready"},
-						"TUSER": { "actual": "s_axis_tuser[3:0]"},
 						"TVALID": { "actual": "s_axis_tvalid"}
 					}
 				},
@@ -105,11 +141,10 @@
 					"ports": {
 						"ACLK": { "actual": "M00_AXIS_ACLK"},
 						"ARESETN": { "actual": "M00_AXIS_ARESETN"},
-						"TDATA": { "actual": "M00_AXIS_tdata[7:0]"},
-						"TKEEP": { "actual": "M00_AXIS_tkeep[0:0]"},
+						"TDATA": { "actual": "M00_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "M00_AXIS_tkeep[7:0]"},
 						"TLAST": { "actual": "M00_AXIS_tlast"},
 						"TREADY": { "actual": "M00_AXIS_tready"},
-						"TUSER": { "actual": "M00_AXIS_tuser[3:0]"},
 						"TVALID": { "actual": "M00_AXIS_tvalid"}
 					}
 				},
@@ -144,11 +179,10 @@
 					"ports": {
 						"ACLK": { "actual": "M_AXIS_ACLK"},
 						"ARESETN": { "actual": "M_AXIS_ARESETN"},
-						"TDATA": { "actual": "M_AXIS_tdata[7:0]"},
-						"TKEEP": { "actual": "M_AXIS_tkeep[0:0]"},
+						"TDATA": { "actual": "M_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "M_AXIS_tkeep[7:0]"},
 						"TLAST": { "actual": "M_AXIS_tlast"},
 						"TREADY": { "actual": "M_AXIS_tready"},
-						"TUSER": { "actual": "M_AXIS_tuser[3:0]"},
 						"TVALID": { "actual": "M_AXIS_tvalid"}
 					}
 				},
@@ -157,30 +191,12 @@
 					"ports": {
 						"ACLK": { "actual": "S_AXIS_ACLK"},
 						"ARESETN": { "actual": "S_AXIS_ARESETN"},
-						"TDATA": { "actual": "S_AXIS_tdata[7:0]"},
+						"TDATA": { "actual": "S_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "S_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "S_AXIS_tlast"},
 						"TREADY": { "actual": "S_AXIS_tready"},
+						"TSTRB": { "actual": "S_AXIS_tstrb[7:0]"},
 						"TVALID": { "actual": "S_AXIS_tvalid"}
-					}
-				},
-				"/MAC_UNIT/axis_interconnect_0/m00_couplers/auto_ss_k/M_AXIS": {
-					"interface": "xilinx.com:interface:axis:1.0",
-					"ports": {
-						"ACLK": { "actual": "aclk"},
-						"ARESETN": { "actual": "aresetn"},
-						"TDATA": { "actual": "m_axis_tdata[7:0]"},
-						"TKEEP": { "actual": "m_axis_tkeep[0:0]"},
-						"TREADY": { "actual": "m_axis_tready"},
-						"TVALID": { "actual": "m_axis_tvalid"}
-					}
-				},
-				"/MAC_UNIT/axis_interconnect_0/m00_couplers/auto_ss_k/S_AXIS": {
-					"interface": "xilinx.com:interface:axis:1.0",
-					"ports": {
-						"ACLK": { "actual": "aclk"},
-						"ARESETN": { "actual": "aresetn"},
-						"TDATA": { "actual": "s_axis_tdata[7:0]"},
-						"TREADY": { "actual": "s_axis_tready"},
-						"TVALID": { "actual": "s_axis_tvalid"}
 					}
 				},
 				"/MAC_UNIT/axis_interconnect_0/m00_couplers/auto_ss_slidr/M_AXIS": {
@@ -188,8 +204,8 @@
 					"ports": {
 						"ACLK": { "actual": "aclk"},
 						"ARESETN": { "actual": "aresetn"},
-						"TDATA": { "actual": "m_axis_tdata[7:0]"},
-						"TKEEP": { "actual": "m_axis_tkeep[0:0]"},
+						"TDATA": { "actual": "m_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "m_axis_tkeep[7:0]"},
 						"TLAST": { "actual": "m_axis_tlast"},
 						"TREADY": { "actual": "m_axis_tready"},
 						"TVALID": { "actual": "m_axis_tvalid"}
@@ -200,9 +216,11 @@
 					"ports": {
 						"ACLK": { "actual": "aclk"},
 						"ARESETN": { "actual": "aresetn"},
-						"TDATA": { "actual": "s_axis_tdata[7:0]"},
-						"TKEEP": { "actual": "s_axis_tkeep[0:0]"},
+						"TDATA": { "actual": "s_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "s_axis_tlast"},
 						"TREADY": { "actual": "s_axis_tready"},
+						"TSTRB": { "actual": "s_axis_tstrb[7:0]"},
 						"TVALID": { "actual": "s_axis_tvalid"}
 					}
 				},
@@ -211,8 +229,8 @@
 					"ports": {
 						"ACLK": { "actual": "aclk"},
 						"ARESETN": { "actual": "aresetn"},
-						"TDATA": { "actual": "m_axis_tdata[7:0]"},
-						"TKEEP": { "actual": "m_axis_tkeep[0:0]"},
+						"TDATA": { "actual": "m_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "m_axis_tkeep[7:0]"},
 						"TLAST": { "actual": "m_axis_tlast"},
 						"TREADY": { "actual": "m_axis_tready"},
 						"TUSER": { "actual": "m_axis_tuser[3:0]"},
@@ -224,8 +242,8 @@
 					"ports": {
 						"ACLK": { "actual": "aclk"},
 						"ARESETN": { "actual": "aresetn"},
-						"TDATA": { "actual": "s_axis_tdata[7:0]"},
-						"TKEEP": { "actual": "s_axis_tkeep[0:0]"},
+						"TDATA": { "actual": "s_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_tkeep[7:0]"},
 						"TLAST": { "actual": "s_axis_tlast"},
 						"TREADY": { "actual": "s_axis_tready"},
 						"TVALID": { "actual": "s_axis_tvalid"}
@@ -236,8 +254,11 @@
 					"ports": {
 						"ACLK": { "actual": "M_AXIS_ACLK"},
 						"ARESETN": { "actual": "M_AXIS_ARESETN"},
-						"TDATA": { "actual": "M_AXIS_tdata[7:0]"},
+						"TDATA": { "actual": "M_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "M_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "M_AXIS_tlast"},
 						"TREADY": { "actual": "M_AXIS_tready"},
+						"TSTRB": { "actual": "M_AXIS_tstrb[7:0]"},
 						"TVALID": { "actual": "M_AXIS_tvalid"}
 					}
 				},
@@ -246,8 +267,11 @@
 					"ports": {
 						"ACLK": { "actual": "S_AXIS_ACLK"},
 						"ARESETN": { "actual": "S_AXIS_ARESETN"},
-						"TDATA": { "actual": "S_AXIS_tdata"},
+						"TDATA": { "actual": "S_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "S_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "S_AXIS_tlast[0:0]"},
 						"TREADY": { "actual": "S_AXIS_tready"},
+						"TSTRB": { "actual": "S_AXIS_tstrb[7:0]"},
 						"TVALID": { "actual": "S_AXIS_tvalid"}
 					}
 				},
@@ -256,8 +280,11 @@
 					"ports": {
 						"ACLK": { "actual": "aclk"},
 						"ARESETN": { "actual": "aresetn"},
-						"TDATA": { "actual": "m_axis_tdata[7:0]"},
+						"TDATA": { "actual": "m_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "m_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "m_axis_tlast"},
 						"TREADY": { "actual": "m_axis_tready"},
+						"TSTRB": { "actual": "m_axis_tstrb[7:0]"},
 						"TVALID": { "actual": "m_axis_tvalid"}
 					}
 				},
@@ -266,8 +293,11 @@
 					"ports": {
 						"ACLK": { "actual": "aclk"},
 						"ARESETN": { "actual": "aresetn"},
-						"TDATA": { "actual": "s_axis_tdata[7:0]"},
+						"TDATA": { "actual": "s_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "s_axis_tlast"},
 						"TREADY": { "actual": "s_axis_tready"},
+						"TSTRB": { "actual": "s_axis_tstrb[7:0]"},
 						"TVALID": { "actual": "s_axis_tvalid"}
 					}
 				},
@@ -276,8 +306,11 @@
 					"ports": {
 						"ACLK": { "actual": "M_AXIS_ACLK"},
 						"ARESETN": { "actual": "M_AXIS_ARESETN"},
-						"TDATA": { "actual": "M_AXIS_tdata[7:0]"},
+						"TDATA": { "actual": "M_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "M_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "M_AXIS_tlast"},
 						"TREADY": { "actual": "M_AXIS_tready"},
+						"TSTRB": { "actual": "M_AXIS_tstrb[7:0]"},
 						"TVALID": { "actual": "M_AXIS_tvalid"}
 					}
 				},
@@ -286,8 +319,11 @@
 					"ports": {
 						"ACLK": { "actual": "S_AXIS_ACLK"},
 						"ARESETN": { "actual": "S_AXIS_ARESETN"},
-						"TDATA": { "actual": "S_AXIS_tdata"},
+						"TDATA": { "actual": "S_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "S_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "S_AXIS_tlast[0:0]"},
 						"TREADY": { "actual": "S_AXIS_tready"},
+						"TSTRB": { "actual": "S_AXIS_tstrb[7:0]"},
 						"TVALID": { "actual": "S_AXIS_tvalid"}
 					}
 				},
@@ -296,8 +332,11 @@
 					"ports": {
 						"ACLK": { "actual": "aclk"},
 						"ARESETN": { "actual": "aresetn"},
-						"TDATA": { "actual": "m_axis_tdata[7:0]"},
+						"TDATA": { "actual": "m_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "m_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "m_axis_tlast"},
 						"TREADY": { "actual": "m_axis_tready"},
+						"TSTRB": { "actual": "m_axis_tstrb[7:0]"},
 						"TVALID": { "actual": "m_axis_tvalid"}
 					}
 				},
@@ -306,8 +345,11 @@
 					"ports": {
 						"ACLK": { "actual": "aclk"},
 						"ARESETN": { "actual": "aresetn"},
-						"TDATA": { "actual": "s_axis_tdata[7:0]"},
+						"TDATA": { "actual": "s_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "s_axis_tlast"},
 						"TREADY": { "actual": "s_axis_tready"},
+						"TSTRB": { "actual": "s_axis_tstrb[7:0]"},
 						"TVALID": { "actual": "s_axis_tvalid"}
 					}
 				},
@@ -316,8 +358,11 @@
 					"ports": {
 						"ACLK": { "actual": "aclk"},
 						"ARESETN": { "actual": "aresetn"},
-						"TDATA": { "actual": "m_axis_tdata[7:0]"},
+						"TDATA": { "actual": "m_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "m_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "m_axis_tlast[0:0]"},
 						"TREADY": { "actual": "m_axis_tready[0:0]"},
+						"TSTRB": { "actual": "m_axis_tstrb[7:0]"},
 						"TVALID": { "actual": "m_axis_tvalid[0:0]"}
 					}
 				},
@@ -326,8 +371,11 @@
 					"ports": {
 						"ACLK": { "actual": "aclk"},
 						"ARESETN": { "actual": "aresetn"},
-						"TDATA": { "actual": "s_axis_tdata[7:0]"},
+						"TDATA": { "actual": "s_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "s_axis_tlast[0:0]"},
 						"TREADY": { "actual": "s_axis_tready[0:0]"},
+						"TSTRB": { "actual": "s_axis_tstrb[7:0]"},
 						"TVALID": { "actual": "s_axis_tvalid[0:0]"}
 					}
 				},
@@ -336,8 +384,11 @@
 					"ports": {
 						"ACLK": { "actual": "aclk"},
 						"ARESETN": { "actual": "aresetn"},
-						"TDATA": { "actual": "s_axis_tdata[15:8]"},
+						"TDATA": { "actual": "s_axis_tdata[127:64]"},
+						"TKEEP": { "actual": "s_axis_tkeep[15:8]"},
+						"TLAST": { "actual": "s_axis_tlast[1:1]"},
 						"TREADY": { "actual": "s_axis_tready[1:1]"},
+						"TSTRB": { "actual": "s_axis_tstrb[15:8]"},
 						"TVALID": { "actual": "s_axis_tvalid[1:1]"}
 					}
 				},
@@ -389,6 +440,54 @@
 						"TREADY": { "actual": "s_axis_tready"},
 						"TUSER": { "actual": "s_axis_tuser[3:0]"},
 						"TVALID": { "actual": "s_axis_tvalid"}
+					}
+				},
+				"/System_Monitor/S_AXI_LITE": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "s_axi_aclk"},
+						"ARADDR": { "actual": "S_AXI_LITE_araddr[39:0]"},
+						"ARESETN": { "actual": "s_axi_aresetn"},
+						"ARREADY": { "actual": "S_AXI_LITE_arready"},
+						"ARVALID": { "actual": "S_AXI_LITE_arvalid"},
+						"AWADDR": { "actual": "S_AXI_LITE_awaddr[39:0]"},
+						"AWREADY": { "actual": "S_AXI_LITE_awready"},
+						"AWVALID": { "actual": "S_AXI_LITE_awvalid"},
+						"BREADY": { "actual": "S_AXI_LITE_bready"},
+						"BRESP": { "actual": "S_AXI_LITE_bresp[1:0]"},
+						"BVALID": { "actual": "S_AXI_LITE_bvalid"},
+						"RDATA": { "actual": "S_AXI_LITE_rdata[31:0]"},
+						"RREADY": { "actual": "S_AXI_LITE_rready"},
+						"RRESP": { "actual": "S_AXI_LITE_rresp[1:0]"},
+						"RVALID": { "actual": "S_AXI_LITE_rvalid"},
+						"WDATA": { "actual": "S_AXI_LITE_wdata[31:0]"},
+						"WREADY": { "actual": "S_AXI_LITE_wready"},
+						"WSTRB": { "actual": "S_AXI_LITE_wstrb[3:0]"},
+						"WVALID": { "actual": "S_AXI_LITE_wvalid"}
+					}
+				},
+				"/System_Monitor/system_management_wiz_0/S_AXI_LITE": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "s_axi_aclk"},
+						"ARADDR": { "actual": "s_axi_araddr[12:0]"},
+						"ARESETN": { "actual": "s_axi_aresetn"},
+						"ARREADY": { "actual": "s_axi_arready"},
+						"ARVALID": { "actual": "s_axi_arvalid"},
+						"AWADDR": { "actual": "s_axi_awaddr[12:0]"},
+						"AWREADY": { "actual": "s_axi_awready"},
+						"AWVALID": { "actual": "s_axi_awvalid"},
+						"BREADY": { "actual": "s_axi_bready"},
+						"BRESP": { "actual": "s_axi_bresp[1:0]"},
+						"BVALID": { "actual": "s_axi_bvalid"},
+						"RDATA": { "actual": "s_axi_rdata[31:0]"},
+						"RREADY": { "actual": "s_axi_rready"},
+						"RRESP": { "actual": "s_axi_rresp[1:0]"},
+						"RVALID": { "actual": "s_axi_rvalid"},
+						"WDATA": { "actual": "s_axi_wdata[31:0]"},
+						"WREADY": { "actual": "s_axi_wready"},
+						"WSTRB": { "actual": "s_axi_wstrb[3:0]"},
+						"WVALID": { "actual": "s_axi_wvalid"}
 					}
 				},
 				"/axi_dma_0/M_AXI": {
@@ -480,21 +579,45 @@
 						"ACLK": { "actual": "M00_ACLK"},
 						"ARADDR": { "actual": "M00_AXI_araddr[39:0]"},
 						"ARESETN": { "actual": "ARESETN"},
-						"ARREADY": { "actual": "M00_AXI_arready"},
-						"ARVALID": { "actual": "M00_AXI_arvalid"},
+						"ARREADY": { "actual": "M00_AXI_arready[0:0]"},
+						"ARVALID": { "actual": "M00_AXI_arvalid[0:0]"},
 						"AWADDR": { "actual": "M00_AXI_awaddr[39:0]"},
-						"AWREADY": { "actual": "M00_AXI_awready"},
-						"AWVALID": { "actual": "M00_AXI_awvalid"},
-						"BREADY": { "actual": "M00_AXI_bready"},
+						"AWREADY": { "actual": "M00_AXI_awready[0:0]"},
+						"AWVALID": { "actual": "M00_AXI_awvalid[0:0]"},
+						"BREADY": { "actual": "M00_AXI_bready[0:0]"},
 						"BRESP": { "actual": "M00_AXI_bresp[1:0]"},
-						"BVALID": { "actual": "M00_AXI_bvalid"},
+						"BVALID": { "actual": "M00_AXI_bvalid[0:0]"},
 						"RDATA": { "actual": "M00_AXI_rdata[31:0]"},
-						"RREADY": { "actual": "M00_AXI_rready"},
+						"RREADY": { "actual": "M00_AXI_rready[0:0]"},
 						"RRESP": { "actual": "M00_AXI_rresp[1:0]"},
-						"RVALID": { "actual": "M00_AXI_rvalid"},
+						"RVALID": { "actual": "M00_AXI_rvalid[0:0]"},
 						"WDATA": { "actual": "M00_AXI_wdata[31:0]"},
-						"WREADY": { "actual": "M00_AXI_wready"},
-						"WVALID": { "actual": "M00_AXI_wvalid"}
+						"WREADY": { "actual": "M00_AXI_wready[0:0]"},
+						"WVALID": { "actual": "M00_AXI_wvalid[0:0]"}
+					}
+				},
+				"/axi_interconnect_0/M01_AXI": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "M01_ACLK"},
+						"ARADDR": { "actual": "M01_AXI_araddr[79:40]"},
+						"ARESETN": { "actual": "ARESETN"},
+						"ARREADY": { "actual": "M01_AXI_arready"},
+						"ARVALID": { "actual": "M01_AXI_arvalid"},
+						"AWADDR": { "actual": "M01_AXI_awaddr[79:40]"},
+						"AWREADY": { "actual": "M01_AXI_awready"},
+						"AWVALID": { "actual": "M01_AXI_awvalid"},
+						"BREADY": { "actual": "M01_AXI_bready"},
+						"BRESP": { "actual": "M01_AXI_bresp[3:2]"},
+						"BVALID": { "actual": "M01_AXI_bvalid"},
+						"RDATA": { "actual": "M01_AXI_rdata[63:32]"},
+						"RREADY": { "actual": "M01_AXI_rready"},
+						"RRESP": { "actual": "M01_AXI_rresp[3:2]"},
+						"RVALID": { "actual": "M01_AXI_rvalid"},
+						"WDATA": { "actual": "M01_AXI_wdata[63:32]"},
+						"WREADY": { "actual": "M01_AXI_wready"},
+						"WSTRB": { "actual": "M01_AXI_wstrb[7:4]"},
+						"WVALID": { "actual": "M01_AXI_wvalid"}
 					}
 				},
 				"/axi_interconnect_0/S00_AXI": {
@@ -541,15 +664,111 @@
 						"WVALID": { "actual": "S00_AXI_wvalid"}
 					}
 				},
+				"/axi_interconnect_0/m00_couplers/M_AXI": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "M_ACLK"},
+						"ARADDR": { "actual": "M_AXI_araddr[39:0]"},
+						"ARESETN": { "actual": "M_ARESETN"},
+						"ARREADY": { "actual": "M_AXI_arready[0:0]"},
+						"ARVALID": { "actual": "M_AXI_arvalid[0:0]"},
+						"AWADDR": { "actual": "M_AXI_awaddr[39:0]"},
+						"AWREADY": { "actual": "M_AXI_awready[0:0]"},
+						"AWVALID": { "actual": "M_AXI_awvalid[0:0]"},
+						"BREADY": { "actual": "M_AXI_bready[0:0]"},
+						"BRESP": { "actual": "M_AXI_bresp[1:0]"},
+						"BVALID": { "actual": "M_AXI_bvalid[0:0]"},
+						"RDATA": { "actual": "M_AXI_rdata[31:0]"},
+						"RREADY": { "actual": "M_AXI_rready[0:0]"},
+						"RRESP": { "actual": "M_AXI_rresp[1:0]"},
+						"RVALID": { "actual": "M_AXI_rvalid[0:0]"},
+						"WDATA": { "actual": "M_AXI_wdata[31:0]"},
+						"WREADY": { "actual": "M_AXI_wready[0:0]"},
+						"WVALID": { "actual": "M_AXI_wvalid[0:0]"}
+					}
+				},
+				"/axi_interconnect_0/m00_couplers/S_AXI": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "S_ACLK"},
+						"ARADDR": { "actual": "S_AXI_araddr[39:0]"},
+						"ARESETN": { "actual": "S_ARESETN"},
+						"ARREADY": { "actual": "S_AXI_arready[0:0]"},
+						"ARVALID": { "actual": "S_AXI_arvalid[0:0]"},
+						"AWADDR": { "actual": "S_AXI_awaddr[39:0]"},
+						"AWREADY": { "actual": "S_AXI_awready[0:0]"},
+						"AWVALID": { "actual": "S_AXI_awvalid[0:0]"},
+						"BREADY": { "actual": "S_AXI_bready[0:0]"},
+						"BRESP": { "actual": "S_AXI_bresp[1:0]"},
+						"BVALID": { "actual": "S_AXI_bvalid[0:0]"},
+						"RDATA": { "actual": "S_AXI_rdata[31:0]"},
+						"RREADY": { "actual": "S_AXI_rready[0:0]"},
+						"RRESP": { "actual": "S_AXI_rresp[1:0]"},
+						"RVALID": { "actual": "S_AXI_rvalid[0:0]"},
+						"WDATA": { "actual": "S_AXI_wdata[31:0]"},
+						"WREADY": { "actual": "S_AXI_wready[0:0]"},
+						"WVALID": { "actual": "S_AXI_wvalid[0:0]"}
+					}
+				},
+				"/axi_interconnect_0/m01_couplers/M_AXI": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "M_ACLK"},
+						"ARADDR": { "actual": "M_AXI_araddr[79:40]"},
+						"ARESETN": { "actual": "M_ARESETN"},
+						"ARREADY": { "actual": "M_AXI_arready"},
+						"ARVALID": { "actual": "M_AXI_arvalid"},
+						"AWADDR": { "actual": "M_AXI_awaddr[79:40]"},
+						"AWREADY": { "actual": "M_AXI_awready"},
+						"AWVALID": { "actual": "M_AXI_awvalid"},
+						"BREADY": { "actual": "M_AXI_bready"},
+						"BRESP": { "actual": "M_AXI_bresp[3:2]"},
+						"BVALID": { "actual": "M_AXI_bvalid"},
+						"RDATA": { "actual": "M_AXI_rdata[63:32]"},
+						"RREADY": { "actual": "M_AXI_rready"},
+						"RRESP": { "actual": "M_AXI_rresp[3:2]"},
+						"RVALID": { "actual": "M_AXI_rvalid"},
+						"WDATA": { "actual": "M_AXI_wdata[63:32]"},
+						"WREADY": { "actual": "M_AXI_wready"},
+						"WSTRB": { "actual": "M_AXI_wstrb[7:4]"},
+						"WVALID": { "actual": "M_AXI_wvalid"}
+					}
+				},
+				"/axi_interconnect_0/m01_couplers/S_AXI": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "S_ACLK"},
+						"ARADDR": { "actual": "S_AXI_araddr[79:40]"},
+						"ARESETN": { "actual": "S_ARESETN"},
+						"ARREADY": { "actual": "S_AXI_arready"},
+						"ARVALID": { "actual": "S_AXI_arvalid"},
+						"AWADDR": { "actual": "S_AXI_awaddr[79:40]"},
+						"AWREADY": { "actual": "S_AXI_awready"},
+						"AWVALID": { "actual": "S_AXI_awvalid"},
+						"BREADY": { "actual": "S_AXI_bready"},
+						"BRESP": { "actual": "S_AXI_bresp[3:2]"},
+						"BVALID": { "actual": "S_AXI_bvalid"},
+						"RDATA": { "actual": "S_AXI_rdata[63:32]"},
+						"RREADY": { "actual": "S_AXI_rready"},
+						"RRESP": { "actual": "S_AXI_rresp[3:2]"},
+						"RVALID": { "actual": "S_AXI_rvalid"},
+						"WDATA": { "actual": "S_AXI_wdata[63:32]"},
+						"WREADY": { "actual": "S_AXI_wready"},
+						"WSTRB": { "actual": "S_AXI_wstrb[7:4]"},
+						"WVALID": { "actual": "S_AXI_wvalid"}
+					}
+				},
 				"/axi_interconnect_0/s00_couplers/M_AXI": {
 					"interface": "xilinx.com:interface:aximm:1.0",
 					"ports": {
 						"ACLK": { "actual": "M_ACLK"},
 						"ARADDR": { "actual": "M_AXI_araddr[39:0]"},
 						"ARESETN": { "actual": "M_ARESETN"},
+						"ARPROT": { "actual": "M_AXI_arprot[2:0]"},
 						"ARREADY": { "actual": "M_AXI_arready"},
 						"ARVALID": { "actual": "M_AXI_arvalid"},
 						"AWADDR": { "actual": "M_AXI_awaddr[39:0]"},
+						"AWPROT": { "actual": "M_AXI_awprot[2:0]"},
 						"AWREADY": { "actual": "M_AXI_awready"},
 						"AWVALID": { "actual": "M_AXI_awvalid"},
 						"BREADY": { "actual": "M_AXI_bready"},
@@ -561,6 +780,7 @@
 						"RVALID": { "actual": "M_AXI_rvalid"},
 						"WDATA": { "actual": "M_AXI_wdata[31:0]"},
 						"WREADY": { "actual": "M_AXI_wready"},
+						"WSTRB": { "actual": "M_AXI_wstrb[3:0]"},
 						"WVALID": { "actual": "M_AXI_wvalid"}
 					}
 				},
@@ -678,6 +898,1075 @@
 						"WREADY": { "actual": "s_axi_wready"},
 						"WSTRB": { "actual": "s_axi_wstrb[3:0]"},
 						"WVALID": { "actual": "s_axi_wvalid"}
+					}
+				},
+				"/axi_interconnect_0/xbar/M00_AXI": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARADDR": { "actual": "m_axi_araddr[39:0]"},
+						"ARESETN": { "actual": "aresetn"},
+						"ARPROT": { "actual": "m_axi_arprot[2:0]"},
+						"ARREADY": { "actual": "m_axi_arready[0:0]"},
+						"ARVALID": { "actual": "m_axi_arvalid[0:0]"},
+						"AWADDR": { "actual": "m_axi_awaddr[39:0]"},
+						"AWPROT": { "actual": "m_axi_awprot[2:0]"},
+						"AWREADY": { "actual": "m_axi_awready[0:0]"},
+						"AWVALID": { "actual": "m_axi_awvalid[0:0]"},
+						"BREADY": { "actual": "m_axi_bready[0:0]"},
+						"BRESP": { "actual": "m_axi_bresp[1:0]"},
+						"BVALID": { "actual": "m_axi_bvalid[0:0]"},
+						"RDATA": { "actual": "m_axi_rdata[31:0]"},
+						"RREADY": { "actual": "m_axi_rready[0:0]"},
+						"RRESP": { "actual": "m_axi_rresp[1:0]"},
+						"RVALID": { "actual": "m_axi_rvalid[0:0]"},
+						"WDATA": { "actual": "m_axi_wdata[31:0]"},
+						"WREADY": { "actual": "m_axi_wready[0:0]"},
+						"WSTRB": { "actual": "m_axi_wstrb[3:0]"},
+						"WVALID": { "actual": "m_axi_wvalid[0:0]"}
+					}
+				},
+				"/axi_interconnect_0/xbar/M01_AXI": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARADDR": { "actual": "m_axi_araddr[79:40]"},
+						"ARESETN": { "actual": "aresetn"},
+						"ARPROT": { "actual": "m_axi_arprot[5:3]"},
+						"ARREADY": { "actual": "m_axi_arready[1:1]"},
+						"ARVALID": { "actual": "m_axi_arvalid[1:1]"},
+						"AWADDR": { "actual": "m_axi_awaddr[79:40]"},
+						"AWPROT": { "actual": "m_axi_awprot[5:3]"},
+						"AWREADY": { "actual": "m_axi_awready[1:1]"},
+						"AWVALID": { "actual": "m_axi_awvalid[1:1]"},
+						"BREADY": { "actual": "m_axi_bready[1:1]"},
+						"BRESP": { "actual": "m_axi_bresp[3:2]"},
+						"BVALID": { "actual": "m_axi_bvalid[1:1]"},
+						"RDATA": { "actual": "m_axi_rdata[63:32]"},
+						"RREADY": { "actual": "m_axi_rready[1:1]"},
+						"RRESP": { "actual": "m_axi_rresp[3:2]"},
+						"RVALID": { "actual": "m_axi_rvalid[1:1]"},
+						"WDATA": { "actual": "m_axi_wdata[63:32]"},
+						"WREADY": { "actual": "m_axi_wready[1:1]"},
+						"WSTRB": { "actual": "m_axi_wstrb[7:4]"},
+						"WVALID": { "actual": "m_axi_wvalid[1:1]"}
+					}
+				},
+				"/axi_interconnect_0/xbar/S00_AXI": {
+					"interface": "xilinx.com:interface:aximm:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARADDR": { "actual": "s_axi_araddr[39:0]"},
+						"ARESETN": { "actual": "aresetn"},
+						"ARPROT": { "actual": "s_axi_arprot[2:0]"},
+						"ARREADY": { "actual": "s_axi_arready[0:0]"},
+						"ARVALID": { "actual": "s_axi_arvalid[0:0]"},
+						"AWADDR": { "actual": "s_axi_awaddr[39:0]"},
+						"AWPROT": { "actual": "s_axi_awprot[2:0]"},
+						"AWREADY": { "actual": "s_axi_awready[0:0]"},
+						"AWVALID": { "actual": "s_axi_awvalid[0:0]"},
+						"BREADY": { "actual": "s_axi_bready[0:0]"},
+						"BRESP": { "actual": "s_axi_bresp[1:0]"},
+						"BVALID": { "actual": "s_axi_bvalid[0:0]"},
+						"RDATA": { "actual": "s_axi_rdata[31:0]"},
+						"RREADY": { "actual": "s_axi_rready[0:0]"},
+						"RRESP": { "actual": "s_axi_rresp[1:0]"},
+						"RVALID": { "actual": "s_axi_rvalid[0:0]"},
+						"WDATA": { "actual": "s_axi_wdata[31:0]"},
+						"WREADY": { "actual": "s_axi_wready[0:0]"},
+						"WSTRB": { "actual": "s_axi_wstrb[3:0]"},
+						"WVALID": { "actual": "s_axi_wvalid[0:0]"}
+					}
+				},
+				"/my_stack_block/ARP/arp_server_subnet_0/m_axis": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "m_axis_TDATA[63:0]"},
+						"TKEEP": { "actual": "m_axis_TKEEP[7:0]"},
+						"TLAST": { "actual": "m_axis_TLAST[0:0]"},
+						"TREADY": { "actual": "m_axis_TREADY"},
+						"TSTRB": { "actual": "m_axis_TSTRB[7:0]"},
+						"TVALID": { "actual": "m_axis_TVALID"}
+					}
+				},
+				"/my_stack_block/ARP/arp_server_subnet_0/m_axis_arp_lookup_reply": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "m_axis_arp_lookup_reply_TDATA[55:0]"},
+						"TREADY": { "actual": "m_axis_arp_lookup_reply_TREADY"},
+						"TVALID": { "actual": "m_axis_arp_lookup_reply_TVALID"}
+					}
+				},
+				"/my_stack_block/ARP/arp_server_subnet_0/s_axis": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "s_axis_TDATA[63:0]"},
+						"TKEEP": { "actual": "s_axis_TKEEP[7:0]"},
+						"TLAST": { "actual": "s_axis_TLAST[0:0]"},
+						"TREADY": { "actual": "s_axis_TREADY"},
+						"TSTRB": { "actual": "s_axis_TSTRB[7:0]"},
+						"TVALID": { "actual": "s_axis_TVALID"}
+					}
+				},
+				"/my_stack_block/ARP/arp_server_subnet_0/s_axis_arp_lookup_request": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "s_axis_arp_lookup_request_TDATA[31:0]"},
+						"TREADY": { "actual": "s_axis_arp_lookup_request_TREADY"},
+						"TVALID": { "actual": "s_axis_arp_lookup_request_TVALID"}
+					}
+				},
+				"/my_stack_block/ARP/m_axis": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "m_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "m_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "m_axis_tlast[0:0]"},
+						"TREADY": { "actual": "m_axis_tready"},
+						"TSTRB": { "actual": "m_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "m_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/ARP/m_axis_arp_lookup_reply": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "m_axis_arp_lookup_reply_tdata[55:0]"},
+						"TREADY": { "actual": "m_axis_arp_lookup_reply_tready"},
+						"TVALID": { "actual": "m_axis_arp_lookup_reply_tvalid"}
+					}
+				},
+				"/my_stack_block/ARP/s_axis": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "s_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "s_axis_tlast"},
+						"TREADY": { "actual": "s_axis_tready"},
+						"TSTRB": { "actual": "s_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "s_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/ARP/s_axis_arp_lookup_request": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "s_axis_arp_lookup_request_tdata[31:0]"},
+						"TREADY": { "actual": "s_axis_arp_lookup_request_tready"},
+						"TVALID": { "actual": "s_axis_arp_lookup_request_tvalid"}
+					}
+				},
+				"/my_stack_block/ICMP/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "M_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "M_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "M_AXIS_tlast"},
+						"TREADY": { "actual": "M_AXIS_tready"},
+						"TSTRB": { "actual": "M_AXIS_tstrb[7:0]"},
+						"TVALID": { "actual": "M_AXIS_tvalid"}
+					}
+				},
+				"/my_stack_block/ICMP/icmp_server_0/m_axis": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "m_axis_TDATA[63:0]"},
+						"TKEEP": { "actual": "m_axis_TKEEP[7:0]"},
+						"TLAST": { "actual": "m_axis_TLAST[0:0]"},
+						"TREADY": { "actual": "m_axis_TREADY"},
+						"TSTRB": { "actual": "m_axis_TSTRB[7:0]"},
+						"TVALID": { "actual": "m_axis_TVALID"}
+					}
+				},
+				"/my_stack_block/ICMP/icmp_server_0/s_axis": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "s_axis_TDATA[63:0]"},
+						"TKEEP": { "actual": "s_axis_TKEEP[7:0]"},
+						"TLAST": { "actual": "s_axis_TLAST[0:0]"},
+						"TREADY": { "actual": "s_axis_TREADY"},
+						"TSTRB": { "actual": "s_axis_TSTRB[7:0]"},
+						"TVALID": { "actual": "s_axis_TVALID"}
+					}
+				},
+				"/my_stack_block/ICMP/s_axis": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "s_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "s_axis_tlast"},
+						"TREADY": { "actual": "s_axis_tready"},
+						"TSTRB": { "actual": "s_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "s_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Handler/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "clk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "M_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "M_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "M_AXIS_tlast"},
+						"TREADY": { "actual": "M_AXIS_tready"},
+						"TSTRB": { "actual": "M_AXIS_tstrb[7:0]"},
+						"TVALID": { "actual": "M_AXIS_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Handler/M_AXIS1": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "clk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "M_AXIS1_tdata[63:0]"},
+						"TKEEP": { "actual": "M_AXIS1_tkeep[7:0]"},
+						"TLAST": { "actual": "M_AXIS1_tlast"},
+						"TREADY": { "actual": "M_AXIS1_tready"},
+						"TSTRB": { "actual": "M_AXIS1_tstrb[7:0]"},
+						"TVALID": { "actual": "M_AXIS1_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Handler/M_AXIS2": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "clk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "M_AXIS2_tdata[63:0]"},
+						"TKEEP": { "actual": "M_AXIS2_tkeep[7:0]"},
+						"TLAST": { "actual": "M_AXIS2_tlast"},
+						"TREADY": { "actual": "M_AXIS2_tready"},
+						"TSTRB": { "actual": "M_AXIS2_tstrb[7:0]"},
+						"TVALID": { "actual": "M_AXIS2_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Handler/axis_register_slice_arp/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "m_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "m_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "m_axis_tlast"},
+						"TREADY": { "actual": "m_axis_tready"},
+						"TSTRB": { "actual": "m_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "m_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Handler/axis_register_slice_arp/S_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "s_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "s_axis_tlast"},
+						"TREADY": { "actual": "s_axis_tready"},
+						"TSTRB": { "actual": "s_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "s_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Handler/axis_register_slice_icmp/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "m_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "m_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "m_axis_tlast"},
+						"TREADY": { "actual": "m_axis_tready"},
+						"TSTRB": { "actual": "m_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "m_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Handler/axis_register_slice_icmp/S_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "s_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "s_axis_tlast"},
+						"TREADY": { "actual": "s_axis_tready"},
+						"TSTRB": { "actual": "s_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "s_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Handler/axis_register_slice_tcp/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "m_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "m_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "m_axis_tlast"},
+						"TREADY": { "actual": "m_axis_tready"},
+						"TSTRB": { "actual": "m_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "m_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Handler/axis_register_slice_tcp/S_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "s_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "s_axis_tlast"},
+						"TREADY": { "actual": "s_axis_tready"},
+						"TSTRB": { "actual": "s_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "s_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Handler/axis_register_slice_udp/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "m_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "m_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "m_axis_tlast"},
+						"TREADY": { "actual": "m_axis_tready"},
+						"TSTRB": { "actual": "m_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "m_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Handler/axis_register_slice_udp/S_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "s_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "s_axis_tlast"},
+						"TREADY": { "actual": "s_axis_tready"},
+						"TSTRB": { "actual": "s_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "s_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Handler/ip_handler_0/m_axis_arp": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "m_axis_arp_TDATA[63:0]"},
+						"TKEEP": { "actual": "m_axis_arp_TKEEP[7:0]"},
+						"TLAST": { "actual": "m_axis_arp_TLAST[0:0]"},
+						"TREADY": { "actual": "m_axis_arp_TREADY"},
+						"TSTRB": { "actual": "m_axis_arp_TSTRB[7:0]"},
+						"TVALID": { "actual": "m_axis_arp_TVALID"}
+					}
+				},
+				"/my_stack_block/IP_Handler/ip_handler_0/m_axis_icmp": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "m_axis_icmp_TDATA[63:0]"},
+						"TKEEP": { "actual": "m_axis_icmp_TKEEP[7:0]"},
+						"TLAST": { "actual": "m_axis_icmp_TLAST[0:0]"},
+						"TREADY": { "actual": "m_axis_icmp_TREADY"},
+						"TSTRB": { "actual": "m_axis_icmp_TSTRB[7:0]"},
+						"TVALID": { "actual": "m_axis_icmp_TVALID"}
+					}
+				},
+				"/my_stack_block/IP_Handler/ip_handler_0/m_axis_tcp": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "m_axis_tcp_TDATA[63:0]"},
+						"TKEEP": { "actual": "m_axis_tcp_TKEEP[7:0]"},
+						"TLAST": { "actual": "m_axis_tcp_TLAST[0:0]"},
+						"TREADY": { "actual": "m_axis_tcp_TREADY"},
+						"TSTRB": { "actual": "m_axis_tcp_TSTRB[7:0]"},
+						"TVALID": { "actual": "m_axis_tcp_TVALID"}
+					}
+				},
+				"/my_stack_block/IP_Handler/ip_handler_0/m_axis_udp": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "m_axis_udp_TDATA[63:0]"},
+						"TKEEP": { "actual": "m_axis_udp_TKEEP[7:0]"},
+						"TLAST": { "actual": "m_axis_udp_TLAST[0:0]"},
+						"TREADY": { "actual": "m_axis_udp_TREADY"},
+						"TSTRB": { "actual": "m_axis_udp_TSTRB[7:0]"},
+						"TVALID": { "actual": "m_axis_udp_TVALID"}
+					}
+				},
+				"/my_stack_block/IP_Handler/ip_handler_0/s_axis_raw": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "s_axis_raw_TDATA[63:0]"},
+						"TKEEP": { "actual": "s_axis_raw_TKEEP[7:0]"},
+						"TLAST": { "actual": "s_axis_raw_TLAST[0:0]"},
+						"TREADY": { "actual": "s_axis_raw_TREADY"},
+						"TSTRB": { "actual": "s_axis_raw_TSTRB[7:0]"},
+						"TVALID": { "actual": "s_axis_raw_TVALID"}
+					}
+				},
+				"/my_stack_block/IP_Handler/s_axis_raw": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "clk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "s_axis_raw_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_raw_tkeep[7:0]"},
+						"TLAST": { "actual": "s_axis_raw_tlast[0:0]"},
+						"TREADY": { "actual": "s_axis_raw_tready"},
+						"TVALID": { "actual": "s_axis_raw_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/M00_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "S00_AXIS_ACLK"},
+						"ARESETN": { "actual": "S01_AXIS_ARESETN"},
+						"TDATA": { "actual": "M00_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "M00_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "M00_AXIS_tlast"},
+						"TREADY": { "actual": "M00_AXIS_tready"},
+						"TSTRB": { "actual": "M00_AXIS_tstrb[7:0]"},
+						"TVALID": { "actual": "M00_AXIS_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/S00_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "S00_AXIS_ACLK"},
+						"ARESETN": { "actual": "S01_AXIS_ARESETN"},
+						"TDATA": { "actual": "S00_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "S00_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "S00_AXIS_tlast"},
+						"TREADY": { "actual": "S00_AXIS_tready"},
+						"TSTRB": { "actual": "S00_AXIS_tstrb[7:0]"},
+						"TVALID": { "actual": "S00_AXIS_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/S01_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "S00_AXIS_ACLK"},
+						"ARESETN": { "actual": "S01_AXIS_ARESETN"},
+						"TDATA": { "actual": "S01_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "S01_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "S01_AXIS_tlast[0:0]"},
+						"TREADY": { "actual": "S01_AXIS_tready"},
+						"TSTRB": { "actual": "S01_AXIS_tstrb[7:0]"},
+						"TVALID": { "actual": "S01_AXIS_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/axis_interconnect_0/M00_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "M00_AXIS_ACLK"},
+						"ARESETN": { "actual": "M00_AXIS_ARESETN"},
+						"TDATA": { "actual": "M00_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "M00_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "M00_AXIS_tlast"},
+						"TREADY": { "actual": "M00_AXIS_tready"},
+						"TSTRB": { "actual": "M00_AXIS_tstrb[7:0]"},
+						"TVALID": { "actual": "M00_AXIS_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/axis_interconnect_0/S00_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "S00_AXIS_ACLK"},
+						"ARESETN": { "actual": "S00_AXIS_ARESETN"},
+						"TDATA": { "actual": "S00_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "S00_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "S00_AXIS_tlast"},
+						"TREADY": { "actual": "S00_AXIS_tready"},
+						"TSTRB": { "actual": "S00_AXIS_tstrb[7:0]"},
+						"TVALID": { "actual": "S00_AXIS_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/axis_interconnect_0/S01_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "S01_AXIS_ACLK"},
+						"ARESETN": { "actual": "S01_AXIS_ARESETN"},
+						"TDATA": { "actual": "S01_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "S01_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "S01_AXIS_tlast[0:0]"},
+						"TREADY": { "actual": "S01_AXIS_tready"},
+						"TSTRB": { "actual": "S01_AXIS_tstrb[7:0]"},
+						"TVALID": { "actual": "S01_AXIS_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/axis_interconnect_0/m00_couplers/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "M_AXIS_ACLK"},
+						"ARESETN": { "actual": "M_AXIS_ARESETN"},
+						"TDATA": { "actual": "M_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "M_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "M_AXIS_tlast"},
+						"TREADY": { "actual": "M_AXIS_tready"},
+						"TSTRB": { "actual": "M_AXIS_tstrb[7:0]"},
+						"TVALID": { "actual": "M_AXIS_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/axis_interconnect_0/m00_couplers/S_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "S_AXIS_ACLK"},
+						"ARESETN": { "actual": "S_AXIS_ARESETN"},
+						"TDATA": { "actual": "S_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "S_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "S_AXIS_tlast"},
+						"TREADY": { "actual": "S_AXIS_tready"},
+						"TSTRB": { "actual": "S_AXIS_tstrb[7:0]"},
+						"TVALID": { "actual": "S_AXIS_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/axis_interconnect_0/m00_couplers/m00_regslice/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "m_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "m_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "m_axis_tlast"},
+						"TREADY": { "actual": "m_axis_tready"},
+						"TSTRB": { "actual": "m_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "m_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/axis_interconnect_0/m00_couplers/m00_regslice/S_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "s_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "s_axis_tlast"},
+						"TREADY": { "actual": "s_axis_tready"},
+						"TSTRB": { "actual": "s_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "s_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/axis_interconnect_0/s00_couplers/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "M_AXIS_ACLK"},
+						"ARESETN": { "actual": "M_AXIS_ARESETN"},
+						"TDATA": { "actual": "M_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "M_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "M_AXIS_tlast"},
+						"TREADY": { "actual": "M_AXIS_tready"},
+						"TSTRB": { "actual": "M_AXIS_tstrb[7:0]"},
+						"TVALID": { "actual": "M_AXIS_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/axis_interconnect_0/s00_couplers/S_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "S_AXIS_ACLK"},
+						"ARESETN": { "actual": "S_AXIS_ARESETN"},
+						"TDATA": { "actual": "S_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "S_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "S_AXIS_tlast"},
+						"TREADY": { "actual": "S_AXIS_tready"},
+						"TSTRB": { "actual": "S_AXIS_tstrb[7:0]"},
+						"TVALID": { "actual": "S_AXIS_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/axis_interconnect_0/s00_couplers/s00_regslice/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "m_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "m_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "m_axis_tlast"},
+						"TREADY": { "actual": "m_axis_tready"},
+						"TSTRB": { "actual": "m_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "m_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/axis_interconnect_0/s00_couplers/s00_regslice/S_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "s_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "s_axis_tlast"},
+						"TREADY": { "actual": "s_axis_tready"},
+						"TSTRB": { "actual": "s_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "s_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/axis_interconnect_0/s01_couplers/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "M_AXIS_ACLK"},
+						"ARESETN": { "actual": "M_AXIS_ARESETN"},
+						"TDATA": { "actual": "M_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "M_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "M_AXIS_tlast"},
+						"TREADY": { "actual": "M_AXIS_tready"},
+						"TSTRB": { "actual": "M_AXIS_tstrb[7:0]"},
+						"TVALID": { "actual": "M_AXIS_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/axis_interconnect_0/s01_couplers/S_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "S_AXIS_ACLK"},
+						"ARESETN": { "actual": "S_AXIS_ARESETN"},
+						"TDATA": { "actual": "S_AXIS_tdata[63:0]"},
+						"TKEEP": { "actual": "S_AXIS_tkeep[7:0]"},
+						"TLAST": { "actual": "S_AXIS_tlast[0:0]"},
+						"TREADY": { "actual": "S_AXIS_tready"},
+						"TSTRB": { "actual": "S_AXIS_tstrb[7:0]"},
+						"TVALID": { "actual": "S_AXIS_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/axis_interconnect_0/s01_couplers/s01_regslice/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "m_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "m_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "m_axis_tlast"},
+						"TREADY": { "actual": "m_axis_tready"},
+						"TSTRB": { "actual": "m_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "m_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/axis_interconnect_0/s01_couplers/s01_regslice/S_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "s_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "s_axis_tlast"},
+						"TREADY": { "actual": "s_axis_tready"},
+						"TSTRB": { "actual": "s_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "s_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/IP_Merge/axis_interconnect_0/xbar/M00_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "m_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "m_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "m_axis_tlast[0:0]"},
+						"TREADY": { "actual": "m_axis_tready[0:0]"},
+						"TSTRB": { "actual": "m_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "m_axis_tvalid[0:0]"}
+					}
+				},
+				"/my_stack_block/IP_Merge/axis_interconnect_0/xbar/S00_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "s_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "s_axis_tlast[0:0]"},
+						"TREADY": { "actual": "s_axis_tready[0:0]"},
+						"TSTRB": { "actual": "s_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "s_axis_tvalid[0:0]"}
+					}
+				},
+				"/my_stack_block/IP_Merge/axis_interconnect_0/xbar/S01_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "s_axis_tdata[127:64]"},
+						"TKEEP": { "actual": "s_axis_tkeep[15:8]"},
+						"TLAST": { "actual": "s_axis_tlast[1:1]"},
+						"TREADY": { "actual": "s_axis_tready[1:1]"},
+						"TSTRB": { "actual": "s_axis_tstrb[15:8]"},
+						"TVALID": { "actual": "s_axis_tvalid[1:1]"}
+					}
+				},
+				"/my_stack_block/Mac_Encode/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "M_AXIS_tdata[31:0]"},
+						"TREADY": { "actual": "M_AXIS_tready"},
+						"TVALID": { "actual": "M_AXIS_tvalid"}
+					}
+				},
+				"/my_stack_block/Mac_Encode/S_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "S_AXIS_tdata[55:0]"},
+						"TREADY": { "actual": "S_AXIS_tready"},
+						"TVALID": { "actual": "S_AXIS_tvalid"}
+					}
+				},
+				"/my_stack_block/Mac_Encode/axis_register_slice_0/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "m_axis_tdata[31:0]"},
+						"TREADY": { "actual": "m_axis_tready"},
+						"TVALID": { "actual": "m_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/Mac_Encode/axis_register_slice_0/S_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "s_axis_tdata[31:0]"},
+						"TREADY": { "actual": "s_axis_tready"},
+						"TVALID": { "actual": "s_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/Mac_Encode/axis_register_slice_1/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "m_axis_tdata[55:0]"},
+						"TREADY": { "actual": "m_axis_tready"},
+						"TVALID": { "actual": "m_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/Mac_Encode/axis_register_slice_1/S_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "s_axis_tdata[55:0]"},
+						"TREADY": { "actual": "s_axis_tready"},
+						"TVALID": { "actual": "s_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/Mac_Encode/m_axis_ip": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "m_axis_ip_tdata[63:0]"},
+						"TKEEP": { "actual": "m_axis_ip_tkeep[7:0]"},
+						"TLAST": { "actual": "m_axis_ip_tlast[0:0]"},
+						"TREADY": { "actual": "m_axis_ip_tready"},
+						"TSTRB": { "actual": "m_axis_ip_tstrb[7:0]"},
+						"TVALID": { "actual": "m_axis_ip_tvalid"}
+					}
+				},
+				"/my_stack_block/Mac_Encode/mac_ip_encode_0/m_axis_arp_lookup_request": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "m_axis_arp_lookup_request_TDATA[31:0]"},
+						"TREADY": { "actual": "m_axis_arp_lookup_request_TREADY"},
+						"TVALID": { "actual": "m_axis_arp_lookup_request_TVALID"}
+					}
+				},
+				"/my_stack_block/Mac_Encode/mac_ip_encode_0/m_axis_ip": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "m_axis_ip_TDATA[63:0]"},
+						"TKEEP": { "actual": "m_axis_ip_TKEEP[7:0]"},
+						"TLAST": { "actual": "m_axis_ip_TLAST[0:0]"},
+						"TREADY": { "actual": "m_axis_ip_TREADY"},
+						"TSTRB": { "actual": "m_axis_ip_TSTRB[7:0]"},
+						"TVALID": { "actual": "m_axis_ip_TVALID"}
+					}
+				},
+				"/my_stack_block/Mac_Encode/mac_ip_encode_0/s_axis_arp_lookup_reply": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "s_axis_arp_lookup_reply_TDATA[55:0]"},
+						"TREADY": { "actual": "s_axis_arp_lookup_reply_TREADY"},
+						"TVALID": { "actual": "s_axis_arp_lookup_reply_TVALID"}
+					}
+				},
+				"/my_stack_block/Mac_Encode/mac_ip_encode_0/s_axis_ip": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "s_axis_ip_TDATA[63:0]"},
+						"TKEEP": { "actual": "s_axis_ip_TKEEP[7:0]"},
+						"TLAST": { "actual": "s_axis_ip_TLAST[0:0]"},
+						"TREADY": { "actual": "s_axis_ip_TREADY"},
+						"TSTRB": { "actual": "s_axis_ip_TSTRB[7:0]"},
+						"TVALID": { "actual": "s_axis_ip_TVALID"}
+					}
+				},
+				"/my_stack_block/Mac_Encode/s_axis_ip": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "s_axis_ip_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_ip_tkeep[7:0]"},
+						"TLAST": { "actual": "s_axis_ip_tlast"},
+						"TREADY": { "actual": "s_axis_ip_tready"},
+						"TSTRB": { "actual": "s_axis_ip_tstrb[7:0]"},
+						"TVALID": { "actual": "s_axis_ip_tvalid"}
+					}
+				},
+				"/my_stack_block/UDP/axis_register_slice_1/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "m_axis_tdata[47:0]"},
+						"TREADY": { "actual": "m_axis_tready"},
+						"TVALID": { "actual": "m_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/UDP/axis_register_slice_1/S_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "s_axis_tdata[47:0]"},
+						"TREADY": { "actual": "s_axis_tready"},
+						"TVALID": { "actual": "s_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/UDP/axis_register_slice_3/M_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "m_axis_tdata[47:0]"},
+						"TREADY": { "actual": "m_axis_tready"},
+						"TVALID": { "actual": "m_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/UDP/axis_register_slice_3/S_AXIS": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "s_axis_tdata[47:0]"},
+						"TREADY": { "actual": "s_axis_tready"},
+						"TVALID": { "actual": "s_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/UDP/ipv4_top_0/m_axis_rx_data": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "m_axis_rx_data_TDATA[63:0]"},
+						"TKEEP": { "actual": "m_axis_rx_data_TKEEP[7:0]"},
+						"TLAST": { "actual": "m_axis_rx_data_TLAST[0:0]"},
+						"TREADY": { "actual": "m_axis_rx_data_TREADY"},
+						"TSTRB": { "actual": "m_axis_rx_data_TSTRB[7:0]"},
+						"TVALID": { "actual": "m_axis_rx_data_TVALID"}
+					}
+				},
+				"/my_stack_block/UDP/ipv4_top_0/m_axis_rx_meta": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "m_axis_rx_meta_TDATA[47:0]"},
+						"TREADY": { "actual": "m_axis_rx_meta_TREADY"},
+						"TVALID": { "actual": "m_axis_rx_meta_TVALID"}
+					}
+				},
+				"/my_stack_block/UDP/ipv4_top_0/m_axis_tx_data": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "m_axis_tx_data_TDATA[63:0]"},
+						"TKEEP": { "actual": "m_axis_tx_data_TKEEP[7:0]"},
+						"TLAST": { "actual": "m_axis_tx_data_TLAST[0:0]"},
+						"TREADY": { "actual": "m_axis_tx_data_TREADY"},
+						"TSTRB": { "actual": "m_axis_tx_data_TSTRB[7:0]"},
+						"TVALID": { "actual": "m_axis_tx_data_TVALID"}
+					}
+				},
+				"/my_stack_block/UDP/ipv4_top_0/s_axis_rx_data": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "s_axis_rx_data_TDATA[63:0]"},
+						"TKEEP": { "actual": "s_axis_rx_data_TKEEP[7:0]"},
+						"TLAST": { "actual": "s_axis_rx_data_TLAST[0:0]"},
+						"TREADY": { "actual": "s_axis_rx_data_TREADY"},
+						"TSTRB": { "actual": "s_axis_rx_data_TSTRB[7:0]"},
+						"TVALID": { "actual": "s_axis_rx_data_TVALID"}
+					}
+				},
+				"/my_stack_block/UDP/ipv4_top_0/s_axis_tx_data": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "s_axis_tx_data_TDATA[63:0]"},
+						"TKEEP": { "actual": "s_axis_tx_data_TKEEP[7:0]"},
+						"TLAST": { "actual": "s_axis_tx_data_TLAST[0:0]"},
+						"TREADY": { "actual": "s_axis_tx_data_TREADY"},
+						"TSTRB": { "actual": "s_axis_tx_data_TSTRB[7:0]"},
+						"TVALID": { "actual": "s_axis_tx_data_TVALID"}
+					}
+				},
+				"/my_stack_block/UDP/ipv4_top_0/s_axis_tx_meta": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "s_axis_tx_meta_TDATA[47:0]"},
+						"TREADY": { "actual": "s_axis_tx_meta_TREADY"},
+						"TVALID": { "actual": "s_axis_tx_meta_TVALID"}
+					}
+				},
+				"/my_stack_block/UDP/m_axis_tx_data": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "m_axis_tx_data_tdata[63:0]"},
+						"TKEEP": { "actual": "m_axis_tx_data_tkeep[7:0]"},
+						"TLAST": { "actual": "m_axis_tx_data_tlast[0:0]"},
+						"TREADY": { "actual": "m_axis_tx_data_tready"},
+						"TSTRB": { "actual": "m_axis_tx_data_tstrb[7:0]"},
+						"TVALID": { "actual": "m_axis_tx_data_tvalid"}
+					}
+				},
+				"/my_stack_block/UDP/s_axis_rx_data": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "s_axis_rx_data_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_rx_data_tkeep[7:0]"},
+						"TLAST": { "actual": "s_axis_rx_data_tlast"},
+						"TREADY": { "actual": "s_axis_rx_data_tready"},
+						"TSTRB": { "actual": "s_axis_rx_data_tstrb[7:0]"},
+						"TVALID": { "actual": "s_axis_rx_data_tvalid"}
+					}
+				},
+				"/my_stack_block/UDP/udp_top_0/m_axis_tx_data": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "m_axis_tx_data_TDATA[63:0]"},
+						"TKEEP": { "actual": "m_axis_tx_data_TKEEP[7:0]"},
+						"TLAST": { "actual": "m_axis_tx_data_TLAST[0:0]"},
+						"TREADY": { "actual": "m_axis_tx_data_TREADY"},
+						"TSTRB": { "actual": "m_axis_tx_data_TSTRB[7:0]"},
+						"TVALID": { "actual": "m_axis_tx_data_TVALID"}
+					}
+				},
+				"/my_stack_block/UDP/udp_top_0/m_axis_tx_meta": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "m_axis_tx_meta_TDATA[47:0]"},
+						"TREADY": { "actual": "m_axis_tx_meta_TREADY"},
+						"TVALID": { "actual": "m_axis_tx_meta_TVALID"}
+					}
+				},
+				"/my_stack_block/UDP/udp_top_0/s_axis_rx_data": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "s_axis_rx_data_TDATA[63:0]"},
+						"TKEEP": { "actual": "s_axis_rx_data_TKEEP[7:0]"},
+						"TLAST": { "actual": "s_axis_rx_data_TLAST[0:0]"},
+						"TREADY": { "actual": "s_axis_rx_data_TREADY"},
+						"TSTRB": { "actual": "s_axis_rx_data_TSTRB[7:0]"},
+						"TVALID": { "actual": "s_axis_rx_data_TVALID"}
+					}
+				},
+				"/my_stack_block/UDP/udp_top_0/s_axis_rx_meta": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "ap_clk"},
+						"ARESETN": { "actual": "ap_rst_n"},
+						"TDATA": { "actual": "s_axis_rx_meta_TDATA[47:0]"},
+						"TREADY": { "actual": "s_axis_rx_meta_TREADY"},
+						"TVALID": { "actual": "s_axis_rx_meta_TVALID"}
+					}
+				},
+				"/my_stack_block/m_axis": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "m_axis_tdata[63:0]"},
+						"TKEEP": { "actual": "m_axis_tkeep[7:0]"},
+						"TLAST": { "actual": "m_axis_tlast[0:0]"},
+						"TREADY": { "actual": "m_axis_tready"},
+						"TSTRB": { "actual": "m_axis_tstrb[7:0]"},
+						"TVALID": { "actual": "m_axis_tvalid"}
+					}
+				},
+				"/my_stack_block/m_axis_ip": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "m_axis_ip_tdata[63:0]"},
+						"TKEEP": { "actual": "m_axis_ip_tkeep[7:0]"},
+						"TLAST": { "actual": "m_axis_ip_tlast[0:0]"},
+						"TREADY": { "actual": "m_axis_ip_tready"},
+						"TSTRB": { "actual": "m_axis_ip_tstrb[7:0]"},
+						"TVALID": { "actual": "m_axis_ip_tvalid"}
+					}
+				},
+				"/my_stack_block/s_axis_raw": {
+					"interface": "xilinx.com:interface:axis:1.0",
+					"ports": {
+						"ACLK": { "actual": "aclk"},
+						"ARESETN": { "actual": "aresetn"},
+						"TDATA": { "actual": "s_axis_raw_tdata[63:0]"},
+						"TKEEP": { "actual": "s_axis_raw_tkeep[7:0]"},
+						"TLAST": { "actual": "s_axis_raw_tlast[0:0]"},
+						"TREADY": { "actual": "s_axis_raw_tready"},
+						"TVALID": { "actual": "s_axis_raw_tvalid"}
 					}
 				},
 				"/zynq_ultra_ps_e_0/M_AXI_HPM0_LPD": {

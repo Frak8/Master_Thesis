@@ -84,10 +84,16 @@ public:
   sc_core::sc_in< bool > aresetn;
   sc_core::sc_in< sc_dt::sc_bv<2> > s_axis_tvalid;
   sc_core::sc_out< sc_dt::sc_bv<2> > s_axis_tready;
-  sc_core::sc_in< sc_dt::sc_bv<16> > s_axis_tdata;
+  sc_core::sc_in< sc_dt::sc_bv<128> > s_axis_tdata;
+  sc_core::sc_in< sc_dt::sc_bv<16> > s_axis_tstrb;
+  sc_core::sc_in< sc_dt::sc_bv<16> > s_axis_tkeep;
+  sc_core::sc_in< sc_dt::sc_bv<2> > s_axis_tlast;
   sc_core::sc_out< sc_dt::sc_bv<1> > m_axis_tvalid;
   sc_core::sc_in< sc_dt::sc_bv<1> > m_axis_tready;
-  sc_core::sc_out< sc_dt::sc_bv<8> > m_axis_tdata;
+  sc_core::sc_out< sc_dt::sc_bv<64> > m_axis_tdata;
+  sc_core::sc_out< sc_dt::sc_bv<8> > m_axis_tstrb;
+  sc_core::sc_out< sc_dt::sc_bv<8> > m_axis_tkeep;
+  sc_core::sc_out< sc_dt::sc_bv<1> > m_axis_tlast;
   sc_core::sc_in< sc_dt::sc_bv<2> > s_req_suppress;
   sc_core::sc_out< sc_dt::sc_bv<2> > s_decode_err;
 
@@ -100,38 +106,61 @@ protected:
 
 private:
 
-  xtlm::xaxis_pin2xtlm_t<2,2,2,2,1,1>* mp_S00_AXIS_transactor;
+  xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>* mp_S00_AXIS_transactor;
   xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tvalid_converter_0;
   sc_signal< bool > m_s_axis_tvalid_converter_0_signal;
   xsc::common::scalar2vectorN_converter<2>* mp_s_axis_tready_converter_0;
   sc_signal< bool > m_s_axis_tready_converter_0_signal;
-  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tdata_converter_0;
-  sc_signal< sc_bv<16> > m_s_axis_tdata_converter_0_signal;
-  xtlm::xaxis_xtlm2pin_t<1,1,1,1,1,1>* mp_M00_AXIS_transactor;
+  xsc::common::vector2vector_converter<128,128>* mp_s_axis_tdata_converter_0;
+  sc_signal< sc_bv<128> > m_s_axis_tdata_converter_0_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tstrb_converter_0;
+  sc_signal< sc_bv<16> > m_s_axis_tstrb_converter_0_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tkeep_converter_0;
+  sc_signal< sc_bv<16> > m_s_axis_tkeep_converter_0_signal;
+  xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tlast_converter_0;
+  sc_signal< bool > m_s_axis_tlast_converter_0_signal;
+  xtlm::xaxis_xtlm2pin_t<8,1,1,1,1,1>* mp_M00_AXIS_transactor;
   xsc::common::scalar2vectorN_converter<1>* mp_m_axis_tvalid_converter;
   sc_signal< bool > m_m_axis_tvalid_converter_signal;
   xsc::common::vectorN2scalar_converter<1>* mp_m_axis_tready_converter;
   sc_signal< bool > m_m_axis_tready_converter_signal;
-  xtlm::xaxis_pin2xtlm_t<2,2,2,2,1,1>* mp_S01_AXIS_transactor;
+  xsc::common::scalar2vectorN_converter<1>* mp_m_axis_tlast_converter;
+  sc_signal< bool > m_m_axis_tlast_converter_signal;
+  xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>* mp_S01_AXIS_transactor;
   xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tvalid_converter_1;
   sc_signal< bool > m_s_axis_tvalid_converter_1_signal;
   xsc::common::scalar2vectorN_converter<2>* mp_s_axis_tready_converter_1;
   sc_signal< bool > m_s_axis_tready_converter_1_signal;
-  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tdata_converter_1;
-  sc_signal< sc_bv<16> > m_s_axis_tdata_converter_1_signal;
+  xsc::common::vector2vector_converter<128,128>* mp_s_axis_tdata_converter_1;
+  sc_signal< sc_bv<128> > m_s_axis_tdata_converter_1_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tstrb_converter_1;
+  sc_signal< sc_bv<16> > m_s_axis_tstrb_converter_1_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tkeep_converter_1;
+  sc_signal< sc_bv<16> > m_s_axis_tkeep_converter_1_signal;
+  xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tlast_converter_1;
+  sc_signal< bool > m_s_axis_tlast_converter_1_signal;
 
-  xsc::xsc_split<16, 2> * mp_s_axis_split_tdata;
-  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tdata_out_0;
-  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tdata_out_1;
+  xsc::xsc_split<128, 2> * mp_s_axis_split_tdata;
+  sc_signal<sc_dt::sc_bv<128> > s_axis_split_tdata_out_0;
+  sc_signal<sc_dt::sc_bv<128> > s_axis_split_tdata_out_1;
 
 
 
+  xsc::xsc_split<16, 2> * mp_s_axis_split_tkeep;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tkeep_out_0;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tkeep_out_1;
 
+  xsc::xsc_split<2, 2> * mp_s_axis_split_tlast;
+  sc_signal<sc_dt::sc_bv<2> > s_axis_split_tlast_out_0;
+  sc_signal<sc_dt::sc_bv<2> > s_axis_split_tlast_out_1;
 
   xsc::xsc_concatenator<2, 2> * mp_s_axis_concat_tready;
   sc_signal<sc_dt::sc_bv<2> > s_axis_concat_tready_out_0;
   sc_signal<sc_dt::sc_bv<2> > s_axis_concat_tready_out_1;
 
+  xsc::xsc_split<16, 2> * mp_s_axis_split_tstrb;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tstrb_out_0;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tstrb_out_1;
 
 
   xsc::xsc_split<2, 2> * mp_s_axis_split_tvalid;
@@ -158,10 +187,16 @@ public:
   sc_core::sc_in< bool > aresetn;
   sc_core::sc_in< sc_dt::sc_bv<2> > s_axis_tvalid;
   sc_core::sc_out< sc_dt::sc_bv<2> > s_axis_tready;
-  sc_core::sc_in< sc_dt::sc_bv<16> > s_axis_tdata;
+  sc_core::sc_in< sc_dt::sc_bv<128> > s_axis_tdata;
+  sc_core::sc_in< sc_dt::sc_bv<16> > s_axis_tstrb;
+  sc_core::sc_in< sc_dt::sc_bv<16> > s_axis_tkeep;
+  sc_core::sc_in< sc_dt::sc_bv<2> > s_axis_tlast;
   sc_core::sc_out< sc_dt::sc_bv<1> > m_axis_tvalid;
   sc_core::sc_in< sc_dt::sc_bv<1> > m_axis_tready;
-  sc_core::sc_out< sc_dt::sc_bv<8> > m_axis_tdata;
+  sc_core::sc_out< sc_dt::sc_bv<64> > m_axis_tdata;
+  sc_core::sc_out< sc_dt::sc_bv<8> > m_axis_tstrb;
+  sc_core::sc_out< sc_dt::sc_bv<8> > m_axis_tkeep;
+  sc_core::sc_out< sc_dt::sc_bv<1> > m_axis_tlast;
   sc_core::sc_in< sc_dt::sc_bv<2> > s_req_suppress;
   sc_core::sc_out< sc_dt::sc_bv<2> > s_decode_err;
 
@@ -174,38 +209,61 @@ protected:
 
 private:
 
-  xtlm::xaxis_pin2xtlm_t<2,2,2,2,1,1>* mp_S00_AXIS_transactor;
+  xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>* mp_S00_AXIS_transactor;
   xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tvalid_converter_0;
   sc_signal< bool > m_s_axis_tvalid_converter_0_signal;
   xsc::common::scalar2vectorN_converter<2>* mp_s_axis_tready_converter_0;
   sc_signal< bool > m_s_axis_tready_converter_0_signal;
-  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tdata_converter_0;
-  sc_signal< sc_bv<16> > m_s_axis_tdata_converter_0_signal;
-  xtlm::xaxis_xtlm2pin_t<1,1,1,1,1,1>* mp_M00_AXIS_transactor;
+  xsc::common::vector2vector_converter<128,128>* mp_s_axis_tdata_converter_0;
+  sc_signal< sc_bv<128> > m_s_axis_tdata_converter_0_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tstrb_converter_0;
+  sc_signal< sc_bv<16> > m_s_axis_tstrb_converter_0_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tkeep_converter_0;
+  sc_signal< sc_bv<16> > m_s_axis_tkeep_converter_0_signal;
+  xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tlast_converter_0;
+  sc_signal< bool > m_s_axis_tlast_converter_0_signal;
+  xtlm::xaxis_xtlm2pin_t<8,1,1,1,1,1>* mp_M00_AXIS_transactor;
   xsc::common::scalar2vectorN_converter<1>* mp_m_axis_tvalid_converter;
   sc_signal< bool > m_m_axis_tvalid_converter_signal;
   xsc::common::vectorN2scalar_converter<1>* mp_m_axis_tready_converter;
   sc_signal< bool > m_m_axis_tready_converter_signal;
-  xtlm::xaxis_pin2xtlm_t<2,2,2,2,1,1>* mp_S01_AXIS_transactor;
+  xsc::common::scalar2vectorN_converter<1>* mp_m_axis_tlast_converter;
+  sc_signal< bool > m_m_axis_tlast_converter_signal;
+  xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>* mp_S01_AXIS_transactor;
   xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tvalid_converter_1;
   sc_signal< bool > m_s_axis_tvalid_converter_1_signal;
   xsc::common::scalar2vectorN_converter<2>* mp_s_axis_tready_converter_1;
   sc_signal< bool > m_s_axis_tready_converter_1_signal;
-  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tdata_converter_1;
-  sc_signal< sc_bv<16> > m_s_axis_tdata_converter_1_signal;
+  xsc::common::vector2vector_converter<128,128>* mp_s_axis_tdata_converter_1;
+  sc_signal< sc_bv<128> > m_s_axis_tdata_converter_1_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tstrb_converter_1;
+  sc_signal< sc_bv<16> > m_s_axis_tstrb_converter_1_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tkeep_converter_1;
+  sc_signal< sc_bv<16> > m_s_axis_tkeep_converter_1_signal;
+  xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tlast_converter_1;
+  sc_signal< bool > m_s_axis_tlast_converter_1_signal;
 
-  xsc::xsc_split<16, 2> * mp_s_axis_split_tdata;
-  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tdata_out_0;
-  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tdata_out_1;
+  xsc::xsc_split<128, 2> * mp_s_axis_split_tdata;
+  sc_signal<sc_dt::sc_bv<128> > s_axis_split_tdata_out_0;
+  sc_signal<sc_dt::sc_bv<128> > s_axis_split_tdata_out_1;
 
 
 
+  xsc::xsc_split<16, 2> * mp_s_axis_split_tkeep;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tkeep_out_0;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tkeep_out_1;
 
+  xsc::xsc_split<2, 2> * mp_s_axis_split_tlast;
+  sc_signal<sc_dt::sc_bv<2> > s_axis_split_tlast_out_0;
+  sc_signal<sc_dt::sc_bv<2> > s_axis_split_tlast_out_1;
 
   xsc::xsc_concatenator<2, 2> * mp_s_axis_concat_tready;
   sc_signal<sc_dt::sc_bv<2> > s_axis_concat_tready_out_0;
   sc_signal<sc_dt::sc_bv<2> > s_axis_concat_tready_out_1;
 
+  xsc::xsc_split<16, 2> * mp_s_axis_split_tstrb;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tstrb_out_0;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tstrb_out_1;
 
 
   xsc::xsc_split<2, 2> * mp_s_axis_split_tvalid;
@@ -232,10 +290,16 @@ public:
   sc_core::sc_in< bool > aresetn;
   sc_core::sc_in< sc_dt::sc_bv<2> > s_axis_tvalid;
   sc_core::sc_out< sc_dt::sc_bv<2> > s_axis_tready;
-  sc_core::sc_in< sc_dt::sc_bv<16> > s_axis_tdata;
+  sc_core::sc_in< sc_dt::sc_bv<128> > s_axis_tdata;
+  sc_core::sc_in< sc_dt::sc_bv<16> > s_axis_tstrb;
+  sc_core::sc_in< sc_dt::sc_bv<16> > s_axis_tkeep;
+  sc_core::sc_in< sc_dt::sc_bv<2> > s_axis_tlast;
   sc_core::sc_out< sc_dt::sc_bv<1> > m_axis_tvalid;
   sc_core::sc_in< sc_dt::sc_bv<1> > m_axis_tready;
-  sc_core::sc_out< sc_dt::sc_bv<8> > m_axis_tdata;
+  sc_core::sc_out< sc_dt::sc_bv<64> > m_axis_tdata;
+  sc_core::sc_out< sc_dt::sc_bv<8> > m_axis_tstrb;
+  sc_core::sc_out< sc_dt::sc_bv<8> > m_axis_tkeep;
+  sc_core::sc_out< sc_dt::sc_bv<1> > m_axis_tlast;
   sc_core::sc_in< sc_dt::sc_bv<2> > s_req_suppress;
   sc_core::sc_out< sc_dt::sc_bv<2> > s_decode_err;
 
@@ -248,38 +312,61 @@ protected:
 
 private:
 
-  xtlm::xaxis_pin2xtlm_t<2,2,2,2,1,1>* mp_S00_AXIS_transactor;
+  xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>* mp_S00_AXIS_transactor;
   xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tvalid_converter_0;
   sc_signal< bool > m_s_axis_tvalid_converter_0_signal;
   xsc::common::scalar2vectorN_converter<2>* mp_s_axis_tready_converter_0;
   sc_signal< bool > m_s_axis_tready_converter_0_signal;
-  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tdata_converter_0;
-  sc_signal< sc_bv<16> > m_s_axis_tdata_converter_0_signal;
-  xtlm::xaxis_xtlm2pin_t<1,1,1,1,1,1>* mp_M00_AXIS_transactor;
+  xsc::common::vector2vector_converter<128,128>* mp_s_axis_tdata_converter_0;
+  sc_signal< sc_bv<128> > m_s_axis_tdata_converter_0_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tstrb_converter_0;
+  sc_signal< sc_bv<16> > m_s_axis_tstrb_converter_0_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tkeep_converter_0;
+  sc_signal< sc_bv<16> > m_s_axis_tkeep_converter_0_signal;
+  xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tlast_converter_0;
+  sc_signal< bool > m_s_axis_tlast_converter_0_signal;
+  xtlm::xaxis_xtlm2pin_t<8,1,1,1,1,1>* mp_M00_AXIS_transactor;
   xsc::common::scalar2vectorN_converter<1>* mp_m_axis_tvalid_converter;
   sc_signal< bool > m_m_axis_tvalid_converter_signal;
   xsc::common::vectorN2scalar_converter<1>* mp_m_axis_tready_converter;
   sc_signal< bool > m_m_axis_tready_converter_signal;
-  xtlm::xaxis_pin2xtlm_t<2,2,2,2,1,1>* mp_S01_AXIS_transactor;
+  xsc::common::scalar2vectorN_converter<1>* mp_m_axis_tlast_converter;
+  sc_signal< bool > m_m_axis_tlast_converter_signal;
+  xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>* mp_S01_AXIS_transactor;
   xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tvalid_converter_1;
   sc_signal< bool > m_s_axis_tvalid_converter_1_signal;
   xsc::common::scalar2vectorN_converter<2>* mp_s_axis_tready_converter_1;
   sc_signal< bool > m_s_axis_tready_converter_1_signal;
-  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tdata_converter_1;
-  sc_signal< sc_bv<16> > m_s_axis_tdata_converter_1_signal;
+  xsc::common::vector2vector_converter<128,128>* mp_s_axis_tdata_converter_1;
+  sc_signal< sc_bv<128> > m_s_axis_tdata_converter_1_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tstrb_converter_1;
+  sc_signal< sc_bv<16> > m_s_axis_tstrb_converter_1_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tkeep_converter_1;
+  sc_signal< sc_bv<16> > m_s_axis_tkeep_converter_1_signal;
+  xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tlast_converter_1;
+  sc_signal< bool > m_s_axis_tlast_converter_1_signal;
 
-  xsc::xsc_split<16, 2> * mp_s_axis_split_tdata;
-  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tdata_out_0;
-  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tdata_out_1;
+  xsc::xsc_split<128, 2> * mp_s_axis_split_tdata;
+  sc_signal<sc_dt::sc_bv<128> > s_axis_split_tdata_out_0;
+  sc_signal<sc_dt::sc_bv<128> > s_axis_split_tdata_out_1;
 
 
 
+  xsc::xsc_split<16, 2> * mp_s_axis_split_tkeep;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tkeep_out_0;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tkeep_out_1;
 
+  xsc::xsc_split<2, 2> * mp_s_axis_split_tlast;
+  sc_signal<sc_dt::sc_bv<2> > s_axis_split_tlast_out_0;
+  sc_signal<sc_dt::sc_bv<2> > s_axis_split_tlast_out_1;
 
   xsc::xsc_concatenator<2, 2> * mp_s_axis_concat_tready;
   sc_signal<sc_dt::sc_bv<2> > s_axis_concat_tready_out_0;
   sc_signal<sc_dt::sc_bv<2> > s_axis_concat_tready_out_1;
 
+  xsc::xsc_split<16, 2> * mp_s_axis_split_tstrb;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tstrb_out_0;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tstrb_out_1;
 
 
   xsc::xsc_split<2, 2> * mp_s_axis_split_tvalid;
@@ -310,10 +397,16 @@ public:
   sc_core::sc_in< bool > aresetn;
   sc_core::sc_in< sc_dt::sc_bv<2> > s_axis_tvalid;
   sc_core::sc_out< sc_dt::sc_bv<2> > s_axis_tready;
-  sc_core::sc_in< sc_dt::sc_bv<16> > s_axis_tdata;
+  sc_core::sc_in< sc_dt::sc_bv<128> > s_axis_tdata;
+  sc_core::sc_in< sc_dt::sc_bv<16> > s_axis_tstrb;
+  sc_core::sc_in< sc_dt::sc_bv<16> > s_axis_tkeep;
+  sc_core::sc_in< sc_dt::sc_bv<2> > s_axis_tlast;
   sc_core::sc_out< sc_dt::sc_bv<1> > m_axis_tvalid;
   sc_core::sc_in< sc_dt::sc_bv<1> > m_axis_tready;
-  sc_core::sc_out< sc_dt::sc_bv<8> > m_axis_tdata;
+  sc_core::sc_out< sc_dt::sc_bv<64> > m_axis_tdata;
+  sc_core::sc_out< sc_dt::sc_bv<8> > m_axis_tstrb;
+  sc_core::sc_out< sc_dt::sc_bv<8> > m_axis_tkeep;
+  sc_core::sc_out< sc_dt::sc_bv<1> > m_axis_tlast;
   sc_core::sc_in< sc_dt::sc_bv<2> > s_req_suppress;
   sc_core::sc_out< sc_dt::sc_bv<2> > s_decode_err;
 
@@ -326,38 +419,61 @@ protected:
 
 private:
 
-  xtlm::xaxis_pin2xtlm_t<2,2,2,2,1,1>* mp_S00_AXIS_transactor;
+  xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>* mp_S00_AXIS_transactor;
   xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tvalid_converter_0;
   sc_signal< bool > m_s_axis_tvalid_converter_0_signal;
   xsc::common::scalar2vectorN_converter<2>* mp_s_axis_tready_converter_0;
   sc_signal< bool > m_s_axis_tready_converter_0_signal;
-  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tdata_converter_0;
-  sc_signal< sc_bv<16> > m_s_axis_tdata_converter_0_signal;
-  xtlm::xaxis_xtlm2pin_t<1,1,1,1,1,1>* mp_M00_AXIS_transactor;
+  xsc::common::vector2vector_converter<128,128>* mp_s_axis_tdata_converter_0;
+  sc_signal< sc_bv<128> > m_s_axis_tdata_converter_0_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tstrb_converter_0;
+  sc_signal< sc_bv<16> > m_s_axis_tstrb_converter_0_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tkeep_converter_0;
+  sc_signal< sc_bv<16> > m_s_axis_tkeep_converter_0_signal;
+  xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tlast_converter_0;
+  sc_signal< bool > m_s_axis_tlast_converter_0_signal;
+  xtlm::xaxis_xtlm2pin_t<8,1,1,1,1,1>* mp_M00_AXIS_transactor;
   xsc::common::scalar2vectorN_converter<1>* mp_m_axis_tvalid_converter;
   sc_signal< bool > m_m_axis_tvalid_converter_signal;
   xsc::common::vectorN2scalar_converter<1>* mp_m_axis_tready_converter;
   sc_signal< bool > m_m_axis_tready_converter_signal;
-  xtlm::xaxis_pin2xtlm_t<2,2,2,2,1,1>* mp_S01_AXIS_transactor;
+  xsc::common::scalar2vectorN_converter<1>* mp_m_axis_tlast_converter;
+  sc_signal< bool > m_m_axis_tlast_converter_signal;
+  xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>* mp_S01_AXIS_transactor;
   xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tvalid_converter_1;
   sc_signal< bool > m_s_axis_tvalid_converter_1_signal;
   xsc::common::scalar2vectorN_converter<2>* mp_s_axis_tready_converter_1;
   sc_signal< bool > m_s_axis_tready_converter_1_signal;
-  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tdata_converter_1;
-  sc_signal< sc_bv<16> > m_s_axis_tdata_converter_1_signal;
+  xsc::common::vector2vector_converter<128,128>* mp_s_axis_tdata_converter_1;
+  sc_signal< sc_bv<128> > m_s_axis_tdata_converter_1_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tstrb_converter_1;
+  sc_signal< sc_bv<16> > m_s_axis_tstrb_converter_1_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tkeep_converter_1;
+  sc_signal< sc_bv<16> > m_s_axis_tkeep_converter_1_signal;
+  xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tlast_converter_1;
+  sc_signal< bool > m_s_axis_tlast_converter_1_signal;
 
-  xsc::xsc_split<16, 2> * mp_s_axis_split_tdata;
-  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tdata_out_0;
-  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tdata_out_1;
+  xsc::xsc_split<128, 2> * mp_s_axis_split_tdata;
+  sc_signal<sc_dt::sc_bv<128> > s_axis_split_tdata_out_0;
+  sc_signal<sc_dt::sc_bv<128> > s_axis_split_tdata_out_1;
 
 
 
+  xsc::xsc_split<16, 2> * mp_s_axis_split_tkeep;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tkeep_out_0;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tkeep_out_1;
 
+  xsc::xsc_split<2, 2> * mp_s_axis_split_tlast;
+  sc_signal<sc_dt::sc_bv<2> > s_axis_split_tlast_out_0;
+  sc_signal<sc_dt::sc_bv<2> > s_axis_split_tlast_out_1;
 
   xsc::xsc_concatenator<2, 2> * mp_s_axis_concat_tready;
   sc_signal<sc_dt::sc_bv<2> > s_axis_concat_tready_out_0;
   sc_signal<sc_dt::sc_bv<2> > s_axis_concat_tready_out_1;
 
+  xsc::xsc_split<16, 2> * mp_s_axis_split_tstrb;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tstrb_out_0;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tstrb_out_1;
 
 
   xsc::xsc_split<2, 2> * mp_s_axis_split_tvalid;
@@ -395,10 +511,16 @@ public:
   sc_core::sc_in< bool > aresetn;
   sc_core::sc_in< sc_dt::sc_bv<2> > s_axis_tvalid;
   sc_core::sc_out< sc_dt::sc_bv<2> > s_axis_tready;
-  sc_core::sc_in< sc_dt::sc_bv<16> > s_axis_tdata;
+  sc_core::sc_in< sc_dt::sc_bv<128> > s_axis_tdata;
+  sc_core::sc_in< sc_dt::sc_bv<16> > s_axis_tstrb;
+  sc_core::sc_in< sc_dt::sc_bv<16> > s_axis_tkeep;
+  sc_core::sc_in< sc_dt::sc_bv<2> > s_axis_tlast;
   sc_core::sc_out< sc_dt::sc_bv<1> > m_axis_tvalid;
   sc_core::sc_in< sc_dt::sc_bv<1> > m_axis_tready;
-  sc_core::sc_out< sc_dt::sc_bv<8> > m_axis_tdata;
+  sc_core::sc_out< sc_dt::sc_bv<64> > m_axis_tdata;
+  sc_core::sc_out< sc_dt::sc_bv<8> > m_axis_tstrb;
+  sc_core::sc_out< sc_dt::sc_bv<8> > m_axis_tkeep;
+  sc_core::sc_out< sc_dt::sc_bv<1> > m_axis_tlast;
   sc_core::sc_in< sc_dt::sc_bv<2> > s_req_suppress;
   sc_core::sc_out< sc_dt::sc_bv<2> > s_decode_err;
 
@@ -411,38 +533,61 @@ protected:
 
 private:
 
-  xtlm::xaxis_pin2xtlm_t<2,2,2,2,1,1>* mp_S00_AXIS_transactor;
+  xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>* mp_S00_AXIS_transactor;
   xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tvalid_converter_0;
   sc_signal< bool > m_s_axis_tvalid_converter_0_signal;
   xsc::common::scalar2vectorN_converter<2>* mp_s_axis_tready_converter_0;
   sc_signal< bool > m_s_axis_tready_converter_0_signal;
-  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tdata_converter_0;
-  sc_signal< sc_bv<16> > m_s_axis_tdata_converter_0_signal;
-  xtlm::xaxis_xtlm2pin_t<1,1,1,1,1,1>* mp_M00_AXIS_transactor;
+  xsc::common::vector2vector_converter<128,128>* mp_s_axis_tdata_converter_0;
+  sc_signal< sc_bv<128> > m_s_axis_tdata_converter_0_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tstrb_converter_0;
+  sc_signal< sc_bv<16> > m_s_axis_tstrb_converter_0_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tkeep_converter_0;
+  sc_signal< sc_bv<16> > m_s_axis_tkeep_converter_0_signal;
+  xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tlast_converter_0;
+  sc_signal< bool > m_s_axis_tlast_converter_0_signal;
+  xtlm::xaxis_xtlm2pin_t<8,1,1,1,1,1>* mp_M00_AXIS_transactor;
   xsc::common::scalar2vectorN_converter<1>* mp_m_axis_tvalid_converter;
   sc_signal< bool > m_m_axis_tvalid_converter_signal;
   xsc::common::vectorN2scalar_converter<1>* mp_m_axis_tready_converter;
   sc_signal< bool > m_m_axis_tready_converter_signal;
-  xtlm::xaxis_pin2xtlm_t<2,2,2,2,1,1>* mp_S01_AXIS_transactor;
+  xsc::common::scalar2vectorN_converter<1>* mp_m_axis_tlast_converter;
+  sc_signal< bool > m_m_axis_tlast_converter_signal;
+  xtlm::xaxis_pin2xtlm_t<16,2,2,2,1,1>* mp_S01_AXIS_transactor;
   xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tvalid_converter_1;
   sc_signal< bool > m_s_axis_tvalid_converter_1_signal;
   xsc::common::scalar2vectorN_converter<2>* mp_s_axis_tready_converter_1;
   sc_signal< bool > m_s_axis_tready_converter_1_signal;
-  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tdata_converter_1;
-  sc_signal< sc_bv<16> > m_s_axis_tdata_converter_1_signal;
+  xsc::common::vector2vector_converter<128,128>* mp_s_axis_tdata_converter_1;
+  sc_signal< sc_bv<128> > m_s_axis_tdata_converter_1_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tstrb_converter_1;
+  sc_signal< sc_bv<16> > m_s_axis_tstrb_converter_1_signal;
+  xsc::common::vector2vector_converter<16,16>* mp_s_axis_tkeep_converter_1;
+  sc_signal< sc_bv<16> > m_s_axis_tkeep_converter_1_signal;
+  xsc::common::vectorN2scalar_converter<2>* mp_s_axis_tlast_converter_1;
+  sc_signal< bool > m_s_axis_tlast_converter_1_signal;
 
-  xsc::xsc_split<16, 2> * mp_s_axis_split_tdata;
-  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tdata_out_0;
-  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tdata_out_1;
+  xsc::xsc_split<128, 2> * mp_s_axis_split_tdata;
+  sc_signal<sc_dt::sc_bv<128> > s_axis_split_tdata_out_0;
+  sc_signal<sc_dt::sc_bv<128> > s_axis_split_tdata_out_1;
 
 
 
+  xsc::xsc_split<16, 2> * mp_s_axis_split_tkeep;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tkeep_out_0;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tkeep_out_1;
 
+  xsc::xsc_split<2, 2> * mp_s_axis_split_tlast;
+  sc_signal<sc_dt::sc_bv<2> > s_axis_split_tlast_out_0;
+  sc_signal<sc_dt::sc_bv<2> > s_axis_split_tlast_out_1;
 
   xsc::xsc_concatenator<2, 2> * mp_s_axis_concat_tready;
   sc_signal<sc_dt::sc_bv<2> > s_axis_concat_tready_out_0;
   sc_signal<sc_dt::sc_bv<2> > s_axis_concat_tready_out_1;
 
+  xsc::xsc_split<16, 2> * mp_s_axis_split_tstrb;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tstrb_out_0;
+  sc_signal<sc_dt::sc_bv<16> > s_axis_split_tstrb_out_1;
 
 
   xsc::xsc_split<2, 2> * mp_s_axis_split_tvalid;

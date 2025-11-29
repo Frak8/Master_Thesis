@@ -70,10 +70,16 @@ module Clean_Imp_xbar_4 (
   input bit_as_bool aresetn,
   input bit [1 : 0] s_axis_tvalid,
   output bit [1 : 0] s_axis_tready,
-  input bit [15 : 0] s_axis_tdata,
+  input bit [127 : 0] s_axis_tdata,
+  input bit [15 : 0] s_axis_tstrb,
+  input bit [15 : 0] s_axis_tkeep,
+  input bit [1 : 0] s_axis_tlast,
   output bit [0 : 0] m_axis_tvalid,
   input bit [0 : 0] m_axis_tready,
-  output bit [7 : 0] m_axis_tdata,
+  output bit [63 : 0] m_axis_tdata,
+  output bit [7 : 0] m_axis_tstrb,
+  output bit [7 : 0] m_axis_tkeep,
+  output bit [0 : 0] m_axis_tlast,
   input bit [1 : 0] s_req_suppress,
   output bit [1 : 0] s_decode_err
 );
@@ -82,17 +88,23 @@ endmodule
 
 `ifdef XCELIUM
 (* XMSC_MODULE_EXPORT *)
-module Clean_Imp_xbar_4 (aclk,aresetn,s_axis_tvalid,s_axis_tready,s_axis_tdata,m_axis_tvalid,m_axis_tready,m_axis_tdata,s_req_suppress,s_decode_err)
+module Clean_Imp_xbar_4 (aclk,aresetn,s_axis_tvalid,s_axis_tready,s_axis_tdata,s_axis_tstrb,s_axis_tkeep,s_axis_tlast,m_axis_tvalid,m_axis_tready,m_axis_tdata,m_axis_tstrb,m_axis_tkeep,m_axis_tlast,s_req_suppress,s_decode_err)
 (* integer foreign = "SystemC";
 *);
   input bit aclk;
   input bit aresetn;
   input bit [1 : 0] s_axis_tvalid;
   output wire [1 : 0] s_axis_tready;
-  input bit [15 : 0] s_axis_tdata;
+  input bit [127 : 0] s_axis_tdata;
+  input bit [15 : 0] s_axis_tstrb;
+  input bit [15 : 0] s_axis_tkeep;
+  input bit [1 : 0] s_axis_tlast;
   output wire [0 : 0] m_axis_tvalid;
   input bit [0 : 0] m_axis_tready;
-  output wire [7 : 0] m_axis_tdata;
+  output wire [63 : 0] m_axis_tdata;
+  output wire [7 : 0] m_axis_tstrb;
+  output wire [7 : 0] m_axis_tkeep;
+  output wire [0 : 0] m_axis_tlast;
   input bit [1 : 0] s_req_suppress;
   output wire [1 : 0] s_decode_err;
 endmodule

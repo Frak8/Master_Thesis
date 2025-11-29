@@ -2,9 +2,9 @@
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
     "xci_name": "Clean_Imp_arp_server_subnet_0_0",
-    "cell_name": "my_stack_block/ARP/arp_server_subnet_0",
+    "cell_name": "arp_server_subnet_0",
     "component_reference": "ethz.systems.fpga:hls:arp_server_subnet:1.1",
-    "ip_revision": "2114236869",
+    "ip_revision": "2114368507",
     "gen_directory": "../../../../../../Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_arp_server_subnet_0_0",
     "parameters": {
       "component_parameters": {
@@ -31,7 +31,7 @@
       },
       "runtime_parameters": {
         "IPCONTEXT": [ { "value": "IP_Integrator" } ],
-        "IPREVISION": [ { "value": "2114236869" } ],
+        "IPREVISION": [ { "value": "2114368507" } ],
         "MANAGED": [ { "value": "TRUE" } ],
         "OUTPUTDIR": [ { "value": "../../../../../../Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_arp_server_subnet_0_0" } ],
         "SELECTEDSIMMODEL": [ { "value": "" } ],

@@ -34,11 +34,11 @@ preplace netloc axi_dma_0_M_AXIS_MM2S 1 2 2 1720 430 2080
 preplace netloc axi_ethernet_0_mdio 1 5 1 2870 700n
 preplace netloc axi_ethernet_0_rgmii 1 5 1 2860 720n
 preplace netloc axi_interconnect_0_M00_AXI 1 2 1 1350 270n
-preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_LPD 1 1 2 718 150 1350
-preplace netloc s_axis_raw_1 1 4 2 2500 610 2830
-preplace netloc my_stack_block_m_axis_ip 1 4 2 2510 620 2840
-preplace netloc my_stack_block_m_axis 1 4 2 2490 600 2850
 preplace netloc axi_interconnect_0_M01_AXI 1 2 3 N 1092 N 1092 N
+preplace netloc my_stack_block_m_axis 1 4 2 2490 600 2850
+preplace netloc my_stack_block_m_axis_ip 1 4 2 2510 620 2840
+preplace netloc s_axis_raw_1 1 4 2 2500 610 2830
+preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_LPD 1 1 2 718 150 1350
 levelinfo -pg 1 -3460 580 1038 1900 2270 2670 2890
 pagesize -pg 1 -db -bbox -sgen -3610 -680 4700 1860
 "

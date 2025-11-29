@@ -106,7 +106,7 @@ start_step init_design
 set ACTIVE_STEP init_design
 set rc [catch {
   create_msg_db init_design.pb
-  set_param bd.open.in_stealth_mode 2
+  set_param bd.open.in_stealth_mode 1
   set_param chipscope.maxJobs 8
   set_param runs.launchOptions { -jobs 32  }
 OPTRACE "create in-memory project" START { }

@@ -2,7 +2,7 @@
 // Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-// Date        : Thu Nov 20 17:38:17 2025
+// Date        : Thu Nov 20 23:44:15 2025
 // Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 // Command     : write_verilog -force -mode funcsim -rename_top Clean_Imp_xbar_4 -prefix
 //               Clean_Imp_xbar_4_ Clean_Imp_xbar_4_sim_netlist.v
@@ -21,30 +21,48 @@ module Clean_Imp_xbar_4
     s_axis_tvalid,
     s_axis_tready,
     s_axis_tdata,
+    s_axis_tstrb,
+    s_axis_tkeep,
+    s_axis_tlast,
     m_axis_tvalid,
     m_axis_tready,
     m_axis_tdata,
+    m_axis_tstrb,
+    m_axis_tkeep,
+    m_axis_tlast,
     s_req_suppress,
     s_decode_err);
   (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLKIF CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLKIF, ASSOCIATED_BUSIF M00_AXIS:M01_AXIS:M02_AXIS:M03_AXIS:M04_AXIS:M05_AXIS:M06_AXIS:M07_AXIS:M08_AXIS:M09_AXIS:M10_AXIS:M11_AXIS:M12_AXIS:M13_AXIS:M14_AXIS:M15_AXIS:S00_AXIS:S01_AXIS:S02_AXIS:S03_AXIS:S04_AXIS:S05_AXIS:S06_AXIS:S07_AXIS:S08_AXIS:S09_AXIS:S10_AXIS:S11_AXIS:S12_AXIS:S13_AXIS:S14_AXIS:S15_AXIS, ASSOCIATED_RESET aresetn, ASSOCIATED_CLKEN aclken, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, INSERT_VIP 0" *) input aclk;
   (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 RSTIF RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME RSTIF, POLARITY ACTIVE_LOW, INSERT_VIP 0, TYPE INTERCONNECT" *) input aresetn;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 S00_AXIS TVALID [0:0] [0:0], xilinx.com:interface:axis:1.0 S01_AXIS TVALID [0:0] [1:1]" *) input [1:0]s_axis_tvalid;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 S00_AXIS TREADY [0:0] [0:0], xilinx.com:interface:axis:1.0 S01_AXIS TREADY [0:0] [1:1]" *) output [1:0]s_axis_tready;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 S00_AXIS TDATA [7:0] [7:0], xilinx.com:interface:axis:1.0 S01_AXIS TDATA [7:0] [15:8]" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME S00_AXIS, TDATA_NUM_BYTES 1, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 0, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, LAYERED_METADATA undef, INSERT_VIP 0, XIL_INTERFACENAME S01_AXIS, TDATA_NUM_BYTES 1, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 0, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, LAYERED_METADATA undef, INSERT_VIP 0" *) input [15:0]s_axis_tdata;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 S00_AXIS TDATA [63:0] [63:0], xilinx.com:interface:axis:1.0 S01_AXIS TDATA [63:0] [127:64]" *) input [127:0]s_axis_tdata;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 S00_AXIS TSTRB [7:0] [7:0], xilinx.com:interface:axis:1.0 S01_AXIS TSTRB [7:0] [15:8]" *) input [15:0]s_axis_tstrb;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 S00_AXIS TKEEP [7:0] [7:0], xilinx.com:interface:axis:1.0 S01_AXIS TKEEP [7:0] [15:8]" *) input [15:0]s_axis_tkeep;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 S00_AXIS TLAST [0:0] [0:0], xilinx.com:interface:axis:1.0 S01_AXIS TLAST [0:0] [1:1]" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME S00_AXIS, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, LAYERED_METADATA undef, INSERT_VIP 0, XIL_INTERFACENAME S01_AXIS, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, LAYERED_METADATA undef, INSERT_VIP 0" *) input [1:0]s_axis_tlast;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 M00_AXIS TVALID" *) output [0:0]m_axis_tvalid;
   (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 M00_AXIS TREADY" *) input [0:0]m_axis_tready;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 M00_AXIS TDATA" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME M00_AXIS, TDATA_NUM_BYTES 1, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 0, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, LAYERED_METADATA undef, INSERT_VIP 0" *) output [7:0]m_axis_tdata;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 M00_AXIS TDATA" *) output [63:0]m_axis_tdata;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 M00_AXIS TSTRB" *) output [7:0]m_axis_tstrb;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 M00_AXIS TKEEP" *) output [7:0]m_axis_tkeep;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:axis:1.0 M00_AXIS TLAST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME M00_AXIS, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 1, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, LAYERED_METADATA undef, INSERT_VIP 0" *) output [0:0]m_axis_tlast;
   input [1:0]s_req_suppress;
   output [1:0]s_decode_err;
 
   wire \<const0> ;
   wire aclk;
   wire aresetn;
-  wire [7:0]m_axis_tdata;
+  wire [63:0]m_axis_tdata;
+  wire [7:0]m_axis_tkeep;
+  wire [0:0]m_axis_tlast;
   wire [0:0]m_axis_tready;
+  wire [7:0]m_axis_tstrb;
   wire [0:0]m_axis_tvalid;
-  wire [15:0]s_axis_tdata;
+  wire [127:0]s_axis_tdata;
+  wire [15:0]s_axis_tkeep;
+  wire [1:0]s_axis_tlast;
   wire [1:0]s_axis_tready;
+  wire [15:0]s_axis_tstrb;
   wire [1:0]s_axis_tvalid;
   wire [1:0]s_req_suppress;
   wire NLW_inst_s_axi_ctrl_arready_UNCONNECTED;
@@ -60,9 +78,6 @@ module Clean_Imp_xbar_4
   wire [1:0]NLW_inst_arb_user_UNCONNECTED;
   wire [0:0]NLW_inst_m_axis_tdest_UNCONNECTED;
   wire [0:0]NLW_inst_m_axis_tid_UNCONNECTED;
-  wire [0:0]NLW_inst_m_axis_tkeep_UNCONNECTED;
-  wire [0:0]NLW_inst_m_axis_tlast_UNCONNECTED;
-  wire [0:0]NLW_inst_m_axis_tstrb_UNCONNECTED;
   wire [0:0]NLW_inst_m_axis_tuser_UNCONNECTED;
   wire [1:0]NLW_inst_s_axi_ctrl_bresp_UNCONNECTED;
   wire [31:0]NLW_inst_s_axi_ctrl_rdata_UNCONNECTED;
@@ -77,8 +92,8 @@ module Clean_Imp_xbar_4
   (* C_ARB_ON_MAX_XFERS = "1" *) 
   (* C_ARB_ON_NUM_CYCLES = "0" *) 
   (* C_ARB_ON_TLAST = "0" *) 
-  (* C_AXIS_SIGNAL_SET = "3" *) 
-  (* C_AXIS_TDATA_WIDTH = "8" *) 
+  (* C_AXIS_SIGNAL_SET = "31" *) 
+  (* C_AXIS_TDATA_WIDTH = "64" *) 
   (* C_AXIS_TDEST_WIDTH = "1" *) 
   (* C_AXIS_TID_WIDTH = "1" *) 
   (* C_AXIS_TUSER_WIDTH = "1" *) 
@@ -121,7 +136,7 @@ module Clean_Imp_xbar_4
   (* LP_NUM_SYNCHRONIZER_STAGES = "4" *) 
   (* P_DECODER_CONNECTIVITY_ARRAY = "2'b11" *) 
   (* P_SINGLE_SLAVE_CONNECTIVITY_ARRAY = "1'b0" *) 
-  (* P_TPAYLOAD_WIDTH = "8" *) 
+  (* P_TPAYLOAD_WIDTH = "81" *) 
   Clean_Imp_xbar_4_axis_switch_v1_1_31_axis_switch inst
        (.aclk(aclk),
         .aclken(1'b1),
@@ -137,10 +152,10 @@ module Clean_Imp_xbar_4
         .m_axis_tdata(m_axis_tdata),
         .m_axis_tdest(NLW_inst_m_axis_tdest_UNCONNECTED[0]),
         .m_axis_tid(NLW_inst_m_axis_tid_UNCONNECTED[0]),
-        .m_axis_tkeep(NLW_inst_m_axis_tkeep_UNCONNECTED[0]),
-        .m_axis_tlast(NLW_inst_m_axis_tlast_UNCONNECTED[0]),
+        .m_axis_tkeep(m_axis_tkeep),
+        .m_axis_tlast(m_axis_tlast),
         .m_axis_tready(m_axis_tready),
-        .m_axis_tstrb(NLW_inst_m_axis_tstrb_UNCONNECTED[0]),
+        .m_axis_tstrb(m_axis_tstrb),
         .m_axis_tuser(NLW_inst_m_axis_tuser_UNCONNECTED[0]),
         .m_axis_tvalid(m_axis_tvalid),
         .s_axi_ctrl_aclk(1'b0),
@@ -164,10 +179,10 @@ module Clean_Imp_xbar_4
         .s_axis_tdata(s_axis_tdata),
         .s_axis_tdest({1'b0,1'b0}),
         .s_axis_tid({1'b0,1'b0}),
-        .s_axis_tkeep({1'b1,1'b1}),
-        .s_axis_tlast({1'b1,1'b1}),
+        .s_axis_tkeep(s_axis_tkeep),
+        .s_axis_tlast(s_axis_tlast),
         .s_axis_tready(s_axis_tready),
-        .s_axis_tstrb({1'b1,1'b1}),
+        .s_axis_tstrb(s_axis_tstrb),
         .s_axis_tuser({1'b0,1'b0}),
         .s_axis_tvalid(s_axis_tvalid),
         .s_decode_err(NLW_inst_s_decode_err_UNCONNECTED[1:0]),
@@ -185,6 +200,9 @@ module Clean_Imp_xbar_4_axis_switch_v1_1_31_arb_rr
     \arb_gnt_r_reg[1]_1 ,
     m_axis_tvalid,
     m_axis_tdata,
+    m_axis_tstrb,
+    m_axis_tkeep,
+    m_axis_tlast,
     \arb_gnt_r_reg[1]_2 ,
     aclk,
     s_axis_tvalid,
@@ -194,7 +212,10 @@ module Clean_Imp_xbar_4_axis_switch_v1_1_31_arb_rr
     arb_req_i__1,
     \gen_tdest_routing.busy_r_reg[0] ,
     \gen_tdest_routing.busy_r_reg[0]_0 ,
-    s_axis_tdata);
+    s_axis_tdata,
+    s_axis_tstrb,
+    s_axis_tkeep,
+    s_axis_tlast);
   output [1:0]s_axis_tready;
   output \arb_gnt_r_reg[0]_0 ;
   output \arb_gnt_r_reg[1]_0 ;
@@ -204,7 +225,10 @@ module Clean_Imp_xbar_4_axis_switch_v1_1_31_arb_rr
   output \arb_gnt_r_reg[0]_1 ;
   output \arb_gnt_r_reg[1]_1 ;
   output [0:0]m_axis_tvalid;
-  output [7:0]m_axis_tdata;
+  output [63:0]m_axis_tdata;
+  output [7:0]m_axis_tstrb;
+  output [7:0]m_axis_tkeep;
+  output [0:0]m_axis_tlast;
   input \arb_gnt_r_reg[1]_2 ;
   input aclk;
   input [1:0]s_axis_tvalid;
@@ -214,7 +238,10 @@ module Clean_Imp_xbar_4_axis_switch_v1_1_31_arb_rr
   input [1:0]arb_req_i__1;
   input \gen_tdest_routing.busy_r_reg[0] ;
   input \gen_tdest_routing.busy_r_reg[0]_0 ;
-  input [15:0]s_axis_tdata;
+  input [127:0]s_axis_tdata;
+  input [15:0]s_axis_tstrb;
+  input [15:0]s_axis_tkeep;
+  input [1:0]s_axis_tlast;
 
   wire aclk;
   wire arb_busy_ns;
@@ -239,12 +266,18 @@ module Clean_Imp_xbar_4_axis_switch_v1_1_31_arb_rr
   wire \gen_tdest_routing.busy_ns_0 ;
   wire \gen_tdest_routing.busy_r_reg[0] ;
   wire \gen_tdest_routing.busy_r_reg[0]_0 ;
-  wire [7:0]m_axis_tdata;
+  wire [63:0]m_axis_tdata;
+  wire [7:0]m_axis_tkeep;
+  wire [0:0]m_axis_tlast;
   wire [0:0]m_axis_tready;
+  wire [7:0]m_axis_tstrb;
   wire [0:0]m_axis_tvalid;
   wire [1:0]port_priority_ns;
-  wire [15:0]s_axis_tdata;
+  wire [127:0]s_axis_tdata;
+  wire [15:0]s_axis_tkeep;
+  wire [1:0]s_axis_tlast;
   wire [1:0]s_axis_tready;
+  wire [15:0]s_axis_tstrb;
   wire [1:0]s_axis_tvalid;
   wire sel_i;
   wire valid_i;
@@ -382,55 +415,487 @@ module Clean_Imp_xbar_4_axis_switch_v1_1_31_arb_rr
     .INIT(8'hCA)) 
     \m_axis_tdata[0]_INST_0 
        (.I0(s_axis_tdata[0]),
-        .I1(s_axis_tdata[8]),
+        .I1(s_axis_tdata[64]),
         .I2(arb_sel_i),
         .O(m_axis_tdata[0]));
+  (* SOFT_HLUTNM = "soft_lutpair11" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[10]_INST_0 
+       (.I0(s_axis_tdata[10]),
+        .I1(s_axis_tdata[74]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[10]));
+  (* SOFT_HLUTNM = "soft_lutpair11" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[11]_INST_0 
+       (.I0(s_axis_tdata[11]),
+        .I1(s_axis_tdata[75]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[11]));
+  (* SOFT_HLUTNM = "soft_lutpair12" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[12]_INST_0 
+       (.I0(s_axis_tdata[12]),
+        .I1(s_axis_tdata[76]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[12]));
+  (* SOFT_HLUTNM = "soft_lutpair12" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[13]_INST_0 
+       (.I0(s_axis_tdata[13]),
+        .I1(s_axis_tdata[77]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[13]));
+  (* SOFT_HLUTNM = "soft_lutpair13" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[14]_INST_0 
+       (.I0(s_axis_tdata[14]),
+        .I1(s_axis_tdata[78]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[14]));
+  (* SOFT_HLUTNM = "soft_lutpair13" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[15]_INST_0 
+       (.I0(s_axis_tdata[15]),
+        .I1(s_axis_tdata[79]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[15]));
+  (* SOFT_HLUTNM = "soft_lutpair14" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[16]_INST_0 
+       (.I0(s_axis_tdata[16]),
+        .I1(s_axis_tdata[80]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[16]));
+  (* SOFT_HLUTNM = "soft_lutpair14" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[17]_INST_0 
+       (.I0(s_axis_tdata[17]),
+        .I1(s_axis_tdata[81]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[17]));
+  (* SOFT_HLUTNM = "soft_lutpair15" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[18]_INST_0 
+       (.I0(s_axis_tdata[18]),
+        .I1(s_axis_tdata[82]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[18]));
+  (* SOFT_HLUTNM = "soft_lutpair15" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[19]_INST_0 
+       (.I0(s_axis_tdata[19]),
+        .I1(s_axis_tdata[83]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[19]));
   (* SOFT_HLUTNM = "soft_lutpair6" *) 
   LUT3 #(
     .INIT(8'hCA)) 
     \m_axis_tdata[1]_INST_0 
        (.I0(s_axis_tdata[1]),
-        .I1(s_axis_tdata[9]),
+        .I1(s_axis_tdata[65]),
         .I2(arb_sel_i),
         .O(m_axis_tdata[1]));
+  (* SOFT_HLUTNM = "soft_lutpair16" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[20]_INST_0 
+       (.I0(s_axis_tdata[20]),
+        .I1(s_axis_tdata[84]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[20]));
+  (* SOFT_HLUTNM = "soft_lutpair16" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[21]_INST_0 
+       (.I0(s_axis_tdata[21]),
+        .I1(s_axis_tdata[85]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[21]));
+  (* SOFT_HLUTNM = "soft_lutpair17" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[22]_INST_0 
+       (.I0(s_axis_tdata[22]),
+        .I1(s_axis_tdata[86]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[22]));
+  (* SOFT_HLUTNM = "soft_lutpair17" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[23]_INST_0 
+       (.I0(s_axis_tdata[23]),
+        .I1(s_axis_tdata[87]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[23]));
+  (* SOFT_HLUTNM = "soft_lutpair18" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[24]_INST_0 
+       (.I0(s_axis_tdata[24]),
+        .I1(s_axis_tdata[88]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[24]));
+  (* SOFT_HLUTNM = "soft_lutpair18" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[25]_INST_0 
+       (.I0(s_axis_tdata[25]),
+        .I1(s_axis_tdata[89]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[25]));
+  (* SOFT_HLUTNM = "soft_lutpair19" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[26]_INST_0 
+       (.I0(s_axis_tdata[26]),
+        .I1(s_axis_tdata[90]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[26]));
+  (* SOFT_HLUTNM = "soft_lutpair19" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[27]_INST_0 
+       (.I0(s_axis_tdata[27]),
+        .I1(s_axis_tdata[91]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[27]));
+  (* SOFT_HLUTNM = "soft_lutpair20" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[28]_INST_0 
+       (.I0(s_axis_tdata[28]),
+        .I1(s_axis_tdata[92]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[28]));
+  (* SOFT_HLUTNM = "soft_lutpair20" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[29]_INST_0 
+       (.I0(s_axis_tdata[29]),
+        .I1(s_axis_tdata[93]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[29]));
   (* SOFT_HLUTNM = "soft_lutpair7" *) 
   LUT3 #(
     .INIT(8'hCA)) 
     \m_axis_tdata[2]_INST_0 
        (.I0(s_axis_tdata[2]),
-        .I1(s_axis_tdata[10]),
+        .I1(s_axis_tdata[66]),
         .I2(arb_sel_i),
         .O(m_axis_tdata[2]));
+  (* SOFT_HLUTNM = "soft_lutpair21" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[30]_INST_0 
+       (.I0(s_axis_tdata[30]),
+        .I1(s_axis_tdata[94]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[30]));
+  (* SOFT_HLUTNM = "soft_lutpair21" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[31]_INST_0 
+       (.I0(s_axis_tdata[31]),
+        .I1(s_axis_tdata[95]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[31]));
+  (* SOFT_HLUTNM = "soft_lutpair22" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[32]_INST_0 
+       (.I0(s_axis_tdata[32]),
+        .I1(s_axis_tdata[96]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[32]));
+  (* SOFT_HLUTNM = "soft_lutpair22" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[33]_INST_0 
+       (.I0(s_axis_tdata[33]),
+        .I1(s_axis_tdata[97]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[33]));
+  (* SOFT_HLUTNM = "soft_lutpair23" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[34]_INST_0 
+       (.I0(s_axis_tdata[34]),
+        .I1(s_axis_tdata[98]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[34]));
+  (* SOFT_HLUTNM = "soft_lutpair23" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[35]_INST_0 
+       (.I0(s_axis_tdata[35]),
+        .I1(s_axis_tdata[99]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[35]));
+  (* SOFT_HLUTNM = "soft_lutpair24" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[36]_INST_0 
+       (.I0(s_axis_tdata[36]),
+        .I1(s_axis_tdata[100]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[36]));
+  (* SOFT_HLUTNM = "soft_lutpair24" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[37]_INST_0 
+       (.I0(s_axis_tdata[37]),
+        .I1(s_axis_tdata[101]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[37]));
+  (* SOFT_HLUTNM = "soft_lutpair25" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[38]_INST_0 
+       (.I0(s_axis_tdata[38]),
+        .I1(s_axis_tdata[102]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[38]));
+  (* SOFT_HLUTNM = "soft_lutpair25" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[39]_INST_0 
+       (.I0(s_axis_tdata[39]),
+        .I1(s_axis_tdata[103]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[39]));
   (* SOFT_HLUTNM = "soft_lutpair7" *) 
   LUT3 #(
     .INIT(8'hCA)) 
     \m_axis_tdata[3]_INST_0 
        (.I0(s_axis_tdata[3]),
-        .I1(s_axis_tdata[11]),
+        .I1(s_axis_tdata[67]),
         .I2(arb_sel_i),
         .O(m_axis_tdata[3]));
+  (* SOFT_HLUTNM = "soft_lutpair26" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[40]_INST_0 
+       (.I0(s_axis_tdata[40]),
+        .I1(s_axis_tdata[104]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[40]));
+  (* SOFT_HLUTNM = "soft_lutpair26" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[41]_INST_0 
+       (.I0(s_axis_tdata[41]),
+        .I1(s_axis_tdata[105]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[41]));
+  (* SOFT_HLUTNM = "soft_lutpair27" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[42]_INST_0 
+       (.I0(s_axis_tdata[42]),
+        .I1(s_axis_tdata[106]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[42]));
+  (* SOFT_HLUTNM = "soft_lutpair27" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[43]_INST_0 
+       (.I0(s_axis_tdata[43]),
+        .I1(s_axis_tdata[107]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[43]));
+  (* SOFT_HLUTNM = "soft_lutpair28" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[44]_INST_0 
+       (.I0(s_axis_tdata[44]),
+        .I1(s_axis_tdata[108]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[44]));
+  (* SOFT_HLUTNM = "soft_lutpair28" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[45]_INST_0 
+       (.I0(s_axis_tdata[45]),
+        .I1(s_axis_tdata[109]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[45]));
+  (* SOFT_HLUTNM = "soft_lutpair29" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[46]_INST_0 
+       (.I0(s_axis_tdata[46]),
+        .I1(s_axis_tdata[110]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[46]));
+  (* SOFT_HLUTNM = "soft_lutpair29" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[47]_INST_0 
+       (.I0(s_axis_tdata[47]),
+        .I1(s_axis_tdata[111]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[47]));
+  (* SOFT_HLUTNM = "soft_lutpair30" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[48]_INST_0 
+       (.I0(s_axis_tdata[48]),
+        .I1(s_axis_tdata[112]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[48]));
+  (* SOFT_HLUTNM = "soft_lutpair30" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[49]_INST_0 
+       (.I0(s_axis_tdata[49]),
+        .I1(s_axis_tdata[113]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[49]));
   (* SOFT_HLUTNM = "soft_lutpair8" *) 
   LUT3 #(
     .INIT(8'hCA)) 
     \m_axis_tdata[4]_INST_0 
        (.I0(s_axis_tdata[4]),
-        .I1(s_axis_tdata[12]),
+        .I1(s_axis_tdata[68]),
         .I2(arb_sel_i),
         .O(m_axis_tdata[4]));
+  (* SOFT_HLUTNM = "soft_lutpair31" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[50]_INST_0 
+       (.I0(s_axis_tdata[50]),
+        .I1(s_axis_tdata[114]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[50]));
+  (* SOFT_HLUTNM = "soft_lutpair31" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[51]_INST_0 
+       (.I0(s_axis_tdata[51]),
+        .I1(s_axis_tdata[115]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[51]));
+  (* SOFT_HLUTNM = "soft_lutpair32" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[52]_INST_0 
+       (.I0(s_axis_tdata[52]),
+        .I1(s_axis_tdata[116]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[52]));
+  (* SOFT_HLUTNM = "soft_lutpair32" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[53]_INST_0 
+       (.I0(s_axis_tdata[53]),
+        .I1(s_axis_tdata[117]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[53]));
+  (* SOFT_HLUTNM = "soft_lutpair33" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[54]_INST_0 
+       (.I0(s_axis_tdata[54]),
+        .I1(s_axis_tdata[118]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[54]));
+  (* SOFT_HLUTNM = "soft_lutpair33" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[55]_INST_0 
+       (.I0(s_axis_tdata[55]),
+        .I1(s_axis_tdata[119]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[55]));
+  (* SOFT_HLUTNM = "soft_lutpair34" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[56]_INST_0 
+       (.I0(s_axis_tdata[56]),
+        .I1(s_axis_tdata[120]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[56]));
+  (* SOFT_HLUTNM = "soft_lutpair34" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[57]_INST_0 
+       (.I0(s_axis_tdata[57]),
+        .I1(s_axis_tdata[121]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[57]));
+  (* SOFT_HLUTNM = "soft_lutpair35" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[58]_INST_0 
+       (.I0(s_axis_tdata[58]),
+        .I1(s_axis_tdata[122]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[58]));
+  (* SOFT_HLUTNM = "soft_lutpair35" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[59]_INST_0 
+       (.I0(s_axis_tdata[59]),
+        .I1(s_axis_tdata[123]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[59]));
   (* SOFT_HLUTNM = "soft_lutpair8" *) 
   LUT3 #(
     .INIT(8'hCA)) 
     \m_axis_tdata[5]_INST_0 
        (.I0(s_axis_tdata[5]),
-        .I1(s_axis_tdata[13]),
+        .I1(s_axis_tdata[69]),
         .I2(arb_sel_i),
         .O(m_axis_tdata[5]));
+  (* SOFT_HLUTNM = "soft_lutpair36" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[60]_INST_0 
+       (.I0(s_axis_tdata[60]),
+        .I1(s_axis_tdata[124]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[60]));
+  (* SOFT_HLUTNM = "soft_lutpair36" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[61]_INST_0 
+       (.I0(s_axis_tdata[61]),
+        .I1(s_axis_tdata[125]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[61]));
+  (* SOFT_HLUTNM = "soft_lutpair37" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[62]_INST_0 
+       (.I0(s_axis_tdata[62]),
+        .I1(s_axis_tdata[126]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[62]));
+  (* SOFT_HLUTNM = "soft_lutpair37" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[63]_INST_0 
+       (.I0(s_axis_tdata[63]),
+        .I1(s_axis_tdata[127]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[63]));
   (* SOFT_HLUTNM = "soft_lutpair9" *) 
   LUT3 #(
     .INIT(8'hCA)) 
     \m_axis_tdata[6]_INST_0 
        (.I0(s_axis_tdata[6]),
-        .I1(s_axis_tdata[14]),
+        .I1(s_axis_tdata[70]),
         .I2(arb_sel_i),
         .O(m_axis_tdata[6]));
   (* SOFT_HLUTNM = "soft_lutpair9" *) 
@@ -438,9 +903,160 @@ module Clean_Imp_xbar_4_axis_switch_v1_1_31_arb_rr
     .INIT(8'hCA)) 
     \m_axis_tdata[7]_INST_0 
        (.I0(s_axis_tdata[7]),
-        .I1(s_axis_tdata[15]),
+        .I1(s_axis_tdata[71]),
         .I2(arb_sel_i),
         .O(m_axis_tdata[7]));
+  (* SOFT_HLUTNM = "soft_lutpair10" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[8]_INST_0 
+       (.I0(s_axis_tdata[8]),
+        .I1(s_axis_tdata[72]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[8]));
+  (* SOFT_HLUTNM = "soft_lutpair10" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tdata[9]_INST_0 
+       (.I0(s_axis_tdata[9]),
+        .I1(s_axis_tdata[73]),
+        .I2(arb_sel_i),
+        .O(m_axis_tdata[9]));
+  (* SOFT_HLUTNM = "soft_lutpair42" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tkeep[0]_INST_0 
+       (.I0(s_axis_tkeep[0]),
+        .I1(s_axis_tkeep[8]),
+        .I2(arb_sel_i),
+        .O(m_axis_tkeep[0]));
+  (* SOFT_HLUTNM = "soft_lutpair42" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tkeep[1]_INST_0 
+       (.I0(s_axis_tkeep[1]),
+        .I1(s_axis_tkeep[9]),
+        .I2(arb_sel_i),
+        .O(m_axis_tkeep[1]));
+  (* SOFT_HLUTNM = "soft_lutpair43" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tkeep[2]_INST_0 
+       (.I0(s_axis_tkeep[2]),
+        .I1(s_axis_tkeep[10]),
+        .I2(arb_sel_i),
+        .O(m_axis_tkeep[2]));
+  (* SOFT_HLUTNM = "soft_lutpair43" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tkeep[3]_INST_0 
+       (.I0(s_axis_tkeep[3]),
+        .I1(s_axis_tkeep[11]),
+        .I2(arb_sel_i),
+        .O(m_axis_tkeep[3]));
+  (* SOFT_HLUTNM = "soft_lutpair44" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tkeep[4]_INST_0 
+       (.I0(s_axis_tkeep[4]),
+        .I1(s_axis_tkeep[12]),
+        .I2(arb_sel_i),
+        .O(m_axis_tkeep[4]));
+  (* SOFT_HLUTNM = "soft_lutpair44" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tkeep[5]_INST_0 
+       (.I0(s_axis_tkeep[5]),
+        .I1(s_axis_tkeep[13]),
+        .I2(arb_sel_i),
+        .O(m_axis_tkeep[5]));
+  (* SOFT_HLUTNM = "soft_lutpair45" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tkeep[6]_INST_0 
+       (.I0(s_axis_tkeep[6]),
+        .I1(s_axis_tkeep[14]),
+        .I2(arb_sel_i),
+        .O(m_axis_tkeep[6]));
+  (* SOFT_HLUTNM = "soft_lutpair45" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tkeep[7]_INST_0 
+       (.I0(s_axis_tkeep[7]),
+        .I1(s_axis_tkeep[15]),
+        .I2(arb_sel_i),
+        .O(m_axis_tkeep[7]));
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tlast[0]_INST_0 
+       (.I0(s_axis_tlast[0]),
+        .I1(s_axis_tlast[1]),
+        .I2(arb_sel_i),
+        .O(m_axis_tlast));
+  (* SOFT_HLUTNM = "soft_lutpair38" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tstrb[0]_INST_0 
+       (.I0(s_axis_tstrb[0]),
+        .I1(s_axis_tstrb[8]),
+        .I2(arb_sel_i),
+        .O(m_axis_tstrb[0]));
+  (* SOFT_HLUTNM = "soft_lutpair38" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tstrb[1]_INST_0 
+       (.I0(s_axis_tstrb[1]),
+        .I1(s_axis_tstrb[9]),
+        .I2(arb_sel_i),
+        .O(m_axis_tstrb[1]));
+  (* SOFT_HLUTNM = "soft_lutpair39" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tstrb[2]_INST_0 
+       (.I0(s_axis_tstrb[2]),
+        .I1(s_axis_tstrb[10]),
+        .I2(arb_sel_i),
+        .O(m_axis_tstrb[2]));
+  (* SOFT_HLUTNM = "soft_lutpair39" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tstrb[3]_INST_0 
+       (.I0(s_axis_tstrb[3]),
+        .I1(s_axis_tstrb[11]),
+        .I2(arb_sel_i),
+        .O(m_axis_tstrb[3]));
+  (* SOFT_HLUTNM = "soft_lutpair40" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tstrb[4]_INST_0 
+       (.I0(s_axis_tstrb[4]),
+        .I1(s_axis_tstrb[12]),
+        .I2(arb_sel_i),
+        .O(m_axis_tstrb[4]));
+  (* SOFT_HLUTNM = "soft_lutpair40" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tstrb[5]_INST_0 
+       (.I0(s_axis_tstrb[5]),
+        .I1(s_axis_tstrb[13]),
+        .I2(arb_sel_i),
+        .O(m_axis_tstrb[5]));
+  (* SOFT_HLUTNM = "soft_lutpair41" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tstrb[6]_INST_0 
+       (.I0(s_axis_tstrb[6]),
+        .I1(s_axis_tstrb[14]),
+        .I2(arb_sel_i),
+        .O(m_axis_tstrb[6]));
+  (* SOFT_HLUTNM = "soft_lutpair41" *) 
+  LUT3 #(
+    .INIT(8'hCA)) 
+    \m_axis_tstrb[7]_INST_0 
+       (.I0(s_axis_tstrb[7]),
+        .I1(s_axis_tstrb[15]),
+        .I2(arb_sel_i),
+        .O(m_axis_tstrb[7]));
   LUT6 #(
     .INIT(64'hD8D8D8D8D8D8D800)) 
     \m_axis_tvalid[0]_INST_0 
@@ -491,7 +1107,7 @@ module Clean_Imp_xbar_4_axis_switch_v1_1_31_arb_rr
 endmodule
 
 (* C_ARB_ALGORITHM = "0" *) (* C_ARB_ON_MAX_XFERS = "1" *) (* C_ARB_ON_NUM_CYCLES = "0" *) 
-(* C_ARB_ON_TLAST = "0" *) (* C_AXIS_SIGNAL_SET = "3" *) (* C_AXIS_TDATA_WIDTH = "8" *) 
+(* C_ARB_ON_TLAST = "0" *) (* C_AXIS_SIGNAL_SET = "31" *) (* C_AXIS_TDATA_WIDTH = "64" *) 
 (* C_AXIS_TDEST_WIDTH = "1" *) (* C_AXIS_TID_WIDTH = "1" *) (* C_AXIS_TUSER_WIDTH = "1" *) 
 (* C_COMMON_CLOCK = "0" *) (* C_DECODER_REG = "0" *) (* C_FAMILY = "zynquplus" *) 
 (* C_INCLUDE_ARBITER = "1" *) (* C_LOG_SI_SLOTS = "1" *) (* C_M_AXIS_BASETDEST_ARRAY = "1'b0" *) 
@@ -506,7 +1122,7 @@ endmodule
 (* G_MASK_SS_TUSER = "128" *) (* G_TASK_SEVERITY_ERR = "2" *) (* G_TASK_SEVERITY_INFO = "0" *) 
 (* G_TASK_SEVERITY_WARNING = "1" *) (* LP_CTRL_REG_WIDTH = "15" *) (* LP_MERGEDOWN_MUX = "0" *) 
 (* LP_NUM_SYNCHRONIZER_STAGES = "4" *) (* P_DECODER_CONNECTIVITY_ARRAY = "2'b11" *) (* P_SINGLE_SLAVE_CONNECTIVITY_ARRAY = "1'b0" *) 
-(* P_TPAYLOAD_WIDTH = "8" *) 
+(* P_TPAYLOAD_WIDTH = "81" *) 
 module Clean_Imp_xbar_4_axis_switch_v1_1_31_axis_switch
    (aclk,
     aresetn,
@@ -562,18 +1178,18 @@ module Clean_Imp_xbar_4_axis_switch_v1_1_31_axis_switch
   input aclken;
   input [1:0]s_axis_tvalid;
   output [1:0]s_axis_tready;
-  input [15:0]s_axis_tdata;
-  input [1:0]s_axis_tstrb;
-  input [1:0]s_axis_tkeep;
+  input [127:0]s_axis_tdata;
+  input [15:0]s_axis_tstrb;
+  input [15:0]s_axis_tkeep;
   input [1:0]s_axis_tlast;
   input [1:0]s_axis_tid;
   input [1:0]s_axis_tdest;
   input [1:0]s_axis_tuser;
   output [0:0]m_axis_tvalid;
   input [0:0]m_axis_tready;
-  output [7:0]m_axis_tdata;
-  output [0:0]m_axis_tstrb;
-  output [0:0]m_axis_tkeep;
+  output [63:0]m_axis_tdata;
+  output [7:0]m_axis_tstrb;
+  output [7:0]m_axis_tkeep;
   output [0:0]m_axis_tlast;
   output [0:0]m_axis_tid;
   output [0:0]m_axis_tdest;
@@ -622,11 +1238,17 @@ module Clean_Imp_xbar_4_axis_switch_v1_1_31_axis_switch
   wire [1:0]\gen_tdest_router.busy_r ;
   wire \gen_tdest_routing.busy_ns ;
   wire \gen_tdest_routing.busy_ns_0 ;
-  wire [7:0]m_axis_tdata;
+  wire [63:0]m_axis_tdata;
+  wire [7:0]m_axis_tkeep;
+  wire [0:0]m_axis_tlast;
   wire [0:0]m_axis_tready;
+  wire [7:0]m_axis_tstrb;
   wire [0:0]m_axis_tvalid;
-  wire [15:0]s_axis_tdata;
+  wire [127:0]s_axis_tdata;
+  wire [15:0]s_axis_tkeep;
+  wire [1:0]s_axis_tlast;
   wire [1:0]s_axis_tready;
+  wire [15:0]s_axis_tstrb;
   wire [1:0]s_axis_tvalid;
   wire [1:0]s_req_suppress;
 
@@ -643,9 +1265,6 @@ module Clean_Imp_xbar_4_axis_switch_v1_1_31_axis_switch
   assign arb_user[0] = \<const0> ;
   assign m_axis_tdest[0] = \<const0> ;
   assign m_axis_tid[0] = \<const0> ;
-  assign m_axis_tkeep[0] = \<const0> ;
-  assign m_axis_tlast[0] = \<const0> ;
-  assign m_axis_tstrb[0] = \<const0> ;
   assign m_axis_tuser[0] = \<const0> ;
   assign s_axi_ctrl_arready = \<const0> ;
   assign s_axi_ctrl_awready = \<const0> ;
@@ -727,10 +1346,16 @@ module Clean_Imp_xbar_4_axis_switch_v1_1_31_axis_switch
         .\gen_tdest_routing.busy_r_reg[0] (\gen_decoder[1].axisc_decoder_0_n_0 ),
         .\gen_tdest_routing.busy_r_reg[0]_0 (\gen_decoder[0].axisc_decoder_0_n_0 ),
         .m_axis_tdata(m_axis_tdata),
+        .m_axis_tkeep(m_axis_tkeep),
+        .m_axis_tlast(m_axis_tlast),
         .m_axis_tready(m_axis_tready),
+        .m_axis_tstrb(m_axis_tstrb),
         .m_axis_tvalid(m_axis_tvalid),
         .s_axis_tdata(s_axis_tdata),
+        .s_axis_tkeep(s_axis_tkeep),
+        .s_axis_tlast(s_axis_tlast),
         .s_axis_tready(s_axis_tready),
+        .s_axis_tstrb(s_axis_tstrb),
         .s_axis_tvalid(s_axis_tvalid),
         .valid_i(\gen_mi_arb[0].gen_arb_algorithm.gen_round_robin.inst_arb_rr_0/valid_i ));
   Clean_Imp_xbar_4_axis_switch_v1_1_31_axisc_transfer_mux \gen_transfer_mux[0].axisc_transfer_mux_0 
@@ -752,6 +1377,9 @@ module Clean_Imp_xbar_4_axis_switch_v1_1_31_axis_switch_arbiter
     \arb_gnt_r_reg[1] ,
     m_axis_tvalid,
     m_axis_tdata,
+    m_axis_tstrb,
+    m_axis_tkeep,
+    m_axis_tlast,
     aclk,
     s_axis_tvalid,
     \gen_tdest_router.busy_r ,
@@ -761,6 +1389,9 @@ module Clean_Imp_xbar_4_axis_switch_v1_1_31_axis_switch_arbiter
     \gen_tdest_routing.busy_r_reg[0] ,
     \gen_tdest_routing.busy_r_reg[0]_0 ,
     s_axis_tdata,
+    s_axis_tstrb,
+    s_axis_tkeep,
+    s_axis_tlast,
     aresetn);
   output areset;
   output [1:0]s_axis_tready;
@@ -771,7 +1402,10 @@ module Clean_Imp_xbar_4_axis_switch_v1_1_31_axis_switch_arbiter
   output \arb_gnt_r_reg[0] ;
   output \arb_gnt_r_reg[1] ;
   output [0:0]m_axis_tvalid;
-  output [7:0]m_axis_tdata;
+  output [63:0]m_axis_tdata;
+  output [7:0]m_axis_tstrb;
+  output [7:0]m_axis_tkeep;
+  output [0:0]m_axis_tlast;
   input aclk;
   input [1:0]s_axis_tvalid;
   input [1:0]\gen_tdest_router.busy_r ;
@@ -780,7 +1414,10 @@ module Clean_Imp_xbar_4_axis_switch_v1_1_31_axis_switch_arbiter
   input [1:0]arb_req_i__1;
   input \gen_tdest_routing.busy_r_reg[0] ;
   input \gen_tdest_routing.busy_r_reg[0]_0 ;
-  input [15:0]s_axis_tdata;
+  input [127:0]s_axis_tdata;
+  input [15:0]s_axis_tstrb;
+  input [15:0]s_axis_tkeep;
+  input [1:0]s_axis_tlast;
   input aresetn;
 
   wire aclk;
@@ -796,12 +1433,18 @@ module Clean_Imp_xbar_4_axis_switch_v1_1_31_axis_switch_arbiter
   wire \gen_tdest_routing.busy_ns_0 ;
   wire \gen_tdest_routing.busy_r_reg[0] ;
   wire \gen_tdest_routing.busy_r_reg[0]_0 ;
-  wire [7:0]m_axis_tdata;
+  wire [63:0]m_axis_tdata;
+  wire [7:0]m_axis_tkeep;
+  wire [0:0]m_axis_tlast;
   wire [0:0]m_axis_tready;
+  wire [7:0]m_axis_tstrb;
   wire [0:0]m_axis_tvalid;
   wire p_0_in;
-  wire [15:0]s_axis_tdata;
+  wire [127:0]s_axis_tdata;
+  wire [15:0]s_axis_tkeep;
+  wire [1:0]s_axis_tlast;
   wire [1:0]s_axis_tready;
+  wire [15:0]s_axis_tstrb;
   wire [1:0]s_axis_tvalid;
   wire valid_i;
 
@@ -831,10 +1474,16 @@ module Clean_Imp_xbar_4_axis_switch_v1_1_31_axis_switch_arbiter
         .\gen_tdest_routing.busy_r_reg[0] (\gen_tdest_routing.busy_r_reg[0] ),
         .\gen_tdest_routing.busy_r_reg[0]_0 (\gen_tdest_routing.busy_r_reg[0]_0 ),
         .m_axis_tdata(m_axis_tdata),
+        .m_axis_tkeep(m_axis_tkeep),
+        .m_axis_tlast(m_axis_tlast),
         .m_axis_tready(m_axis_tready),
+        .m_axis_tstrb(m_axis_tstrb),
         .m_axis_tvalid(m_axis_tvalid),
         .s_axis_tdata(s_axis_tdata),
+        .s_axis_tkeep(s_axis_tkeep),
+        .s_axis_tlast(s_axis_tlast),
         .s_axis_tready(s_axis_tready),
+        .s_axis_tstrb(s_axis_tstrb),
         .s_axis_tvalid(s_axis_tvalid),
         .valid_i(valid_i));
 endmodule

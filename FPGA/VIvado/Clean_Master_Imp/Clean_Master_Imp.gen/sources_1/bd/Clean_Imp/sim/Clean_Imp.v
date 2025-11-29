@@ -2,8 +2,8 @@
 //Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-//Date        : Fri Nov 28 23:09:34 2025
-//Host        : amir running 64-bit Ubuntu 22.04.5 LTS
+//Date        : Fri Nov 28 22:19:47 2025
+//Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 //Command     : generate_target Clean_Imp.bd
 //Design      : Clean_Imp
 //Purpose     : IP block netlist
@@ -1330,7 +1330,7 @@ module Clean_Imp_axis_interconnect_0_0
         .S_AXIS_tready(axis_interconnect_0_to_s01_couplers_TREADY),
         .S_AXIS_tstrb(axis_interconnect_0_to_s01_couplers_TSTRB),
         .S_AXIS_tvalid(axis_interconnect_0_to_s01_couplers_TVALID));
-  Clean_Imp_s_arb_req_suppress_concat_6 s_arb_req_suppress_concat
+  Clean_Imp_s_arb_req_suppress_concat_8 s_arb_req_suppress_concat
        (.In0(s00_arb_req_suppress_to_s_arb_req_suppress_concat),
         .In1(s01_arb_req_suppress_to_s_arb_req_suppress_concat),
         .dout(s_arb_req_suppress_concat_dout));
@@ -1525,7 +1525,7 @@ module Clean_Imp_axis_interconnect_0_1
         .S_AXIS_tready(axis_interconnect_0_to_s01_couplers_TREADY),
         .S_AXIS_tstrb(axis_interconnect_0_to_s01_couplers_TSTRB),
         .S_AXIS_tvalid(axis_interconnect_0_to_s01_couplers_TVALID));
-  Clean_Imp_s_arb_req_suppress_concat_7 s_arb_req_suppress_concat
+  Clean_Imp_s_arb_req_suppress_concat_9 s_arb_req_suppress_concat
        (.In0(s00_arb_req_suppress_to_s_arb_req_suppress_concat),
         .In1(s01_arb_req_suppress_to_s_arb_req_suppress_concat),
         .dout(s_arb_req_suppress_concat_dout));
@@ -1647,7 +1647,10 @@ module IP_Handler_imp_16X1MCG
     M_AXIS2_tstrb,
     M_AXIS2_tvalid,
     M_AXIS3_tdata,
+    M_AXIS3_tkeep,
+    M_AXIS3_tlast,
     M_AXIS3_tready,
+    M_AXIS3_tstrb,
     M_AXIS3_tvalid,
     M_AXIS_tdata,
     M_AXIS_tkeep,
@@ -1677,7 +1680,10 @@ module IP_Handler_imp_16X1MCG
   output [7:0]M_AXIS2_tstrb;
   output M_AXIS2_tvalid;
   output M_AXIS3_tdata;
+  output M_AXIS3_tkeep;
+  output M_AXIS3_tlast;
   input M_AXIS3_tready;
+  output M_AXIS3_tstrb;
   output M_AXIS3_tvalid;
   output [63:0]M_AXIS_tdata;
   output [7:0]M_AXIS_tkeep;
@@ -1702,7 +1708,10 @@ module IP_Handler_imp_16X1MCG
   wire [7:0]Conn1_TSTRB;
   wire Conn1_TVALID;
   wire [63:0]Conn2_TDATA;
+  wire [7:0]Conn2_TKEEP;
+  wire Conn2_TLAST;
   wire Conn2_TREADY;
+  wire [7:0]Conn2_TSTRB;
   wire Conn2_TVALID;
   wire [31:0]MAC_IP_probe_out0;
   wire [47:0]MAC_IP_probe_out1;
@@ -1763,6 +1772,9 @@ module IP_Handler_imp_16X1MCG
   assign M_AXIS2_tstrb[7:0] = Conn1_TSTRB;
   assign M_AXIS2_tvalid = Conn1_TVALID;
   assign M_AXIS3_tdata = Conn2_TDATA[0];
+  assign M_AXIS3_tkeep = Conn2_TKEEP[0];
+  assign M_AXIS3_tlast = Conn2_TLAST;
+  assign M_AXIS3_tstrb = Conn2_TSTRB[0];
   assign M_AXIS3_tvalid = Conn2_TVALID;
   assign M_AXIS_tdata[63:0] = axis_register_slice_arp_M_AXIS_TDATA;
   assign M_AXIS_tkeep[7:0] = axis_register_slice_arp_M_AXIS_TKEEP;
@@ -1818,7 +1830,10 @@ module IP_Handler_imp_16X1MCG
        (.aclk(zynq_ultra_ps_e_0_pl_clk1),
         .aresetn(rst_ps8_0_99M_peripheral_aresetn),
         .m_axis_tdata(Conn2_TDATA),
+        .m_axis_tkeep(Conn2_TKEEP),
+        .m_axis_tlast(Conn2_TLAST),
         .m_axis_tready(Conn2_TREADY),
+        .m_axis_tstrb(Conn2_TSTRB),
         .m_axis_tvalid(Conn2_TVALID),
         .s_axis_tdata(ip_handler_0_m_axis_tcp_TDATA),
         .s_axis_tkeep(ip_handler_0_m_axis_tcp_TKEEP),
@@ -3452,7 +3467,7 @@ module s00_couplers_imp_5PA1YC
   assign s00_couplers_to_s00_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s00_couplers_to_s00_regslice_TVALID = S_AXIS_tvalid;
   assign s00_regslice_to_s00_couplers_TREADY = M_AXIS_tready;
-  Clean_Imp_s00_regslice_7 s00_regslice
+  Clean_Imp_s00_regslice_9 s00_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s00_regslice_to_s00_couplers_TDATA),
@@ -3832,7 +3847,7 @@ module s00_couplers_imp_FJQ4EB
   assign s00_couplers_to_s00_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s00_couplers_to_s00_regslice_TVALID = S_AXIS_tvalid;
   assign s00_regslice_to_s00_couplers_TREADY = M_AXIS_tready;
-  Clean_Imp_s00_regslice_6 s00_regslice
+  Clean_Imp_s00_regslice_8 s00_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s00_regslice_to_s00_couplers_TDATA),
@@ -3910,7 +3925,7 @@ module s01_couplers_imp_1I85K58
   assign s01_couplers_to_s01_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s01_couplers_to_s01_regslice_TVALID = S_AXIS_tvalid;
   assign s01_regslice_to_s01_couplers_TREADY = M_AXIS_tready;
-  Clean_Imp_s01_regslice_7 s01_regslice
+  Clean_Imp_s01_regslice_9 s01_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s01_regslice_to_s01_couplers_TDATA),
@@ -3988,7 +4003,7 @@ module s01_couplers_imp_1UKHZ17
   assign s01_couplers_to_s01_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s01_couplers_to_s01_regslice_TVALID = S_AXIS_tvalid;
   assign s01_regslice_to_s01_couplers_TREADY = M_AXIS_tready;
-  Clean_Imp_s01_regslice_6 s01_regslice
+  Clean_Imp_s01_regslice_8 s01_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s01_regslice_to_s01_couplers_TDATA),

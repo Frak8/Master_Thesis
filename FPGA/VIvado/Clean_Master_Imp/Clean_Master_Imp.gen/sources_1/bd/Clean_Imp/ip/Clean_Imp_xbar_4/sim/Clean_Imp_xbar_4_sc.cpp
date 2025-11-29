@@ -64,7 +64,7 @@ Clean_Imp_xbar_4_sc::Clean_Imp_xbar_4_sc(const sc_core::sc_module_name& nm) : sc
     model_param_props.addLong("C_NUM_SI_SLOTS", "2");
     model_param_props.addLong("C_LOG_SI_SLOTS", "1");
     model_param_props.addLong("C_NUM_MI_SLOTS", "1");
-    model_param_props.addLong("C_AXIS_TDATA_WIDTH", "8");
+    model_param_props.addLong("C_AXIS_TDATA_WIDTH", "64");
     model_param_props.addLong("C_AXIS_TID_WIDTH", "1");
     model_param_props.addLong("C_AXIS_TDEST_WIDTH", "1");
     model_param_props.addLong("C_AXIS_TUSER_WIDTH", "1");
@@ -80,7 +80,7 @@ Clean_Imp_xbar_4_sc::Clean_Imp_xbar_4_sc(const sc_core::sc_module_name& nm) : sc
     model_param_props.addLong("C_S_AXI_CTRL_DATA_WIDTH", "32");
     model_param_props.addLong("C_COMMON_CLOCK", "0");
     model_param_props.addString("C_FAMILY", "zynquplus");
-    model_param_props.addBitString("C_AXIS_SIGNAL_SET", "00000000000000000000000000000011", 32);
+    model_param_props.addBitString("C_AXIS_SIGNAL_SET", "00000000000000000000000000011111", 32);
     model_param_props.addBitString("C_M_AXIS_CONNECTIVITY_ARRAY", "11", 2);
     model_param_props.addBitString("C_M_AXIS_BASETDEST_ARRAY", "0", 1);
     model_param_props.addBitString("C_M_AXIS_HIGHTDEST_ARRAY", "0", 1);

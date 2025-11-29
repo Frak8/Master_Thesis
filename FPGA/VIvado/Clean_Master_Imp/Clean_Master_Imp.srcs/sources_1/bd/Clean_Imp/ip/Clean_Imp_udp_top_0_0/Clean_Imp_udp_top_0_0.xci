@@ -2,9 +2,9 @@
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
     "xci_name": "Clean_Imp_udp_top_0_0",
-    "cell_name": "my_stack_block/UDP/udp_top_0",
+    "cell_name": "udp_top_0",
     "component_reference": "ethz.systems.fpga:hls:udp_top:0.4",
-    "ip_revision": "2114236869",
+    "ip_revision": "2114368506",
     "gen_directory": "../../../../../../Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_udp_top_0_0",
     "parameters": {
       "component_parameters": {
@@ -31,7 +31,7 @@
       },
       "runtime_parameters": {
         "IPCONTEXT": [ { "value": "IP_Integrator" } ],
-        "IPREVISION": [ { "value": "2114236869" } ],
+        "IPREVISION": [ { "value": "2114368506" } ],
         "MANAGED": [ { "value": "TRUE" } ],
         "OUTPUTDIR": [ { "value": "../../../../../../Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_udp_top_0_0" } ],
         "SELECTEDSIMMODEL": [ { "value": "" } ],

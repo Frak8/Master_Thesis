@@ -1697,8 +1697,8 @@
               "s_arb_req_suppress_concat": {
                 "vlnv": "xilinx.com:ip:xlconcat:2.1",
                 "ip_revision": "6",
-                "xci_name": "Clean_Imp_s_arb_req_suppress_concat_6",
-                "xci_path": "ip/Clean_Imp_s_arb_req_suppress_concat_6/Clean_Imp_s_arb_req_suppress_concat_6.xci",
+                "xci_name": "Clean_Imp_s_arb_req_suppress_concat_8",
+                "xci_path": "ip/Clean_Imp_s_arb_req_suppress_concat_8/Clean_Imp_s_arb_req_suppress_concat_8.xci",
                 "inst_hier_path": "MAC_UNIT/axis_interconnect_0/s_arb_req_suppress_concat",
                 "parameters": {
                   "IN0_WIDTH": {
@@ -1763,8 +1763,8 @@
                   "s00_regslice": {
                     "vlnv": "xilinx.com:ip:axis_register_slice:1.1",
                     "ip_revision": "31",
-                    "xci_name": "Clean_Imp_s00_regslice_6",
-                    "xci_path": "ip/Clean_Imp_s00_regslice_6/Clean_Imp_s00_regslice_6.xci",
+                    "xci_name": "Clean_Imp_s00_regslice_8",
+                    "xci_path": "ip/Clean_Imp_s00_regslice_8/Clean_Imp_s00_regslice_8.xci",
                     "inst_hier_path": "MAC_UNIT/axis_interconnect_0/s00_couplers/s00_regslice",
                     "interface_ports": {
                       "S_AXIS": {
@@ -1857,8 +1857,8 @@
                   "s01_regslice": {
                     "vlnv": "xilinx.com:ip:axis_register_slice:1.1",
                     "ip_revision": "31",
-                    "xci_name": "Clean_Imp_s01_regslice_6",
-                    "xci_path": "ip/Clean_Imp_s01_regslice_6/Clean_Imp_s01_regslice_6.xci",
+                    "xci_name": "Clean_Imp_s01_regslice_8",
+                    "xci_path": "ip/Clean_Imp_s01_regslice_8/Clean_Imp_s01_regslice_8.xci",
                     "inst_hier_path": "MAC_UNIT/axis_interconnect_0/s01_couplers/s01_regslice",
                     "interface_ports": {
                       "S_AXIS": {
@@ -2827,7 +2827,7 @@
               },
               "mac_ip_encode_0": {
                 "vlnv": "ethz.systems.fpga:hls:mac_ip_encode:2.0",
-                "ip_revision": "2114236873",
+                "ip_revision": "2114368510",
                 "xci_name": "Clean_Imp_mac_ip_encode_0_0",
                 "xci_path": "ip/Clean_Imp_mac_ip_encode_0_0/Clean_Imp_mac_ip_encode_0_0.xci",
                 "inst_hier_path": "my_stack_block/Mac_Encode/mac_ip_encode_0"
@@ -2951,7 +2951,7 @@
             "components": {
               "icmp_server_0": {
                 "vlnv": "xilinx.labs:hls:icmp_server:1.67",
-                "ip_revision": "2114236871",
+                "ip_revision": "2114368508",
                 "xci_name": "Clean_Imp_icmp_server_0_0",
                 "xci_path": "ip/Clean_Imp_icmp_server_0_0/Clean_Imp_icmp_server_0_0.xci",
                 "inst_hier_path": "my_stack_block/ICMP/icmp_server_0"
@@ -3034,7 +3034,7 @@
             "components": {
               "arp_server_subnet_0": {
                 "vlnv": "ethz.systems.fpga:hls:arp_server_subnet:1.1",
-                "ip_revision": "2114236869",
+                "ip_revision": "2114368507",
                 "xci_name": "Clean_Imp_arp_server_subnet_0_0",
                 "xci_path": "ip/Clean_Imp_arp_server_subnet_0_0/Clean_Imp_arp_server_subnet_0_0.xci",
                 "inst_hier_path": "my_stack_block/ARP/arp_server_subnet_0"
@@ -3294,8 +3294,8 @@
                   "s_arb_req_suppress_concat": {
                     "vlnv": "xilinx.com:ip:xlconcat:2.1",
                     "ip_revision": "6",
-                    "xci_name": "Clean_Imp_s_arb_req_suppress_concat_7",
-                    "xci_path": "ip/Clean_Imp_s_arb_req_suppress_concat_7/Clean_Imp_s_arb_req_suppress_concat_7.xci",
+                    "xci_name": "Clean_Imp_s_arb_req_suppress_concat_9",
+                    "xci_path": "ip/Clean_Imp_s_arb_req_suppress_concat_9/Clean_Imp_s_arb_req_suppress_concat_9.xci",
                     "inst_hier_path": "my_stack_block/IP_Merge/axis_interconnect_0/s_arb_req_suppress_concat",
                     "parameters": {
                       "IN0_WIDTH": {
@@ -3360,8 +3360,8 @@
                       "s00_regslice": {
                         "vlnv": "xilinx.com:ip:axis_register_slice:1.1",
                         "ip_revision": "31",
-                        "xci_name": "Clean_Imp_s00_regslice_7",
-                        "xci_path": "ip/Clean_Imp_s00_regslice_7/Clean_Imp_s00_regslice_7.xci",
+                        "xci_name": "Clean_Imp_s00_regslice_9",
+                        "xci_path": "ip/Clean_Imp_s00_regslice_9/Clean_Imp_s00_regslice_9.xci",
                         "inst_hier_path": "my_stack_block/IP_Merge/axis_interconnect_0/s00_couplers/s00_regslice",
                         "interface_ports": {
                           "S_AXIS": {
@@ -3454,8 +3454,8 @@
                       "s01_regslice": {
                         "vlnv": "xilinx.com:ip:axis_register_slice:1.1",
                         "ip_revision": "31",
-                        "xci_name": "Clean_Imp_s01_regslice_7",
-                        "xci_path": "ip/Clean_Imp_s01_regslice_7/Clean_Imp_s01_regslice_7.xci",
+                        "xci_name": "Clean_Imp_s01_regslice_9",
+                        "xci_path": "ip/Clean_Imp_s01_regslice_9/Clean_Imp_s01_regslice_9.xci",
                         "inst_hier_path": "my_stack_block/IP_Merge/axis_interconnect_0/s01_couplers/s01_regslice",
                         "interface_ports": {
                           "S_AXIS": {
@@ -3749,7 +3749,7 @@
             "components": {
               "ipv4_top_0": {
                 "vlnv": "ethz.systems.fpga:hls:ipv4_top:0.1",
-                "ip_revision": "2114236873",
+                "ip_revision": "2114368510",
                 "xci_name": "Clean_Imp_ipv4_top_0_0",
                 "xci_path": "ip/Clean_Imp_ipv4_top_0_0/Clean_Imp_ipv4_top_0_0.xci",
                 "inst_hier_path": "my_stack_block/UDP/ipv4_top_0"
@@ -3788,7 +3788,7 @@
               },
               "udp_top_0": {
                 "vlnv": "ethz.systems.fpga:hls:udp_top:0.4",
-                "ip_revision": "2114236869",
+                "ip_revision": "2114368506",
                 "xci_name": "Clean_Imp_udp_top_0_0",
                 "xci_path": "ip/Clean_Imp_udp_top_0_0/Clean_Imp_udp_top_0_0.xci",
                 "inst_hier_path": "my_stack_block/UDP/udp_top_0"
@@ -3854,19 +3854,19 @@
               "rst_ps8_0_99M_peripheral_aresetn": {
                 "ports": [
                   "ap_rst_n",
-                  "udp_top_0/ap_rst_n",
                   "axis_register_slice_1/aresetn",
                   "axis_register_slice_3/aresetn",
-                  "ipv4_top_0/ap_rst_n"
+                  "ipv4_top_0/ap_rst_n",
+                  "udp_top_0/ap_rst_n"
                 ]
               },
               "zynq_ultra_ps_e_0_pl_clk1": {
                 "ports": [
                   "ap_clk",
-                  "udp_top_0/ap_clk",
                   "axis_register_slice_3/aclk",
                   "axis_register_slice_1/aclk",
-                  "ipv4_top_0/ap_clk"
+                  "ipv4_top_0/ap_clk",
+                  "udp_top_0/ap_clk"
                 ]
               }
             }
@@ -3922,7 +3922,7 @@
             "components": {
               "ip_handler_0": {
                 "vlnv": "ethz.systems.fpga:hls:ip_handler:2.0",
-                "ip_revision": "2114236872",
+                "ip_revision": "2114368509",
                 "xci_name": "Clean_Imp_ip_handler_0_0",
                 "xci_path": "ip/Clean_Imp_ip_handler_0_0/Clean_Imp_ip_handler_0_0.xci",
                 "inst_hier_path": "my_stack_block/IP_Handler/ip_handler_0"
@@ -4094,9 +4094,9 @@
                   "aresetn",
                   "axis_register_slice_icmp/aresetn",
                   "axis_register_slice_arp/aresetn",
-                  "ip_handler_0/ap_rst_n",
                   "axis_register_slice_udp/aresetn",
-                  "axis_register_slice_tcp/aresetn"
+                  "axis_register_slice_tcp/aresetn",
+                  "ip_handler_0/ap_rst_n"
                 ]
               },
               "zynq_ultra_ps_e_0_pl_clk1": {
@@ -4105,9 +4105,9 @@
                   "MAC_IP/clk",
                   "axis_register_slice_icmp/aclk",
                   "axis_register_slice_arp/aclk",
-                  "ip_handler_0/ap_clk",
                   "axis_register_slice_udp/aclk",
-                  "axis_register_slice_tcp/aclk"
+                  "axis_register_slice_tcp/aclk",
+                  "ip_handler_0/ap_clk"
                 ]
               }
             }

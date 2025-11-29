@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2024.1 (64-bit)
+# SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
+# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+# Start of session at: Fri Nov 28 22:21:55 2025
+# Process ID: 756812
+# Current directory: /home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/Clean_Imp_xbar_6_synth_1
+# Command line: vivado -log Clean_Imp_xbar_6.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source Clean_Imp_xbar_6.tcl
+# Log file: /home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/Clean_Imp_xbar_6_synth_1/Clean_Imp_xbar_6.vds
+# Journal file: /home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/Clean_Imp_xbar_6_synth_1/vivado.jou
+# Running On        :xilinx-vm-2
+# Platform          :Ubuntu
+# Operating System  :Ubuntu 22.04.4 LTS
+# Processor Detail  :AMD Ryzen Threadripper PRO 5995WX 64-Cores
+# CPU Frequency     :2694.938 MHz
+# CPU Physical cores:32
+# CPU Logical cores :32
+# Host memory       :66228 MB
+# Swap memory       :8589 MB
+# Total Virtual     :74818 MB
+# Available Virtual :66554 MB
+#-----------------------------------------------------------
+source Clean_Imp_xbar_6.tcl -notrace
