@@ -1,5 +1,0 @@
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="user" Host="xilinx-vm-2" Pid="3621" HostCore="32" HostMemory="64676156">
-    </Process>
-</ProcessHandle>

@@ -2,7 +2,7 @@
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
     "xci_name": "Clean_Imp_clk_wiz_0_0",
-    "cell_name": "clk_wiz_0",
+    "cell_name": "Clock_reset/clk_wiz_0",
     "component_reference": "xilinx.com:ip:clk_wiz:6.0",
     "ip_revision": "14",
     "gen_directory": "../../../../../../Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_clk_wiz_0_0",

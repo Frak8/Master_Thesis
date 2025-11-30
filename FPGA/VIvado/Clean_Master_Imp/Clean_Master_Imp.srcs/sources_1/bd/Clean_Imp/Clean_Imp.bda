@@ -245,6 +245,24 @@
             },
             "V6": {
                 "VT": "AC",
+                "BA": "0x0080040000",
+                "HA": "0x008007FFFF",
+                "BP": "C_BASEADDR",
+                "HP": "C_HIGHADDR",
+                "MA": "Data",
+                "MX": "/zynq_ultra_ps_e_0",
+                "MI": "M_AXI_HPM0_LPD",
+                "MS": "SEG_axi_ethernet_0_Reg0",
+                "MV": "xilinx.com:ip:zynq_ultra_ps_e:3.5",
+                "SX": "/MAC_UNIT/axi_ethernet_0",
+                "SI": "s_axi",
+                "SS": "Reg0",
+                "SV": "xilinx.com:ip:axi_ethernet:7.2",
+                "TM": "both",
+                "TU": "register"
+            },
+            "V7": {
+                "VT": "AC",
                 "BA": "0x00000000C0000000",
                 "HA": "0x00000000DFFFFFFF",
                 "BP": "C_BASEADDR",
@@ -262,7 +280,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V7": {
+            "V8": {
                 "VT": "AC",
                 "BA": "0x00000000E0000000",
                 "HA": "0x00000000EFFFFFFF",
@@ -281,7 +299,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V8": {
+            "V9": {
                 "VT": "AC",
                 "BA": "0x00000000FF000000",
                 "HA": "0x00000000FFFFFFFF",
@@ -300,7 +318,7 @@
                 "TM": "both",
                 "TU": "register"
             },
-            "V9": {
+            "V10": {
                 "VT": "AC",
                 "BA": "0x0000000800000000",
                 "HA": "0x0000000FFFFFFFFF",
@@ -361,6 +379,11 @@
             },
             {
                 "src": "V9",
+                "trg": "V2",
+                "EH": "2"
+            },
+            {
+                "src": "V10",
                 "trg": "V2",
                 "EH": "2"
             }

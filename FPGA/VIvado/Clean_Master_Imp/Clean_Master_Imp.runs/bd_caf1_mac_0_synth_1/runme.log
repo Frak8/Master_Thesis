@@ -7,11 +7,15 @@
   **** SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
   **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
   **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-  **** Start of session at: Thu Nov 20 17:37:01 2025
+  **** Start of session at: Sun Nov 30 00:58:57 2025
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 
 source bd_caf1_mac_0.tcl -notrace
+create_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 1447.648 ; gain = 17.867 ; free physical = 8789 ; free virtual = 23462
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/amir/Project/new_master_thei/Master_Thesis/FPGA/fpga-network-stack/build/ip_repo'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/amir/Install_Xilinx/2024/Vivado/2024.1/data/ip'.
 INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: bd_caf1_mac_0
 Command: synth_design -top bd_caf1_mac_0 -part xczu3eg-sfvc784-1-i -incremental_mode off -mode out_of_context
 Starting synth_design
@@ -20,105 +24,105 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu3eg
 INFO: [Device 21-403] Loading part xczu3eg-sfvc784-1-i
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 4 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 2445139
+INFO: [Synth 8-7075] Helper process launched with PID 602528
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:18 . Memory (MB): peak = 2591.852 ; gain = 298.660 ; free physical = 223 ; free virtual = 1663
+Starting RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2668.801 ; gain = 304.777 ; free physical = 7351 ; free virtual = 22024
 ---------------------------------------------------------------------------------
-INFO: [Synth 8-11241] undeclared symbol 'delay_rgmii_tx_clk_casc_return', assumed default net type 'wire' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/physical/bd_caf1_mac_0_rgmii_v2_0_if.v:243]
-INFO: [Synth 8-11241] undeclared symbol 'delay_rgmii_tx_clk_casc_out', assumed default net type 'wire' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/physical/bd_caf1_mac_0_rgmii_v2_0_if.v:244]
-INFO: [Synth 8-11241] undeclared symbol 'multiple_attempt', assumed default net type 'wire' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:575]
-INFO: [Synth 8-11241] undeclared symbol 'single_attempt', assumed default net type 'wire' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:581]
-INFO: [Synth 8-11241] undeclared symbol 'idelayctrl_reset', assumed default net type 'wire' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_support.v:180]
-INFO: [Synth 8-11241] undeclared symbol 'idelayctrl_ready', assumed default net type 'wire' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_support.v:188]
-INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.v:64]
-INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0_support' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_support.v:66]
-INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0_support_resets' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_support_resets.v:56]
-INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0_block_reset_sync' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/common/bd_caf1_mac_0_block_reset_sync.v:65]
-INFO: [Synth 8-6157] synthesizing module 'FDPE' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:40954]
-INFO: [Synth 8-6155] done synthesizing module 'FDPE' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:40954]
-INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0_block_reset_sync' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/common/bd_caf1_mac_0_block_reset_sync.v:65]
-INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0_support_resets' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_support_resets.v:56]
-INFO: [Synth 8-6157] synthesizing module 'IDELAYCTRL' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:75739]
-INFO: [Synth 8-6155] done synthesizing module 'IDELAYCTRL' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:75739]
-INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0_block' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_block.v:117]
-INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0_clk_en_gen' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clk_en_gen.v:65]
-INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0_block_sync_block' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/common/bd_caf1_mac_0_block_sync_block.v:62]
-INFO: [Synth 8-6157] synthesizing module 'FDRE' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:41014]
-INFO: [Synth 8-6155] done synthesizing module 'FDRE' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:41014]
-INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0_block_sync_block' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/common/bd_caf1_mac_0_block_sync_block.v:62]
-INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0_clk_en_gen' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clk_en_gen.v:65]
-INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0_rgmii_v2_0_if' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/physical/bd_caf1_mac_0_rgmii_v2_0_if.v:68]
-INFO: [Synth 8-6157] synthesizing module 'OBUF' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:96458]
-INFO: [Synth 8-6155] done synthesizing module 'OBUF' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:96458]
-INFO: [Synth 8-6157] synthesizing module 'IBUF' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:73643]
-INFO: [Synth 8-6155] done synthesizing module 'IBUF' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:73643]
-INFO: [Synth 8-6157] synthesizing module 'ODDRE1' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:100153]
-INFO: [Synth 8-6155] done synthesizing module 'ODDRE1' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:100153]
-INFO: [Synth 8-6157] synthesizing module 'ODELAYE3' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:100258]
-INFO: [Synth 8-6155] done synthesizing module 'ODELAYE3' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:100258]
-INFO: [Synth 8-6157] synthesizing module 'IDELAYE3' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:75838]
-INFO: [Synth 8-6155] done synthesizing module 'IDELAYE3' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:75838]
-INFO: [Synth 8-6157] synthesizing module 'IDDRE1' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:75669]
-INFO: [Synth 8-6155] done synthesizing module 'IDDRE1' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:75669]
-INFO: [Synth 8-6157] synthesizing module 'ODELAYE3__parameterized0' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:100258]
-INFO: [Synth 8-6155] done synthesizing module 'ODELAYE3__parameterized0' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:100258]
-INFO: [Synth 8-6157] synthesizing module 'IDELAYE3__parameterized0' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:75838]
-INFO: [Synth 8-6155] done synthesizing module 'IDELAYE3__parameterized0' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:75838]
-INFO: [Synth 8-6157] synthesizing module 'BUFG' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:1951]
-INFO: [Synth 8-6155] done synthesizing module 'BUFG' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:1951]
-INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0_rgmii_v2_0_if' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/physical/bd_caf1_mac_0_rgmii_v2_0_if.v:68]
-INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0_axi4_lite_ipif_wrapper' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_axi4_lite_ipif_wrapper.v:75]
-INFO: [Synth 8-638] synthesizing module 'bd_caf1_mac_0_axi4_lite_ipif_top' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_axi4_lite_ipif_top.vhd:107]
-INFO: [Synth 8-638] synthesizing module 'axi_lite_ipif' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ipshared/66ea/hdl/axi_lite_ipif_v3_0_vh_rfs.vhd:2948]
-INFO: [Synth 8-638] synthesizing module 'slave_attachment' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ipshared/66ea/hdl/axi_lite_ipif_v3_0_vh_rfs.vhd:2341]
-INFO: [Synth 8-638] synthesizing module 'address_decoder' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ipshared/66ea/hdl/axi_lite_ipif_v3_0_vh_rfs.vhd:1775]
-INFO: [Synth 8-256] done synthesizing module 'address_decoder' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ipshared/66ea/hdl/axi_lite_ipif_v3_0_vh_rfs.vhd:1775]
-INFO: [Synth 8-226] default block is never used [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ipshared/66ea/hdl/axi_lite_ipif_v3_0_vh_rfs.vhd:2550]
-INFO: [Synth 8-256] done synthesizing module 'slave_attachment' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ipshared/66ea/hdl/axi_lite_ipif_v3_0_vh_rfs.vhd:2341]
-INFO: [Synth 8-256] done synthesizing module 'axi_lite_ipif' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ipshared/66ea/hdl/axi_lite_ipif_v3_0_vh_rfs.vhd:2948]
-INFO: [Synth 8-256] done synthesizing module 'bd_caf1_mac_0_axi4_lite_ipif_top' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_axi4_lite_ipif_top.vhd:107]
-INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0_axi4_lite_ipif_wrapper' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_axi4_lite_ipif_wrapper.v:75]
-INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0_vector_decode' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:70]
-INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0_vector_decode' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:70]
-INFO: [Synth 8-6157] synthesizing module 'LUT4' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
-INFO: [Synth 8-6155] done synthesizing module 'LUT4' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
-INFO: [Synth 8-6157] synthesizing module 'LUT4__parameterized0' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
-INFO: [Synth 8-6155] done synthesizing module 'LUT4__parameterized0' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
-INFO: [Synth 8-6157] synthesizing module 'LUT4__parameterized1' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
-INFO: [Synth 8-6155] done synthesizing module 'LUT4__parameterized1' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
-INFO: [Synth 8-6157] synthesizing module 'LUT4__parameterized2' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
-INFO: [Synth 8-6155] done synthesizing module 'LUT4__parameterized2' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
-INFO: [Synth 8-6157] synthesizing module 'LUT4__parameterized3' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
-INFO: [Synth 8-6155] done synthesizing module 'LUT4__parameterized3' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
-INFO: [Synth 8-6157] synthesizing module 'RAM64X1D' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:129551]
-INFO: [Synth 8-6155] done synthesizing module 'RAM64X1D' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:129551]
-INFO: [Synth 8-6157] synthesizing module 'RAM64X1D__parameterized0' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:129551]
-INFO: [Synth 8-6155] done synthesizing module 'RAM64X1D__parameterized0' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:129551]
-INFO: [Synth 8-6157] synthesizing module 'RAM64X1D__parameterized1' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:129551]
-INFO: [Synth 8-6155] done synthesizing module 'RAM64X1D__parameterized1' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:129551]
-INFO: [Synth 8-6157] synthesizing module 'LUT3' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:81959]
-INFO: [Synth 8-6155] done synthesizing module 'LUT3' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:81959]
-INFO: [Synth 8-6157] synthesizing module 'LUT3__parameterized0' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:81959]
-INFO: [Synth 8-6155] done synthesizing module 'LUT3__parameterized0' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:81959]
-INFO: [Synth 8-6157] synthesizing module 'LUT3__parameterized1' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:81959]
-INFO: [Synth 8-6155] done synthesizing module 'LUT3__parameterized1' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:81959]
-INFO: [Synth 8-6157] synthesizing module 'LUT3__parameterized2' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:81959]
-INFO: [Synth 8-6155] done synthesizing module 'LUT3__parameterized2' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:81959]
-INFO: [Synth 8-6157] synthesizing module 'SRL16E' [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:137262]
-INFO: [Synth 8-6155] done synthesizing module 'SRL16E' (0#1) [/home/user/Install_Xilinx/2024.1/Vivado/2024.1/scripts/rt/data/unisim_comp.v:137262]
-INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0_block' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_block.v:117]
-INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0_support' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_support.v:66]
-INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0' (0#1) [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.v:64]
-WARNING: [Synth 8-6014] Unused sequential element tx_byte_valid_reg was removed.  [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:203]
-WARNING: [Synth 8-6014] Unused sequential element tx_attemps_reg was removed.  [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:204]
-WARNING: [Synth 8-6014] Unused sequential element tx_excessive_collision_reg was removed.  [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:205]
-WARNING: [Synth 8-6014] Unused sequential element tx_late_collision_reg was removed.  [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:206]
-WARNING: [Synth 8-6014] Unused sequential element tx_excessive_deferral_reg was removed.  [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:207]
-WARNING: [Synth 8-6014] Unused sequential element tx_deferred_reg was removed.  [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:208]
-WARNING: [Synth 8-6014] Unused sequential element rx_byte_valid_reg was removed.  [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:253]
-WARNING: [Synth 8-6014] Unused sequential element rx_out_of_bounds_error_reg_reg was removed.  [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:255]
-WARNING: [Synth 8-6014] Unused sequential element rx_bad_frame_reg was removed.  [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:260]
-WARNING: [Synth 8-6014] Unused sequential element rx_bad_frame_reg_reg was removed.  [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:294]
+INFO: [Synth 8-11241] undeclared symbol 'delay_rgmii_tx_clk_casc_return', assumed default net type 'wire' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/physical/bd_caf1_mac_0_rgmii_v2_0_if.v:243]
+INFO: [Synth 8-11241] undeclared symbol 'delay_rgmii_tx_clk_casc_out', assumed default net type 'wire' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/physical/bd_caf1_mac_0_rgmii_v2_0_if.v:244]
+INFO: [Synth 8-11241] undeclared symbol 'multiple_attempt', assumed default net type 'wire' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:575]
+INFO: [Synth 8-11241] undeclared symbol 'single_attempt', assumed default net type 'wire' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:581]
+INFO: [Synth 8-11241] undeclared symbol 'idelayctrl_reset', assumed default net type 'wire' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_support.v:180]
+INFO: [Synth 8-11241] undeclared symbol 'idelayctrl_ready', assumed default net type 'wire' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_support.v:188]
+INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.v:64]
+INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0_support' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_support.v:66]
+INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0_support_resets' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_support_resets.v:56]
+INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0_block_reset_sync' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/common/bd_caf1_mac_0_block_reset_sync.v:65]
+INFO: [Synth 8-6157] synthesizing module 'FDPE' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:40954]
+INFO: [Synth 8-6155] done synthesizing module 'FDPE' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:40954]
+INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0_block_reset_sync' (0#1) [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/common/bd_caf1_mac_0_block_reset_sync.v:65]
+INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0_support_resets' (0#1) [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_support_resets.v:56]
+INFO: [Synth 8-6157] synthesizing module 'IDELAYCTRL' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:75739]
+INFO: [Synth 8-6155] done synthesizing module 'IDELAYCTRL' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:75739]
+INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0_block' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_block.v:117]
+INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0_clk_en_gen' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clk_en_gen.v:65]
+INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0_block_sync_block' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/common/bd_caf1_mac_0_block_sync_block.v:62]
+INFO: [Synth 8-6157] synthesizing module 'FDRE' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:41014]
+INFO: [Synth 8-6155] done synthesizing module 'FDRE' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:41014]
+INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0_block_sync_block' (0#1) [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/common/bd_caf1_mac_0_block_sync_block.v:62]
+INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0_clk_en_gen' (0#1) [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clk_en_gen.v:65]
+INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0_rgmii_v2_0_if' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/physical/bd_caf1_mac_0_rgmii_v2_0_if.v:68]
+INFO: [Synth 8-6157] synthesizing module 'OBUF' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:96458]
+INFO: [Synth 8-6155] done synthesizing module 'OBUF' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:96458]
+INFO: [Synth 8-6157] synthesizing module 'IBUF' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:73643]
+INFO: [Synth 8-6155] done synthesizing module 'IBUF' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:73643]
+INFO: [Synth 8-6157] synthesizing module 'ODDRE1' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:100153]
+INFO: [Synth 8-6155] done synthesizing module 'ODDRE1' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:100153]
+INFO: [Synth 8-6157] synthesizing module 'ODELAYE3' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:100258]
+INFO: [Synth 8-6155] done synthesizing module 'ODELAYE3' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:100258]
+INFO: [Synth 8-6157] synthesizing module 'IDELAYE3' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:75838]
+INFO: [Synth 8-6155] done synthesizing module 'IDELAYE3' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:75838]
+INFO: [Synth 8-6157] synthesizing module 'IDDRE1' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:75669]
+INFO: [Synth 8-6155] done synthesizing module 'IDDRE1' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:75669]
+INFO: [Synth 8-6157] synthesizing module 'ODELAYE3__parameterized0' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:100258]
+INFO: [Synth 8-6155] done synthesizing module 'ODELAYE3__parameterized0' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:100258]
+INFO: [Synth 8-6157] synthesizing module 'IDELAYE3__parameterized0' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:75838]
+INFO: [Synth 8-6155] done synthesizing module 'IDELAYE3__parameterized0' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:75838]
+INFO: [Synth 8-6157] synthesizing module 'BUFG' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:1951]
+INFO: [Synth 8-6155] done synthesizing module 'BUFG' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:1951]
+INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0_rgmii_v2_0_if' (0#1) [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/physical/bd_caf1_mac_0_rgmii_v2_0_if.v:68]
+INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0_axi4_lite_ipif_wrapper' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_axi4_lite_ipif_wrapper.v:75]
+INFO: [Synth 8-638] synthesizing module 'bd_caf1_mac_0_axi4_lite_ipif_top' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_axi4_lite_ipif_top.vhd:107]
+INFO: [Synth 8-638] synthesizing module 'axi_lite_ipif' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ipshared/66ea/hdl/axi_lite_ipif_v3_0_vh_rfs.vhd:2948]
+INFO: [Synth 8-638] synthesizing module 'slave_attachment' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ipshared/66ea/hdl/axi_lite_ipif_v3_0_vh_rfs.vhd:2341]
+INFO: [Synth 8-638] synthesizing module 'address_decoder' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ipshared/66ea/hdl/axi_lite_ipif_v3_0_vh_rfs.vhd:1775]
+INFO: [Synth 8-256] done synthesizing module 'address_decoder' (0#1) [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ipshared/66ea/hdl/axi_lite_ipif_v3_0_vh_rfs.vhd:1775]
+INFO: [Synth 8-226] default block is never used [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ipshared/66ea/hdl/axi_lite_ipif_v3_0_vh_rfs.vhd:2550]
+INFO: [Synth 8-256] done synthesizing module 'slave_attachment' (0#1) [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ipshared/66ea/hdl/axi_lite_ipif_v3_0_vh_rfs.vhd:2341]
+INFO: [Synth 8-256] done synthesizing module 'axi_lite_ipif' (0#1) [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ipshared/66ea/hdl/axi_lite_ipif_v3_0_vh_rfs.vhd:2948]
+INFO: [Synth 8-256] done synthesizing module 'bd_caf1_mac_0_axi4_lite_ipif_top' (0#1) [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_axi4_lite_ipif_top.vhd:107]
+INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0_axi4_lite_ipif_wrapper' (0#1) [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_axi4_lite_ipif_wrapper.v:75]
+INFO: [Synth 8-6157] synthesizing module 'bd_caf1_mac_0_vector_decode' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:70]
+INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0_vector_decode' (0#1) [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:70]
+INFO: [Synth 8-6157] synthesizing module 'LUT4' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
+INFO: [Synth 8-6155] done synthesizing module 'LUT4' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
+INFO: [Synth 8-6157] synthesizing module 'LUT4__parameterized0' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
+INFO: [Synth 8-6155] done synthesizing module 'LUT4__parameterized0' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
+INFO: [Synth 8-6157] synthesizing module 'LUT4__parameterized1' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
+INFO: [Synth 8-6155] done synthesizing module 'LUT4__parameterized1' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
+INFO: [Synth 8-6157] synthesizing module 'LUT4__parameterized2' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
+INFO: [Synth 8-6155] done synthesizing module 'LUT4__parameterized2' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
+INFO: [Synth 8-6157] synthesizing module 'LUT4__parameterized3' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
+INFO: [Synth 8-6155] done synthesizing module 'LUT4__parameterized3' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:82001]
+INFO: [Synth 8-6157] synthesizing module 'RAM64X1D' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:129551]
+INFO: [Synth 8-6155] done synthesizing module 'RAM64X1D' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:129551]
+INFO: [Synth 8-6157] synthesizing module 'RAM64X1D__parameterized0' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:129551]
+INFO: [Synth 8-6155] done synthesizing module 'RAM64X1D__parameterized0' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:129551]
+INFO: [Synth 8-6157] synthesizing module 'RAM64X1D__parameterized1' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:129551]
+INFO: [Synth 8-6155] done synthesizing module 'RAM64X1D__parameterized1' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:129551]
+INFO: [Synth 8-6157] synthesizing module 'LUT3' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:81959]
+INFO: [Synth 8-6155] done synthesizing module 'LUT3' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:81959]
+INFO: [Synth 8-6157] synthesizing module 'LUT3__parameterized0' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:81959]
+INFO: [Synth 8-6155] done synthesizing module 'LUT3__parameterized0' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:81959]
+INFO: [Synth 8-6157] synthesizing module 'LUT3__parameterized1' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:81959]
+INFO: [Synth 8-6155] done synthesizing module 'LUT3__parameterized1' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:81959]
+INFO: [Synth 8-6157] synthesizing module 'LUT3__parameterized2' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:81959]
+INFO: [Synth 8-6155] done synthesizing module 'LUT3__parameterized2' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:81959]
+INFO: [Synth 8-6157] synthesizing module 'SRL16E' [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:137262]
+INFO: [Synth 8-6155] done synthesizing module 'SRL16E' (0#1) [/home/amir/Install_Xilinx/2024/Vivado/2024.1/scripts/rt/data/unisim_comp.v:137262]
+INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0_block' (0#1) [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_block.v:117]
+INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0_support' (0#1) [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_support.v:66]
+INFO: [Synth 8-6155] done synthesizing module 'bd_caf1_mac_0' (0#1) [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.v:64]
+WARNING: [Synth 8-6014] Unused sequential element tx_byte_valid_reg was removed.  [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:203]
+WARNING: [Synth 8-6014] Unused sequential element tx_attemps_reg was removed.  [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:204]
+WARNING: [Synth 8-6014] Unused sequential element tx_excessive_collision_reg was removed.  [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:205]
+WARNING: [Synth 8-6014] Unused sequential element tx_late_collision_reg was removed.  [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:206]
+WARNING: [Synth 8-6014] Unused sequential element tx_excessive_deferral_reg was removed.  [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:207]
+WARNING: [Synth 8-6014] Unused sequential element tx_deferred_reg was removed.  [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:208]
+WARNING: [Synth 8-6014] Unused sequential element rx_byte_valid_reg was removed.  [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:253]
+WARNING: [Synth 8-6014] Unused sequential element rx_out_of_bounds_error_reg_reg was removed.  [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:255]
+WARNING: [Synth 8-6014] Unused sequential element rx_bad_frame_reg was removed.  [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:260]
+WARNING: [Synth 8-6014] Unused sequential element rx_bad_frame_reg_reg was removed.  [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/statistics/bd_caf1_mac_0_vector_decode.v:294]
 WARNING: [Synth 8-7129] Port cpu_reset in module tri_mode_ethernet_mac_v9_0_32_addr_compare is either unconnected or has no load
 WARNING: [Synth 8-7129] Port rx_filter_enable[4] in module tri_mode_ethernet_mac_v9_0_32_addr_filter is either unconnected or has no load
 WARNING: [Synth 8-7129] Port rx_avb_enable[2] in module tri_mode_ethernet_mac_v9_0_32_addr_filter is either unconnected or has no load
@@ -144,6 +148,8 @@ WARNING: [Synth 8-7129] Port FIELD_COUNTER[3] in module DECODE_FRAME is either u
 WARNING: [Synth 8-7129] Port FIELD_COUNTER[2] in module DECODE_FRAME is either unconnected or has no load
 WARNING: [Synth 8-7129] Port RESET_GMII_MII in module tri_mode_ethernet_mac_v9_0_32_rx is either unconnected or has no load
 WARNING: [Synth 8-7129] Port INBAND_TS_ENABLE in module tri_mode_ethernet_mac_v9_0_32_rx is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SPEED[1] in module tri_mode_ethernet_mac_v9_0_32_rx is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SPEED[0] in module tri_mode_ethernet_mac_v9_0_32_rx is either unconnected or has no load
 WARNING: [Synth 8-7129] Port CORE_HAS_SGMII in module tri_mode_ethernet_mac_v9_0_32_rx is either unconnected or has no load
 WARNING: [Synth 8-7129] Port RTC_CLK in module tri_mode_ethernet_mac_v9_0_32_rx is either unconnected or has no load
 WARNING: [Synth 8-7129] Port SYSTEMTIMER_S_FIELD[47] in module tri_mode_ethernet_mac_v9_0_32_rx is either unconnected or has no load
@@ -217,60 +223,59 @@ WARNING: [Synth 8-7129] Port SYSTEMTIMER_NS_FIELD[12] in module tri_mode_etherne
 WARNING: [Synth 8-7129] Port SYSTEMTIMER_NS_FIELD[11] in module tri_mode_ethernet_mac_v9_0_32_rx is either unconnected or has no load
 WARNING: [Synth 8-7129] Port SYSTEMTIMER_NS_FIELD[10] in module tri_mode_ethernet_mac_v9_0_32_rx is either unconnected or has no load
 WARNING: [Synth 8-7129] Port SYSTEMTIMER_NS_FIELD[9] in module tri_mode_ethernet_mac_v9_0_32_rx is either unconnected or has no load
-WARNING: [Synth 8-7129] Port SYSTEMTIMER_NS_FIELD[8] in module tri_mode_ethernet_mac_v9_0_32_rx is either unconnected or has no load
-WARNING: [Synth 8-7129] Port SYSTEMTIMER_NS_FIELD[7] in module tri_mode_ethernet_mac_v9_0_32_rx is either unconnected or has no load
 INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:35 . Memory (MB): peak = 2748.820 ; gain = 455.629 ; free physical = 1578 ; free virtual = 2225
+Finished RTL Elaboration : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2823.770 ; gain = 459.746 ; free physical = 7173 ; free virtual = 21849
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:07 ; elapsed = 00:00:35 . Memory (MB): peak = 2751.789 ; gain = 458.598 ; free physical = 1533 ; free virtual = 2191
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 2829.707 ; gain = 465.684 ; free physical = 7173 ; free virtual = 21849
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:35 . Memory (MB): peak = 2751.789 ; gain = 458.598 ; free physical = 1534 ; free virtual = 2191
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 2829.707 ; gain = 465.684 ; free physical = 7173 ; free virtual = 21849
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 2765.727 ; gain = 0.000 ; free physical = 1436 ; free virtual = 2116
-INFO: [Netlist 29-17] Analyzing 320 Unisim elements for replacement
+Netlist sorting complete. Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.05 . Memory (MB): peak = 2837.707 ; gain = 0.000 ; free physical = 7173 ; free virtual = 21848
+INFO: [Netlist 29-17] Analyzing 180 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
-Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_ooc.xdc] for cell 'inst'
-Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_ooc.xdc] for cell 'inst'
-Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_board.xdc] for cell 'inst'
-Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_board.xdc] for cell 'inst'
-Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc] for cell 'inst'
-WARNING: [Designutils 20-1567] Use of 'set_multicycle_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:105]
-WARNING: [Designutils 20-1567] Use of 'set_multicycle_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:107]
-WARNING: [Designutils 20-1567] Use of 'set_multicycle_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:109]
-WARNING: [Designutils 20-1567] Use of 'set_multicycle_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:111]
-Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc] for cell 'inst'
-INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/bd_caf1_mac_0_propImpl.xdc].
+Parsing XDC File [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_ooc.xdc] for cell 'inst'
+create_clock: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 2950.551 ; gain = 0.000 ; free physical = 7148 ; free virtual = 21831
+Finished Parsing XDC File [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_ooc.xdc] for cell 'inst'
+Parsing XDC File [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_board.xdc] for cell 'inst'
+Finished Parsing XDC File [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_board.xdc] for cell 'inst'
+Parsing XDC File [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc] for cell 'inst'
+WARNING: [Designutils 20-1567] Use of 'set_multicycle_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:105]
+WARNING: [Designutils 20-1567] Use of 'set_multicycle_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:107]
+WARNING: [Designutils 20-1567] Use of 'set_multicycle_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:109]
+WARNING: [Designutils 20-1567] Use of 'set_multicycle_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:111]
+Finished Parsing XDC File [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc] for cell 'inst'
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/bd_caf1_mac_0_propImpl.xdc].
 Resolution: To avoid this warning, move constraints listed in [.Xil/bd_caf1_mac_0_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
-Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/bd_caf1_mac_0_synth_1/dont_touch.xdc]
-Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/bd_caf1_mac_0_synth_1/dont_touch.xdc]
-Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc] for cell 'inst'
-INFO: [Vivado 12-3272] Current instance is the top level cell 'inst' of design 'preSynthElab_1' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:28]
-INFO: [Constraints 18-483] create_clock: no pin(s)/port(s)/net(s) specified as objects, only virtual clock 'inst_rgmii_rx_clk' will be created. If you don't want this, please specify pin(s)/ports(s)/net(s) as objects to the command. [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:28]
-INFO: [Vivado 12-3272] Current instance is the top level cell 'inst' of design 'preSynthElab_1' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:29]
-WARNING: [Designutils 20-1567] Use of 'set_false_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:42]
-WARNING: [Designutils 20-1567] Use of 'set_false_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:43]
-WARNING: [Designutils 20-1567] Use of 'set_multicycle_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:46]
-INFO: [Vivado 12-3272] Current instance is the top level cell 'inst' of design 'preSynthElab_1' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:52]
-INFO: [Vivado 12-3272] Current instance is the top level cell 'inst' of design 'preSynthElab_1' [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:53]
-WARNING: [Designutils 20-1567] Use of 'set_false_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:62]
-WARNING: [Designutils 20-1567] Use of 'set_false_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:63]
-WARNING: [Designutils 20-1567] Use of 'set_multicycle_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:66]
-Finished Parsing XDC File [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc] for cell 'inst'
-INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/bd_caf1_mac_0_propImpl.xdc].
+Parsing XDC File [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/bd_caf1_mac_0_synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/bd_caf1_mac_0_synth_1/dont_touch.xdc]
+Parsing XDC File [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc] for cell 'inst'
+INFO: [Vivado 12-3272] Current instance is the top level cell 'inst' of design 'preSynthElab_1' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:28]
+INFO: [Constraints 18-483] create_clock: no pin(s)/port(s)/net(s) specified as objects, only virtual clock 'inst_rgmii_rx_clk' will be created. If you don't want this, please specify pin(s)/ports(s)/net(s) as objects to the command. [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:28]
+INFO: [Vivado 12-3272] Current instance is the top level cell 'inst' of design 'preSynthElab_1' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:29]
+WARNING: [Designutils 20-1567] Use of 'set_false_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:42]
+WARNING: [Designutils 20-1567] Use of 'set_false_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:43]
+WARNING: [Designutils 20-1567] Use of 'set_multicycle_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:46]
+INFO: [Vivado 12-3272] Current instance is the top level cell 'inst' of design 'preSynthElab_1' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:52]
+INFO: [Vivado 12-3272] Current instance is the top level cell 'inst' of design 'preSynthElab_1' [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:53]
+WARNING: [Designutils 20-1567] Use of 'set_false_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:62]
+WARNING: [Designutils 20-1567] Use of 'set_false_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:63]
+WARNING: [Designutils 20-1567] Use of 'set_multicycle_path' with '-hold' is not supported by synthesis. The constraint will not be passed to synthesis. [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc:66]
+Finished Parsing XDC File [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc] for cell 'inst'
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0_clocks.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/bd_caf1_mac_0_propImpl.xdc].
 Resolution: To avoid this warning, move constraints listed in [.Xil/bd_caf1_mac_0_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2875.570 ; gain = 0.000 ; free physical = 190 ; free virtual = 1454
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2950.551 ; gain = 0.000 ; free physical = 7148 ; free virtual = 21831
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 174 instances were transformed.
   BUFG => BUFGCE: 2 instances
@@ -278,10 +283,10 @@ INFO: [Project 1-111] Unisim Transformation Summary:
   ODDRE1 => OSERDESE3: 6 instances
   RAM64X1D => RAM64X1D (RAMD64E(x2)): 160 instances
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00.13 ; elapsed = 00:00:00.07 . Memory (MB): peak = 2875.570 ; gain = 0.000 ; free physical = 197 ; free virtual = 1425
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.1 ; elapsed = 00:00:00.05 . Memory (MB): peak = 2950.551 ; gain = 0.000 ; free physical = 7148 ; free virtual = 21831
 INFO: [Designutils 20-5008] Incremental synthesis strategy off
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:17 ; elapsed = 00:00:45 . Memory (MB): peak = 2875.570 ; gain = 582.379 ; free physical = 221 ; free virtual = 358
+Finished Constraint Validation : Time (s): cpu = 00:00:21 ; elapsed = 00:00:21 . Memory (MB): peak = 2950.551 ; gain = 586.527 ; free physical = 7151 ; free virtual = 21827
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
@@ -289,14 +294,14 @@ Start Loading Part and Timing Information
 Loading part: xczu3eg-sfvc784-1-i
 INFO: [Synth 8-6742] Reading net delay rules and data
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:17 ; elapsed = 00:00:45 . Memory (MB): peak = 2883.574 ; gain = 590.383 ; free physical = 207 ; free virtual = 345
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:21 ; elapsed = 00:00:21 . Memory (MB): peak = 2958.555 ; gain = 594.531 ; free physical = 7151 ; free virtual = 21827
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
-Applied set_property KEEP_HIERARCHY = SOFT for inst. (constraint file  /home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/bd_caf1_mac_0_synth_1/dont_touch.xdc, line 6).
+Applied set_property KEEP_HIERARCHY = SOFT for inst. (constraint file  /home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/bd_caf1_mac_0_synth_1/dont_touch.xdc, line 6).
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:17 ; elapsed = 00:00:45 . Memory (MB): peak = 2883.574 ; gain = 590.383 ; free physical = 215 ; free virtual = 352
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:21 ; elapsed = 00:00:21 . Memory (MB): peak = 2958.555 ; gain = 594.531 ; free physical = 7151 ; free virtual = 21827
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'idelay_reset_cnt_reg' in module 'bd_caf1_mac_0_support_resets'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'slave_attachment'
@@ -386,7 +391,7 @@ INFO: [Synth 8-3354] encoded FSM with state register 'legacy_state_reg' using en
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'pause_state_reg' using encoding 'sequential' in module 'tri_mode_ethernet_mac_v9_0_32_pfc_tx_cntl'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:18 ; elapsed = 00:00:50 . Memory (MB): peak = 2883.574 ; gain = 590.383 ; free physical = 201 ; free virtual = 740
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 2958.555 ; gain = 594.531 ; free physical = 7150 ; free virtual = 21827
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -407,134 +412,134 @@ Finished Part Resource Summary
 Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
-INFO: [Synth 8-3332] Sequential element (ppe_sync[0].sync_rx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[0].sync_rx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[0].sync_rx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[0].sync_rx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[0].sync_rx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[0].sync_tx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[0].sync_tx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[0].sync_tx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[0].sync_tx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[0].sync_tx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[1].sync_rx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[1].sync_rx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[1].sync_rx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[1].sync_rx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[1].sync_rx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[1].sync_tx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[1].sync_tx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[1].sync_tx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[1].sync_tx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[1].sync_tx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[2].sync_rx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[2].sync_rx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[2].sync_rx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[2].sync_rx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[2].sync_rx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[2].sync_tx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[2].sync_tx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[2].sync_tx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[2].sync_tx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[2].sync_tx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[3].sync_rx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[3].sync_rx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[3].sync_rx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[3].sync_rx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[3].sync_rx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[3].sync_tx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[3].sync_tx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[3].sync_tx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[3].sync_tx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[3].sync_tx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[4].sync_rx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[4].sync_rx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[4].sync_rx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[4].sync_rx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[4].sync_rx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[4].sync_tx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[4].sync_tx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[4].sync_tx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[4].sync_tx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[4].sync_tx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[5].sync_rx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[5].sync_rx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[5].sync_rx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[5].sync_rx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[5].sync_rx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[5].sync_tx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[5].sync_tx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[5].sync_tx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[5].sync_tx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[5].sync_tx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[6].sync_rx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[6].sync_rx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[6].sync_rx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[6].sync_rx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[6].sync_rx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[6].sync_tx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[6].sync_tx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[6].sync_tx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[6].sync_tx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[6].sync_tx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[7].sync_rx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[7].sync_rx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[7].sync_rx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[7].sync_rx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[7].sync_rx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[7].sync_tx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[7].sync_tx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[7].sync_tx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[7].sync_tx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (ppe_sync[7].sync_tx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_rx_duplex/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_rx_duplex/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_rx_duplex/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_rx_duplex/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_rx_duplex/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_tx_duplex/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_tx_duplex/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_tx_duplex/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_tx_duplex/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_tx_duplex/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_rx_pfc_en/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_rx_pfc_en/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_rx_pfc_en/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_rx_pfc_en/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_rx_pfc_en/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_tx_pfc_en/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_tx_pfc_en/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_tx_pfc_en/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_tx_pfc_en/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
-INFO: [Synth 8-3332] Sequential element (sync_tx_pfc_en/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32_control.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[0].sync_rx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[0].sync_rx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[0].sync_rx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[0].sync_rx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[0].sync_rx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[0].sync_tx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[0].sync_tx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[0].sync_tx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[0].sync_tx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[0].sync_tx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[1].sync_rx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[1].sync_rx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[1].sync_rx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[1].sync_rx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[1].sync_rx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[1].sync_tx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[1].sync_tx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[1].sync_tx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[1].sync_tx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[1].sync_tx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[2].sync_rx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[2].sync_rx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[2].sync_rx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[2].sync_rx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[2].sync_rx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[2].sync_tx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[2].sync_tx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[2].sync_tx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[2].sync_tx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[2].sync_tx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[3].sync_rx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[3].sync_rx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[3].sync_rx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[3].sync_rx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[3].sync_rx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[3].sync_tx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[3].sync_tx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[3].sync_tx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[3].sync_tx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[3].sync_tx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[4].sync_rx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[4].sync_rx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[4].sync_rx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[4].sync_rx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[4].sync_rx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[4].sync_tx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[4].sync_tx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[4].sync_tx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[4].sync_tx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[4].sync_tx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[5].sync_rx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[5].sync_rx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[5].sync_rx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[5].sync_rx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[5].sync_rx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[5].sync_tx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[5].sync_tx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[5].sync_tx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[5].sync_tx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[5].sync_tx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[6].sync_rx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[6].sync_rx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[6].sync_rx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[6].sync_rx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[6].sync_rx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[6].sync_tx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[6].sync_tx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[6].sync_tx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[6].sync_tx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[6].sync_tx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[7].sync_rx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[7].sync_rx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[7].sync_rx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[7].sync_rx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[7].sync_rx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[7].sync_tx_pen/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[7].sync_tx_pen/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[7].sync_tx_pen/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[7].sync_tx_pen/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/ppe_sync[7].sync_tx_pen/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_rx_duplex/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_rx_duplex/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_rx_duplex/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_rx_duplex/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_rx_duplex/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_tx_duplex/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_tx_duplex/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_tx_duplex/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_tx_duplex/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_tx_duplex/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_rx_pfc_en/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_rx_pfc_en/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_rx_pfc_en/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_rx_pfc_en/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_rx_pfc_en/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_tx_pfc_en/data_sync_reg0) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_tx_pfc_en/data_sync_reg1) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_tx_pfc_en/data_sync_reg2) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_tx_pfc_en/data_sync_reg3) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
+WARNING: [Synth 8-3332] Sequential element (flow/sync_tx_pfc_en/data_sync_reg4) is unused and will be removed from module tri_mode_ethernet_mac_v9_0_32.
 INFO: [Common 17-14] Message 'Synth 8-3332' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:26 ; elapsed = 00:01:01 . Memory (MB): peak = 2883.574 ; gain = 590.383 ; free physical = 3161 ; free virtual = 4613
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:32 ; elapsed = 00:00:33 . Memory (MB): peak = 2958.555 ; gain = 594.531 ; free physical = 7124 ; free virtual = 21802
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
-WARNING: [Synth 8-3321] set_false_path : Empty from list for constraint at line 75 of /home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc. [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:75]
-WARNING: [Synth 8-3321] set_false_path : Empty from list for constraint at line 76 of /home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc. [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:76]
-WARNING: [Synth 8-3321] set_false_path : Empty from list for constraint at line 83 of /home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc. [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:83]
-WARNING: [Synth 8-3321] set_multicycle_path : Empty from list for constraint at line 104 of /home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc. [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:104]
-WARNING: [Synth 8-3321] set_multicycle_path : Empty from list for constraint at line 106 of /home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc. [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:106]
-WARNING: [Synth 8-3321] set_multicycle_path : Empty from list for constraint at line 108 of /home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc. [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:108]
-WARNING: [Synth 8-3321] set_multicycle_path : Empty from list for constraint at line 110 of /home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc. [/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:110]
+WARNING: [Synth 8-3321] set_false_path : Empty from list for constraint at line 75 of /home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc. [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:75]
+WARNING: [Synth 8-3321] set_false_path : Empty from list for constraint at line 76 of /home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc. [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:76]
+WARNING: [Synth 8-3321] set_false_path : Empty from list for constraint at line 83 of /home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc. [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:83]
+WARNING: [Synth 8-3321] set_multicycle_path : Empty from list for constraint at line 104 of /home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc. [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:104]
+WARNING: [Synth 8-3321] set_multicycle_path : Empty from list for constraint at line 106 of /home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc. [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:106]
+WARNING: [Synth 8-3321] set_multicycle_path : Empty from list for constraint at line 108 of /home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc. [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:108]
+WARNING: [Synth 8-3321] set_multicycle_path : Empty from list for constraint at line 110 of /home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc. [/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/bd_0/ip/ip_1/synth/bd_caf1_mac_0.xdc:110]
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:33 ; elapsed = 00:01:08 . Memory (MB): peak = 3251.715 ; gain = 958.523 ; free physical = 3785 ; free virtual = 5486
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:42 ; elapsed = 00:00:42 . Memory (MB): peak = 3332.703 ; gain = 968.680 ; free physical = 6822 ; free virtual = 21500
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:33 ; elapsed = 00:01:09 . Memory (MB): peak = 3277.746 ; gain = 984.555 ; free physical = 3774 ; free virtual = 5478
+Finished Timing Optimization : Time (s): cpu = 00:00:45 ; elapsed = 00:00:46 . Memory (MB): peak = 3408.742 ; gain = 1044.719 ; free physical = 6752 ; free virtual = 21425
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:34 ; elapsed = 00:01:10 . Memory (MB): peak = 3293.762 ; gain = 1000.570 ; free physical = 3737 ; free virtual = 5446
+Finished Technology Mapping : Time (s): cpu = 00:00:46 ; elapsed = 00:00:47 . Memory (MB): peak = 3408.742 ; gain = 1044.719 ; free physical = 6750 ; free virtual = 21423
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -551,38 +556,40 @@ Start Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
+INFO: [Synth 8-3295] tying undriven pin txgen/CRC_CE_inferred:in0 to constant 0
+INFO: [Synth 8-3295] tying undriven pin rxgen/CRC_CE_inferred:in0 to constant 0
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:37 ; elapsed = 00:01:13 . Memory (MB): peak = 3293.762 ; gain = 1000.570 ; free physical = 3551 ; free virtual = 5422
+Finished IO Insertion : Time (s): cpu = 00:00:50 ; elapsed = 00:00:51 . Memory (MB): peak = 3408.742 ; gain = 1044.719 ; free physical = 6750 ; free virtual = 21424
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:37 ; elapsed = 00:01:13 . Memory (MB): peak = 3293.762 ; gain = 1000.570 ; free physical = 3549 ; free virtual = 5421
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:50 ; elapsed = 00:00:51 . Memory (MB): peak = 3408.742 ; gain = 1044.719 ; free physical = 6750 ; free virtual = 21424
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:37 ; elapsed = 00:01:13 . Memory (MB): peak = 3293.762 ; gain = 1000.570 ; free physical = 3530 ; free virtual = 5413
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:51 ; elapsed = 00:00:51 . Memory (MB): peak = 3408.742 ; gain = 1044.719 ; free physical = 6750 ; free virtual = 21424
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:37 ; elapsed = 00:01:13 . Memory (MB): peak = 3293.762 ; gain = 1000.570 ; free physical = 3530 ; free virtual = 5413
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:51 ; elapsed = 00:00:51 . Memory (MB): peak = 3408.742 ; gain = 1044.719 ; free physical = 6750 ; free virtual = 21424
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:37 ; elapsed = 00:01:13 . Memory (MB): peak = 3293.762 ; gain = 1000.570 ; free physical = 3525 ; free virtual = 5413
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:51 ; elapsed = 00:00:51 . Memory (MB): peak = 3408.742 ; gain = 1044.719 ; free physical = 6750 ; free virtual = 21424
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:37 ; elapsed = 00:01:13 . Memory (MB): peak = 3293.762 ; gain = 1000.570 ; free physical = 3522 ; free virtual = 5411
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:51 ; elapsed = 00:00:51 . Memory (MB): peak = 3408.742 ; gain = 1044.719 ; free physical = 6750 ; free virtual = 21424
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -603,61 +610,58 @@ Report Cell Usage:
 |3     |IDDRE1     |     5|
 |4     |IDELAYCTRL |     1|
 |5     |IDELAYE3   |     6|
-|7     |LUT1       |   610|
-|8     |LUT2       |   295|
-|9     |LUT3       |   280|
-|10    |LUT4       |   277|
-|11    |LUT5       |   322|
-|12    |LUT6       |   524|
-|13    |MUXCY      |    70|
-|14    |MUXF7      |    18|
-|15    |ODDRE1     |     6|
-|16    |ODELAYE3   |     6|
-|18    |RAM64X1D   |   160|
-|19    |SRL16E     |    24|
-|20    |XORCY      |    70|
-|21    |FDCE       |   108|
-|22    |FDPE       |    25|
-|23    |FDRE       |  2726|
-|24    |FDSE       |   140|
-|25    |IBUF       |     6|
-|26    |OBUF       |     6|
+|7     |LUT1       |   606|
+|8     |LUT2       |   278|
+|9     |LUT3       |   291|
+|10    |LUT4       |   273|
+|11    |LUT5       |   310|
+|12    |LUT6       |   546|
+|13    |MUXF7      |    10|
+|14    |ODDRE1     |     6|
+|15    |ODELAYE3   |     6|
+|17    |RAM64X1D   |   160|
+|18    |SRL16E     |    24|
+|19    |FDCE       |    26|
+|20    |FDPE       |    25|
+|21    |FDRE       |  2651|
+|22    |FDSE       |   141|
+|23    |IBUF       |     6|
+|24    |OBUF       |     6|
 +------+-----------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:37 ; elapsed = 00:01:13 . Memory (MB): peak = 3293.762 ; gain = 1000.570 ; free physical = 3519 ; free virtual = 5410
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:51 ; elapsed = 00:00:52 . Memory (MB): peak = 3408.742 ; gain = 1044.719 ; free physical = 6750 ; free virtual = 21424
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 1035 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:32 ; elapsed = 00:01:08 . Memory (MB): peak = 3293.762 ; gain = 876.789 ; free physical = 3430 ; free virtual = 5391
-Synthesis Optimization Complete : Time (s): cpu = 00:00:38 ; elapsed = 00:01:13 . Memory (MB): peak = 3293.762 ; gain = 1000.570 ; free physical = 3430 ; free virtual = 5391
+Synthesis finished with 0 errors, 0 critical warnings and 1144 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:43 ; elapsed = 00:00:44 . Memory (MB): peak = 3408.742 ; gain = 923.875 ; free physical = 6750 ; free virtual = 21424
+Synthesis Optimization Complete : Time (s): cpu = 00:00:51 ; elapsed = 00:00:52 . Memory (MB): peak = 3408.742 ; gain = 1044.719 ; free physical = 6750 ; free virtual = 21424
 INFO: [Project 1-571] Translating synthesized netlist
 WARNING: [Synth 37-28] Duplicate attribute 'INIT' found for instance 'update_pause_ad_int_reg' of module 'FDRE'.
 Resolution: Check your design sources near the definition of the module or any related 'include files, looking for duplicate definitions with different values.
-Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3293.762 ; gain = 0.000 ; free physical = 3726 ; free virtual = 5765
-INFO: [Netlist 29-17] Analyzing 349 Unisim elements for replacement
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 3408.742 ; gain = 0.000 ; free physical = 7040 ; free virtual = 21713
+INFO: [Netlist 29-17] Analyzing 201 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 1 inverter(s) to 5 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3293.762 ; gain = 0.000 ; free physical = 21363 ; free virtual = 28713
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3408.742 ; gain = 0.000 ; free physical = 7040 ; free virtual = 21714
 INFO: [Project 1-111] Unisim Transformation Summary:
-  A total of 186 instances were transformed.
-  (CARRY4) => CARRY8: 12 instances
+  A total of 174 instances were transformed.
   BUFG => BUFGCE: 2 instances
   IBUF => IBUF (IBUFCTRL, INBUF): 6 instances
   ODDRE1 => OSERDESE3: 6 instances
   RAM64X1D => RAM64X1D (RAMD64E(x2)): 160 instances
 
-Synth Design complete | Checksum: 4bcd0be3
+Synth Design complete | Checksum: 65ceb383
 INFO: [Common 17-83] Releasing license: Synthesis
-227 Infos, 129 Warnings, 0 Critical Warnings and 0 Errors encountered.
+132 Infos, 229 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:51 ; elapsed = 00:01:27 . Memory (MB): peak = 3293.762 ; gain = 1855.578 ; free physical = 21327 ; free virtual = 28719
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1762.348; main = 1756.588; forked = 380.785
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4082.719; main = 3276.090; forked = 1097.117
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3300.098 ; gain = 0.000 ; free physical = 21295 ; free virtual = 28720
-INFO: [Common 17-1381] The checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/bd_caf1_mac_0_synth_1/bd_caf1_mac_0.dcp' has been generated.
-INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP bd_caf1_mac_0, cache-ID = f5f3b145d073e291
-INFO: [Coretcl 2-1174] Renamed 182 cell refs.
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3300.098 ; gain = 0.000 ; free physical = 25049 ; free virtual = 33175
-INFO: [Common 17-1381] The checkpoint '/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/bd_caf1_mac_0_synth_1/bd_caf1_mac_0.dcp' has been generated.
+synth_design: Time (s): cpu = 00:01:01 ; elapsed = 00:00:59 . Memory (MB): peak = 3408.742 ; gain = 1890.727 ; free physical = 7040 ; free virtual = 21714
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2922.571; main = 2561.520; forked = 392.240
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4442.004; main = 3408.746; forked = 1033.258
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00 . Memory (MB): peak = 3415.078 ; gain = 0.000 ; free physical = 7040 ; free virtual = 21714
+INFO: [Common 17-1381] The checkpoint '/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/bd_caf1_mac_0_synth_1/bd_caf1_mac_0.dcp' has been generated.
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP bd_caf1_mac_0, cache-ID = dab026ae7002e8b7
+INFO: [Coretcl 2-1174] Renamed 166 cell refs.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3415.078 ; gain = 0.000 ; free physical = 7005 ; free virtual = 21686
+INFO: [Common 17-1381] The checkpoint '/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/bd_caf1_mac_0_synth_1/bd_caf1_mac_0.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file bd_caf1_mac_0_utilization_synth.rpt -pb bd_caf1_mac_0_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Thu Nov 20 17:38:40 2025...
+INFO: [Common 17-206] Exiting Vivado at Sun Nov 30 01:00:12 2025...

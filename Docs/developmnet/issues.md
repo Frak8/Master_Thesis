@@ -77,3 +77,7 @@ cp 0001-add-instatnt.patch ~/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/Clean_
 nano ~/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/Clean_Master/project-spec/meta-user/recipes-bsp/device-tree/device-tree.bbappend
 
 ```
+
+### Ethernet port of PS sisde is not become up
+
+Reset Port of Axi Liet is not connected or reset signal is active low 

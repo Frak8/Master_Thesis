@@ -48,7 +48,7 @@
 
 
 // IP VLNV: ethz.systems.fpga:hls:mac_ip_encode:2.0
-// IP Revision: 2114368510
+// IP Revision: 2114370167
 
 (* X_CORE_INFO = "mac_ip_encode,Vivado 2024.1" *)
 (* CHECK_LICENSE_TYPE = "Clean_Imp_mac_ip_encode_0_0,mac_ip_encode,{}" *)

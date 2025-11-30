@@ -48,7 +48,7 @@
 
 
 // IP VLNV: ethz.systems.fpga:hls:mac_ip_encode:2.0
-// IP Revision: 2114368510
+// IP Revision: 2114370167
 
 `timescale 1ns/1ps
 

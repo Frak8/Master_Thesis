@@ -4,7 +4,7 @@
     "xci_name": "Clean_Imp_ip_handler_0_0",
     "cell_name": "my_stack_block/IP_Handler/ip_handler_0",
     "component_reference": "ethz.systems.fpga:hls:ip_handler:2.0",
-    "ip_revision": "2114368509",
+    "ip_revision": "2114370165",
     "gen_directory": "../../../../../../Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_ip_handler_0_0",
     "parameters": {
       "component_parameters": {
@@ -31,7 +31,7 @@
       },
       "runtime_parameters": {
         "IPCONTEXT": [ { "value": "IP_Integrator" } ],
-        "IPREVISION": [ { "value": "2114368509" } ],
+        "IPREVISION": [ { "value": "2114370165" } ],
         "MANAGED": [ { "value": "TRUE" } ],
         "OUTPUTDIR": [ { "value": "../../../../../../Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_ip_handler_0_0" } ],
         "SELECTEDSIMMODEL": [ { "value": "" } ],

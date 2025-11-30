@@ -98,7 +98,7 @@
           },
           "MAX_BURST_LENGTH": {
             "value": "1",
-            "value_src": "default"
+            "value_src": "ip_prop"
           },
           "NUM_READ_OUTSTANDING": {
             "value": "1",
@@ -137,7 +137,7 @@
           },
           "SUPPORTS_NARROW_BURST": {
             "value": "0",
-            "value_src": "default"
+            "value_src": "ip_prop"
           },
           "WUSER_BITS_PER_BYTE": {
             "value": "0",

@@ -48,7 +48,7 @@
 
 
 // IP VLNV: ethz.systems.fpga:hls:ipv4_top:0.1
-// IP Revision: 2114368510
+// IP Revision: 2114370166
 
 (* X_CORE_INFO = "ipv4_top,Vivado 2024.1" *)
 (* CHECK_LICENSE_TYPE = "Clean_Imp_ipv4_top_0_0,ipv4_top,{}" *)

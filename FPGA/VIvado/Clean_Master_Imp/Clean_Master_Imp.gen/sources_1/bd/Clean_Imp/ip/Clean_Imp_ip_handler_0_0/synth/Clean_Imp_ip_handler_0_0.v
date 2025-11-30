@@ -48,7 +48,7 @@
 
 
 // IP VLNV: ethz.systems.fpga:hls:ip_handler:2.0
-// IP Revision: 2114368509
+// IP Revision: 2114370165
 
 (* X_CORE_INFO = "ip_handler,Vivado 2024.1" *)
 (* CHECK_LICENSE_TYPE = "Clean_Imp_ip_handler_0_0,ip_handler,{}" *)

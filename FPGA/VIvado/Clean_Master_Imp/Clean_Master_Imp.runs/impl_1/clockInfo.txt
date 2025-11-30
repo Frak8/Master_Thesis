@@ -1,7 +1,7 @@
 -------------------------------------
 | Tool Version : Vivado v.2024.1
-| Date         : Sat Nov 29 19:51:51 2025
-| Host         : xilinx-vm-2
+| Date         : Sun Nov 30 02:14:56 2025
+| Host         : amir
 | Design       : design_1
 | Device       : xczu3eg-sfvc784-1-I-
 -------------------------------------
@@ -25,29 +25,29 @@ Pre-CRP Checker took 0 secs
 ********************************
 Clock Net Route Info (CRP Input)
 ********************************
-Clock 1: Clean_Imp_i/clk_wiz_0/inst/Clock_100
+Clock 1: Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_100
 	Clock source type: BUFGCE
 	Clock source region: X1Y0
 	Clock regions with locked loads: X0Y1 X0Y2 X1Y2 
 	initial rect ((0, 0), (1, 2))
 
-Clock 2: Clean_Imp_i/MAC_UNIT/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/bufg_rgmii_rx_clk_0
-	Clock source type: BUFGCE
-	Clock source region: X1Y2
-	initial rect ((0, 1), (1, 2))
-
-Clock 3: Clean_Imp_i/clk_wiz_0/inst/Clock_125
+Clock 2: Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_125
 	Clock source type: BUFGCE
 	Clock source region: X1Y0
 	Clock regions with locked loads: X1Y2 
 	initial rect ((0, 0), (1, 2))
+
+Clock 3: Clean_Imp_i/MAC_UNIT/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/bufg_rgmii_rx_clk_0
+	Clock source type: BUFGCE
+	Clock source region: X1Y2
+	initial rect ((0, 1), (1, 2))
 
 Clock 4: dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i
 	Clock source type: BUFGCE
 	Clock source region: X1Y0
 	initial rect ((0, 0), (1, 1))
 
-Clock 5: Clean_Imp_i/clk_wiz_0/inst/Clock_200
+Clock 5: Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_200
 	Clock source type: BUFGCE
 	Clock source region: X1Y0
 	Clock regions with locked loads: X1Y2 

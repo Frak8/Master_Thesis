@@ -8,9 +8,9 @@
 # 
 
 if [ -z "$PATH" ]; then
-  PATH=/home/user/Install_Xilinx/2024.1/Vitis/2024.1/bin:/home/user/Install_Xilinx/2024.1/Vivado/2024.1/ids_lite/ISE/bin/lin64:/home/user/Install_Xilinx/2024.1/Vivado/2024.1/bin
+  PATH=/home/amir/Install_Xilinx/2024/Vitis/2024.1/bin:/home/amir/Install_Xilinx/2024/Vivado/2024.1/ids_lite/ISE/bin/lin64:/home/amir/Install_Xilinx/2024/Vivado/2024.1/bin
 else
-  PATH=/home/user/Install_Xilinx/2024.1/Vitis/2024.1/bin:/home/user/Install_Xilinx/2024.1/Vivado/2024.1/ids_lite/ISE/bin/lin64:/home/user/Install_Xilinx/2024.1/Vivado/2024.1/bin:$PATH
+  PATH=/home/amir/Install_Xilinx/2024/Vitis/2024.1/bin:/home/amir/Install_Xilinx/2024/Vivado/2024.1/ids_lite/ISE/bin/lin64:/home/amir/Install_Xilinx/2024/Vivado/2024.1/bin:$PATH
 fi
 export PATH
 
@@ -21,7 +21,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/Clean_Imp_xbar_6_synth_1'
+HD_PWD='/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/Clean_Imp_xbar_6_synth_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log

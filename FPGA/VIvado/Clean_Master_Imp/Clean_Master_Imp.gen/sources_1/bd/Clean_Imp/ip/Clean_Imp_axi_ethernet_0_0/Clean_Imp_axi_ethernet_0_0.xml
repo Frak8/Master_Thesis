@@ -15672,7 +15672,7 @@ In both cases, the FCS is verified on the frame.
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductLicenses</spirit:name>
-            <spirit:value>tri_mode_eth_mac@2015.04(HARDWARE_EVALUATION);eth_avb_endpoint@2015.04(DESIGN_LINKING)</spirit:value>
+            <spirit:value>tri_mode_eth_mac@2015.04(BOUGHT);eth_avb_endpoint@2015.04(BOUGHT)</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -15687,7 +15687,7 @@ In both cases, the FCS is verified on the frame.
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Thu Nov 20 17:36:49 UTC 2025</spirit:value>
+            <spirit:value>Sat Nov 29 23:58:41 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
@@ -15695,7 +15695,7 @@ In both cases, the FCS is verified on the frame.
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductLicenses</spirit:name>
-            <spirit:value>tri_mode_eth_mac@2015.04(HARDWARE_EVALUATION);eth_avb_endpoint@2015.04(DESIGN_LINKING)</spirit:value>
+            <spirit:value>tri_mode_eth_mac@2015.04(BOUGHT);eth_avb_endpoint@2015.04(BOUGHT)</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -15745,7 +15745,7 @@ In both cases, the FCS is verified on the frame.
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Fri Nov 28 20:42:43 UTC 2025</spirit:value>
+            <spirit:value>Sun Nov 30 00:01:06 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
@@ -15753,7 +15753,7 @@ In both cases, the FCS is verified on the frame.
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductLicenses</spirit:name>
-            <spirit:value>tri_mode_eth_mac@2015.04(HARDWARE_EVALUATION);eth_avb_endpoint@2015.04(DESIGN_LINKING)</spirit:value>
+            <spirit:value>tri_mode_eth_mac@2015.04(BOUGHT);eth_avb_endpoint@2015.04(BOUGHT)</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -15767,7 +15767,7 @@ In both cases, the FCS is verified on the frame.
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Thu Nov 20 17:36:49 UTC 2025</spirit:value>
+            <spirit:value>Sat Nov 29 23:58:41 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
@@ -15775,7 +15775,7 @@ In both cases, the FCS is verified on the frame.
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductLicenses</spirit:name>
-            <spirit:value>tri_mode_eth_mac@2015.04(HARDWARE_EVALUATION);eth_avb_endpoint@2015.04(DESIGN_LINKING)</spirit:value>
+            <spirit:value>tri_mode_eth_mac@2015.04(BOUGHT);eth_avb_endpoint@2015.04(BOUGHT)</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -15791,7 +15791,7 @@ In both cases, the FCS is verified on the frame.
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductLicenses</spirit:name>
-            <spirit:value>tri_mode_eth_mac@2015.04(HARDWARE_EVALUATION);eth_avb_endpoint@2015.04(DESIGN_LINKING)</spirit:value>
+            <spirit:value>tri_mode_eth_mac@2015.04(BOUGHT);eth_avb_endpoint@2015.04(BOUGHT)</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -15807,7 +15807,7 @@ In both cases, the FCS is verified on the frame.
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Thu Nov 20 17:36:49 UTC 2025</spirit:value>
+            <spirit:value>Sat Nov 29 23:58:41 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
@@ -15815,7 +15815,7 @@ In both cases, the FCS is verified on the frame.
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductLicenses</spirit:name>
-            <spirit:value>tri_mode_eth_mac@2015.04(HARDWARE_EVALUATION);eth_avb_endpoint@2015.04(DESIGN_LINKING)</spirit:value>
+            <spirit:value>tri_mode_eth_mac@2015.04(BOUGHT);eth_avb_endpoint@2015.04(BOUGHT)</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -15831,7 +15831,7 @@ In both cases, the FCS is verified on the frame.
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Thu Nov 20 17:36:49 UTC 2025</spirit:value>
+            <spirit:value>Sat Nov 29 23:58:41 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
@@ -15839,7 +15839,7 @@ In both cases, the FCS is verified on the frame.
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductLicenses</spirit:name>
-            <spirit:value>tri_mode_eth_mac@2015.04(HARDWARE_EVALUATION);eth_avb_endpoint@2015.04(DESIGN_LINKING)</spirit:value>
+            <spirit:value>tri_mode_eth_mac@2015.04(BOUGHT);eth_avb_endpoint@2015.04(BOUGHT)</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -17768,7 +17768,7 @@ In both cases, the FCS is verified on the frame.
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.S_AXI.HAS_RRESP" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.S_AXI.HAS_WSTRB" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.S_AXI.ID_WIDTH" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.S_AXI.MAX_BURST_LENGTH" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.S_AXI.MAX_BURST_LENGTH" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.S_AXI.NUM_READ_OUTSTANDING" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.S_AXI.NUM_READ_THREADS" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.S_AXI.NUM_WRITE_OUTSTANDING" xilinx:valuePermission="bd"/>
@@ -17778,7 +17778,7 @@ In both cases, the FCS is verified on the frame.
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.S_AXI.READ_WRITE_MODE" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.S_AXI.RUSER_BITS_PER_BYTE" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.S_AXI.RUSER_WIDTH" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.S_AXI.SUPPORTS_NARROW_BURST" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.S_AXI.SUPPORTS_NARROW_BURST" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.S_AXI.WUSER_BITS_PER_BYTE" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.S_AXI.WUSER_WIDTH" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.S_AXIS_TXC.CLK_DOMAIN" xilinx:valueSource="propagated" xilinx:valuePermission="bd"/>

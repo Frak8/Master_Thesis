@@ -5792,7 +5792,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Thu Nov 20 17:36:52 UTC 2025</spirit:value>
+            <spirit:value>Sat Nov 29 23:58:43 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
@@ -5800,7 +5800,7 @@
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductLicenses</spirit:name>
-            <spirit:value>tri_mode_eth_mac@2015.04(HARDWARE_EVALUATION);eth_avb_endpoint@2015.04(DESIGN_LINKING)</spirit:value>
+            <spirit:value>tri_mode_eth_mac@2015.04(BOUGHT);eth_avb_endpoint@2015.04(BOUGHT)</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -5830,7 +5830,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Thu Nov 20 17:36:52 UTC 2025</spirit:value>
+            <spirit:value>Sat Nov 29 23:58:43 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
@@ -5838,7 +5838,7 @@
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductLicenses</spirit:name>
-            <spirit:value>tri_mode_eth_mac@2015.04(HARDWARE_EVALUATION);eth_avb_endpoint@2015.04(DESIGN_LINKING)</spirit:value>
+            <spirit:value>tri_mode_eth_mac@2015.04(BOUGHT);eth_avb_endpoint@2015.04(BOUGHT)</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -5852,7 +5852,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Fri Nov 28 20:42:43 UTC 2025</spirit:value>
+            <spirit:value>Sun Nov 30 00:00:12 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
@@ -5860,7 +5860,7 @@
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductLicenses</spirit:name>
-            <spirit:value>tri_mode_eth_mac@2015.04(HARDWARE_EVALUATION);eth_avb_endpoint@2015.04(DESIGN_LINKING)</spirit:value>
+            <spirit:value>tri_mode_eth_mac@2015.04(BOUGHT);eth_avb_endpoint@2015.04(BOUGHT)</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -5874,7 +5874,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Thu Nov 20 17:36:53 UTC 2025</spirit:value>
+            <spirit:value>Sat Nov 29 23:58:43 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
@@ -5882,7 +5882,7 @@
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductLicenses</spirit:name>
-            <spirit:value>tri_mode_eth_mac@2015.04(HARDWARE_EVALUATION);eth_avb_endpoint@2015.04(DESIGN_LINKING)</spirit:value>
+            <spirit:value>tri_mode_eth_mac@2015.04(BOUGHT);eth_avb_endpoint@2015.04(BOUGHT)</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -5897,7 +5897,7 @@
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductLicenses</spirit:name>
-            <spirit:value>tri_mode_eth_mac@2015.04(HARDWARE_EVALUATION);eth_avb_endpoint@2015.04(DESIGN_LINKING)</spirit:value>
+            <spirit:value>tri_mode_eth_mac@2015.04(BOUGHT);eth_avb_endpoint@2015.04(BOUGHT)</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -5913,7 +5913,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Thu Nov 20 17:36:52 UTC 2025</spirit:value>
+            <spirit:value>Sat Nov 29 23:58:43 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
@@ -5921,7 +5921,7 @@
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductLicenses</spirit:name>
-            <spirit:value>tri_mode_eth_mac@2015.04(HARDWARE_EVALUATION);eth_avb_endpoint@2015.04(DESIGN_LINKING)</spirit:value>
+            <spirit:value>tri_mode_eth_mac@2015.04(BOUGHT);eth_avb_endpoint@2015.04(BOUGHT)</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -5937,7 +5937,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Thu Nov 20 17:36:52 UTC 2025</spirit:value>
+            <spirit:value>Sat Nov 29 23:58:43 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
@@ -5945,7 +5945,7 @@
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductLicenses</spirit:name>
-            <spirit:value>tri_mode_eth_mac@2015.04(HARDWARE_EVALUATION);eth_avb_endpoint@2015.04(DESIGN_LINKING)</spirit:value>
+            <spirit:value>tri_mode_eth_mac@2015.04(BOUGHT);eth_avb_endpoint@2015.04(BOUGHT)</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -9337,7 +9337,7 @@
     <spirit:fileSet>
       <spirit:name>xilinx_anylanguagebehavioralsimulation_view_fileset</spirit:name>
       <spirit:file>
-        <spirit:name>../../../../../ipshared/5603/hdl/tri_mode_ethernet_mac_v9_0_rfs.v</spirit:name>
+        <spirit:name>../../../../../ipshared/37bd/hdl/tri_mode_ethernet_mac_v9_0_rfs.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
         <spirit:logicalName>tri_mode_ethernet_mac_v9_0_32</spirit:logicalName>
@@ -9348,7 +9348,7 @@
         <spirit:logicalName>tri_mode_ethernet_mac_v9_0_32</spirit:logicalName>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../../../../ipshared/5603/hdl/tri_mode_ethernet_mac_v9_0_rfs.vhd</spirit:name>
+        <spirit:name>../../../../../ipshared/37bd/hdl/tri_mode_ethernet_mac_v9_0_rfs.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
         <spirit:logicalName>tri_mode_ethernet_mac_v9_0_32</spirit:logicalName>
@@ -9498,7 +9498,7 @@
         </spirit:define>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../../../../ipshared/5603/hdl/tri_mode_ethernet_mac_v9_0_rfs.v</spirit:name>
+        <spirit:name>../../../../../ipshared/37bd/hdl/tri_mode_ethernet_mac_v9_0_rfs.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:logicalName>tri_mode_ethernet_mac_v9_0_32</spirit:logicalName>
       </spirit:file>
@@ -9508,7 +9508,7 @@
         <spirit:logicalName>tri_mode_ethernet_mac_v9_0_32</spirit:logicalName>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../../../../ipshared/5603/hdl/tri_mode_ethernet_mac_v9_0_rfs.vhd</spirit:name>
+        <spirit:name>../../../../../ipshared/37bd/hdl/tri_mode_ethernet_mac_v9_0_rfs.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:logicalName>tri_mode_ethernet_mac_v9_0_32</spirit:logicalName>
       </spirit:file>

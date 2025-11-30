@@ -48,7 +48,7 @@
 
 
 // IP VLNV: ethz.systems.fpga:hls:udp_top:0.4
-// IP Revision: 2114368506
+// IP Revision: 2114370162
 
 (* X_CORE_INFO = "udp_top,Vivado 2024.1" *)
 (* CHECK_LICENSE_TYPE = "Clean_Imp_udp_top_0_0,udp_top,{}" *)

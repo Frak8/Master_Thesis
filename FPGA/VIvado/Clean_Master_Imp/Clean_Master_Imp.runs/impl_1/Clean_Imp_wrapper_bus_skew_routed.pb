@@ -1,2 +1,2 @@
 
-2018.1íBus skew resultsò•ÂCA
+2018.1íBus skew resultsò•á<A

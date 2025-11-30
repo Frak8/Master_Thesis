@@ -1,4 +1,4 @@
-# Install script for directory: /home/user/Project/Master_Thesis/FPGA/fpga-network-stack
+# Install script for directory: /home/amir/Project/new_master_thei/Master_Thesis/FPGA/fpga-network-stack
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -44,16 +44,16 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for each subdirectory.
-  include("/home/user/Project/Master_Thesis/FPGA/fpga-network-stack/build/hls/arp_server_subnet/cmake_install.cmake")
-  include("/home/user/Project/Master_Thesis/FPGA/fpga-network-stack/build/hls/dhcp_client/cmake_install.cmake")
-  include("/home/user/Project/Master_Thesis/FPGA/fpga-network-stack/build/hls/icmp_server/cmake_install.cmake")
-  include("/home/user/Project/Master_Thesis/FPGA/fpga-network-stack/build/hls/ip_handler/cmake_install.cmake")
-  include("/home/user/Project/Master_Thesis/FPGA/fpga-network-stack/build/hls/ipv4/cmake_install.cmake")
-  include("/home/user/Project/Master_Thesis/FPGA/fpga-network-stack/build/hls/mac_ip_encode/cmake_install.cmake")
-  include("/home/user/Project/Master_Thesis/FPGA/fpga-network-stack/build/hls/toe/cmake_install.cmake")
-  include("/home/user/Project/Master_Thesis/FPGA/fpga-network-stack/build/hls/hash_table/cmake_install.cmake")
-  include("/home/user/Project/Master_Thesis/FPGA/fpga-network-stack/build/hls/ethernet_frame_padding/cmake_install.cmake")
-  include("/home/user/Project/Master_Thesis/FPGA/fpga-network-stack/build/hls/udp/cmake_install.cmake")
+  include("/home/amir/Project/new_master_thei/Master_Thesis/FPGA/fpga-network-stack/build/hls/arp_server_subnet/cmake_install.cmake")
+  include("/home/amir/Project/new_master_thei/Master_Thesis/FPGA/fpga-network-stack/build/hls/dhcp_client/cmake_install.cmake")
+  include("/home/amir/Project/new_master_thei/Master_Thesis/FPGA/fpga-network-stack/build/hls/icmp_server/cmake_install.cmake")
+  include("/home/amir/Project/new_master_thei/Master_Thesis/FPGA/fpga-network-stack/build/hls/ip_handler/cmake_install.cmake")
+  include("/home/amir/Project/new_master_thei/Master_Thesis/FPGA/fpga-network-stack/build/hls/ipv4/cmake_install.cmake")
+  include("/home/amir/Project/new_master_thei/Master_Thesis/FPGA/fpga-network-stack/build/hls/mac_ip_encode/cmake_install.cmake")
+  include("/home/amir/Project/new_master_thei/Master_Thesis/FPGA/fpga-network-stack/build/hls/toe/cmake_install.cmake")
+  include("/home/amir/Project/new_master_thei/Master_Thesis/FPGA/fpga-network-stack/build/hls/hash_table/cmake_install.cmake")
+  include("/home/amir/Project/new_master_thei/Master_Thesis/FPGA/fpga-network-stack/build/hls/ethernet_frame_padding/cmake_install.cmake")
+  include("/home/amir/Project/new_master_thei/Master_Thesis/FPGA/fpga-network-stack/build/hls/udp/cmake_install.cmake")
 
 endif()
 
@@ -65,5 +65,5 @@ endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
-file(WRITE "/home/user/Project/Master_Thesis/FPGA/fpga-network-stack/build/${CMAKE_INSTALL_MANIFEST}"
+file(WRITE "/home/amir/Project/new_master_thei/Master_Thesis/FPGA/fpga-network-stack/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")

@@ -48,7 +48,7 @@
 
 
 // IP VLNV: ethz.systems.fpga:hls:arp_server_subnet:1.1
-// IP Revision: 2114368507
+// IP Revision: 2114370162
 
 (* X_CORE_INFO = "arp_server_subnet,Vivado 2024.1" *)
 (* CHECK_LICENSE_TYPE = "Clean_Imp_arp_server_subnet_0_0,arp_server_subnet,{}" *)

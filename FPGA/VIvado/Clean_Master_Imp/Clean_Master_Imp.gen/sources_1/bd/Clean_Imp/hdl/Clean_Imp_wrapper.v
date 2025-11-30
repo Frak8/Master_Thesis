@@ -2,8 +2,8 @@
 //Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-//Date        : Sat Nov 29 19:48:17 2025
-//Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
+//Date        : Sun Nov 30 02:10:27 2025
+//Host        : amir running 64-bit Ubuntu 22.04.5 LTS
 //Command     : generate_target Clean_Imp_wrapper.bd
 //Design      : Clean_Imp_wrapper
 //Purpose     : IP block netlist
@@ -14,6 +14,7 @@ module Clean_Imp_wrapper
    (CLK_IN1_D_0_clk_n,
     CLK_IN1_D_0_clk_p,
     fan_pin_0,
+    led_0,
     mdio_0_mdc,
     mdio_0_mdio_io,
     phy_rst_n_0,
@@ -26,6 +27,7 @@ module Clean_Imp_wrapper
   input CLK_IN1_D_0_clk_n;
   input CLK_IN1_D_0_clk_p;
   output [0:0]fan_pin_0;
+  output led_0;
   output mdio_0_mdc;
   inout mdio_0_mdio_io;
   output [0:0]phy_rst_n_0;
@@ -39,6 +41,7 @@ module Clean_Imp_wrapper
   wire CLK_IN1_D_0_clk_n;
   wire CLK_IN1_D_0_clk_p;
   wire [0:0]fan_pin_0;
+  wire led_0;
   wire mdio_0_mdc;
   wire mdio_0_mdio_i;
   wire mdio_0_mdio_io;
@@ -56,6 +59,7 @@ module Clean_Imp_wrapper
        (.CLK_IN1_D_0_clk_n(CLK_IN1_D_0_clk_n),
         .CLK_IN1_D_0_clk_p(CLK_IN1_D_0_clk_p),
         .fan_pin_0(fan_pin_0),
+        .led_0(led_0),
         .mdio_0_mdc(mdio_0_mdc),
         .mdio_0_mdio_i(mdio_0_mdio_i),
         .mdio_0_mdio_o(mdio_0_mdio_o),

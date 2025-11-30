@@ -4,8 +4,8 @@
 // Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
 // Date        : Sat Nov 29 19:49:07 2025
 // Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
-// Command     : write_verilog -force -mode funcsim
-//               /home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_clk_wiz_0_0/Clean_Imp_clk_wiz_0_0_sim_netlist.v
+// Command     : write_verilog -force -mode funcsim -rename_top Clean_Imp_clk_wiz_0_0 -prefix
+//               Clean_Imp_clk_wiz_0_0_ Clean_Imp_clk_wiz_0_0_sim_netlist.v
 // Design      : Clean_Imp_clk_wiz_0_0
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -35,7 +35,7 @@ module Clean_Imp_clk_wiz_0_0
   (* IBUF_LOW_PWR *) wire clk_in1_p;
   wire locked;
 
-  Clean_Imp_clk_wiz_0_0_clk_wiz inst
+  Clean_Imp_clk_wiz_0_0_Clean_Imp_clk_wiz_0_0_clk_wiz inst
        (.Clock_100(Clock_100),
         .Clock_125(Clock_125),
         .Clock_200(Clock_200),
@@ -44,7 +44,7 @@ module Clean_Imp_clk_wiz_0_0
         .locked(locked));
 endmodule
 
-module Clean_Imp_clk_wiz_0_0_clk_wiz
+module Clean_Imp_clk_wiz_0_0_Clean_Imp_clk_wiz_0_0_clk_wiz
    (Clock_125,
     Clock_200,
     Clock_100,

@@ -1,8 +1,8 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version              : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-| Date                      : Sat Nov 29 19:52:44 2025
-| Host                      : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
+| Date                      : Sun Nov 30 02:16:24 2025
+| Host                      : amir running 64-bit Ubuntu 22.04.5 LTS
 | Command                   : report_io -file Clean_Imp_wrapper_io_placed.rpt
 | Design                    : Clean_Imp_wrapper
 | Device                    : xczu3eg
@@ -25,7 +25,7 @@ Table of Contents
 +---------------+
 | Total User IO |
 +---------------+
-|            18 |
+|            19 |
 +---------------+
 
 
@@ -186,7 +186,7 @@ Table of Contents
 | AE9        |                          | High Performance | IO_L2P_T0L_N2_64                   | User IO       |             |      64 |            |                         |      |                   |                      |           |            |           |          |      |                  |              |                   |              |
 | AE10       |                          | High Density     | IO_L4P_AD8P_44                     | User IO       |             |      44 |            |                         |      |                   |                      |           |            |           |          |      |                  |              |                   |              |
 | AE11       |                          |                  | GND                                | GND           |             |         |            |                         |      |                   |                      |       0.0 |            |           |          |      |                  |              |                   |              |
-| AE12       |                          | High Density     | IO_L5P_HDGC_AD7P_44                | GCLK          |             |      44 |            |                         |      |                   |                      |           |            |           |          |      |                  |              |                   |              |
+| AE12       | led_0                    | High Density     | IO_L5P_HDGC_AD7P_44                | OUTPUT        | LVCMOS33    |      44 |         12 |                         | SLOW |                   |            FP_VTT_50 |           | FIXED      |           |          |      | NONE             |              |                   |              |
 | AE13       |                          | High Density     | IO_L4P_AD12P_24                    | User IO       |             |      24 |            |                         |      |                   |                      |           |            |           |          |      |                  |              |                   |              |
 | AE14       |                          | High Density     | IO_L1N_AD15N_24                    | User IO       |             |      24 |            |                         |      |                   |                      |           |            |           |          |      |                  |              |                   |              |
 | AE15       |                          | High Density     | IO_L1P_AD15P_24                    | User IO       |             |      24 |            |                         |      |                   |                      |           |            |           |          |      |                  |              |                   |              |

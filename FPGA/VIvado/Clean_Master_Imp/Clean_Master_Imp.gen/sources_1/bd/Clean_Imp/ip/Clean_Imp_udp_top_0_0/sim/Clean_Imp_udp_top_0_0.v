@@ -48,7 +48,7 @@
 
 
 // IP VLNV: ethz.systems.fpga:hls:udp_top:0.4
-// IP Revision: 2114368506
+// IP Revision: 2114370162
 
 `timescale 1ns/1ps
 

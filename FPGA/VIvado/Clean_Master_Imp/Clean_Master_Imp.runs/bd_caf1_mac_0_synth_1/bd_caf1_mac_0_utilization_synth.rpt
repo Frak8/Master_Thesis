@@ -1,8 +1,8 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-| Date         : Thu Nov 20 17:38:39 2025
-| Host         : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
+| Date         : Sun Nov 30 01:00:10 2025
+| Host         : amir running 64-bit Ubuntu 22.04.5 LTS
 | Command      : report_utilization -file bd_caf1_mac_0_utilization_synth.rpt -pb bd_caf1_mac_0_utilization_synth.pb
 | Design       : bd_caf1_mac_0
 | Device       : xczu3eg-sfvc784-1-i
@@ -32,16 +32,16 @@ Table of Contents
 +----------------------------+------+-------+------------+-----------+-------+
 |          Site Type         | Used | Fixed | Prohibited | Available | Util% |
 +----------------------------+------+-------+------------+-----------+-------+
-| CLB LUTs*                  | 2352 |     0 |          0 |     70560 |  3.33 |
-|   LUT as Logic             | 2008 |     0 |          0 |     70560 |  2.85 |
+| CLB LUTs*                  | 2342 |     0 |          0 |     70560 |  3.32 |
+|   LUT as Logic             | 1998 |     0 |          0 |     70560 |  2.83 |
 |   LUT as Memory            |  344 |     0 |          0 |     28800 |  1.19 |
 |     LUT as Distributed RAM |  320 |     0 |            |           |       |
 |     LUT as Shift Register  |   24 |     0 |            |           |       |
-| CLB Registers              | 2999 |     0 |          0 |    141120 |  2.13 |
-|   Register as Flip Flop    | 2999 |     0 |          0 |    141120 |  2.13 |
+| CLB Registers              | 2843 |     0 |          0 |    141120 |  2.01 |
+|   Register as Flip Flop    | 2843 |     0 |          0 |    141120 |  2.01 |
 |   Register as Latch        |    0 |     0 |          0 |    141120 |  0.00 |
-| CARRY8                     |   23 |     0 |          0 |      8820 |  0.26 |
-| F7 Muxes                   |   18 |     0 |          0 |     35280 |  0.05 |
+| CARRY8                     |   11 |     0 |          0 |      8820 |  0.12 |
+| F7 Muxes                   |   10 |     0 |          0 |     35280 |  0.03 |
 | F8 Muxes                   |    0 |     0 |          0 |     17640 |  0.00 |
 | F9 Muxes                   |    0 |     0 |          0 |      8820 |  0.00 |
 +----------------------------+------+-------+------------+-----------+-------+
@@ -63,9 +63,9 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | 0     |            _ |       Reset |            - |
 | 0     |          Yes |           - |            - |
 | 25    |          Yes |           - |          Set |
-| 108   |          Yes |           - |        Reset |
-| 140   |          Yes |         Set |            - |
-| 2726  |          Yes |       Reset |            - |
+| 26    |          Yes |           - |        Reset |
+| 141   |          Yes |         Set |            - |
+| 2651  |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -151,20 +151,20 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +------------+------+---------------------+
 |  Ref Name  | Used | Functional Category |
 +------------+------+---------------------+
-| FDRE       | 2726 |            Register |
-| LUT1       |  609 |                 CLB |
-| LUT6       |  524 |                 CLB |
-| LUT5       |  322 |                 CLB |
+| FDRE       | 2651 |            Register |
+| LUT1       |  605 |                 CLB |
+| LUT6       |  546 |                 CLB |
 | RAMD64E    |  320 |                 CLB |
-| LUT2       |  295 |                 CLB |
-| LUT3       |  280 |                 CLB |
-| LUT4       |  277 |                 CLB |
-| FDSE       |  140 |            Register |
-| FDCE       |  108 |            Register |
+| LUT5       |  310 |                 CLB |
+| LUT3       |  291 |                 CLB |
+| LUT2       |  278 |                 CLB |
+| LUT4       |  273 |                 CLB |
+| FDSE       |  141 |            Register |
+| FDCE       |   26 |            Register |
 | FDPE       |   25 |            Register |
 | SRL16E     |   24 |                 CLB |
-| CARRY8     |   23 |                 CLB |
-| MUXF7      |   18 |                 CLB |
+| CARRY8     |   11 |                 CLB |
+| MUXF7      |   10 |                 CLB |
 | OSERDESE3  |    6 |                 I/O |
 | ODELAYE3   |    6 |                 I/O |
 | OBUF       |    6 |                 I/O |

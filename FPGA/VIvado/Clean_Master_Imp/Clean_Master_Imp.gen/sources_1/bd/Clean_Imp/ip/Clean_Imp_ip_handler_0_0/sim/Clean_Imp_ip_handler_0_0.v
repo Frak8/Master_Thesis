@@ -48,7 +48,7 @@
 
 
 // IP VLNV: ethz.systems.fpga:hls:ip_handler:2.0
-// IP Revision: 2114368509
+// IP Revision: 2114370165
 
 `timescale 1ns/1ps
 

@@ -4,7 +4,7 @@
 <!-- Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.                   -->
 <!-- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.   -->
 
-<Project Product="Vivado" Version="7" Minor="67" Path="/home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.xpr">
+<Project Product="Vivado" Version="7" Minor="67" Path="/home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.xpr">
   <DefaultLaunch Dir="$PRUNDIR"/>
   <Configuration>
     <Option Name="Id" Val="ce4b7ac5a981472aa3149cff7bf8336f"/>
@@ -97,6 +97,13 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
+      <File Path="$PSRCDIR/sources_1/new/LED_Clock.v">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
       <File Path="$PSRCDIR/sources_1/bd/Clean_Imp/Clean_Imp.bd">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
@@ -118,11 +125,8 @@
         <CompFileExtendedInfo CompFileName="Clean_Imp.bd" FileRelPathName="ip/Clean_Imp_axis_register_slice_0_0/Clean_Imp_axis_register_slice_0_0.xci">
           <Proxy FileSetName="Clean_Imp_axis_register_slice_0_0"/>
         </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="Clean_Imp.bd" FileRelPathName="ip/Clean_Imp_clk_wiz_0_0/Clean_Imp_clk_wiz_0_0.xci">
-          <Proxy FileSetName="Clean_Imp_clk_wiz_0_0"/>
-        </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="Clean_Imp.bd" FileRelPathName="ip/Clean_Imp_fifo_generator_0_0/Clean_Imp_fifo_generator_0_0.xci">
-          <Proxy FileSetName="Clean_Imp_fifo_generator_0_0"/>
+        <CompFileExtendedInfo CompFileName="Clean_Imp.bd" FileRelPathName="ip/Clean_Imp_led_blink_1s_0_0/Clean_Imp_led_blink_1s_0_0.xci">
+          <Proxy FileSetName="Clean_Imp_led_blink_1s_0_0"/>
         </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="Clean_Imp.bd" FileRelPathName="ip/Clean_Imp_proc_sys_reset_0_0/Clean_Imp_proc_sys_reset_0_0.xci">
           <Proxy FileSetName="Clean_Imp_proc_sys_reset_0_0"/>
@@ -214,12 +218,6 @@
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
-    <FileSet Name="Clean_Imp_clk_wiz_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/Clean_Imp_clk_wiz_0_0" RelGenDir="$PGENDIR/Clean_Imp_clk_wiz_0_0">
-      <Config>
-        <Option Name="TopModule" Val="Clean_Imp_clk_wiz_0_0"/>
-        <Option Name="UseBlackboxStub" Val="1"/>
-      </Config>
-    </FileSet>
     <FileSet Name="Clean_Imp_proc_sys_reset_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/Clean_Imp_proc_sys_reset_0_0" RelGenDir="$PGENDIR/Clean_Imp_proc_sys_reset_0_0">
       <Config>
         <Option Name="TopModule" Val="Clean_Imp_proc_sys_reset_0_0"/>
@@ -268,12 +266,6 @@
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
-    <FileSet Name="Clean_Imp_fifo_generator_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/Clean_Imp_fifo_generator_0_0" RelGenDir="$PGENDIR/Clean_Imp_fifo_generator_0_0">
-      <Config>
-        <Option Name="TopModule" Val="Clean_Imp_fifo_generator_0_0"/>
-        <Option Name="UseBlackboxStub" Val="1"/>
-      </Config>
-    </FileSet>
     <FileSet Name="Clean_Imp_axis_dwidth_converter_1_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/Clean_Imp_axis_dwidth_converter_1_0" RelGenDir="$PGENDIR/Clean_Imp_axis_dwidth_converter_1_0">
       <Config>
         <Option Name="TopModule" Val="Clean_Imp_axis_dwidth_converter_1_0"/>
@@ -301,6 +293,12 @@
     <FileSet Name="Clean_Imp_system_management_wiz_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/Clean_Imp_system_management_wiz_0_0" RelGenDir="$PGENDIR/Clean_Imp_system_management_wiz_0_0">
       <Config>
         <Option Name="TopModule" Val="Clean_Imp_system_management_wiz_0_0"/>
+        <Option Name="UseBlackboxStub" Val="1"/>
+      </Config>
+    </FileSet>
+    <FileSet Name="Clean_Imp_led_blink_1s_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/Clean_Imp_led_blink_1s_0_0" RelGenDir="$PGENDIR/Clean_Imp_led_blink_1s_0_0">
+      <Config>
+        <Option Name="TopModule" Val="Clean_Imp_led_blink_1s_0_0"/>
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
@@ -338,16 +336,6 @@
       <RQSFiles/>
     </Run>
     <Run Id="Clean_Imp_zynq_ultra_ps_e_0_0_synth_1" Type="Ft3:Synth" SrcSet="Clean_Imp_zynq_ultra_ps_e_0_0" Part="xczu3eg-sfvc784-1-i" ConstrsSet="Clean_Imp_zynq_ultra_ps_e_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/Clean_Imp_zynq_ultra_ps_e_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/Clean_Imp_zynq_ultra_ps_e_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/Clean_Imp_zynq_ultra_ps_e_0_0_synth_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2024"/>
-        <Step Id="synth_design"/>
-      </Strategy>
-      <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
-      <ReportStrategy Name="Vivado Synthesis Default Reports" Flow="Vivado Synthesis 2024"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
-    <Run Id="Clean_Imp_clk_wiz_0_0_synth_1" Type="Ft3:Synth" SrcSet="Clean_Imp_clk_wiz_0_0" Part="xczu3eg-sfvc784-1-i" ConstrsSet="Clean_Imp_clk_wiz_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/Clean_Imp_clk_wiz_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/Clean_Imp_clk_wiz_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/Clean_Imp_clk_wiz_0_0_synth_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2024"/>
         <Step Id="synth_design"/>
@@ -437,16 +425,6 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="Clean_Imp_fifo_generator_0_0_synth_1" Type="Ft3:Synth" SrcSet="Clean_Imp_fifo_generator_0_0" Part="xczu3eg-sfvc784-1-i" ConstrsSet="Clean_Imp_fifo_generator_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/Clean_Imp_fifo_generator_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/Clean_Imp_fifo_generator_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/Clean_Imp_fifo_generator_0_0_synth_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2024"/>
-        <Step Id="synth_design"/>
-      </Strategy>
-      <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
-      <ReportStrategy Name="Vivado Synthesis Default Reports" Flow="Vivado Synthesis 2024"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
     <Run Id="Clean_Imp_axis_dwidth_converter_1_0_synth_1" Type="Ft3:Synth" SrcSet="Clean_Imp_axis_dwidth_converter_1_0" Part="xczu3eg-sfvc784-1-i" ConstrsSet="Clean_Imp_axis_dwidth_converter_1_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/Clean_Imp_axis_dwidth_converter_1_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/Clean_Imp_axis_dwidth_converter_1_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/Clean_Imp_axis_dwidth_converter_1_0_synth_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2024"/>
@@ -497,7 +475,17 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="impl_1" Type="Ft2:EntireDesign" Part="xczu3eg-sfvc784-1-i" ConstrsSet="constrs_1" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" State="current" Dir="$PRUNDIR/impl_1" SynthRun="synth_1" IncludeInArchive="true" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/impl_1" LaunchOptions="-jobs 32 " AutoRQSDir="$PSRCDIR/utils_1/imports/impl_1" ParallelReportGen="true">
+    <Run Id="Clean_Imp_led_blink_1s_0_0_synth_1" Type="Ft3:Synth" SrcSet="Clean_Imp_led_blink_1s_0_0" Part="xczu3eg-sfvc784-1-i" ConstrsSet="Clean_Imp_led_blink_1s_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/Clean_Imp_led_blink_1s_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/Clean_Imp_led_blink_1s_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/Clean_Imp_led_blink_1s_0_0_synth_1" ParallelReportGen="true">
+      <Strategy Version="1" Minor="2">
+        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2024"/>
+        <Step Id="synth_design"/>
+      </Strategy>
+      <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
+      <ReportStrategy Name="Vivado Synthesis Default Reports" Flow="Vivado Synthesis 2024"/>
+      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
+      <RQSFiles/>
+    </Run>
+    <Run Id="impl_1" Type="Ft2:EntireDesign" Part="xczu3eg-sfvc784-1-i" ConstrsSet="constrs_1" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" State="current" Dir="$PRUNDIR/impl_1" SynthRun="synth_1" IncludeInArchive="true" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/impl_1" LaunchOptions="-jobs 8 " AutoRQSDir="$PSRCDIR/utils_1/imports/impl_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2024"/>
         <Step Id="init_design"/>
@@ -518,23 +506,6 @@
       <RQSFiles/>
     </Run>
     <Run Id="Clean_Imp_zynq_ultra_ps_e_0_0_impl_1" Type="Ft2:EntireDesign" Part="xczu3eg-sfvc784-1-i" ConstrsSet="Clean_Imp_zynq_ultra_ps_e_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="Clean_Imp_zynq_ultra_ps_e_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/Clean_Imp_zynq_ultra_ps_e_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/Clean_Imp_zynq_ultra_ps_e_0_0_impl_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2024"/>
-        <Step Id="init_design"/>
-        <Step Id="opt_design"/>
-        <Step Id="power_opt_design"/>
-        <Step Id="place_design"/>
-        <Step Id="post_place_power_opt_design"/>
-        <Step Id="phys_opt_design"/>
-        <Step Id="route_design"/>
-        <Step Id="post_route_phys_opt_design"/>
-        <Step Id="write_bitstream"/>
-      </Strategy>
-      <ReportStrategy Name="Vivado Implementation Default Reports" Flow="Vivado Implementation 2024"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
-    <Run Id="Clean_Imp_clk_wiz_0_0_impl_1" Type="Ft2:EntireDesign" Part="xczu3eg-sfvc784-1-i" ConstrsSet="Clean_Imp_clk_wiz_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="Clean_Imp_clk_wiz_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/Clean_Imp_clk_wiz_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/Clean_Imp_clk_wiz_0_0_impl_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2024"/>
         <Step Id="init_design"/>
@@ -687,23 +658,6 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="Clean_Imp_fifo_generator_0_0_impl_1" Type="Ft2:EntireDesign" Part="xczu3eg-sfvc784-1-i" ConstrsSet="Clean_Imp_fifo_generator_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="Clean_Imp_fifo_generator_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/Clean_Imp_fifo_generator_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/Clean_Imp_fifo_generator_0_0_impl_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2024"/>
-        <Step Id="init_design"/>
-        <Step Id="opt_design"/>
-        <Step Id="power_opt_design"/>
-        <Step Id="place_design"/>
-        <Step Id="post_place_power_opt_design"/>
-        <Step Id="phys_opt_design"/>
-        <Step Id="route_design"/>
-        <Step Id="post_route_phys_opt_design"/>
-        <Step Id="write_bitstream"/>
-      </Strategy>
-      <ReportStrategy Name="Vivado Implementation Default Reports" Flow="Vivado Implementation 2024"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
     <Run Id="Clean_Imp_axis_dwidth_converter_1_0_impl_1" Type="Ft2:EntireDesign" Part="xczu3eg-sfvc784-1-i" ConstrsSet="Clean_Imp_axis_dwidth_converter_1_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="Clean_Imp_axis_dwidth_converter_1_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/Clean_Imp_axis_dwidth_converter_1_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/Clean_Imp_axis_dwidth_converter_1_0_impl_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2024"/>
@@ -773,6 +727,23 @@
       <RQSFiles/>
     </Run>
     <Run Id="Clean_Imp_system_management_wiz_0_0_impl_1" Type="Ft2:EntireDesign" Part="xczu3eg-sfvc784-1-i" ConstrsSet="Clean_Imp_system_management_wiz_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="Clean_Imp_system_management_wiz_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/Clean_Imp_system_management_wiz_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/Clean_Imp_system_management_wiz_0_0_impl_1" ParallelReportGen="true">
+      <Strategy Version="1" Minor="2">
+        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2024"/>
+        <Step Id="init_design"/>
+        <Step Id="opt_design"/>
+        <Step Id="power_opt_design"/>
+        <Step Id="place_design"/>
+        <Step Id="post_place_power_opt_design"/>
+        <Step Id="phys_opt_design"/>
+        <Step Id="route_design"/>
+        <Step Id="post_route_phys_opt_design"/>
+        <Step Id="write_bitstream"/>
+      </Strategy>
+      <ReportStrategy Name="Vivado Implementation Default Reports" Flow="Vivado Implementation 2024"/>
+      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
+      <RQSFiles/>
+    </Run>
+    <Run Id="Clean_Imp_led_blink_1s_0_0_impl_1" Type="Ft2:EntireDesign" Part="xczu3eg-sfvc784-1-i" ConstrsSet="Clean_Imp_led_blink_1s_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="Clean_Imp_led_blink_1s_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/Clean_Imp_led_blink_1s_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/Clean_Imp_led_blink_1s_0_0_impl_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2024"/>
         <Step Id="init_design"/>

@@ -2,10 +2,10 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Thu Nov 20 17:52:31 2025
--- Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
+-- Date        : Sun Nov 30 01:01:06 2025
+-- Host        : amir running 64-bit Ubuntu 22.04.5 LTS
 -- Command     : write_vhdl -force -mode funcsim
---               /home/user/Project/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/Clean_Imp_axi_ethernet_0_0_sim_netlist.vhdl
+--               /home/amir/Project/new_master_thei/Master_Thesis/FPGA/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_ethernet_0_0/Clean_Imp_axi_ethernet_0_0_sim_netlist.vhdl
 -- Design      : Clean_Imp_axi_ethernet_0_0
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -369,7 +369,7 @@ architecture STRUCTURE of Clean_Imp_axi_ethernet_0_0_bd_caf1 is
   attribute X_INTERFACE_INFO of mdio_mdio_o : signal is "xilinx.com:interface:mdio:1.0 mdio MDIO_O";
   attribute X_INTERFACE_INFO of mdio_mdio_t : signal is "xilinx.com:interface:mdio:1.0 mdio MDIO_T";
   attribute X_INTERFACE_INFO of ref_clk : signal is "xilinx.com:signal:clock:1.0 CLK.REF_CLK CLK";
-  attribute X_INTERFACE_PARAMETER of ref_clk : signal is "XIL_INTERFACENAME CLK.REF_CLK, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, FREQ_HZ 200000000, FREQ_TOLERANCE_HZ 0, INSERT_VIP 0, PHASE 0.0";
+  attribute X_INTERFACE_PARAMETER of ref_clk : signal is "XIL_INTERFACENAME CLK.REF_CLK, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, FREQ_HZ 300000000, FREQ_TOLERANCE_HZ 0, INSERT_VIP 0, PHASE 0.0";
   attribute X_INTERFACE_INFO of rgmii_rx_ctl : signal is "xilinx.com:interface:rgmii:1.0 rgmii RX_CTL";
   attribute X_INTERFACE_INFO of rgmii_rxc : signal is "xilinx.com:interface:rgmii:1.0 rgmii RXC";
   attribute X_INTERFACE_INFO of rgmii_tx_ctl : signal is "xilinx.com:interface:rgmii:1.0 rgmii TX_CTL";
@@ -743,7 +743,7 @@ architecture STRUCTURE of Clean_Imp_axi_ethernet_0_0 is
   attribute X_INTERFACE_INFO of mdio_mdio_t : signal is "xilinx.com:interface:mdio:1.0 mdio MDIO_T";
   attribute X_INTERFACE_PARAMETER of mdio_mdio_t : signal is "XIL_INTERFACENAME mdio, CAN_DEBUG false, BOARD.ASSOCIATED_PARAM MDIO_BOARD_INTERFACE";
   attribute X_INTERFACE_INFO of ref_clk : signal is "xilinx.com:signal:clock:1.0 CLK.ref_clk CLK";
-  attribute X_INTERFACE_PARAMETER of ref_clk : signal is "XIL_INTERFACENAME CLK.ref_clk, FREQ_HZ 200000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, INSERT_VIP 0";
+  attribute X_INTERFACE_PARAMETER of ref_clk : signal is "XIL_INTERFACENAME CLK.ref_clk, FREQ_HZ 300000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, INSERT_VIP 0";
   attribute X_INTERFACE_INFO of rgmii_rx_ctl : signal is "xilinx.com:interface:rgmii:1.0 rgmii RX_CTL";
   attribute X_INTERFACE_INFO of rgmii_rxc : signal is "xilinx.com:interface:rgmii:1.0 rgmii RXC";
   attribute X_INTERFACE_INFO of rgmii_tx_ctl : signal is "xilinx.com:interface:rgmii:1.0 rgmii TX_CTL";
