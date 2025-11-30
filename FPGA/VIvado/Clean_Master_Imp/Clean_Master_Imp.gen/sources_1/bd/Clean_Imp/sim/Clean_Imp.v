@@ -2,7 +2,7 @@
 //Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-//Date        : Sun Nov 30 02:10:27 2025
+//Date        : Sun Nov 30 16:55:18 2025
 //Host        : amir running 64-bit Ubuntu 22.04.5 LTS
 //Command     : generate_target Clean_Imp.bd
 //Design      : Clean_Imp
@@ -129,7 +129,7 @@ module ARP_imp_HNC1RR
         .s_axis_host_arp_lookup_request_TVALID(1'b0));
 endmodule
 
-(* CORE_GENERATION_INFO = "Clean_Imp,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=Clean_Imp,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=65,numReposBlks=42,numNonXlnxBlks=6,numHierBlks=23,maxHierDepth=1,numSysgenBlks=0,numHlsBlks=6,numHdlrefBlks=2,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "Clean_Imp.hwdef" *) 
+(* CORE_GENERATION_INFO = "Clean_Imp,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=Clean_Imp,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=70,numReposBlks=45,numNonXlnxBlks=6,numHierBlks=25,maxHierDepth=1,numSysgenBlks=0,numHlsBlks=6,numHdlrefBlks=3,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "Clean_Imp.hwdef" *) 
 module Clean_Imp
    (CLK_IN1_D_0_clk_n,
     CLK_IN1_D_0_clk_p,
@@ -1343,6 +1343,206 @@ module Clean_Imp_axi_interconnect_0_0
         .s_axi_wvalid(s00_couplers_to_xbar_WVALID));
 endmodule
 
+module Clean_Imp_axi_interconnect_0_1
+   (ACLK,
+    ARESETN,
+    M00_ACLK,
+    M00_ARESETN,
+    M00_AXI_araddr,
+    M00_AXI_arready,
+    M00_AXI_arvalid,
+    M00_AXI_awaddr,
+    M00_AXI_awready,
+    M00_AXI_awvalid,
+    M00_AXI_bready,
+    M00_AXI_bresp,
+    M00_AXI_bvalid,
+    M00_AXI_rdata,
+    M00_AXI_rready,
+    M00_AXI_rresp,
+    M00_AXI_rvalid,
+    M00_AXI_wdata,
+    M00_AXI_wready,
+    M00_AXI_wstrb,
+    M00_AXI_wvalid,
+    S00_ACLK,
+    S00_ARESETN,
+    S00_AXI_araddr,
+    S00_AXI_arready,
+    S00_AXI_arvalid,
+    S00_AXI_awaddr,
+    S00_AXI_awready,
+    S00_AXI_awvalid,
+    S00_AXI_bready,
+    S00_AXI_bresp,
+    S00_AXI_bvalid,
+    S00_AXI_rdata,
+    S00_AXI_rready,
+    S00_AXI_rresp,
+    S00_AXI_rvalid,
+    S00_AXI_wdata,
+    S00_AXI_wready,
+    S00_AXI_wstrb,
+    S00_AXI_wvalid);
+  input ACLK;
+  input ARESETN;
+  input M00_ACLK;
+  input M00_ARESETN;
+  output [31:0]M00_AXI_araddr;
+  input M00_AXI_arready;
+  output M00_AXI_arvalid;
+  output [31:0]M00_AXI_awaddr;
+  input M00_AXI_awready;
+  output M00_AXI_awvalid;
+  output M00_AXI_bready;
+  input [1:0]M00_AXI_bresp;
+  input M00_AXI_bvalid;
+  input [31:0]M00_AXI_rdata;
+  output M00_AXI_rready;
+  input [1:0]M00_AXI_rresp;
+  input M00_AXI_rvalid;
+  output [31:0]M00_AXI_wdata;
+  input M00_AXI_wready;
+  output [3:0]M00_AXI_wstrb;
+  output M00_AXI_wvalid;
+  input S00_ACLK;
+  input S00_ARESETN;
+  input [31:0]S00_AXI_araddr;
+  output S00_AXI_arready;
+  input S00_AXI_arvalid;
+  input [31:0]S00_AXI_awaddr;
+  output S00_AXI_awready;
+  input S00_AXI_awvalid;
+  input S00_AXI_bready;
+  output [1:0]S00_AXI_bresp;
+  output S00_AXI_bvalid;
+  output [31:0]S00_AXI_rdata;
+  input S00_AXI_rready;
+  output [1:0]S00_AXI_rresp;
+  output S00_AXI_rvalid;
+  input [31:0]S00_AXI_wdata;
+  output S00_AXI_wready;
+  input [3:0]S00_AXI_wstrb;
+  input S00_AXI_wvalid;
+
+  wire S00_ACLK_1;
+  wire S00_ARESETN_1;
+  wire axi_interconnect_0_ACLK_net;
+  wire axi_interconnect_0_ARESETN_net;
+  wire [31:0]axi_interconnect_0_to_s00_couplers_ARADDR;
+  wire axi_interconnect_0_to_s00_couplers_ARREADY;
+  wire axi_interconnect_0_to_s00_couplers_ARVALID;
+  wire [31:0]axi_interconnect_0_to_s00_couplers_AWADDR;
+  wire axi_interconnect_0_to_s00_couplers_AWREADY;
+  wire axi_interconnect_0_to_s00_couplers_AWVALID;
+  wire axi_interconnect_0_to_s00_couplers_BREADY;
+  wire [1:0]axi_interconnect_0_to_s00_couplers_BRESP;
+  wire axi_interconnect_0_to_s00_couplers_BVALID;
+  wire [31:0]axi_interconnect_0_to_s00_couplers_RDATA;
+  wire axi_interconnect_0_to_s00_couplers_RREADY;
+  wire [1:0]axi_interconnect_0_to_s00_couplers_RRESP;
+  wire axi_interconnect_0_to_s00_couplers_RVALID;
+  wire [31:0]axi_interconnect_0_to_s00_couplers_WDATA;
+  wire axi_interconnect_0_to_s00_couplers_WREADY;
+  wire [3:0]axi_interconnect_0_to_s00_couplers_WSTRB;
+  wire axi_interconnect_0_to_s00_couplers_WVALID;
+  wire [31:0]s00_couplers_to_axi_interconnect_0_ARADDR;
+  wire s00_couplers_to_axi_interconnect_0_ARREADY;
+  wire s00_couplers_to_axi_interconnect_0_ARVALID;
+  wire [31:0]s00_couplers_to_axi_interconnect_0_AWADDR;
+  wire s00_couplers_to_axi_interconnect_0_AWREADY;
+  wire s00_couplers_to_axi_interconnect_0_AWVALID;
+  wire s00_couplers_to_axi_interconnect_0_BREADY;
+  wire [1:0]s00_couplers_to_axi_interconnect_0_BRESP;
+  wire s00_couplers_to_axi_interconnect_0_BVALID;
+  wire [31:0]s00_couplers_to_axi_interconnect_0_RDATA;
+  wire s00_couplers_to_axi_interconnect_0_RREADY;
+  wire [1:0]s00_couplers_to_axi_interconnect_0_RRESP;
+  wire s00_couplers_to_axi_interconnect_0_RVALID;
+  wire [31:0]s00_couplers_to_axi_interconnect_0_WDATA;
+  wire s00_couplers_to_axi_interconnect_0_WREADY;
+  wire [3:0]s00_couplers_to_axi_interconnect_0_WSTRB;
+  wire s00_couplers_to_axi_interconnect_0_WVALID;
+
+  assign M00_AXI_araddr[31:0] = s00_couplers_to_axi_interconnect_0_ARADDR;
+  assign M00_AXI_arvalid = s00_couplers_to_axi_interconnect_0_ARVALID;
+  assign M00_AXI_awaddr[31:0] = s00_couplers_to_axi_interconnect_0_AWADDR;
+  assign M00_AXI_awvalid = s00_couplers_to_axi_interconnect_0_AWVALID;
+  assign M00_AXI_bready = s00_couplers_to_axi_interconnect_0_BREADY;
+  assign M00_AXI_rready = s00_couplers_to_axi_interconnect_0_RREADY;
+  assign M00_AXI_wdata[31:0] = s00_couplers_to_axi_interconnect_0_WDATA;
+  assign M00_AXI_wstrb[3:0] = s00_couplers_to_axi_interconnect_0_WSTRB;
+  assign M00_AXI_wvalid = s00_couplers_to_axi_interconnect_0_WVALID;
+  assign S00_ACLK_1 = S00_ACLK;
+  assign S00_ARESETN_1 = S00_ARESETN;
+  assign S00_AXI_arready = axi_interconnect_0_to_s00_couplers_ARREADY;
+  assign S00_AXI_awready = axi_interconnect_0_to_s00_couplers_AWREADY;
+  assign S00_AXI_bresp[1:0] = axi_interconnect_0_to_s00_couplers_BRESP;
+  assign S00_AXI_bvalid = axi_interconnect_0_to_s00_couplers_BVALID;
+  assign S00_AXI_rdata[31:0] = axi_interconnect_0_to_s00_couplers_RDATA;
+  assign S00_AXI_rresp[1:0] = axi_interconnect_0_to_s00_couplers_RRESP;
+  assign S00_AXI_rvalid = axi_interconnect_0_to_s00_couplers_RVALID;
+  assign S00_AXI_wready = axi_interconnect_0_to_s00_couplers_WREADY;
+  assign axi_interconnect_0_ACLK_net = M00_ACLK;
+  assign axi_interconnect_0_ARESETN_net = M00_ARESETN;
+  assign axi_interconnect_0_to_s00_couplers_ARADDR = S00_AXI_araddr[31:0];
+  assign axi_interconnect_0_to_s00_couplers_ARVALID = S00_AXI_arvalid;
+  assign axi_interconnect_0_to_s00_couplers_AWADDR = S00_AXI_awaddr[31:0];
+  assign axi_interconnect_0_to_s00_couplers_AWVALID = S00_AXI_awvalid;
+  assign axi_interconnect_0_to_s00_couplers_BREADY = S00_AXI_bready;
+  assign axi_interconnect_0_to_s00_couplers_RREADY = S00_AXI_rready;
+  assign axi_interconnect_0_to_s00_couplers_WDATA = S00_AXI_wdata[31:0];
+  assign axi_interconnect_0_to_s00_couplers_WSTRB = S00_AXI_wstrb[3:0];
+  assign axi_interconnect_0_to_s00_couplers_WVALID = S00_AXI_wvalid;
+  assign s00_couplers_to_axi_interconnect_0_ARREADY = M00_AXI_arready;
+  assign s00_couplers_to_axi_interconnect_0_AWREADY = M00_AXI_awready;
+  assign s00_couplers_to_axi_interconnect_0_BRESP = M00_AXI_bresp[1:0];
+  assign s00_couplers_to_axi_interconnect_0_BVALID = M00_AXI_bvalid;
+  assign s00_couplers_to_axi_interconnect_0_RDATA = M00_AXI_rdata[31:0];
+  assign s00_couplers_to_axi_interconnect_0_RRESP = M00_AXI_rresp[1:0];
+  assign s00_couplers_to_axi_interconnect_0_RVALID = M00_AXI_rvalid;
+  assign s00_couplers_to_axi_interconnect_0_WREADY = M00_AXI_wready;
+  s00_couplers_imp_1XG9ID4 s00_couplers
+       (.M_ACLK(axi_interconnect_0_ACLK_net),
+        .M_ARESETN(axi_interconnect_0_ARESETN_net),
+        .M_AXI_araddr(s00_couplers_to_axi_interconnect_0_ARADDR),
+        .M_AXI_arready(s00_couplers_to_axi_interconnect_0_ARREADY),
+        .M_AXI_arvalid(s00_couplers_to_axi_interconnect_0_ARVALID),
+        .M_AXI_awaddr(s00_couplers_to_axi_interconnect_0_AWADDR),
+        .M_AXI_awready(s00_couplers_to_axi_interconnect_0_AWREADY),
+        .M_AXI_awvalid(s00_couplers_to_axi_interconnect_0_AWVALID),
+        .M_AXI_bready(s00_couplers_to_axi_interconnect_0_BREADY),
+        .M_AXI_bresp(s00_couplers_to_axi_interconnect_0_BRESP),
+        .M_AXI_bvalid(s00_couplers_to_axi_interconnect_0_BVALID),
+        .M_AXI_rdata(s00_couplers_to_axi_interconnect_0_RDATA),
+        .M_AXI_rready(s00_couplers_to_axi_interconnect_0_RREADY),
+        .M_AXI_rresp(s00_couplers_to_axi_interconnect_0_RRESP),
+        .M_AXI_rvalid(s00_couplers_to_axi_interconnect_0_RVALID),
+        .M_AXI_wdata(s00_couplers_to_axi_interconnect_0_WDATA),
+        .M_AXI_wready(s00_couplers_to_axi_interconnect_0_WREADY),
+        .M_AXI_wstrb(s00_couplers_to_axi_interconnect_0_WSTRB),
+        .M_AXI_wvalid(s00_couplers_to_axi_interconnect_0_WVALID),
+        .S_ACLK(S00_ACLK_1),
+        .S_ARESETN(S00_ARESETN_1),
+        .S_AXI_araddr(axi_interconnect_0_to_s00_couplers_ARADDR),
+        .S_AXI_arready(axi_interconnect_0_to_s00_couplers_ARREADY),
+        .S_AXI_arvalid(axi_interconnect_0_to_s00_couplers_ARVALID),
+        .S_AXI_awaddr(axi_interconnect_0_to_s00_couplers_AWADDR),
+        .S_AXI_awready(axi_interconnect_0_to_s00_couplers_AWREADY),
+        .S_AXI_awvalid(axi_interconnect_0_to_s00_couplers_AWVALID),
+        .S_AXI_bready(axi_interconnect_0_to_s00_couplers_BREADY),
+        .S_AXI_bresp(axi_interconnect_0_to_s00_couplers_BRESP),
+        .S_AXI_bvalid(axi_interconnect_0_to_s00_couplers_BVALID),
+        .S_AXI_rdata(axi_interconnect_0_to_s00_couplers_RDATA),
+        .S_AXI_rready(axi_interconnect_0_to_s00_couplers_RREADY),
+        .S_AXI_rresp(axi_interconnect_0_to_s00_couplers_RRESP),
+        .S_AXI_rvalid(axi_interconnect_0_to_s00_couplers_RVALID),
+        .S_AXI_wdata(axi_interconnect_0_to_s00_couplers_WDATA),
+        .S_AXI_wready(axi_interconnect_0_to_s00_couplers_WREADY),
+        .S_AXI_wstrb(axi_interconnect_0_to_s00_couplers_WSTRB),
+        .S_AXI_wvalid(axi_interconnect_0_to_s00_couplers_WVALID));
+endmodule
+
 module Clean_Imp_axis_interconnect_0_0
    (ACLK,
     ARESETN,
@@ -1511,7 +1711,7 @@ module Clean_Imp_axis_interconnect_0_0
         .S_AXIS_tready(axis_interconnect_0_to_s01_couplers_TREADY),
         .S_AXIS_tstrb(axis_interconnect_0_to_s01_couplers_TSTRB),
         .S_AXIS_tvalid(axis_interconnect_0_to_s01_couplers_TVALID));
-  Clean_Imp_s_arb_req_suppress_concat_22 s_arb_req_suppress_concat
+  Clean_Imp_s_arb_req_suppress_concat_38 s_arb_req_suppress_concat
        (.In0(s00_arb_req_suppress_to_s_arb_req_suppress_concat),
         .In1(s01_arb_req_suppress_to_s_arb_req_suppress_concat),
         .dout(s_arb_req_suppress_concat_dout));
@@ -1706,7 +1906,7 @@ module Clean_Imp_axis_interconnect_0_1
         .S_AXIS_tready(axis_interconnect_0_to_s01_couplers_TREADY),
         .S_AXIS_tstrb(axis_interconnect_0_to_s01_couplers_TSTRB),
         .S_AXIS_tvalid(axis_interconnect_0_to_s01_couplers_TVALID));
-  Clean_Imp_s_arb_req_suppress_concat_23 s_arb_req_suppress_concat
+  Clean_Imp_s_arb_req_suppress_concat_39 s_arb_req_suppress_concat
        (.In0(s00_arb_req_suppress_to_s_arb_req_suppress_concat),
         .In1(s01_arb_req_suppress_to_s_arb_req_suppress_concat),
         .dout(s_arb_req_suppress_concat_dout));
@@ -1895,13 +2095,17 @@ module IP_Handler_imp_16X1MCG
     M_AXIS_tvalid,
     aresetn,
     clk,
+    gateway_ip,
+    listen_port,
+    local_ip_128,
     probe_out0,
     probe_out1,
     s_axis_raw_tdata,
     s_axis_raw_tkeep,
     s_axis_raw_tlast,
     s_axis_raw_tready,
-    s_axis_raw_tvalid);
+    s_axis_raw_tvalid,
+    subnet_mask);
   output [63:0]M_AXIS1_tdata;
   output [7:0]M_AXIS1_tkeep;
   output M_AXIS1_tlast;
@@ -1928,6 +2132,9 @@ module IP_Handler_imp_16X1MCG
   output M_AXIS_tvalid;
   input aresetn;
   input clk;
+  output [31:0]gateway_ip;
+  output [15:0]listen_port;
+  output [127:0]local_ip_128;
   output [31:0]probe_out0;
   output [47:0]probe_out1;
   input [63:0]s_axis_raw_tdata;
@@ -1935,7 +2142,16 @@ module IP_Handler_imp_16X1MCG
   input [0:0]s_axis_raw_tlast;
   output s_axis_raw_tready;
   input s_axis_raw_tvalid;
+  output [31:0]subnet_mask;
 
+  wire [31:0]AXI_LITE_STACK_0_dest_ip;
+  wire [15:0]AXI_LITE_STACK_0_dest_port;
+  wire [31:0]AXI_LITE_STACK_0_gateway_ip;
+  wire [15:0]AXI_LITE_STACK_0_listen_port;
+  wire [31:0]AXI_LITE_STACK_0_local_ip;
+  wire [127:0]AXI_LITE_STACK_0_local_ip_128;
+  wire [47:0]AXI_LITE_STACK_0_local_mac;
+  wire [31:0]AXI_LITE_STACK_0_subnet_mask;
   wire [63:0]Conn1_TDATA;
   wire [7:0]Conn1_TKEEP;
   wire Conn1_TLAST;
@@ -1948,8 +2164,40 @@ module IP_Handler_imp_16X1MCG
   wire Conn2_TREADY;
   wire [7:0]Conn2_TSTRB;
   wire Conn2_TVALID;
-  wire [31:0]MAC_IP_probe_out0;
-  wire [47:0]MAC_IP_probe_out1;
+  wire [31:0]S00_AXI_1_ARADDR;
+  wire S00_AXI_1_ARREADY;
+  wire S00_AXI_1_ARVALID;
+  wire [31:0]S00_AXI_1_AWADDR;
+  wire S00_AXI_1_AWREADY;
+  wire S00_AXI_1_AWVALID;
+  wire S00_AXI_1_BREADY;
+  wire [1:0]S00_AXI_1_BRESP;
+  wire S00_AXI_1_BVALID;
+  wire [31:0]S00_AXI_1_RDATA;
+  wire S00_AXI_1_RREADY;
+  wire [1:0]S00_AXI_1_RRESP;
+  wire S00_AXI_1_RVALID;
+  wire [31:0]S00_AXI_1_WDATA;
+  wire S00_AXI_1_WREADY;
+  wire [3:0]S00_AXI_1_WSTRB;
+  wire S00_AXI_1_WVALID;
+  wire [31:0]axi_interconnect_0_M00_AXI_ARADDR;
+  wire axi_interconnect_0_M00_AXI_ARREADY;
+  wire axi_interconnect_0_M00_AXI_ARVALID;
+  wire [31:0]axi_interconnect_0_M00_AXI_AWADDR;
+  wire axi_interconnect_0_M00_AXI_AWREADY;
+  wire axi_interconnect_0_M00_AXI_AWVALID;
+  wire axi_interconnect_0_M00_AXI_BREADY;
+  wire [1:0]axi_interconnect_0_M00_AXI_BRESP;
+  wire axi_interconnect_0_M00_AXI_BVALID;
+  wire [31:0]axi_interconnect_0_M00_AXI_RDATA;
+  wire axi_interconnect_0_M00_AXI_RREADY;
+  wire [1:0]axi_interconnect_0_M00_AXI_RRESP;
+  wire axi_interconnect_0_M00_AXI_RVALID;
+  wire [31:0]axi_interconnect_0_M00_AXI_WDATA;
+  wire axi_interconnect_0_M00_AXI_WREADY;
+  wire [3:0]axi_interconnect_0_M00_AXI_WSTRB;
+  wire axi_interconnect_0_M00_AXI_WVALID;
   wire [63:0]axis_register_slice_arp_M_AXIS_TDATA;
   wire [7:0]axis_register_slice_arp_M_AXIS_TKEEP;
   wire axis_register_slice_arp_M_AXIS_TLAST;
@@ -2022,15 +2270,96 @@ module IP_Handler_imp_16X1MCG
   assign axis_register_slice_mac_rx_M_AXIS_TKEEP = s_axis_raw_tkeep[7:0];
   assign axis_register_slice_mac_rx_M_AXIS_TLAST = s_axis_raw_tlast[0];
   assign axis_register_slice_mac_rx_M_AXIS_TVALID = s_axis_raw_tvalid;
-  assign probe_out0[31:0] = MAC_IP_probe_out0;
-  assign probe_out1[47:0] = MAC_IP_probe_out1;
+  assign gateway_ip[31:0] = AXI_LITE_STACK_0_gateway_ip;
+  assign listen_port[15:0] = AXI_LITE_STACK_0_listen_port;
+  assign local_ip_128[127:0] = AXI_LITE_STACK_0_local_ip_128;
+  assign probe_out0[31:0] = AXI_LITE_STACK_0_local_ip;
+  assign probe_out1[47:0] = AXI_LITE_STACK_0_local_mac;
   assign rst_ps8_0_99M_peripheral_aresetn = aresetn;
   assign s_axis_raw_tready = axis_register_slice_mac_rx_M_AXIS_TREADY;
+  assign subnet_mask[31:0] = AXI_LITE_STACK_0_subnet_mask;
   assign zynq_ultra_ps_e_0_pl_clk1 = clk;
-  Clean_Imp_MAC_IP_0 MAC_IP
+  Clean_Imp_AXI_LITE_STACK_0_1 AXI_LITE_STACK_0
+       (.S_AXI_ACLK(zynq_ultra_ps_e_0_pl_clk1),
+        .S_AXI_ARADDR(axi_interconnect_0_M00_AXI_ARADDR[4:0]),
+        .S_AXI_ARESETN(rst_ps8_0_99M_peripheral_aresetn),
+        .S_AXI_ARREADY(axi_interconnect_0_M00_AXI_ARREADY),
+        .S_AXI_ARVALID(axi_interconnect_0_M00_AXI_ARVALID),
+        .S_AXI_AWADDR(axi_interconnect_0_M00_AXI_AWADDR[4:0]),
+        .S_AXI_AWREADY(axi_interconnect_0_M00_AXI_AWREADY),
+        .S_AXI_AWVALID(axi_interconnect_0_M00_AXI_AWVALID),
+        .S_AXI_BREADY(axi_interconnect_0_M00_AXI_BREADY),
+        .S_AXI_BRESP(axi_interconnect_0_M00_AXI_BRESP),
+        .S_AXI_BVALID(axi_interconnect_0_M00_AXI_BVALID),
+        .S_AXI_RDATA(axi_interconnect_0_M00_AXI_RDATA),
+        .S_AXI_RREADY(axi_interconnect_0_M00_AXI_RREADY),
+        .S_AXI_RRESP(axi_interconnect_0_M00_AXI_RRESP),
+        .S_AXI_RVALID(axi_interconnect_0_M00_AXI_RVALID),
+        .S_AXI_WDATA(axi_interconnect_0_M00_AXI_WDATA),
+        .S_AXI_WREADY(axi_interconnect_0_M00_AXI_WREADY),
+        .S_AXI_WSTRB(axi_interconnect_0_M00_AXI_WSTRB),
+        .S_AXI_WVALID(axi_interconnect_0_M00_AXI_WVALID),
+        .dest_ip(AXI_LITE_STACK_0_dest_ip),
+        .dest_port(AXI_LITE_STACK_0_dest_port),
+        .gateway_ip(AXI_LITE_STACK_0_gateway_ip),
+        .listen_port(AXI_LITE_STACK_0_listen_port),
+        .local_ip(AXI_LITE_STACK_0_local_ip),
+        .local_ip_128(AXI_LITE_STACK_0_local_ip_128),
+        .local_mac(AXI_LITE_STACK_0_local_mac),
+        .subnet_mask(AXI_LITE_STACK_0_subnet_mask));
+  Clean_Imp_system_ila_0_0 AXI_lite_Native
        (.clk(zynq_ultra_ps_e_0_pl_clk1),
-        .probe_out0(MAC_IP_probe_out0),
-        .probe_out1(MAC_IP_probe_out1));
+        .probe0(AXI_LITE_STACK_0_local_ip),
+        .probe1(AXI_LITE_STACK_0_gateway_ip),
+        .probe2(AXI_LITE_STACK_0_subnet_mask),
+        .probe3(AXI_LITE_STACK_0_local_mac),
+        .probe4(AXI_LITE_STACK_0_dest_ip),
+        .probe5(AXI_LITE_STACK_0_listen_port),
+        .probe6(AXI_LITE_STACK_0_dest_port),
+        .probe7(AXI_LITE_STACK_0_local_ip_128));
+  Clean_Imp_MAC_IP_0 MAC_IP
+       (.clk(zynq_ultra_ps_e_0_pl_clk1));
+  Clean_Imp_axi_interconnect_0_1 axi_interconnect_0
+       (.ACLK(zynq_ultra_ps_e_0_pl_clk1),
+        .ARESETN(rst_ps8_0_99M_peripheral_aresetn),
+        .M00_ACLK(zynq_ultra_ps_e_0_pl_clk1),
+        .M00_ARESETN(rst_ps8_0_99M_peripheral_aresetn),
+        .M00_AXI_araddr(axi_interconnect_0_M00_AXI_ARADDR),
+        .M00_AXI_arready(axi_interconnect_0_M00_AXI_ARREADY),
+        .M00_AXI_arvalid(axi_interconnect_0_M00_AXI_ARVALID),
+        .M00_AXI_awaddr(axi_interconnect_0_M00_AXI_AWADDR),
+        .M00_AXI_awready(axi_interconnect_0_M00_AXI_AWREADY),
+        .M00_AXI_awvalid(axi_interconnect_0_M00_AXI_AWVALID),
+        .M00_AXI_bready(axi_interconnect_0_M00_AXI_BREADY),
+        .M00_AXI_bresp(axi_interconnect_0_M00_AXI_BRESP),
+        .M00_AXI_bvalid(axi_interconnect_0_M00_AXI_BVALID),
+        .M00_AXI_rdata(axi_interconnect_0_M00_AXI_RDATA),
+        .M00_AXI_rready(axi_interconnect_0_M00_AXI_RREADY),
+        .M00_AXI_rresp(axi_interconnect_0_M00_AXI_RRESP),
+        .M00_AXI_rvalid(axi_interconnect_0_M00_AXI_RVALID),
+        .M00_AXI_wdata(axi_interconnect_0_M00_AXI_WDATA),
+        .M00_AXI_wready(axi_interconnect_0_M00_AXI_WREADY),
+        .M00_AXI_wstrb(axi_interconnect_0_M00_AXI_WSTRB),
+        .M00_AXI_wvalid(axi_interconnect_0_M00_AXI_WVALID),
+        .S00_ACLK(zynq_ultra_ps_e_0_pl_clk1),
+        .S00_ARESETN(rst_ps8_0_99M_peripheral_aresetn),
+        .S00_AXI_araddr(S00_AXI_1_ARADDR),
+        .S00_AXI_arready(S00_AXI_1_ARREADY),
+        .S00_AXI_arvalid(S00_AXI_1_ARVALID),
+        .S00_AXI_awaddr(S00_AXI_1_AWADDR),
+        .S00_AXI_awready(S00_AXI_1_AWREADY),
+        .S00_AXI_awvalid(S00_AXI_1_AWVALID),
+        .S00_AXI_bready(S00_AXI_1_BREADY),
+        .S00_AXI_bresp(S00_AXI_1_BRESP),
+        .S00_AXI_bvalid(S00_AXI_1_BVALID),
+        .S00_AXI_rdata(S00_AXI_1_RDATA),
+        .S00_AXI_rready(S00_AXI_1_RREADY),
+        .S00_AXI_rresp(S00_AXI_1_RRESP),
+        .S00_AXI_rvalid(S00_AXI_1_RVALID),
+        .S00_AXI_wdata(S00_AXI_1_WDATA),
+        .S00_AXI_wready(S00_AXI_1_WREADY),
+        .S00_AXI_wstrb(S00_AXI_1_WSTRB),
+        .S00_AXI_wvalid(S00_AXI_1_WVALID));
   Clean_Imp_axis_register_slice_arp_0 axis_register_slice_arp
        (.aclk(zynq_ultra_ps_e_0_pl_clk1),
         .aresetn(rst_ps8_0_99M_peripheral_aresetn),
@@ -2121,13 +2450,33 @@ module IP_Handler_imp_16X1MCG
         .m_axis_udp_TREADY(ip_handler_0_m_axis_udp_TREADY),
         .m_axis_udp_TSTRB(ip_handler_0_m_axis_udp_TSTRB),
         .m_axis_udp_TVALID(ip_handler_0_m_axis_udp_TVALID),
-        .myIpAddress(MAC_IP_probe_out0),
+        .myIpAddress(AXI_LITE_STACK_0_local_ip),
         .s_axis_raw_TDATA(axis_register_slice_mac_rx_M_AXIS_TDATA),
         .s_axis_raw_TKEEP(axis_register_slice_mac_rx_M_AXIS_TKEEP),
         .s_axis_raw_TLAST(axis_register_slice_mac_rx_M_AXIS_TLAST),
         .s_axis_raw_TREADY(axis_register_slice_mac_rx_M_AXIS_TREADY),
         .s_axis_raw_TSTRB({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
         .s_axis_raw_TVALID(axis_register_slice_mac_rx_M_AXIS_TVALID));
+  Clean_Imp_jtag_axi_0_0 jtag_axi_0
+       (.aclk(zynq_ultra_ps_e_0_pl_clk1),
+        .aresetn(rst_ps8_0_99M_peripheral_aresetn),
+        .m_axi_araddr(S00_AXI_1_ARADDR),
+        .m_axi_arready(S00_AXI_1_ARREADY),
+        .m_axi_arvalid(S00_AXI_1_ARVALID),
+        .m_axi_awaddr(S00_AXI_1_AWADDR),
+        .m_axi_awready(S00_AXI_1_AWREADY),
+        .m_axi_awvalid(S00_AXI_1_AWVALID),
+        .m_axi_bready(S00_AXI_1_BREADY),
+        .m_axi_bresp(S00_AXI_1_BRESP),
+        .m_axi_bvalid(S00_AXI_1_BVALID),
+        .m_axi_rdata(S00_AXI_1_RDATA),
+        .m_axi_rready(S00_AXI_1_RREADY),
+        .m_axi_rresp(S00_AXI_1_RRESP),
+        .m_axi_rvalid(S00_AXI_1_RVALID),
+        .m_axi_wdata(S00_AXI_1_WDATA),
+        .m_axi_wready(S00_AXI_1_WREADY),
+        .m_axi_wstrb(S00_AXI_1_WSTRB),
+        .m_axi_wvalid(S00_AXI_1_WVALID));
 endmodule
 
 module IP_Merge_imp_1X6P51D
@@ -2633,6 +2982,8 @@ module Mac_Encode_imp_NKCK1E
     m_axis_ip_tstrb,
     m_axis_ip_tvalid,
     myMacAddress,
+    regDefaultGateway,
+    regSubNetMask,
     s_axis_ip_tdata,
     s_axis_ip_tkeep,
     s_axis_ip_tlast,
@@ -2654,6 +3005,8 @@ module Mac_Encode_imp_NKCK1E
   output [7:0]m_axis_ip_tstrb;
   output m_axis_ip_tvalid;
   input [47:0]myMacAddress;
+  input [31:0]regDefaultGateway;
+  input [31:0]regSubNetMask;
   input [63:0]s_axis_ip_tdata;
   input [7:0]s_axis_ip_tkeep;
   input s_axis_ip_tlast;
@@ -2686,9 +3039,9 @@ module Mac_Encode_imp_NKCK1E
   wire [31:0]mac_ip_encode_0_m_axis_arp_lookup_request_TDATA;
   wire mac_ip_encode_0_m_axis_arp_lookup_request_TREADY;
   wire mac_ip_encode_0_m_axis_arp_lookup_request_TVALID;
+  wire [31:0]regDefaultGateway_1;
+  wire [31:0]regSubNetMask_1;
   wire rst_ps8_0_99M_peripheral_aresetn;
-  wire [31:0]vio_0_probe_out0;
-  wire [31:0]vio_0_probe_out1;
   wire zynq_ultra_ps_e_0_pl_clk1;
 
   assign MAC_IP_probe_out1 = myMacAddress[47:0];
@@ -2709,6 +3062,8 @@ module Mac_Encode_imp_NKCK1E
   assign m_axis_ip_tlast[0] = S00_AXIS_1_TLAST;
   assign m_axis_ip_tstrb[7:0] = S00_AXIS_1_TSTRB;
   assign m_axis_ip_tvalid = S00_AXIS_1_TVALID;
+  assign regDefaultGateway_1 = regDefaultGateway[31:0];
+  assign regSubNetMask_1 = regSubNetMask[31:0];
   assign rst_ps8_0_99M_peripheral_aresetn = ap_rst_n;
   assign s_axis_ip_tready = axis_register_slice_2_M_AXIS_TREADY;
   assign zynq_ultra_ps_e_0_pl_clk1 = clk;
@@ -2743,8 +3098,8 @@ module Mac_Encode_imp_NKCK1E
         .m_axis_ip_TSTRB(S00_AXIS_1_TSTRB),
         .m_axis_ip_TVALID(S00_AXIS_1_TVALID),
         .myMacAddress(MAC_IP_probe_out1),
-        .regDefaultGateway(vio_0_probe_out1),
-        .regSubNetMask(vio_0_probe_out0),
+        .regDefaultGateway(regDefaultGateway_1),
+        .regSubNetMask(regSubNetMask_1),
         .s_axis_arp_lookup_reply_TDATA(axis_register_slice_1_M_AXIS_TDATA),
         .s_axis_arp_lookup_reply_TREADY(axis_register_slice_1_M_AXIS_TREADY),
         .s_axis_arp_lookup_reply_TVALID(axis_register_slice_1_M_AXIS_TVALID),
@@ -2755,9 +3110,7 @@ module Mac_Encode_imp_NKCK1E
         .s_axis_ip_TSTRB(axis_register_slice_2_M_AXIS_TSTRB),
         .s_axis_ip_TVALID(axis_register_slice_2_M_AXIS_TVALID));
   Clean_Imp_subnet_gateway_0 subnet_gateway
-       (.clk(zynq_ultra_ps_e_0_pl_clk1),
-        .probe_out0(vio_0_probe_out0),
-        .probe_out1(vio_0_probe_out1));
+       (.clk(zynq_ultra_ps_e_0_pl_clk1));
 endmodule
 
 module System_Monitor_imp_M1G4H5
@@ -2873,6 +3226,8 @@ module UDP_imp_WYFX18
     m_axis_tx_data_tready,
     m_axis_tx_data_tstrb,
     m_axis_tx_data_tvalid,
+    reg_ip_address,
+    reg_listen_port,
     s_axis_rx_data_tdata,
     s_axis_rx_data_tkeep,
     s_axis_rx_data_tlast,
@@ -2888,6 +3243,8 @@ module UDP_imp_WYFX18
   input m_axis_tx_data_tready;
   output [7:0]m_axis_tx_data_tstrb;
   output m_axis_tx_data_tvalid;
+  input [127:0]reg_ip_address;
+  input [15:0]reg_listen_port;
   input [63:0]s_axis_rx_data_tdata;
   input [7:0]s_axis_rx_data_tkeep;
   input s_axis_rx_data_tlast;
@@ -2923,6 +3280,8 @@ module UDP_imp_WYFX18
   wire ipv4_top_0_m_axis_tx_data_TREADY;
   wire [7:0]ipv4_top_0_m_axis_tx_data_TSTRB;
   wire ipv4_top_0_m_axis_tx_data_TVALID;
+  wire [127:0]reg_ip_address_1;
+  wire [15:0]reg_listen_port_1;
   wire rst_ps8_0_99M_peripheral_aresetn;
   wire [63:0]udp_top_0_m_axis_tx_data_TDATA;
   wire [7:0]udp_top_0_m_axis_tx_data_TKEEP;
@@ -2947,6 +3306,8 @@ module UDP_imp_WYFX18
   assign m_axis_tx_data_tlast[0] = ipv4_top_0_m_axis_tx_data_TLAST;
   assign m_axis_tx_data_tstrb[7:0] = ipv4_top_0_m_axis_tx_data_TSTRB;
   assign m_axis_tx_data_tvalid = ipv4_top_0_m_axis_tx_data_TVALID;
+  assign reg_ip_address_1 = reg_ip_address[127:0];
+  assign reg_listen_port_1 = reg_listen_port[15:0];
   assign rst_ps8_0_99M_peripheral_aresetn = ap_rst_n;
   assign s_axis_rx_data_tready = IP_Handler_M_AXIS2_TREADY;
   assign zynq_ultra_ps_e_0_pl_clk1 = ap_clk;
@@ -3017,8 +3378,8 @@ module UDP_imp_WYFX18
         .m_axis_tx_meta_TDATA(udp_top_0_m_axis_tx_meta_TDATA),
         .m_axis_tx_meta_TREADY(udp_top_0_m_axis_tx_meta_TREADY),
         .m_axis_tx_meta_TVALID(udp_top_0_m_axis_tx_meta_TVALID),
-        .reg_ip_address({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .reg_listen_port({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .reg_ip_address(reg_ip_address_1),
+        .reg_listen_port(reg_listen_port_1),
         .s_axis_rx_data_TDATA(ipv4_top_0_m_axis_rx_data_TDATA),
         .s_axis_rx_data_TKEEP(ipv4_top_0_m_axis_rx_data_TKEEP),
         .s_axis_rx_data_TLAST(ipv4_top_0_m_axis_rx_data_TLAST),
@@ -3680,6 +4041,10 @@ module my_stack_block_imp_11JA6O8
   wire ipv4_top_0_m_axis_tx_data_TREADY;
   wire [7:0]ipv4_top_0_m_axis_tx_data_TSTRB;
   wire ipv4_top_0_m_axis_tx_data_TVALID;
+  wire [31:0]regDefaultGateway_1;
+  wire [31:0]regSubNetMask_1;
+  wire [127:0]reg_ip_address_1;
+  wire [15:0]reg_listen_port_1;
   wire rst_ps8_0_99M_peripheral_aresetn;
   wire zynq_ultra_ps_e_0_pl_clk1;
 
@@ -3762,13 +4127,17 @@ module my_stack_block_imp_11JA6O8
         .M_AXIS_tvalid(axis_register_slice_arp_M_AXIS_TVALID),
         .aresetn(rst_ps8_0_99M_peripheral_aresetn),
         .clk(zynq_ultra_ps_e_0_pl_clk1),
+        .gateway_ip(regDefaultGateway_1),
+        .listen_port(reg_listen_port_1),
+        .local_ip_128(reg_ip_address_1),
         .probe_out0(MAC_IP_probe_out0),
         .probe_out1(MAC_IP_probe_out1),
         .s_axis_raw_tdata(axis_register_slice_mac_rx_M_AXIS_TDATA),
         .s_axis_raw_tkeep(axis_register_slice_mac_rx_M_AXIS_TKEEP),
         .s_axis_raw_tlast(axis_register_slice_mac_rx_M_AXIS_TLAST),
         .s_axis_raw_tready(axis_register_slice_mac_rx_M_AXIS_TREADY),
-        .s_axis_raw_tvalid(axis_register_slice_mac_rx_M_AXIS_TVALID));
+        .s_axis_raw_tvalid(axis_register_slice_mac_rx_M_AXIS_TVALID),
+        .subnet_mask(regSubNetMask_1));
   IP_Merge_imp_1X6P51D IP_Merge
        (.M00_AXIS_tdata(axis_interconnect_0_M00_AXIS_TDATA),
         .M00_AXIS_tkeep(axis_interconnect_0_M00_AXIS_TKEEP),
@@ -3806,6 +4175,8 @@ module my_stack_block_imp_11JA6O8
         .m_axis_ip_tstrb(S00_AXIS_1_TSTRB),
         .m_axis_ip_tvalid(S00_AXIS_1_TVALID),
         .myMacAddress(MAC_IP_probe_out1),
+        .regDefaultGateway(regDefaultGateway_1),
+        .regSubNetMask(regSubNetMask_1),
         .s_axis_ip_tdata(axis_interconnect_0_M00_AXIS_TDATA),
         .s_axis_ip_tkeep(axis_interconnect_0_M00_AXIS_TKEEP),
         .s_axis_ip_tlast(axis_interconnect_0_M00_AXIS_TLAST),
@@ -3822,12 +4193,146 @@ module my_stack_block_imp_11JA6O8
         .m_axis_tx_data_tready(ipv4_top_0_m_axis_tx_data_TREADY),
         .m_axis_tx_data_tstrb(ipv4_top_0_m_axis_tx_data_TSTRB),
         .m_axis_tx_data_tvalid(ipv4_top_0_m_axis_tx_data_TVALID),
+        .reg_ip_address(reg_ip_address_1),
+        .reg_listen_port(reg_listen_port_1),
         .s_axis_rx_data_tdata(IP_Handler_M_AXIS2_TDATA),
         .s_axis_rx_data_tkeep(IP_Handler_M_AXIS2_TKEEP),
         .s_axis_rx_data_tlast(IP_Handler_M_AXIS2_TLAST),
         .s_axis_rx_data_tready(IP_Handler_M_AXIS2_TREADY),
         .s_axis_rx_data_tstrb(IP_Handler_M_AXIS2_TSTRB),
         .s_axis_rx_data_tvalid(IP_Handler_M_AXIS2_TVALID));
+endmodule
+
+module s00_couplers_imp_1XG9ID4
+   (M_ACLK,
+    M_ARESETN,
+    M_AXI_araddr,
+    M_AXI_arready,
+    M_AXI_arvalid,
+    M_AXI_awaddr,
+    M_AXI_awready,
+    M_AXI_awvalid,
+    M_AXI_bready,
+    M_AXI_bresp,
+    M_AXI_bvalid,
+    M_AXI_rdata,
+    M_AXI_rready,
+    M_AXI_rresp,
+    M_AXI_rvalid,
+    M_AXI_wdata,
+    M_AXI_wready,
+    M_AXI_wstrb,
+    M_AXI_wvalid,
+    S_ACLK,
+    S_ARESETN,
+    S_AXI_araddr,
+    S_AXI_arready,
+    S_AXI_arvalid,
+    S_AXI_awaddr,
+    S_AXI_awready,
+    S_AXI_awvalid,
+    S_AXI_bready,
+    S_AXI_bresp,
+    S_AXI_bvalid,
+    S_AXI_rdata,
+    S_AXI_rready,
+    S_AXI_rresp,
+    S_AXI_rvalid,
+    S_AXI_wdata,
+    S_AXI_wready,
+    S_AXI_wstrb,
+    S_AXI_wvalid);
+  input M_ACLK;
+  input M_ARESETN;
+  output [31:0]M_AXI_araddr;
+  input M_AXI_arready;
+  output M_AXI_arvalid;
+  output [31:0]M_AXI_awaddr;
+  input M_AXI_awready;
+  output M_AXI_awvalid;
+  output M_AXI_bready;
+  input [1:0]M_AXI_bresp;
+  input M_AXI_bvalid;
+  input [31:0]M_AXI_rdata;
+  output M_AXI_rready;
+  input [1:0]M_AXI_rresp;
+  input M_AXI_rvalid;
+  output [31:0]M_AXI_wdata;
+  input M_AXI_wready;
+  output [3:0]M_AXI_wstrb;
+  output M_AXI_wvalid;
+  input S_ACLK;
+  input S_ARESETN;
+  input [31:0]S_AXI_araddr;
+  output S_AXI_arready;
+  input S_AXI_arvalid;
+  input [31:0]S_AXI_awaddr;
+  output S_AXI_awready;
+  input S_AXI_awvalid;
+  input S_AXI_bready;
+  output [1:0]S_AXI_bresp;
+  output S_AXI_bvalid;
+  output [31:0]S_AXI_rdata;
+  input S_AXI_rready;
+  output [1:0]S_AXI_rresp;
+  output S_AXI_rvalid;
+  input [31:0]S_AXI_wdata;
+  output S_AXI_wready;
+  input [3:0]S_AXI_wstrb;
+  input S_AXI_wvalid;
+
+  wire [31:0]s00_couplers_to_s00_couplers_ARADDR;
+  wire s00_couplers_to_s00_couplers_ARREADY;
+  wire s00_couplers_to_s00_couplers_ARVALID;
+  wire [31:0]s00_couplers_to_s00_couplers_AWADDR;
+  wire s00_couplers_to_s00_couplers_AWREADY;
+  wire s00_couplers_to_s00_couplers_AWVALID;
+  wire s00_couplers_to_s00_couplers_BREADY;
+  wire [1:0]s00_couplers_to_s00_couplers_BRESP;
+  wire s00_couplers_to_s00_couplers_BVALID;
+  wire [31:0]s00_couplers_to_s00_couplers_RDATA;
+  wire s00_couplers_to_s00_couplers_RREADY;
+  wire [1:0]s00_couplers_to_s00_couplers_RRESP;
+  wire s00_couplers_to_s00_couplers_RVALID;
+  wire [31:0]s00_couplers_to_s00_couplers_WDATA;
+  wire s00_couplers_to_s00_couplers_WREADY;
+  wire [3:0]s00_couplers_to_s00_couplers_WSTRB;
+  wire s00_couplers_to_s00_couplers_WVALID;
+
+  assign M_AXI_araddr[31:0] = s00_couplers_to_s00_couplers_ARADDR;
+  assign M_AXI_arvalid = s00_couplers_to_s00_couplers_ARVALID;
+  assign M_AXI_awaddr[31:0] = s00_couplers_to_s00_couplers_AWADDR;
+  assign M_AXI_awvalid = s00_couplers_to_s00_couplers_AWVALID;
+  assign M_AXI_bready = s00_couplers_to_s00_couplers_BREADY;
+  assign M_AXI_rready = s00_couplers_to_s00_couplers_RREADY;
+  assign M_AXI_wdata[31:0] = s00_couplers_to_s00_couplers_WDATA;
+  assign M_AXI_wstrb[3:0] = s00_couplers_to_s00_couplers_WSTRB;
+  assign M_AXI_wvalid = s00_couplers_to_s00_couplers_WVALID;
+  assign S_AXI_arready = s00_couplers_to_s00_couplers_ARREADY;
+  assign S_AXI_awready = s00_couplers_to_s00_couplers_AWREADY;
+  assign S_AXI_bresp[1:0] = s00_couplers_to_s00_couplers_BRESP;
+  assign S_AXI_bvalid = s00_couplers_to_s00_couplers_BVALID;
+  assign S_AXI_rdata[31:0] = s00_couplers_to_s00_couplers_RDATA;
+  assign S_AXI_rresp[1:0] = s00_couplers_to_s00_couplers_RRESP;
+  assign S_AXI_rvalid = s00_couplers_to_s00_couplers_RVALID;
+  assign S_AXI_wready = s00_couplers_to_s00_couplers_WREADY;
+  assign s00_couplers_to_s00_couplers_ARADDR = S_AXI_araddr[31:0];
+  assign s00_couplers_to_s00_couplers_ARREADY = M_AXI_arready;
+  assign s00_couplers_to_s00_couplers_ARVALID = S_AXI_arvalid;
+  assign s00_couplers_to_s00_couplers_AWADDR = S_AXI_awaddr[31:0];
+  assign s00_couplers_to_s00_couplers_AWREADY = M_AXI_awready;
+  assign s00_couplers_to_s00_couplers_AWVALID = S_AXI_awvalid;
+  assign s00_couplers_to_s00_couplers_BREADY = S_AXI_bready;
+  assign s00_couplers_to_s00_couplers_BRESP = M_AXI_bresp[1:0];
+  assign s00_couplers_to_s00_couplers_BVALID = M_AXI_bvalid;
+  assign s00_couplers_to_s00_couplers_RDATA = M_AXI_rdata[31:0];
+  assign s00_couplers_to_s00_couplers_RREADY = S_AXI_rready;
+  assign s00_couplers_to_s00_couplers_RRESP = M_AXI_rresp[1:0];
+  assign s00_couplers_to_s00_couplers_RVALID = M_AXI_rvalid;
+  assign s00_couplers_to_s00_couplers_WDATA = S_AXI_wdata[31:0];
+  assign s00_couplers_to_s00_couplers_WREADY = M_AXI_wready;
+  assign s00_couplers_to_s00_couplers_WSTRB = S_AXI_wstrb[3:0];
+  assign s00_couplers_to_s00_couplers_WVALID = S_AXI_wvalid;
 endmodule
 
 module s00_couplers_imp_5PA1YC
@@ -3891,7 +4396,7 @@ module s00_couplers_imp_5PA1YC
   assign s00_couplers_to_s00_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s00_couplers_to_s00_regslice_TVALID = S_AXIS_tvalid;
   assign s00_regslice_to_s00_couplers_TREADY = M_AXIS_tready;
-  Clean_Imp_s00_regslice_23 s00_regslice
+  Clean_Imp_s00_regslice_39 s00_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s00_regslice_to_s00_couplers_TDATA),
@@ -4271,7 +4776,7 @@ module s00_couplers_imp_FJQ4EB
   assign s00_couplers_to_s00_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s00_couplers_to_s00_regslice_TVALID = S_AXIS_tvalid;
   assign s00_regslice_to_s00_couplers_TREADY = M_AXIS_tready;
-  Clean_Imp_s00_regslice_22 s00_regslice
+  Clean_Imp_s00_regslice_38 s00_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s00_regslice_to_s00_couplers_TDATA),
@@ -4349,7 +4854,7 @@ module s01_couplers_imp_1I85K58
   assign s01_couplers_to_s01_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s01_couplers_to_s01_regslice_TVALID = S_AXIS_tvalid;
   assign s01_regslice_to_s01_couplers_TREADY = M_AXIS_tready;
-  Clean_Imp_s01_regslice_23 s01_regslice
+  Clean_Imp_s01_regslice_39 s01_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s01_regslice_to_s01_couplers_TDATA),
@@ -4427,7 +4932,7 @@ module s01_couplers_imp_1UKHZ17
   assign s01_couplers_to_s01_regslice_TSTRB = S_AXIS_tstrb[7:0];
   assign s01_couplers_to_s01_regslice_TVALID = S_AXIS_tvalid;
   assign s01_regslice_to_s01_couplers_TREADY = M_AXIS_tready;
-  Clean_Imp_s01_regslice_22 s01_regslice
+  Clean_Imp_s01_regslice_38 s01_regslice
        (.aclk(S_AXIS_ACLK),
         .aresetn(S_AXIS_ARESETN),
         .m_axis_tdata(s01_regslice_to_s01_couplers_TDATA),

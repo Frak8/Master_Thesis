@@ -1,0 +1,47 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.201381",
+   "Default View_TopLeft":"-2359,-1063",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.7.1 2023-07-26 3bc4126617 VDI=43 GEI=38 GUI=JA:21.0 TLS
+#  -string -flagsOSRD
+preplace port mdio_0 -pg 1 -lvl 5 -x 1220 -y 450 -defaultsOSRD
+preplace port rgmii_0 -pg 1 -lvl 5 -x 1220 -y 470 -defaultsOSRD
+preplace port S00_AXIS -pg 1 -lvl 0 -x -20 -y 50 -defaultsOSRD
+preplace port S01_AXIS -pg 1 -lvl 0 -x -20 -y 70 -defaultsOSRD
+preplace port M_AXIS -pg 1 -lvl 5 -x 1220 -y 240 -defaultsOSRD
+preplace port s_axi -pg 1 -lvl 0 -x -20 -y 330 -defaultsOSRD
+preplace port port-id_S00_AXIS_ACLK -pg 1 -lvl 0 -x -20 -y 90 -defaultsOSRD
+preplace port port-id_S01_AXIS_ARESETN -pg 1 -lvl 0 -x -20 -y 110 -defaultsOSRD
+preplace port port-id_gtx_clk -pg 1 -lvl 0 -x -20 -y 630 -defaultsOSRD
+preplace port port-id_ref_clk -pg 1 -lvl 0 -x -20 -y 650 -defaultsOSRD
+preplace portBus phy_rst_n_0 -pg 1 -lvl 5 -x 1220 -y 530 -defaultsOSRD
+preplace inst axi_stream_sender_0 -pg 1 -lvl 3 -x 740 -y 400 -defaultsOSRD
+preplace inst axis_dwidth_mac_rx -pg 1 -lvl 3 -x 740 -y 220 -defaultsOSRD
+preplace inst fifo_generator_0 -pg 1 -lvl 3 -x 740 -y 550 -defaultsOSRD
+preplace inst axis_dwidth_converter_0 -pg 1 -lvl 2 -x 460 -y 530 -defaultsOSRD
+preplace inst axi_ethernet_0 -pg 1 -lvl 4 -x 1060 -y 470 -defaultsOSRD
+preplace inst axis_register_slice_0 -pg 1 -lvl 4 -x 1060 -y 240 -defaultsOSRD
+preplace inst axis_interconnect_0 -pg 1 -lvl 1 -x 170 -y 160 -defaultsOSRD
+preplace netloc S01_AXIS_ARESETN_1 1 0 4 0 350 350 350 580 470 920
+preplace netloc axi_ethernet_0_phy_rst_n 1 4 1 NJ 530
+preplace netloc clk_wiz_0_Clock_100 1 0 4 10 340 330 610 570 300 910
+preplace netloc clk_wiz_0_Clock_125 1 0 4 NJ 630 NJ 630 NJ 630 900J
+preplace netloc clk_wiz_0_Clock_200 1 0 4 NJ 650 NJ 650 NJ 650 920J
+preplace netloc Conn1 1 0 1 NJ 50
+preplace netloc Conn2 1 0 1 NJ 70
+preplace netloc Conn3 1 4 1 NJ 240
+preplace netloc Conn4 1 0 4 NJ 330 NJ 330 NJ 330 900J
+preplace netloc axi_ethernet_0_m_axis_rxd 1 2 3 580 140 NJ 140 1200
+preplace netloc axi_ethernet_0_mdio 1 4 1 NJ 450
+preplace netloc axi_ethernet_0_rgmii 1 4 1 NJ 470
+preplace netloc axi_stream_sender_0_m_axis 1 3 1 N 400
+preplace netloc axis_dwidth_converter_0_M_AXIS 1 2 1 N 530
+preplace netloc axis_dwidth_mac_rx_M_AXIS 1 3 1 N 220
+preplace netloc axis_interconnect_0_M00_AXIS 1 1 1 340 160n
+preplace netloc fifo_generator_0_M_AXIS 1 3 1 900 380n
+levelinfo -pg 1 -20 170 460 740 1060 1220
+pagesize -pg 1 -db -bbox -sgen -210 -10 1390 670
+"
+}
+

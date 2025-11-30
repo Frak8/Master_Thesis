@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 --------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version      : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-| Date              : Sun Nov 30 02:18:18 2025
+| Date              : Sun Nov 30 17:06:51 2025
 | Host              : amir running 64-bit Ubuntu 22.04.5 LTS
 | Command           : report_clock_utilization -file Clean_Imp_wrapper_clock_utilization_routed.rpt
 | Design            : Clean_Imp_wrapper
@@ -56,12 +56,12 @@ Table of Contents
 +-----------+-----------+-----------------+------------+--------------+--------------+------+-------------------+------------------+-------------------+-------------+-----------------+--------------+-----------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------+
 | Global Id | Source Id | Driver Type/Pin | Constraint | Site         | Clock Region | Root | Clock Delay Group | Clock Low Fanout | Load Clock Region | Clock Loads | Non-Clock Loads | Clock Period | Clock                                                                                               | Driver Pin                                                                                                         | Net                                                                                                           |
 +-----------+-----------+-----------------+------------+--------------+--------------+------+-------------------+------------------+-------------------+-------------+-----------------+--------------+-----------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------+
-| g0        | src0      | BUFGCE/O        | None       | BUFGCE_X0Y14 | X1Y0         | X0Y1 |                   |                  |                 6 |       22279 |               0 |       10.000 | Clock_100_Clean_Imp_clk_wiz_0_0                                                                     | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/clkout3_buf/O                                                               | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_100                                                              |
+| g0        | src0      | BUFGCE/O        | None       | BUFGCE_X0Y14 | X1Y0         | X0Y1 |                   |                  |                 6 |       27312 |               0 |       10.000 | Clock_100_Clean_Imp_clk_wiz_0_0                                                                     | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/clkout3_buf/O                                                               | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_100                                                              |
 | g1        | src1      | BUFGCE/O        | None       | BUFGCE_X0Y11 | X1Y0         | X0Y1 |                   |                  |                 3 |        1778 |               0 |        8.000 | Clock_125_Clean_Imp_clk_wiz_0_0                                                                     | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/clkout1_buf/O                                                               | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_125                                                              |
 | g2        | src2      | BUFGCE/O        | None       | BUFGCE_X0Y54 | X1Y2         | X0Y1 |                   |                  |                 2 |        1451 |               0 |        8.000 | rgmii_0_rxc                                                                                         | Clean_Imp_i/MAC_UNIT/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/bufg_rgmii_rx_clk/O      | Clean_Imp_i/MAC_UNIT/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/bufg_rgmii_rx_clk_0 |
-| g3        | src2      | BUFGCE/O        | None       | BUFGCE_X0Y71 | X1Y2         | X1Y2 |                   |                  |                 1 |           5 |               0 |        8.000 | rgmii_0_rxc                                                                                         | Clean_Imp_i/MAC_UNIT/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/bufg_rgmii_rx_clk_iddr/O | Clean_Imp_i/MAC_UNIT/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/rx_clk_iddr         |
-| g4        | src3      | BUFGCE/O        | None       | BUFGCE_X0Y12 | X1Y0         | X1Y0 |                   |                  |                 3 |         465 |               0 |       50.000 | dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK | dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O                                               | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i                                                                        |
-| g5        | src4      | BUFGCE/O        | None       | BUFGCE_X0Y1  | X1Y0         | X0Y2 |                   |                  |                 2 |          22 |               0 |        3.333 | Clock_200_Clean_Imp_clk_wiz_0_0                                                                     | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/clkout2_buf/O                                                               | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_200                                                              |
+| g3        | src2      | BUFGCE/O        | None       | BUFGCE_X0Y53 | X1Y2         | X1Y2 |                   |                  |                 1 |           5 |               0 |        8.000 | rgmii_0_rxc                                                                                         | Clean_Imp_i/MAC_UNIT/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/bufg_rgmii_rx_clk_iddr/O | Clean_Imp_i/MAC_UNIT/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/rx_clk_iddr         |
+| g4        | src3      | BUFGCE/O        | None       | BUFGCE_X0Y12 | X1Y0         | X0Y1 |                   |                  |                 3 |         473 |               0 |       50.000 | dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK | dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.u_bufg_icon_tck/O                                               | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i                                                                        |
+| g5        | src4      | BUFGCE/O        | None       | BUFGCE_X0Y1  | X1Y0         | X0Y1 |                   |                  |                 2 |          22 |               0 |        3.333 | Clock_200_Clean_Imp_clk_wiz_0_0                                                                     | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/clkout2_buf/O                                                               | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_200                                                              |
 +-----------+-----------+-----------------+------------+--------------+--------------+------+-------------------+------------------+-------------------+-------------+-----------------+--------------+-----------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
@@ -92,12 +92,12 @@ Table of Contents
 +-------------------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
 | Clock Region Name | Used  | Avail | Used  | Avail | Used  | Avail | Used  | Avail | Used  | Avail | Used  | Avail | Used  | Avail | Used  | Avail |
 +-------------------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
-| X0Y0              |     2 |    24 |     0 |     4 |     0 |     0 |     0 |     0 |     0 |     0 |     0 |    24 |     0 |     0 |     0 |     0 |
-| X1Y0              |     2 |    24 |     4 |    28 |     0 |     4 |     0 |     8 |     0 |     0 |     0 |     0 |     1 |     1 |     0 |     2 |
-| X0Y1              |     4 |    24 |     0 |     4 |     0 |     0 |     0 |     0 |     0 |     0 |     0 |    24 |     0 |     0 |     0 |     0 |
+| X0Y0              |     1 |    24 |     0 |     4 |     0 |     0 |     0 |     0 |     0 |     0 |     0 |    24 |     0 |     0 |     0 |     0 |
+| X1Y0              |     1 |    24 |     4 |    28 |     0 |     4 |     0 |     8 |     0 |     0 |     0 |     0 |     1 |     1 |     0 |     2 |
+| X0Y1              |     5 |    24 |     0 |     4 |     0 |     0 |     0 |     0 |     0 |     0 |     0 |    24 |     0 |     0 |     0 |     0 |
 | X1Y1              |     2 |    24 |     0 |    24 |     0 |     4 |     0 |     8 |     0 |     0 |     0 |     0 |     0 |     1 |     0 |     2 |
-| X0Y2              |     4 |    24 |     0 |     4 |     0 |     0 |     0 |     0 |     0 |     0 |     0 |    24 |     0 |     0 |     0 |     0 |
-| X1Y2              |     4 |    24 |     2 |    24 |     0 |     4 |     0 |     8 |     0 |     0 |     0 |     0 |     0 |     1 |     0 |     2 |
+| X0Y2              |     5 |    24 |     0 |     4 |     0 |     0 |     0 |     0 |     0 |     0 |     0 |    24 |     0 |     0 |     0 |     0 |
+| X1Y2              |     5 |    24 |     2 |    24 |     0 |     4 |     0 |     8 |     0 |     0 |     0 |     0 |     0 |     1 |     0 |     2 |
 +-------------------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+-------+
 * Global Clock column represents track count; while other columns represents cell counts
 
@@ -110,12 +110,12 @@ Table of Contents
 +-------------------+--------+---------+--------+---------+--------+---------+--------+---------+--------+---------+--------+---------+--------+---------+
 | Clock Region Name | Used   | Avail   | Used   | Avail   | Used   | Avail   | Used   | Avail   | Used   | Avail   | Used   | Avail   | Used   | Avail   |
 +-------------------+--------+---------+--------+---------+--------+---------+--------+---------+--------+---------+--------+---------+--------+---------+
-| X0Y0              |      2 |      24 |   9222 |   27840 |    273 |    4800 |      3 |      72 |      0 |      72 |      0 |       0 |      0 |       0 |
-| X1Y0              |      2 |      24 |    540 |   19200 |     16 |    4800 |      0 |      72 |      0 |      48 |      0 |       0 |      0 |       0 |
-| X0Y1              |      4 |      24 |  10728 |   27840 |    632 |    4800 |     19 |      72 |      0 |      72 |      0 |       0 |      0 |       0 |
-| X1Y1              |      2 |      24 |    268 |   19200 |      0 |    4800 |      0 |      72 |      0 |      48 |      0 |       0 |      0 |       0 |
-| X0Y2              |      4 |      24 |   3847 |   27840 |    256 |    4800 |      0 |      72 |      0 |      72 |      0 |       0 |      0 |       0 |
-| X1Y2              |      4 |      24 |    184 |   19200 |      0 |    4800 |      0 |      72 |      0 |      48 |      0 |       0 |      0 |       0 |
+| X0Y0              |      1 |      24 |   8442 |   27840 |    344 |    4800 |      3 |      72 |      0 |      72 |      0 |       0 |      0 |       0 |
+| X1Y0              |      1 |      24 |   2508 |   19200 |     95 |    4800 |      3 |      72 |      0 |      48 |      0 |       0 |      0 |       0 |
+| X0Y1              |      5 |      24 |  10320 |   27840 |    711 |    4800 |     27 |      72 |      0 |      72 |      0 |       0 |      0 |       0 |
+| X1Y1              |      2 |      24 |   3060 |   19200 |    172 |    4800 |     13 |      72 |      0 |      48 |      0 |       0 |      0 |       0 |
+| X0Y2              |      5 |      24 |   4700 |   27840 |    264 |    4800 |      0 |      72 |      0 |      72 |      0 |       0 |      0 |       0 |
+| X1Y2              |      5 |      24 |    182 |   19200 |      0 |    4800 |      0 |      72 |      0 |      48 |      0 |       0 |      0 |       0 |
 +-------------------+--------+---------+--------+---------+--------+---------+--------+---------+--------+---------+--------+---------+--------+---------+
 * Global Clock column represents track count; while other columns represents cell counts
 
@@ -127,7 +127,7 @@ All Modules
 +----+----+----+
 |    | X0 | X1 |
 +----+----+----+
-| Y2 |  4 |  5 |
+| Y2 |  5 |  6 |
 | Y1 |  5 |  2 |
 | Y0 |  4 |  4 |
 +----+----+----+
@@ -142,12 +142,12 @@ All Modules
 +-------------------+------+-------+-------+------+-------+-------+------+-------+-------+------+-------+-------+
 | Clock Region Name | Used | Avail | Util% | Used | Avail | Util% | Used | Avail | Util% | Used | Avail | Util% |
 +-------------------+------+-------+-------+------+-------+-------+------+-------+-------+------+-------+-------+
-| X0Y0              |    5 |    24 | 20.83 |    2 |    24 |  8.33 |    0 |    24 |  0.00 |    1 |    24 |  4.17 |
-| X1Y0              |    6 |    24 | 25.00 |    2 |    24 |  8.33 |    0 |    24 |  0.00 |    1 |    24 |  4.17 |
-| X0Y1              |    0 |    24 |  0.00 |    4 |    24 | 16.67 |    4 |    24 | 16.67 |    3 |    24 | 12.50 |
+| X0Y0              |    6 |    24 | 25.00 |    1 |    24 |  4.17 |    0 |    24 |  0.00 |    1 |    24 |  4.17 |
+| X1Y0              |    8 |    24 | 33.33 |    1 |    24 |  4.17 |    0 |    24 |  0.00 |    0 |    24 |  0.00 |
+| X0Y1              |    0 |    24 |  0.00 |    5 |    24 | 20.83 |    5 |    24 | 20.83 |    5 |    24 | 20.83 |
 | X1Y1              |    0 |    24 |  0.00 |    2 |    24 |  8.33 |    0 |    24 |  0.00 |    0 |    24 |  0.00 |
-| X0Y2              |    2 |    24 |  8.33 |    4 |    24 | 16.67 |    2 |    24 |  8.33 |    1 |    24 |  4.17 |
-| X1Y2              |    2 |    24 |  8.33 |    4 |    24 | 16.67 |    0 |    24 |  0.00 |    0 |    24 |  0.00 |
+| X0Y2              |    2 |    24 |  8.33 |    5 |    24 | 20.83 |    1 |    24 |  4.17 |    0 |    24 |  0.00 |
+| X1Y2              |    2 |    24 |  8.33 |    5 |    24 | 20.83 |    0 |    24 |  0.00 |    0 |    24 |  0.00 |
 +-------------------+------+-------+-------+------+-------+-------+------+-------+-------+------+-------+-------+
 
 
@@ -157,7 +157,7 @@ All Modules
 +-----------+-----------------+-------------------+---------------------------------+-------------+---------------+----------+-------------+----------+----------------+----------+--------------------------------------------------+
 | Global Id | Driver Type/Pin | Driver Region (D) | Clock                           | Period (ns) | Waveform (ns) | Root (R) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                              |
 +-----------+-----------------+-------------------+---------------------------------+-------------+---------------+----------+-------------+----------+----------------+----------+--------------------------------------------------+
-| g0        | BUFGCE/O        | X1Y0              | Clock_100_Clean_Imp_clk_wiz_0_0 |      10.000 | {0.000 5.000} | X0Y1     |       22279 |        0 |              0 |        0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_100 |
+| g0        | BUFGCE/O        | X1Y0              | Clock_100_Clean_Imp_clk_wiz_0_0 |      10.000 | {0.000 5.000} | X0Y1     |       27116 |        0 |              0 |        0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_100 |
 +-----------+-----------------+-------------------+---------------------------------+-------------+---------------+----------+-------------+----------+----------------+----------+--------------------------------------------------+
 * Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
 ** IO Loads column represents load cell count of IO types
@@ -165,13 +165,13 @@ All Modules
 **** GT Loads column represents load cell count of GT types
 
 
-+----+----------+----------+-----------------------+
-|    | X0       | X1       | HORIZONTAL PROG DELAY |
-+----+----------+----------+-----------------------+
-| Y2 |     2505 |      185 |                     1 |
-| Y1 | (R) 9621 |      108 |                     1 |
-| Y0 |     9304 |  (D) 556 |                     0 |
-+----+----------+----------+-----------------------+
++----+-----------+-----------+-----------------------+
+|    | X0        | X1        | HORIZONTAL PROG DELAY |
++----+-----------+-----------+-----------------------+
+| Y2 |      2546 |       178 |                     1 |
+| Y1 | (R) 10199 |      2799 |                     1 |
+| Y0 |      8789 |  (D) 2605 |                     0 |
++----+-----------+-----------+-----------------------+
 
 
 9. Device Cell Placement Summary for Global Clock g1
@@ -191,8 +191,8 @@ All Modules
 +----+---------+--------+-----------------------+
 |    | X0      | X1     | HORIZONTAL PROG DELAY |
 +----+---------+--------+-----------------------+
-| Y2 |    1051 |      6 |                     0 |
-| Y1 | (R) 721 |      0 |                     0 |
+| Y2 |    1394 |      6 |                     0 |
+| Y1 | (R) 378 |      0 |                     0 |
 | Y0 |       0 |  (D) 0 |                     - |
 +----+---------+--------+-----------------------+
 
@@ -214,8 +214,8 @@ All Modules
 +----+---------+--------+-----------------------+
 |    | X0      | X1     | HORIZONTAL PROG DELAY |
 +----+---------+--------+-----------------------+
-| Y2 |     528 |  (D) 0 |                     0 |
-| Y1 | (R) 923 |      0 |                     0 |
+| Y2 |    1024 |  (D) 0 |                     0 |
+| Y1 | (R) 427 |      0 |                     0 |
 | Y0 |       0 |      0 |                     - |
 +----+---------+--------+-----------------------+
 
@@ -249,7 +249,7 @@ All Modules
 +-----------+-----------------+-------------------+-----------------------------------------------------------------------------------------------------+-------------+----------------+----------+-------------+----------+----------------+----------+----------------------------------------+
 | Global Id | Driver Type/Pin | Driver Region (D) | Clock                                                                                               | Period (ns) | Waveform (ns)  | Root (R) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                    |
 +-----------+-----------------+-------------------+-----------------------------------------------------------------------------------------------------+-------------+----------------+----------+-------------+----------+----------------+----------+----------------------------------------+
-| g4        | BUFGCE/O        | X1Y0              | dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK |      50.000 | {0.000 25.000} | X1Y0     |         465 |        0 |              0 |        0 | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i |
+| g4        | BUFGCE/O        | X1Y0              | dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_inst/SERIES7_BSCAN.bscan_inst/INTERNAL_TCK |      50.000 | {0.000 25.000} | X0Y1     |         473 |        0 |              0 |        0 | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i |
 +-----------+-----------------+-------------------+-----------------------------------------------------------------------------------------------------+-------------+----------------+----------+-------------+----------+----------------+----------+----------------------------------------+
 * Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
 ** IO Loads column represents load cell count of IO types
@@ -257,13 +257,13 @@ All Modules
 **** GT Loads column represents load cell count of GT types
 
 
-+----+------+-----------+-----------------------+
-|    | X0   | X1        | HORIZONTAL PROG DELAY |
-+----+------+-----------+-----------------------+
-| Y2 |    0 |         0 |                     - |
-| Y1 |  111 |       160 |                     0 |
-| Y0 |  194 | (R) (D) 0 |                     0 |
-+----+------+-----------+-----------------------+
++----+--------+--------+-----------------------+
+|    | X0     | X1     | HORIZONTAL PROG DELAY |
++----+--------+--------+-----------------------+
+| Y2 |      0 |      5 |                     0 |
+| Y1 | (R) 28 |    440 |                     0 |
+| Y0 |      0 |  (D) 0 |                     - |
++----+--------+--------+-----------------------+
 
 
 13. Device Cell Placement Summary for Global Clock g5
@@ -272,7 +272,7 @@ All Modules
 +-----------+-----------------+-------------------+---------------------------------+-------------+---------------+----------+-------------+----------+----------------+----------+--------------------------------------------------+
 | Global Id | Driver Type/Pin | Driver Region (D) | Clock                           | Period (ns) | Waveform (ns) | Root (R) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                              |
 +-----------+-----------------+-------------------+---------------------------------+-------------+---------------+----------+-------------+----------+----------------+----------+--------------------------------------------------+
-| g5        | BUFGCE/O        | X1Y0              | Clock_200_Clean_Imp_clk_wiz_0_0 |       3.333 | {0.000 1.667} | X0Y2     |          22 |        0 |              0 |        0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_200 |
+| g5        | BUFGCE/O        | X1Y0              | Clock_200_Clean_Imp_clk_wiz_0_0 |       3.333 | {0.000 1.667} | X0Y1     |          22 |        0 |              0 |        0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_200 |
 +-----------+-----------------+-------------------+---------------------------------+-------------+---------------+----------+-------------+----------+----------------+----------+--------------------------------------------------+
 * Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
 ** IO Loads column represents load cell count of IO types
@@ -283,8 +283,8 @@ All Modules
 +----+--------+--------+-----------------------+
 |    | X0     | X1     | HORIZONTAL PROG DELAY |
 +----+--------+--------+-----------------------+
-| Y2 | (R) 19 |      3 |                     0 |
-| Y1 |      0 |      0 |                     - |
+| Y2 |      0 |      3 |                     0 |
+| Y1 | (R) 19 |      0 |                     0 |
 | Y0 |      0 |  (D) 0 |                     - |
 +----+--------+--------+-----------------------+
 
@@ -295,9 +295,9 @@ All Modules
 +-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
 | Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                              |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
-| g0        | 14    | BUFGCE/O        | None       |        9304 |               0 | 9031 |         270 |    2 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_100 |
+| g0        | 14    | BUFGCE/O        | None       |        8789 |               0 | 8442 |         344 |    2 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_100 |
 | g1+       | 11    | BUFGCE/O        | None       |           0 |               0 |    0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_125 |
-| g4        | 12    | BUFGCE/O        | None       |         194 |               0 |  191 |           3 |    0 |   0 |  0 |    0 |   0 |       0 | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i           |
+| g4+       | 12    | BUFGCE/O        | None       |           0 |               0 |    0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i           |
 | g5+       | 1     | BUFGCE/O        | None       |           0 |               0 |    0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_200 |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
@@ -309,14 +309,14 @@ All Modules
 15. Clock Region Cell Placement per Global Clock: Region X1Y0
 -------------------------------------------------------------
 
-+-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
-| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF  | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                              |
-+-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
-| g0        | 14    | BUFGCE/O        | None       |         556 |               0 | 540 |          16 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_100 |
-| g1+       | 11    | BUFGCE/O        | None       |           0 |               0 |   0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_125 |
-| g4+       | 12    | BUFGCE/O        | None       |           0 |               0 |   0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i           |
-| g5+       | 1     | BUFGCE/O        | None       |           0 |               0 |   0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_200 |
-+-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                              |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
+| g0        | 14    | BUFGCE/O        | None       |        2605 |               0 | 2508 |          95 |    2 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_100 |
+| g1+       | 11    | BUFGCE/O        | None       |           0 |               0 |    0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_125 |
+| g4+       | 12    | BUFGCE/O        | None       |           0 |               0 |    0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i           |
+| g5+       | 1     | BUFGCE/O        | None       |           0 |               0 |    0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_200 |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
@@ -329,27 +329,26 @@ All Modules
 +-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------+
 | Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                                                                           |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------+
-| g0        | 14    | BUFGCE/O        | None       |        9621 |               0 | 8985 |         624 |   12 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_100                                                              |
-| g1        | 11    | BUFGCE/O        | None       |         721 |               0 |  713 |           6 |    2 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_125                                                              |
-| g2        | 6     | BUFGCE/O        | None       |         923 |               0 |  919 |           2 |    2 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/MAC_UNIT/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/bufg_rgmii_rx_clk_0 |
-| g4        | 12    | BUFGCE/O        | None       |         111 |               0 |  111 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i                                                                        |
-| g5+       | 1     | BUFGCE/O        | None       |           0 |               0 |    0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_200                                                              |
+| g0        | 14    | BUFGCE/O        | None       |       10199 |               0 | 9472 |         711 |   16 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_100                                                              |
+| g1        | 11    | BUFGCE/O        | None       |         378 |               0 |  376 |           0 |    2 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_125                                                              |
+| g2        | 6     | BUFGCE/O        | None       |         427 |               0 |  425 |           0 |    2 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/MAC_UNIT/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/bufg_rgmii_rx_clk_0 |
+| g4        | 12    | BUFGCE/O        | None       |          28 |               0 |   28 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i                                                                        |
+| g5        | 1     | BUFGCE/O        | None       |          19 |               0 |   19 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_200                                                              |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
-**** In Global Id column, sympbol '+' indicates that global clock was used only to route through the clock region.
 
 
 17. Clock Region Cell Placement per Global Clock: Region X1Y1
 -------------------------------------------------------------
 
-+-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
-| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF  | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                              |
-+-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
-| g0        | 14    | BUFGCE/O        | None       |         108 |               0 | 108 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_100 |
-| g4        | 12    | BUFGCE/O        | None       |         160 |               0 | 160 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i           |
-+-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                              |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
+| g0        | 14    | BUFGCE/O        | None       |        2799 |               0 | 2623 |         169 |    7 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_100 |
+| g4        | 12    | BUFGCE/O        | None       |         440 |               0 |  437 |           3 |    0 |   0 |  0 |    0 |   0 |       0 | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i           |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
@@ -361,14 +360,16 @@ All Modules
 +-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------+
 | Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                                                                           |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------+
-| g0        | 14    | BUFGCE/O        | None       |        2505 |               0 | 2348 |         157 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_100                                                              |
-| g1        | 11    | BUFGCE/O        | None       |        1051 |               0 |  978 |          73 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_125                                                              |
-| g2        | 6     | BUFGCE/O        | None       |         528 |               0 |  502 |          26 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/MAC_UNIT/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/bufg_rgmii_rx_clk_0 |
-| g5        | 1     | BUFGCE/O        | None       |          19 |               0 |   19 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_200                                                              |
+| g0        | 14    | BUFGCE/O        | None       |        2546 |               0 | 2389 |         157 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_100                                                              |
+| g1        | 11    | BUFGCE/O        | None       |        1394 |               0 | 1315 |          79 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_125                                                              |
+| g2        | 6     | BUFGCE/O        | None       |        1024 |               0 |  996 |          28 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/MAC_UNIT/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/bufg_rgmii_rx_clk_0 |
+| g4+       | 12    | BUFGCE/O        | None       |           0 |               0 |    0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i                                                                        |
+| g5+       | 1     | BUFGCE/O        | None       |           0 |               0 |    0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_200                                                              |
 +-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
+**** In Global Id column, sympbol '+' indicates that global clock was used only to route through the clock region.
 
 
 19. Clock Region Cell Placement per Global Clock: Region X1Y2
@@ -377,11 +378,12 @@ All Modules
 +-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------+
 | Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF  | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                                                                           |
 +-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------+
-| g0        | 14    | BUFGCE/O        | None       |         185 |               0 | 184 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_100                                                              |
+| g0        | 14    | BUFGCE/O        | None       |         178 |               0 | 177 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_100                                                              |
 | g1        | 11    | BUFGCE/O        | None       |           6 |               0 |   0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_125                                                              |
 | g2+       | 6     | BUFGCE/O        | None       |           0 |               0 |   0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/MAC_UNIT/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/bufg_rgmii_rx_clk_0 |
+| g4        | 12    | BUFGCE/O        | None       |           5 |               0 |   5 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i                                                                        |
 | g5        | 1     | BUFGCE/O        | None       |           3 |               0 |   0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_200                                                              |
-| g3        | 23    | BUFGCE/O        | None       |           5 |               0 |   0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/MAC_UNIT/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/rx_clk_iddr         |
+| g3        | 5     | BUFGCE/O        | None       |           5 |               0 |   0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Clean_Imp_i/MAC_UNIT/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/rx_clk_iddr         |
 +-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+---------------------------------------------------------------------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads

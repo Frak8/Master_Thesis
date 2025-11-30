@@ -1,6 +1,6 @@
 -------------------------------------
 | Tool Version : Vivado v.2024.1
-| Date         : Sun Nov 30 02:14:56 2025
+| Date         : Sun Nov 30 17:00:47 2025
 | Host         : amir
 | Design       : design_1
 | Device       : xczu3eg-sfvc784-1-I-
@@ -40,12 +40,12 @@ Clock 2: Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_125
 Clock 3: Clean_Imp_i/MAC_UNIT/axi_ethernet_0/inst/mac/inst/tri_mode_ethernet_mac_i/rgmii_interface/bufg_rgmii_rx_clk_0
 	Clock source type: BUFGCE
 	Clock source region: X1Y2
-	initial rect ((0, 1), (1, 2))
+	initial rect ((0, 2), (1, 2))
 
 Clock 4: dbg_hub/inst/BSCANID.u_xsdbm_id/itck_i
 	Clock source type: BUFGCE
 	Clock source region: X1Y0
-	initial rect ((0, 0), (1, 1))
+	initial rect ((0, 0), (1, 2))
 
 Clock 5: Clean_Imp_i/Clock_reset/clk_wiz_0/inst/Clock_200
 	Clock source type: BUFGCE

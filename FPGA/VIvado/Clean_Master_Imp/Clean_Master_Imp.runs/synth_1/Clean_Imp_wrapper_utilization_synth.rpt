@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-| Date         : Sun Nov 30 02:12:35 2025
+| Date         : Sun Nov 30 16:56:51 2025
 | Host         : amir running 64-bit Ubuntu 22.04.5 LTS
 | Command      : report_utilization -file Clean_Imp_wrapper_utilization_synth.rpt -pb Clean_Imp_wrapper_utilization_synth.pb
 | Design       : Clean_Imp_wrapper
@@ -168,15 +168,17 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | Clean_Imp_xbar_4                     |    1 |
 | Clean_Imp_udp_top_0_0                |    1 |
 | Clean_Imp_system_management_wiz_0_0  |    1 |
+| Clean_Imp_system_ila_0_0             |    1 |
 | Clean_Imp_subnet_gateway_0           |    1 |
-| Clean_Imp_s01_regslice_23            |    1 |
-| Clean_Imp_s01_regslice_22            |    1 |
-| Clean_Imp_s00_regslice_23            |    1 |
-| Clean_Imp_s00_regslice_22            |    1 |
+| Clean_Imp_s01_regslice_39            |    1 |
+| Clean_Imp_s01_regslice_38            |    1 |
+| Clean_Imp_s00_regslice_39            |    1 |
+| Clean_Imp_s00_regslice_38            |    1 |
 | Clean_Imp_proc_sys_reset_0_0         |    1 |
 | Clean_Imp_mac_ip_encode_0_0          |    1 |
 | Clean_Imp_m00_regslice_0             |    1 |
 | Clean_Imp_led_blink_1s_0_0           |    1 |
+| Clean_Imp_jtag_axi_0_0               |    1 |
 | Clean_Imp_ipv4_top_0_0               |    1 |
 | Clean_Imp_ip_handler_0_0             |    1 |
 | Clean_Imp_icmp_server_0_0            |    1 |
@@ -200,6 +202,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | Clean_Imp_auto_pc_0                  |    1 |
 | Clean_Imp_arp_server_subnet_0_0      |    1 |
 | Clean_Imp_MAC_IP_0                   |    1 |
+| Clean_Imp_AXI_LITE_STACK_0_1         |    1 |
 +--------------------------------------+------+
 
 
