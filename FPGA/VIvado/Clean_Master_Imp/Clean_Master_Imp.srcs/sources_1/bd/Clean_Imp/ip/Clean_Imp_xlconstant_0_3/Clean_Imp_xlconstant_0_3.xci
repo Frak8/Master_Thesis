@@ -2,7 +2,7 @@
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
     "xci_name": "Clean_Imp_xlconstant_0_3",
-    "cell_name": "Protocol_Cosnatnt",
+    "cell_name": "my_stack_block/UDP/Protocol_Cosnatnt",
     "component_reference": "xilinx.com:ip:xlconstant:1.1",
     "ip_revision": "9",
     "gen_directory": "../../../../../../Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_xlconstant_0_3",
@@ -23,7 +23,7 @@
         "DEVICE": [ { "value": "xczu3eg" } ],
         "NEXTGEN_VERSAL": [ { "value": "0" } ],
         "PACKAGE": [ { "value": "sfvc784" } ],
-        "PREFHDL": [ { "value": "VERILOG" } ],
+        "PREFHDL": [ { "value": "VHDL" } ],
         "SILICON_REVISION": [ { "value": "" } ],
         "SIMULATOR_LANGUAGE": [ { "value": "MIXED" } ],
         "SPEEDGRADE": [ { "value": "-1" } ],

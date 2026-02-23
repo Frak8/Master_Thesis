@@ -81,3 +81,9 @@ nano ~/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/Clean_Master/project-spec/me
 ### Ethernet port of PS sisde is not become up
 
 Reset Port of Axi Liet is not connected or reset signal is active low 
+
+### Runing PL side DDR4
+#### Clock 
+Firts of all for clock, Normally Clock is Zynq Board is come from PS side and also 1 clock is exist for DDR4 but main problem is DDR4 need direct clock and If you want run system just 1 clock and dont use it diffuclt. So for solve issue first we apply diffrential clock to ddr core and get a one 100 MHZ clock output and apply this clock to Clock Wizard and generate rnage of clock. Please careful about Reset. normally AXI clock is diffrent. 
+
+#### XDC File 

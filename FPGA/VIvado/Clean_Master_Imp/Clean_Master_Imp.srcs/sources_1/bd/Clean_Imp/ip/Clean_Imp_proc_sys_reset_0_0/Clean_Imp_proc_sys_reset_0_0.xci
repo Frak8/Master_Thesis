@@ -2,7 +2,7 @@
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
     "xci_name": "Clean_Imp_proc_sys_reset_0_0",
-    "cell_name": "Clock_reset/proc_sys_reset_0",
+    "cell_name": "Clock_reset/proc_sys_reset_100",
     "component_reference": "xilinx.com:ip:proc_sys_reset:5.0",
     "ip_revision": "15",
     "gen_directory": "../../../../../../Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_proc_sys_reset_0_0",
@@ -38,7 +38,7 @@
         "DEVICE": [ { "value": "xczu3eg" } ],
         "NEXTGEN_VERSAL": [ { "value": "0" } ],
         "PACKAGE": [ { "value": "sfvc784" } ],
-        "PREFHDL": [ { "value": "VERILOG" } ],
+        "PREFHDL": [ { "value": "VHDL" } ],
         "SILICON_REVISION": [ { "value": "" } ],
         "SIMULATOR_LANGUAGE": [ { "value": "MIXED" } ],
         "SPEEDGRADE": [ { "value": "-1" } ],
