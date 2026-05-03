@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2024.1 (64-bit)
+# SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
+# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+# Start of session at: Mon Jun 30 02:24:07 2025
+# Process ID: 760900
+# Current directory: /home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga/fpga.runs/impl_1
+# Command line: vivado -log fpga.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source fpga.tcl -notrace
+# Log file: /home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga/fpga.runs/impl_1/fpga.vdi
+# Journal file: /home/amir/Project/Master_Thei/FPGA/open_mac/taxi/src/eth/example/Arty/fpga/fpga/fpga.runs/impl_1/vivado.jou
+# Running On        :amir
+# Platform          :Ubuntu
+# Operating System  :Ubuntu 22.04.5 LTS
+# Processor Detail  :Intel(R) Core(TM) i7-8565U CPU @ 1.80GHz
+# CPU Frequency     :4093.401 MHz
+# CPU Physical cores:4
+# CPU Logical cores :8
+# Host memory       :33295 MB
+# Swap memory       :2147 MB
+# Total Virtual     :35443 MB
+# Available Virtual :23773 MB
+#-----------------------------------------------------------
+source fpga.tcl -notrace

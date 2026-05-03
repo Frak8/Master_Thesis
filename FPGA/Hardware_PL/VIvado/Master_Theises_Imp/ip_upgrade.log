@@ -1,0 +1,79 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
+| Date         : Mon Sep  1 12:32:56 2025
+| Host         : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
+| Command      : upgrade_ip
+| Device       : xczu3eg-sfvc784-1-i
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Upgrade Log for IP 'design_1_mac_ip_encode_0_0'
+
+1. Summary
+----------
+
+SUCCESS in the upgrade of design_1_mac_ip_encode_0_0 (ethz.systems.fpga:hls:mac_ip_encode:2.0) from (Rev. 2114236873) to (Rev. 2114236782)
+
+
+
+
+
+
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
+| Date         : Mon Sep  1 12:32:56 2025
+| Host         : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
+| Command      : upgrade_ip
+| Device       : xczu3eg-sfvc784-1-i
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Upgrade Log for IP 'design_1_ip_handler_0_0'
+
+1. Summary
+----------
+
+SUCCESS in the upgrade of design_1_ip_handler_0_0 (ethz.systems.fpga:hls:ip_handler:2.0) from (Rev. 2114236872) to (Rev. 2114236780)
+
+
+
+
+
+
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
+| Date         : Mon Sep  1 12:32:56 2025
+| Host         : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
+| Command      : upgrade_ip
+| Device       : xczu3eg-sfvc784-1-i
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Upgrade Log for IP 'design_1_icmp_server_0_0'
+
+1. Summary
+----------
+
+SUCCESS in the upgrade of design_1_icmp_server_0_0 (xilinx.labs:hls:icmp_server:1.67) from (Rev. 2114236871) to (Rev. 2114236779)
+
+
+
+
+
+
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
+| Date         : Mon Sep  1 12:32:56 2025
+| Host         : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
+| Command      : upgrade_ip
+| Device       : xczu3eg-sfvc784-1-i
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Upgrade Log for IP 'design_1_arp_server_subnet_0_0'
+
+1. Summary
+----------
+
+SUCCESS in the upgrade of design_1_arp_server_subnet_0_0 (ethz.systems.fpga:hls:arp_server_subnet:1.1) from (Rev. 2114236869) to (Rev. 2114236778)
+

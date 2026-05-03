@@ -1,0 +1,60 @@
+#implementation folders
+csim/
+impl/
+sim/
+syn/
+Debug/
+vivado/**/proj/
+solution*/
+doc/
+
+#build folders
+# Ignore all build folders
+# Track build folder
+!build/
+
+# Ignore ONLY the hls subfolder inside build
+build/hls/
+build/hls/**
+hls/**/build
+#project folders
+*_prj/
+
+#logs files
+*.log
+*.jou
+log.txt
+
+#temp files
+*~
+*.swp
+
+#hidden files
+#.*
+
+#tcl, directive files
+*.app
+*.aps
+*.directive
+
+#vivado ip files
+*.xml
+misc/
+sim/
+synth/
+*_stub.v
+*_stub.vhdl
+*_funcsim.v
+*_funcsim.vhdl
+*.upgrade_log
+#checkpoints
+*.dcp
+
+#test input/output files
+*.dat
+*.old
+*.bk
+*.bak
+*.csv
+*.out
+
