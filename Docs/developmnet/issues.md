@@ -87,3 +87,20 @@ Reset Port of Axi Liet is not connected or reset signal is active low
 Firts of all for clock, Normally Clock is Zynq Board is come from PS side and also 1 clock is exist for DDR4 but main problem is DDR4 need direct clock and If you want run system just 1 clock and dont use it diffuclt. So for solve issue first we apply diffrential clock to ddr core and get a one 100 MHZ clock output and apply this clock to Clock Wizard and generate rnage of clock. Please careful about Reset. normally AXI clock is diffrent. 
 
 #### XDC File 
+## Jtag not regonize in VIVADO when boot ARM 
+It need modify FSBL and just add some registers 
+```bash 
+petalinux-devtool modify fsbl-firmware
+petalinux-build -c fsbl-firmware -x cleansstate
+petalinux-build -c fsbl-firmware
+cd components/yocto/workspace/sources/fsbl-firmware
+git add lib/sw_apps/zynqmp_fsbl/src/xfsbl_main.c 
+petalinux-devtool finish fsbl-firmware $(pwd)/project-spec/meta-user
+nano project-spec/meta-user/recipes-bsp/embeddedsw/fsbl-firmware_%.bbappend
+```
+in nano nmodify patch defult it. also just add registers in main file banner not in HOCKfiles becuse is not working 
+```c
+Xil_Out32(0xffca0038, 0x3F);
+Xil_Out32(0xffca003C, 0xFF);
+Xil_Out32(0xffca0030, 0x3);
+```

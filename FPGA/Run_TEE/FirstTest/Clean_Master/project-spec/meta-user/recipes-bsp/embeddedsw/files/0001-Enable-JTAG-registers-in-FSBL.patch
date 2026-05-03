@@ -1,0 +1,25 @@
+From 734b3be461f8c376363e8ee61aea0ee7f53401d6 Mon Sep 17 00:00:00 2001
+From: Amir farahani Khojasteh <farahaniamir08@gmail.com>
+Date: Sun, 3 May 2026 16:18:31 +0000
+Subject: [PATCH] Enable JTAG registers in FSBL
+
+---
+ lib/sw_apps/zynqmp_fsbl/src/xfsbl_main.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/lib/sw_apps/zynqmp_fsbl/src/xfsbl_main.c b/lib/sw_apps/zynqmp_fsbl/src/xfsbl_main.c
+index 9f99c99b3c..2b24abaf71 100644
+--- a/lib/sw_apps/zynqmp_fsbl/src/xfsbl_main.c
++++ b/lib/sw_apps/zynqmp_fsbl/src/xfsbl_main.c
+@@ -345,6 +345,11 @@ void XFsbl_PrintFsblBanner(void )
+ 			|| defined(FSBL_DEBUG_DETAILED)
+ 	XFsbl_Printf(DEBUG_PRINT_ALWAYS,
+                  "Zynq MP First Stage Boot Loader Compiled by Amir \n\r");
++	Xil_Out32(0xffca0038, 0x3F);
++	Xil_Out32(0xffca003C, 0xFF);
++	Xil_Out32(0xffca0030, 0x3);			 
++	XFsbl_Printf(DEBUG_PRINT_ALWAYS,
++                 "Zynq MP Jtag added  \n\r");			 
+ 	XFsbl_Printf(DEBUG_PRINT_ALWAYS,
+                  "Release %d.%d   %s  -  %s\r\n",
+                  SDK_RELEASE_YEAR, SDK_RELEASE_QUARTER,__DATE__,__TIME__);
