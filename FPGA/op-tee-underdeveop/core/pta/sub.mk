@@ -15,5 +15,6 @@ srcs-$(CFG_SCMI_PTA) += scmi.c
 srcs-$(CFG_HWRNG_PTA) += hwrng.c
 srcs-$(CFG_RTC_PTA) += rtc.c
 srcs-y += cmpta.c
+srcs-y += mmpta.c
 
 subdirs-y += bcm
