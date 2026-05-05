@@ -2925,7 +2925,7 @@ rgb-dbg (rgb-dbg) [N/y/?]
 *
 * rpm 
 *
-rpm (rpm) [N/y/?] 
+rpm (rpm) [Y/n/?] 
 rpm-build (rpm-build) [N/y/?] 
 rpm-dbg (rpm-dbg) [N/y/?] 
 rpm-dev (rpm-dev) [N/y/?] 

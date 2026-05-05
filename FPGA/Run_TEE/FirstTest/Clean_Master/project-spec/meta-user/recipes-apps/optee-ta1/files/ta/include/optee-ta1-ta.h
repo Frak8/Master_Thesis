@@ -14,5 +14,6 @@
 /* The function IDs implemented in this TA */
 #define OPTEE_TA1_TA_H_CMD_INC_VALUE		0
 #define OPTEE_TA1_TA_H_CMD_DEC_VALUE		1
+#define OPTEE_TA1_TA_H_CMD_MAP_CEM_TEST     2
 
 #endif

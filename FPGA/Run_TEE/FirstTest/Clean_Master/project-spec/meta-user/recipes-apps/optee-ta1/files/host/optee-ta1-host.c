@@ -41,14 +41,26 @@ int main(void)
 	 */
 
 	/* Clear the TEEC_Operation struct */
-	memset(&op, 0, sizeof(op));
+memset(&op, 0, sizeof(op));
 
-	/*
-	 * Prepare the argument. Pass a value in the first parameter,
-	 * the remaining three parameters are unused.
-	 */
+op.paramTypes = TEEC_PARAM_TYPES(TEEC_NONE, TEEC_NONE,
+				 TEEC_NONE, TEEC_NONE);
+
+printf("Invoking TA CEM mmap test\n");
+
+res = TEEC_InvokeCommand(&sess, OPTEE_TA1_TA_H_CMD_MAP_CEM_TEST,
+			 &op, &err_origin);
+
+if (res != TEEC_SUCCESS)
+	errx(1, "CEM mmap test failed: 0x%x origin 0x%x",
+	     res, err_origin);
+
+printf("CEM mmap test completed successfully\n");
+			 
+	memset(&op, 0, sizeof(op));
 	op.paramTypes = TEEC_PARAM_TYPES(TEEC_VALUE_INOUT, TEEC_NONE,
 					 TEEC_NONE, TEEC_NONE);
+
 	op.params[0].value.a = 42;
 
 	/*
