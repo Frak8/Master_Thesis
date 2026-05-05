@@ -22,10 +22,14 @@ SRC_URI = " \
     file://host/optee-ta1-host.c \
     file://ta/Makefile \
     file://ta/optee-ta1-ta.c \
-	file://ta/user_ta_header_defines.h \
+    file://ta/user_ta_header_defines.h \
     file://ta/sub.mk \
     file://ta/include/optee-ta1-ta.h \
+    file://ta/include/cemlib.h \
+    file://ta/cemlib/cemlib.c \
 "
+
+
 
 EXTRA_OEMAKE += "TA_DEV_KIT_DIR=${TA_DEV_KIT_DIR} \
                  HOST_CROSS_COMPILE=${HOST_PREFIX} \
