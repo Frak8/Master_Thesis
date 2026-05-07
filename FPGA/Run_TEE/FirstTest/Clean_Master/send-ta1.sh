@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-BOARD_IP="10.17.130.248"
+BOARD_IP="10.17.130.222"
 BOARD_USER="petalinux"
 RPM_DIR="build/tmp/deploy/rpm/zynqmp_generic_xczu3eg"
 

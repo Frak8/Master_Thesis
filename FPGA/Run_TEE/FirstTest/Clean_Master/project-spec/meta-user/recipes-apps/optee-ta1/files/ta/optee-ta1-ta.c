@@ -53,7 +53,7 @@ static TEE_Result start_transaction(uint32_t param_types,
 		return TEE_ERROR_GENERIC;
 	}
 
-	IMSG("TA1: cem_socket success, MMIO mapped/configured");
+	IMSG("TA1: cem_socket success, DMA configured");
 
 	cem_close(fd);
 

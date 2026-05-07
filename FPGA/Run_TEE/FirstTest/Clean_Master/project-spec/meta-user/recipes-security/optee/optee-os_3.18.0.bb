@@ -9,3 +9,4 @@ SRC_URI:append = " \
     file://0010-add-note-GNU-stack-section.patch \
     file://0001-add-axu3eg-platform-support.patch \
    "
+EXTRA_OEMAKE += "CFG_CACHE_API=y"

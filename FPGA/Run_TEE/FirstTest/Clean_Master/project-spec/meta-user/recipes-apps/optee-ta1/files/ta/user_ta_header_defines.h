@@ -4,14 +4,15 @@
 
 /* To get the TA UUID definition */
 #include <optee-ta1-ta.h>
-
+#define TA_FLAGS		0x00000080
 #define TA_UUID				OPTEE_TA1_TA_H_UUID
+
 
 /*
  * TA properties: multi-instance TA, no specific attribute
  * TA_FLAG_EXEC_DDR is meaningless but mandated.
  */
-#define TA_FLAGS			TA_FLAG_EXEC_DDR
+
 
 /* Provisioned stack size */
 #define TA_STACK_SIZE			(2 * 1024)
