@@ -2,10 +2,10 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Sun Feb 22 18:26:35 2026
--- Host        : amir running 64-bit Ubuntu 22.04.5 LTS
--- Command     : write_vhdl -force -mode funcsim -rename_top Clean_Imp_clk_wiz_0_0 -prefix
---               Clean_Imp_clk_wiz_0_0_ Clean_Imp_clk_wiz_0_0_sim_netlist.vhdl
+-- Date        : Wed May  6 13:31:19 2026
+-- Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
+-- Command     : write_vhdl -force -mode funcsim
+--               /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_clk_wiz_0_0/Clean_Imp_clk_wiz_0_0_sim_netlist.vhdl
 -- Design      : Clean_Imp_clk_wiz_0_0
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -15,17 +15,18 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
-entity Clean_Imp_clk_wiz_0_0_Clean_Imp_clk_wiz_0_0_clk_wiz is
+entity Clean_Imp_clk_wiz_0_0_clk_wiz is
   port (
     Clock_125 : out STD_LOGIC;
     Clock_200 : out STD_LOGIC;
     Clock_100 : out STD_LOGIC;
     locked : out STD_LOGIC;
-    clk_in1 : in STD_LOGIC
+    clk_in1_p : in STD_LOGIC;
+    clk_in1_n : in STD_LOGIC
   );
-end Clean_Imp_clk_wiz_0_0_Clean_Imp_clk_wiz_0_0_clk_wiz;
+end Clean_Imp_clk_wiz_0_0_clk_wiz;
 
-architecture STRUCTURE of Clean_Imp_clk_wiz_0_0_Clean_Imp_clk_wiz_0_0_clk_wiz is
+architecture STRUCTURE of Clean_Imp_clk_wiz_0_0_clk_wiz is
   signal Clock_100_Clean_Imp_clk_wiz_0_0 : STD_LOGIC;
   signal Clock_125_Clean_Imp_clk_wiz_0_0 : STD_LOGIC;
   signal Clock_200_Clean_Imp_clk_wiz_0_0 : STD_LOGIC;
@@ -48,13 +49,13 @@ architecture STRUCTURE of Clean_Imp_clk_wiz_0_0_Clean_Imp_clk_wiz_0_0_clk_wiz is
   signal NLW_mmcme4_adv_inst_PSDONE_UNCONNECTED : STD_LOGIC;
   signal NLW_mmcme4_adv_inst_DO_UNCONNECTED : STD_LOGIC_VECTOR ( 15 downto 0 );
   attribute BOX_TYPE : string;
-  attribute BOX_TYPE of clkin1_ibuf : label is "PRIMITIVE";
+  attribute BOX_TYPE of clkin1_ibufds : label is "PRIMITIVE";
   attribute CAPACITANCE : string;
-  attribute CAPACITANCE of clkin1_ibuf : label is "DONT_CARE";
+  attribute CAPACITANCE of clkin1_ibufds : label is "DONT_CARE";
   attribute IBUF_DELAY_VALUE : string;
-  attribute IBUF_DELAY_VALUE of clkin1_ibuf : label is "0";
+  attribute IBUF_DELAY_VALUE of clkin1_ibufds : label is "0";
   attribute IFD_DELAY_VALUE : string;
-  attribute IFD_DELAY_VALUE of clkin1_ibuf : label is "AUTO";
+  attribute IFD_DELAY_VALUE of clkin1_ibufds : label is "AUTO";
   attribute BOX_TYPE of clkout1_buf : label is "PRIMITIVE";
   attribute XILINX_LEGACY_PRIM : string;
   attribute XILINX_LEGACY_PRIM of clkout1_buf : label is "BUFG";
@@ -70,12 +71,14 @@ architecture STRUCTURE of Clean_Imp_clk_wiz_0_0_Clean_Imp_clk_wiz_0_0_clk_wiz is
   attribute OPT_MODIFIED : string;
   attribute OPT_MODIFIED of mmcme4_adv_inst : label is "MLO";
 begin
-clkin1_ibuf: unisim.vcomponents.IBUF
+clkin1_ibufds: unisim.vcomponents.IBUFDS
     generic map(
+      DIFF_TERM => false,
       IOSTANDARD => "DEFAULT"
     )
         port map (
-      I => clk_in1,
+      I => clk_in1_p,
+      IB => clk_in1_n,
       O => clk_in1_Clean_Imp_clk_wiz_0_0
     );
 clkout1_buf: unisim.vcomponents.BUFGCE
@@ -111,10 +114,10 @@ clkout3_buf: unisim.vcomponents.BUFGCE
 mmcme4_adv_inst: unisim.vcomponents.MMCME4_ADV
     generic map(
       BANDWIDTH => "OPTIMIZED",
-      CLKFBOUT_MULT_F => 15.000000,
+      CLKFBOUT_MULT_F => 7.500000,
       CLKFBOUT_PHASE => 0.000000,
       CLKFBOUT_USE_FINE_PS => "FALSE",
-      CLKIN1_PERIOD => 10.000000,
+      CLKIN1_PERIOD => 5.000000,
       CLKIN2_PERIOD => 0.000000,
       CLKOUT0_DIVIDE_F => 12.000000,
       CLKOUT0_DUTY_CYCLE => 0.500000,
@@ -210,7 +213,8 @@ entity Clean_Imp_clk_wiz_0_0 is
     Clock_200 : out STD_LOGIC;
     Clock_100 : out STD_LOGIC;
     locked : out STD_LOGIC;
-    clk_in1 : in STD_LOGIC
+    clk_in1_p : in STD_LOGIC;
+    clk_in1_n : in STD_LOGIC
   );
   attribute NotValidForBitStream : boolean;
   attribute NotValidForBitStream of Clean_Imp_clk_wiz_0_0 : entity is true;
@@ -218,12 +222,13 @@ end Clean_Imp_clk_wiz_0_0;
 
 architecture STRUCTURE of Clean_Imp_clk_wiz_0_0 is
 begin
-inst: entity work.Clean_Imp_clk_wiz_0_0_Clean_Imp_clk_wiz_0_0_clk_wiz
+inst: entity work.Clean_Imp_clk_wiz_0_0_clk_wiz
      port map (
       Clock_100 => Clock_100,
       Clock_125 => Clock_125,
       Clock_200 => Clock_200,
-      clk_in1 => clk_in1,
+      clk_in1_n => clk_in1_n,
+      clk_in1_p => clk_in1_p,
       locked => locked
     );
 end STRUCTURE;

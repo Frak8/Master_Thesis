@@ -7,6 +7,6 @@
 # of Vivado)
 ################################################################################
 create_clock -name rgmii_0_rxc -period 10 [get_ports rgmii_0_rxc]
-create_clock -name CLK_IN1_D_0_clk_p -period 10 [get_ports CLK_IN1_D_0_clk_p]
+create_clock -name CLK_IN1_D_0_clk_p -period 5 [get_ports CLK_IN1_D_0_clk_p]
 
 ################################################################################

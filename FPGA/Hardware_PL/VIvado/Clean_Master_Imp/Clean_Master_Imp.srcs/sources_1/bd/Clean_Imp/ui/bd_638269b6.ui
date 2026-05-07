@@ -1,53 +1,56 @@
 {
    "ActiveEmotionalView":"Default View",
    "Default View_ScaleFactor":"1.89464",
-   "Default View_TopLeft":"1746,-186",
+   "Default View_TopLeft":"363,461",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.7.1 2023-07-26 3bc4126617 VDI=43 GEI=38 GUI=JA:21.0 TLS
 #  -string -flagsOSRD
-preplace port rgmii_0 -pg 1 -lvl 5 -x 5770 -y 740 -defaultsOSRD
-preplace port mdio_0 -pg 1 -lvl 5 -x 5770 -y 720 -defaultsOSRD
+preplace port rgmii_0 -pg 1 -lvl 6 -x 5560 -y 740 -defaultsOSRD
+preplace port mdio_0 -pg 1 -lvl 6 -x 5560 -y 720 -defaultsOSRD
 preplace port CLK_IN1_D_0 -pg 1 -lvl 0 -x -3460 -y -60 -defaultsOSRD
-preplace port c0_ddr4 -pg 1 -lvl 5 -x 5770 -y -140 -defaultsOSRD
-preplace port port-id_led_0 -pg 1 -lvl 5 -x 5770 -y -110 -defaultsOSRD
-preplace portBus fan_pin_0 -pg 1 -lvl 5 -x 5770 -y -270 -defaultsOSRD
-preplace portBus phy_rst_n_0 -pg 1 -lvl 5 -x 5770 -y 1182 -defaultsOSRD
-preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 2 -x 1100 -y 340 -defaultsOSRD
-preplace inst MAC_UNIT -pg 1 -lvl 4 -x 3962 -y 2404 -defaultsOSRD
-preplace inst FAN -pg 1 -lvl 1 -x 580 -y -320 -defaultsOSRD
-preplace inst axi_dma_0 -pg 1 -lvl 3 -x 1990 -y 1240 -defaultsOSRD
-preplace inst axi_interconnect_0 -pg 1 -lvl 2 -x 1100 -y 1082 -defaultsOSRD
-preplace inst xlconcat_0 -pg 1 -lvl 1 -x 580 -y 270 -defaultsOSRD
-preplace inst my_stack_block -pg 1 -lvl 4 -x 3962 -y 2588 -defaultsOSRD
-preplace inst System_Monitor -pg 1 -lvl 4 -x 3962 -y 5876 -defaultsOSRD
-preplace inst Clock_reset -pg 1 -lvl 3 -x 1990 -y 142 -defaultsOSRD
-preplace inst DDR4_DMA_PL -pg 1 -lvl 4 -x 3962 -y -158 -defaultsOSRD
-preplace netloc DDR4_DMA_PL_addn_ui_clkout1 1 2 3 1810 -80 3802J 454 4130
-preplace netloc FAN_dout 1 1 4 NJ -320 NJ -320 2260 -270 NJ
-preplace netloc MAC_UNIT_phy_rst_n_0 1 4 1 4180 1182n
-preplace netloc S01_AXIS_ARESETN_1 1 1 3 760 1280 1760 1350 3752
-preplace netloc clk_wiz_0_Clock_100 1 1 3 780 1270 1790 1090 3772
-preplace netloc clk_wiz_0_Clock_125 1 3 1 2230 162n
-preplace netloc clk_wiz_0_Clock_200 1 3 1 2220 182n
-preplace netloc ext_reset_in_1 1 2 2 1790 -130 3802
-preplace netloc led_blink_1s_0_led 1 3 2 3762 676 4180
-preplace netloc xlconcat_0_dout 1 1 1 680 270n
-preplace netloc C0_SYS_CLK_0_1 1 0 4 NJ -60 NJ -60 1420J -190 2260J
-preplace netloc DDR4_DMA_PL_C0_DDR4_0 1 4 1 4180 -168n
-preplace netloc axi_dma_0_M_AXI 1 1 3 790 1260 1800J 1130 2170
-preplace netloc axi_dma_0_M_AXIS_MM2S 1 2 2 1810 1120 2180
-preplace netloc axi_ethernet_0_mdio 1 4 1 4160 720n
-preplace netloc axi_ethernet_0_rgmii 1 4 1 4170 740n
-preplace netloc axi_interconnect_0_M00_AXI 1 2 1 1420 1052n
-preplace netloc axi_interconnect_0_M01_AXI 1 2 2 N 1072 2200
-preplace netloc axi_interconnect_0_M02_AXI 1 2 2 1410 1100 2210J
-preplace netloc axi_interconnect_0_M03_AXI 1 2 2 1430J 1110 2190
-preplace netloc my_stack_block_m_axis 1 3 2 3782 2264 4150
-preplace netloc my_stack_block_m_axis_ip 1 3 2 3792 2274 4140
-preplace netloc s_axis_raw_1 1 3 2 3802 2284 4130
-preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_LPD 1 1 2 770 250 1420
-levelinfo -pg 1 -3460 580 1100 1990 3962 5770
-pagesize -pg 1 -db -bbox -sgen -3620 -680 9410 6310
+preplace port port-id_led_0 -pg 1 -lvl 6 -x 5560 -y -110 -defaultsOSRD
+preplace portBus fan_pin_0 -pg 1 -lvl 6 -x 5560 -y -270 -defaultsOSRD
+preplace portBus phy_rst_n_0 -pg 1 -lvl 6 -x 5560 -y 1182 -defaultsOSRD
+preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 3 -x 1220 -y 726 -defaultsOSRD
+preplace inst MAC_UNIT -pg 1 -lvl 5 -x 5324 -y 3650 -defaultsOSRD
+preplace inst FAN -pg 1 -lvl 2 -x 700 -y -320 -defaultsOSRD
+preplace inst axi_dma_0 -pg 1 -lvl 4 -x 2230 -y 1850 -defaultsOSRD
+preplace inst axi_interconnect_0 -pg 1 -lvl 3 -x 1220 -y 1854 -defaultsOSRD
+preplace inst xlconcat_0 -pg 1 -lvl 2 -x 700 -y 270 -defaultsOSRD
+preplace inst my_stack_block -pg 1 -lvl 5 -x 5324 -y 3836 -defaultsOSRD
+preplace inst Clock_reset -pg 1 -lvl 4 -x 2230 -y 150 -defaultsOSRD
+preplace inst smartconnect_0 -pg 1 -lvl 2 -x 700 -y 490 -defaultsOSRD
+preplace inst system_ila_0 -pg 1 -lvl 1 -x 360 -y 400 -defaultsOSRD
+preplace inst fifo_generator_0 -pg 1 -lvl 4 -x 2230 -y 2250 -defaultsOSRD
+preplace inst system_ila_1 -pg 1 -lvl 4 -x 2230 -y 2450 -defaultsOSRD
+preplace inst vio_0 -pg 1 -lvl 4 -x 2230 -y 2700 -defaultsOSRD
+preplace inst vio_1 -pg 1 -lvl 2 -x 700 -y 620 -defaultsOSRD
+preplace netloc FAN_dout 1 2 4 NJ -320 NJ -320 2450 -270 NJ
+preplace netloc MAC_UNIT_phy_rst_n_0 1 5 1 5540 1182n
+preplace netloc S01_AXIS_ARESETN_1 1 0 5 250 500 560 400 860 1970 2030 1970 2430
+preplace netloc clk_wiz_0_Clock_100 1 0 5 230 510 550 690 840 1980 2020 1980 2450
+preplace netloc clk_wiz_0_Clock_125 1 4 1 2440 170n
+preplace netloc clk_wiz_0_Clock_200 1 4 1 2420 190n
+preplace netloc ext_reset_in_1 1 3 1 1550 160n
+preplace netloc led_blink_1s_0_led 1 4 2 2470 -110 N
+preplace netloc vio_0_probe_out0 1 4 1 2410 2260n
+preplace netloc xlconcat_0_dout 1 2 1 880 270n
+preplace netloc vio_1_probe_out0 1 2 1 890 486n
+preplace netloc vio_1_probe_out1 1 2 1 900 506n
+preplace netloc CLK_IN1_D_0_1 1 0 4 NJ -60 N -60 NJ -60 1550
+preplace netloc axi_dma_0_M_AXI 1 0 5 260 490 540 410 850J 1210 NJ 1210 2410
+preplace netloc axi_dma_0_M_AXIS_MM2S 1 3 2 2050 1960 2410
+preplace netloc axi_ethernet_0_mdio 1 5 1 5520 720n
+preplace netloc axi_ethernet_0_rgmii 1 5 1 5530 740n
+preplace netloc axi_interconnect_0_M00_AXI 1 3 1 1540 1800n
+preplace netloc fifo_generator_0_M_AXIS 1 3 2 2040 2170 2410
+preplace netloc my_stack_block_m_axis 1 4 2 5154 3520 5510
+preplace netloc my_stack_block_m_axis_ip 1 4 2 5164 3530 5490
+preplace netloc s_axis_raw_1 1 4 2 5164 3920 5500
+preplace netloc smartconnect_0_M00_AXI 1 0 3 240 310 480 340 870
+preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_LPD 1 2 2 900 1220 1540
+levelinfo -pg 1 -3460 360 700 1220 2230 5324 5560
+pagesize -pg 1 -db -bbox -sgen -3630 -680 9410 7950
 "
 }
 0

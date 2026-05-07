@@ -437,6 +437,8 @@ TEE_Result TEE_CacheClean(char *buf, size_t len)
 }
 TEE_Result TEE_CacheFlush(char *buf, size_t len)
 {
+	IMSG("libutee: TEE_CacheFlush buf=%p len=0x%x",
+	     buf, (uint32_t)len);
 	return _utee_cache_operation(buf, len, TEE_CACHEFLUSH);
 }
 

@@ -2,10 +2,10 @@
 // Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-// Date        : Sun Feb 22 18:20:56 2026
-// Host        : amir running 64-bit Ubuntu 22.04.5 LTS
-// Command     : write_verilog -force -mode synth_stub -rename_top Clean_Imp_zynq_ultra_ps_e_0_0 -prefix
-//               Clean_Imp_zynq_ultra_ps_e_0_0_ Clean_Imp_zynq_ultra_ps_e_0_0_stub.v
+// Date        : Wed May  6 13:31:22 2026
+// Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
+// Command     : write_verilog -force -mode synth_stub
+//               /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_zynq_ultra_ps_e_0_0/Clean_Imp_zynq_ultra_ps_e_0_0_stub.v
 // Design      : Clean_Imp_zynq_ultra_ps_e_0_0
 // Purpose     : Stub declaration of top-level module interface
 // Device      : xczu3eg-sfvc784-1-i
@@ -23,17 +23,17 @@ module Clean_Imp_zynq_ultra_ps_e_0_0(maxihpm0_lpd_aclk, maxigp2_awid,
   maxigp2_arsize, maxigp2_arburst, maxigp2_arlock, maxigp2_arcache, maxigp2_arprot, 
   maxigp2_arvalid, maxigp2_aruser, maxigp2_arready, maxigp2_rid, maxigp2_rdata, 
   maxigp2_rresp, maxigp2_rlast, maxigp2_rvalid, maxigp2_rready, maxigp2_awqos, maxigp2_arqos, 
-  saxihp1_fpd_aclk, saxigp3_aruser, saxigp3_awuser, saxigp3_awid, saxigp3_awaddr, 
-  saxigp3_awlen, saxigp3_awsize, saxigp3_awburst, saxigp3_awlock, saxigp3_awcache, 
-  saxigp3_awprot, saxigp3_awvalid, saxigp3_awready, saxigp3_wdata, saxigp3_wstrb, 
-  saxigp3_wlast, saxigp3_wvalid, saxigp3_wready, saxigp3_bid, saxigp3_bresp, saxigp3_bvalid, 
-  saxigp3_bready, saxigp3_arid, saxigp3_araddr, saxigp3_arlen, saxigp3_arsize, 
-  saxigp3_arburst, saxigp3_arlock, saxigp3_arcache, saxigp3_arprot, saxigp3_arvalid, 
-  saxigp3_arready, saxigp3_rid, saxigp3_rdata, saxigp3_rresp, saxigp3_rlast, saxigp3_rvalid, 
-  saxigp3_rready, saxigp3_awqos, saxigp3_arqos, pl_ps_irq0, pl_resetn0)
-/* synthesis syn_black_box black_box_pad_pin="maxigp2_awid[15:0],maxigp2_awaddr[39:0],maxigp2_awlen[7:0],maxigp2_awsize[2:0],maxigp2_awburst[1:0],maxigp2_awlock,maxigp2_awcache[3:0],maxigp2_awprot[2:0],maxigp2_awvalid,maxigp2_awuser[15:0],maxigp2_awready,maxigp2_wdata[31:0],maxigp2_wstrb[3:0],maxigp2_wlast,maxigp2_wvalid,maxigp2_wready,maxigp2_bid[15:0],maxigp2_bresp[1:0],maxigp2_bvalid,maxigp2_bready,maxigp2_arid[15:0],maxigp2_araddr[39:0],maxigp2_arlen[7:0],maxigp2_arsize[2:0],maxigp2_arburst[1:0],maxigp2_arlock,maxigp2_arcache[3:0],maxigp2_arprot[2:0],maxigp2_arvalid,maxigp2_aruser[15:0],maxigp2_arready,maxigp2_rid[15:0],maxigp2_rdata[31:0],maxigp2_rresp[1:0],maxigp2_rlast,maxigp2_rvalid,maxigp2_rready,maxigp2_awqos[3:0],maxigp2_arqos[3:0],saxigp3_aruser,saxigp3_awuser,saxigp3_awid[5:0],saxigp3_awaddr[48:0],saxigp3_awlen[7:0],saxigp3_awsize[2:0],saxigp3_awburst[1:0],saxigp3_awlock,saxigp3_awcache[3:0],saxigp3_awprot[2:0],saxigp3_awvalid,saxigp3_awready,saxigp3_wdata[63:0],saxigp3_wstrb[7:0],saxigp3_wlast,saxigp3_wvalid,saxigp3_wready,saxigp3_bid[5:0],saxigp3_bresp[1:0],saxigp3_bvalid,saxigp3_bready,saxigp3_arid[5:0],saxigp3_araddr[48:0],saxigp3_arlen[7:0],saxigp3_arsize[2:0],saxigp3_arburst[1:0],saxigp3_arlock,saxigp3_arcache[3:0],saxigp3_arprot[2:0],saxigp3_arvalid,saxigp3_arready,saxigp3_rid[5:0],saxigp3_rdata[63:0],saxigp3_rresp[1:0],saxigp3_rlast,saxigp3_rvalid,saxigp3_rready,saxigp3_awqos[3:0],saxigp3_arqos[3:0],pl_ps_irq0[1:0],pl_resetn0" */
+  saxihpc0_fpd_aclk, saxigp0_aruser, saxigp0_awuser, saxigp0_awid, saxigp0_awaddr, 
+  saxigp0_awlen, saxigp0_awsize, saxigp0_awburst, saxigp0_awlock, saxigp0_awcache, 
+  saxigp0_awprot, saxigp0_awvalid, saxigp0_awready, saxigp0_wdata, saxigp0_wstrb, 
+  saxigp0_wlast, saxigp0_wvalid, saxigp0_wready, saxigp0_bid, saxigp0_bresp, saxigp0_bvalid, 
+  saxigp0_bready, saxigp0_arid, saxigp0_araddr, saxigp0_arlen, saxigp0_arsize, 
+  saxigp0_arburst, saxigp0_arlock, saxigp0_arcache, saxigp0_arprot, saxigp0_arvalid, 
+  saxigp0_arready, saxigp0_rid, saxigp0_rdata, saxigp0_rresp, saxigp0_rlast, saxigp0_rvalid, 
+  saxigp0_rready, saxigp0_awqos, saxigp0_arqos, pl_ps_irq0, pl_resetn0, pl_clk0)
+/* synthesis syn_black_box black_box_pad_pin="maxigp2_awid[15:0],maxigp2_awaddr[39:0],maxigp2_awlen[7:0],maxigp2_awsize[2:0],maxigp2_awburst[1:0],maxigp2_awlock,maxigp2_awcache[3:0],maxigp2_awprot[2:0],maxigp2_awvalid,maxigp2_awuser[15:0],maxigp2_awready,maxigp2_wdata[31:0],maxigp2_wstrb[3:0],maxigp2_wlast,maxigp2_wvalid,maxigp2_wready,maxigp2_bid[15:0],maxigp2_bresp[1:0],maxigp2_bvalid,maxigp2_bready,maxigp2_arid[15:0],maxigp2_araddr[39:0],maxigp2_arlen[7:0],maxigp2_arsize[2:0],maxigp2_arburst[1:0],maxigp2_arlock,maxigp2_arcache[3:0],maxigp2_arprot[2:0],maxigp2_arvalid,maxigp2_aruser[15:0],maxigp2_arready,maxigp2_rid[15:0],maxigp2_rdata[31:0],maxigp2_rresp[1:0],maxigp2_rlast,maxigp2_rvalid,maxigp2_rready,maxigp2_awqos[3:0],maxigp2_arqos[3:0],saxigp0_aruser,saxigp0_awuser,saxigp0_awid[5:0],saxigp0_awaddr[48:0],saxigp0_awlen[7:0],saxigp0_awsize[2:0],saxigp0_awburst[1:0],saxigp0_awlock,saxigp0_awcache[3:0],saxigp0_awprot[2:0],saxigp0_awvalid,saxigp0_awready,saxigp0_wdata[63:0],saxigp0_wstrb[7:0],saxigp0_wlast,saxigp0_wvalid,saxigp0_wready,saxigp0_bid[5:0],saxigp0_bresp[1:0],saxigp0_bvalid,saxigp0_bready,saxigp0_arid[5:0],saxigp0_araddr[48:0],saxigp0_arlen[7:0],saxigp0_arsize[2:0],saxigp0_arburst[1:0],saxigp0_arlock,saxigp0_arcache[3:0],saxigp0_arprot[2:0],saxigp0_arvalid,saxigp0_arready,saxigp0_rid[5:0],saxigp0_rdata[63:0],saxigp0_rresp[1:0],saxigp0_rlast,saxigp0_rvalid,saxigp0_rready,saxigp0_awqos[3:0],saxigp0_arqos[3:0],pl_ps_irq0[1:0],pl_resetn0,pl_clk0" */
 /* synthesis syn_force_seq_prim="maxihpm0_lpd_aclk" */
-/* synthesis syn_force_seq_prim="saxihp1_fpd_aclk" */;
+/* synthesis syn_force_seq_prim="saxihpc0_fpd_aclk" */;
   input maxihpm0_lpd_aclk /* synthesis syn_isclock = 1 */;
   output [15:0]maxigp2_awid;
   output [39:0]maxigp2_awaddr;
@@ -74,46 +74,47 @@ module Clean_Imp_zynq_ultra_ps_e_0_0(maxihpm0_lpd_aclk, maxigp2_awid,
   output maxigp2_rready;
   output [3:0]maxigp2_awqos;
   output [3:0]maxigp2_arqos;
-  input saxihp1_fpd_aclk /* synthesis syn_isclock = 1 */;
-  input saxigp3_aruser;
-  input saxigp3_awuser;
-  input [5:0]saxigp3_awid;
-  input [48:0]saxigp3_awaddr;
-  input [7:0]saxigp3_awlen;
-  input [2:0]saxigp3_awsize;
-  input [1:0]saxigp3_awburst;
-  input saxigp3_awlock;
-  input [3:0]saxigp3_awcache;
-  input [2:0]saxigp3_awprot;
-  input saxigp3_awvalid;
-  output saxigp3_awready;
-  input [63:0]saxigp3_wdata;
-  input [7:0]saxigp3_wstrb;
-  input saxigp3_wlast;
-  input saxigp3_wvalid;
-  output saxigp3_wready;
-  output [5:0]saxigp3_bid;
-  output [1:0]saxigp3_bresp;
-  output saxigp3_bvalid;
-  input saxigp3_bready;
-  input [5:0]saxigp3_arid;
-  input [48:0]saxigp3_araddr;
-  input [7:0]saxigp3_arlen;
-  input [2:0]saxigp3_arsize;
-  input [1:0]saxigp3_arburst;
-  input saxigp3_arlock;
-  input [3:0]saxigp3_arcache;
-  input [2:0]saxigp3_arprot;
-  input saxigp3_arvalid;
-  output saxigp3_arready;
-  output [5:0]saxigp3_rid;
-  output [63:0]saxigp3_rdata;
-  output [1:0]saxigp3_rresp;
-  output saxigp3_rlast;
-  output saxigp3_rvalid;
-  input saxigp3_rready;
-  input [3:0]saxigp3_awqos;
-  input [3:0]saxigp3_arqos;
+  input saxihpc0_fpd_aclk /* synthesis syn_isclock = 1 */;
+  input saxigp0_aruser;
+  input saxigp0_awuser;
+  input [5:0]saxigp0_awid;
+  input [48:0]saxigp0_awaddr;
+  input [7:0]saxigp0_awlen;
+  input [2:0]saxigp0_awsize;
+  input [1:0]saxigp0_awburst;
+  input saxigp0_awlock;
+  input [3:0]saxigp0_awcache;
+  input [2:0]saxigp0_awprot;
+  input saxigp0_awvalid;
+  output saxigp0_awready;
+  input [63:0]saxigp0_wdata;
+  input [7:0]saxigp0_wstrb;
+  input saxigp0_wlast;
+  input saxigp0_wvalid;
+  output saxigp0_wready;
+  output [5:0]saxigp0_bid;
+  output [1:0]saxigp0_bresp;
+  output saxigp0_bvalid;
+  input saxigp0_bready;
+  input [5:0]saxigp0_arid;
+  input [48:0]saxigp0_araddr;
+  input [7:0]saxigp0_arlen;
+  input [2:0]saxigp0_arsize;
+  input [1:0]saxigp0_arburst;
+  input saxigp0_arlock;
+  input [3:0]saxigp0_arcache;
+  input [2:0]saxigp0_arprot;
+  input saxigp0_arvalid;
+  output saxigp0_arready;
+  output [5:0]saxigp0_rid;
+  output [63:0]saxigp0_rdata;
+  output [1:0]saxigp0_rresp;
+  output saxigp0_rlast;
+  output saxigp0_rvalid;
+  input saxigp0_rready;
+  input [3:0]saxigp0_awqos;
+  input [3:0]saxigp0_arqos;
   input [1:0]pl_ps_irq0;
   output pl_resetn0;
+  output pl_clk0;
 endmodule

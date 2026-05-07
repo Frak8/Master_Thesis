@@ -3,6 +3,7 @@ set_property IOSTANDARD DIFF_SSTL12 [get_ports CLK_IN1_D_0_clk_p]
 set_property PACKAGE_PIN AE5 [get_ports CLK_IN1_D_0_clk_p]
 set_property PACKAGE_PIN AF5 [get_ports CLK_IN1_D_0_clk_n]
 set_property IOSTANDARD DIFF_SSTL12 [get_ports CLK_IN1_D_0_clk_n]
+create_clock -name CLK_IN1_D_0 -period 5.000 [get_ports CLK_IN1_D_0_clk_p]
 set_property PACKAGE_PIN AA11 [get_ports fan_pin_0]
 
 set_property IOSTANDARD LVCMOS33 [get_ports led_0]

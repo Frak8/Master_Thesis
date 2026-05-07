@@ -53,18 +53,18 @@
 //  Output     Output      Phase    Duty Cycle   Pk-to-Pk     Phase
 //   Clock     Freq (MHz)  (degrees)    (%)     Jitter (ps)  Error (ps)
 //----------------------------------------------------------------------------
-// Clock_125__125.00000______0.000______50.0_______92.548_____76.967
-// Clock_200__300.00000______0.000______50.0_______79.341_____76.967
-// Clock_100__100.00000______0.000______50.0_______96.283_____76.967
+// Clock_125__125.00000______0.000______50.0_______91.406_____73.186
+// Clock_200__300.00000______0.000______50.0_______77.345_____73.186
+// Clock_100__100.00000______0.000______50.0_______95.390_____73.186
 //
 //----------------------------------------------------------------------------
 // Input Clock   Freq (MHz)    Input Jitter (UI)
 //----------------------------------------------------------------------------
-// __primary_____________100____________0.010
+// __primary_____________200____________0.010
 
 `timescale 1ps/1ps
 
-(* CORE_GENERATION_INFO = "Clean_Imp_clk_wiz_0_0,clk_wiz_v6_0_14_0_0,{component_name=Clean_Imp_clk_wiz_0_0,use_phase_alignment=false,use_min_o_jitter=false,use_max_i_jitter=false,use_dyn_phase_shift=false,use_inclk_switchover=false,use_dyn_reconfig=false,enable_axi=0,feedback_source=FDBK_AUTO,PRIMITIVE=MMCM,num_out_clk=3,clkin1_period=10.000,clkin2_period=10.000,use_power_down=false,use_reset=false,use_locked=true,use_inclk_stopped=false,feedback_type=SINGLE,CLOCK_MGR_TYPE=NA,manual_override=false}" *)
+(* CORE_GENERATION_INFO = "Clean_Imp_clk_wiz_0_0,clk_wiz_v6_0_14_0_0,{component_name=Clean_Imp_clk_wiz_0_0,use_phase_alignment=false,use_min_o_jitter=false,use_max_i_jitter=false,use_dyn_phase_shift=false,use_inclk_switchover=false,use_dyn_reconfig=false,enable_axi=0,feedback_source=FDBK_AUTO,PRIMITIVE=MMCM,num_out_clk=3,clkin1_period=5.000,clkin2_period=10.0,use_power_down=false,use_reset=false,use_locked=true,use_inclk_stopped=false,feedback_type=SINGLE,CLOCK_MGR_TYPE=NA,manual_override=false}" *)
 
 module Clean_Imp_clk_wiz_0_0 
  (
@@ -75,7 +75,8 @@ module Clean_Imp_clk_wiz_0_0
   // Status and control signals
   output        locked,
  // Clock in ports
-  input         clk_in1
+  input         clk_in1_p,
+  input         clk_in1_n
  );
 
   Clean_Imp_clk_wiz_0_0_clk_wiz inst
@@ -87,7 +88,8 @@ module Clean_Imp_clk_wiz_0_0
   // Status and control signals               
   .locked(locked),
  // Clock in ports
-  .clk_in1(clk_in1)
+  .clk_in1_p(clk_in1_p),
+  .clk_in1_n(clk_in1_n)
   );
 
 endmodule

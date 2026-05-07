@@ -2,7 +2,7 @@
 --Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------
 --Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
---Date        : Wed Apr  8 17:36:02 2026
+--Date        : Wed May  6 16:06:26 2026
 --Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 --Command     : generate_target Clean_Imp_wrapper.bd
 --Design      : Clean_Imp_wrapper
@@ -16,20 +16,6 @@ entity Clean_Imp_wrapper is
   port (
     CLK_IN1_D_0_clk_n : in STD_LOGIC;
     CLK_IN1_D_0_clk_p : in STD_LOGIC;
-    c0_ddr4_act_n : out STD_LOGIC;
-    c0_ddr4_adr : out STD_LOGIC_VECTOR ( 16 downto 0 );
-    c0_ddr4_ba : out STD_LOGIC_VECTOR ( 1 downto 0 );
-    c0_ddr4_bg : out STD_LOGIC_VECTOR ( 0 to 0 );
-    c0_ddr4_ck_c : out STD_LOGIC_VECTOR ( 0 to 0 );
-    c0_ddr4_ck_t : out STD_LOGIC_VECTOR ( 0 to 0 );
-    c0_ddr4_cke : out STD_LOGIC_VECTOR ( 0 to 0 );
-    c0_ddr4_cs_n : out STD_LOGIC_VECTOR ( 0 to 0 );
-    c0_ddr4_dm_n : inout STD_LOGIC_VECTOR ( 1 downto 0 );
-    c0_ddr4_dq : inout STD_LOGIC_VECTOR ( 15 downto 0 );
-    c0_ddr4_dqs_c : inout STD_LOGIC_VECTOR ( 1 downto 0 );
-    c0_ddr4_dqs_t : inout STD_LOGIC_VECTOR ( 1 downto 0 );
-    c0_ddr4_odt : out STD_LOGIC_VECTOR ( 0 to 0 );
-    c0_ddr4_reset_n : out STD_LOGIC;
     fan_pin_0 : out STD_LOGIC_VECTOR ( 0 to 0 );
     led_0 : out STD_LOGIC;
     mdio_0_mdc : out STD_LOGIC;
@@ -59,20 +45,6 @@ architecture STRUCTURE of Clean_Imp_wrapper is
     mdio_0_mdio_t : out STD_LOGIC;
     CLK_IN1_D_0_clk_n : in STD_LOGIC;
     CLK_IN1_D_0_clk_p : in STD_LOGIC;
-    c0_ddr4_act_n : out STD_LOGIC;
-    c0_ddr4_adr : out STD_LOGIC_VECTOR ( 16 downto 0 );
-    c0_ddr4_ba : out STD_LOGIC_VECTOR ( 1 downto 0 );
-    c0_ddr4_bg : out STD_LOGIC_VECTOR ( 0 to 0 );
-    c0_ddr4_ck_c : out STD_LOGIC_VECTOR ( 0 to 0 );
-    c0_ddr4_ck_t : out STD_LOGIC_VECTOR ( 0 to 0 );
-    c0_ddr4_cke : out STD_LOGIC_VECTOR ( 0 to 0 );
-    c0_ddr4_cs_n : out STD_LOGIC_VECTOR ( 0 to 0 );
-    c0_ddr4_dm_n : inout STD_LOGIC_VECTOR ( 1 downto 0 );
-    c0_ddr4_dq : inout STD_LOGIC_VECTOR ( 15 downto 0 );
-    c0_ddr4_dqs_c : inout STD_LOGIC_VECTOR ( 1 downto 0 );
-    c0_ddr4_dqs_t : inout STD_LOGIC_VECTOR ( 1 downto 0 );
-    c0_ddr4_odt : out STD_LOGIC_VECTOR ( 0 to 0 );
-    c0_ddr4_reset_n : out STD_LOGIC;
     fan_pin_0 : out STD_LOGIC_VECTOR ( 0 to 0 );
     led_0 : out STD_LOGIC;
     phy_rst_n_0 : out STD_LOGIC_VECTOR ( 0 to 0 )
@@ -94,20 +66,6 @@ Clean_Imp_i: component Clean_Imp
      port map (
       CLK_IN1_D_0_clk_n => CLK_IN1_D_0_clk_n,
       CLK_IN1_D_0_clk_p => CLK_IN1_D_0_clk_p,
-      c0_ddr4_act_n => c0_ddr4_act_n,
-      c0_ddr4_adr(16 downto 0) => c0_ddr4_adr(16 downto 0),
-      c0_ddr4_ba(1 downto 0) => c0_ddr4_ba(1 downto 0),
-      c0_ddr4_bg(0) => c0_ddr4_bg(0),
-      c0_ddr4_ck_c(0) => c0_ddr4_ck_c(0),
-      c0_ddr4_ck_t(0) => c0_ddr4_ck_t(0),
-      c0_ddr4_cke(0) => c0_ddr4_cke(0),
-      c0_ddr4_cs_n(0) => c0_ddr4_cs_n(0),
-      c0_ddr4_dm_n(1 downto 0) => c0_ddr4_dm_n(1 downto 0),
-      c0_ddr4_dq(15 downto 0) => c0_ddr4_dq(15 downto 0),
-      c0_ddr4_dqs_c(1 downto 0) => c0_ddr4_dqs_c(1 downto 0),
-      c0_ddr4_dqs_t(1 downto 0) => c0_ddr4_dqs_t(1 downto 0),
-      c0_ddr4_odt(0) => c0_ddr4_odt(0),
-      c0_ddr4_reset_n => c0_ddr4_reset_n,
       fan_pin_0(0) => fan_pin_0(0),
       led_0 => led_0,
       mdio_0_mdc => mdio_0_mdc,

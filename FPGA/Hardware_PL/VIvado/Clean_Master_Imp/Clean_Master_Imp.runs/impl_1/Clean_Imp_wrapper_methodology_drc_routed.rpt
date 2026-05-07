@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-| Date         : Wed Apr  8 17:46:02 2026
+| Date         : Wed May  6 16:16:39 2026
 | Host         : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 | Command      : report_methodology -file Clean_Imp_wrapper_methodology_drc_routed.rpt -pb Clean_Imp_wrapper_methodology_drc_routed.pb -rpx Clean_Imp_wrapper_methodology_drc_routed.rpx
 | Design       : Clean_Imp_wrapper
@@ -23,80 +23,22 @@ Table of Contents
           Floorplan: design_1
       Design limits: <entire design considered>
              Max violations: <unlimited>
-             Violations found: 42
-+-----------+------------------+-------------------------------------------------------------------------------------------------------+------------+
-| Rule      | Severity         | Description                                                                                           | Violations |
-+-----------+------------------+-------------------------------------------------------------------------------------------------------+------------+
-| TIMING-2  | Critical Warning | Invalid primary clock source pin                                                                      | 1          |
-| TIMING-4  | Critical Warning | Invalid primary clock redefinition on a clock tree                                                    | 1          |
-| LUTAR-1   | Warning          | LUT drives async reset alert                                                                          | 10         |
-| TIMING-9  | Warning          | Unknown CDC Logic                                                                                     | 1          |
-| TIMING-18 | Warning          | Missing input or output delay                                                                         | 10         |
-| TIMING-47 | Warning          | False path, asynchronous clock group or max delay datapath only constraint between synchronous clocks | 8          |
-| ULMTCS-1  | Warning          | Control Sets use limits recommend reduction                                                           | 1          |
-| XDCB-5    | Warning          | Runtime inefficient way to find pin objects                                                           | 6          |
-| CLKC-56   | Advisory         | MMCME4 with global clock driver has no LOC                                                            | 1          |
-| RTGT-1    | Advisory         | RAM retargeting possibility                                                                           | 3          |
-+-----------+------------------+-------------------------------------------------------------------------------------------------------+------------+
+             Violations found: 32
++-----------+----------+-------------------------------------------------------------------------------------------------------+------------+
+| Rule      | Severity | Description                                                                                           | Violations |
++-----------+----------+-------------------------------------------------------------------------------------------------------+------------+
+| LUTAR-1   | Warning  | LUT drives async reset alert                                                                          | 7          |
+| TIMING-9  | Warning  | Unknown CDC Logic                                                                                     | 1          |
+| TIMING-18 | Warning  | Missing input or output delay                                                                         | 5          |
+| TIMING-47 | Warning  | False path, asynchronous clock group or max delay datapath only constraint between synchronous clocks | 8          |
+| XDCB-5    | Warning  | Runtime inefficient way to find pin objects                                                           | 6          |
+| XDCC-7    | Warning  | Scoped Clock constraint overwritten on the same source                                                | 1          |
+| RTGT-1    | Advisory | RAM retargeting possibility                                                                           | 4          |
++-----------+----------+-------------------------------------------------------------------------------------------------------+------------+
 
 2. REPORT DETAILS
 -----------------
-TIMING-2#1 Critical Warning
-Invalid primary clock source pin  
-A primary clock Clean_Imp_i/Clock_reset/clk_wiz_0/inst/clk_in1 is created on an inappropriate pin Clean_Imp_i/Clock_reset/clk_wiz_0/inst/clk_in1. It is recommended to create a primary clock only on a proper clock source (input port or primitive output pin with no timing arc)
-Related violations: <none>
-
-TIMING-4#1 Critical Warning
-Invalid primary clock redefinition on a clock tree  
-Invalid clock redefinition on a clock tree. The primary clock Clean_Imp_i/Clock_reset/clk_wiz_0/inst/clk_in1 is defined downstream of clock mmcm_clkout1 and overrides its insertion delay and/or waveform definition
-Related violations: <none>
-
 LUTAR-1#1 Warning
-LUT drives async reset alert  
-LUT cell Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/rstblk/gpregsm1.curr_fwft_state[1]_i_2__0, with 2 or more inputs, drives asynchronous preset/clear pin(s) Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_reg[0]/PRE,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_reg[1]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_reg[2]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_reg[3]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_reg[4]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_d1_reg[0]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_d1_reg[1]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_d1_reg[2]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_d1_reg[3]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_d1_reg[4]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_reg[0]/PRE,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_reg[1]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_reg[2]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_reg[3]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gread_ch.grdch2.axi_rdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_reg[4]/CLR
- (the first 15 of 30 listed). The LUT may glitch and trigger an unexpected reset, even if it is a properly timed path.
-Related violations: <none>
-
-LUTAR-1#2 Warning
-LUT drives async reset alert  
-LUT cell Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/rstblk/gpregsm1.curr_fwft_state[1]_i_2, with 2 or more inputs, drives asynchronous preset/clear pin(s) Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_reg[0]/PRE,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_reg[1]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_reg[2]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_reg[3]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.rd/rpntr/gc0.count_reg[4]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_d1_reg[0]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_d1_reg[1]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_d1_reg[2]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_d1_reg[3]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_d1_reg[4]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_reg[0]/PRE,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_reg[1]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_reg[2]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_reg[3]/CLR,
-Clean_Imp_i/DDR4_DMA_PL/axi_interconnect_0/s00_couplers/s00_data_fifo/inst/gen_fifo.fifo_gen_inst/inst_fifo_gen/gaxi_full_lite.gwrite_ch.gwdch2.axi_wdch/grf.rf/gntv_or_sync_fifo.gl0.wr/wpntr/gcc0.gc0.count_reg[4]/CLR
- (the first 15 of 30 listed). The LUT may glitch and trigger an unexpected reset, even if it is a properly timed path.
-Related violations: <none>
-
-LUTAR-1#3 Warning
-LUT drives async reset alert  
-LUT cell Clean_Imp_i/DDR4_DMA_PL/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/u_ddr4_phy_pll/plle_loop[0].gen_plle4.PLLE4_BASE_INST_OTHER_i_1, with 2 or more inputs, drives asynchronous preset/clear pin(s) Clean_Imp_i/DDR4_DMA_PL/ddr4_0/inst/u_ddr4_mem_intfc/u_mig_ddr4_phy/inst/u_ddr4_phy_pll/plle_loop[0].gen_plle4.PLLE4_BASE_INST_OTHER/RST. The LUT may glitch and trigger an unexpected reset, even if it is a properly timed path.
-Related violations: <none>
-
-LUTAR-1#4 Warning
 LUT drives async reset alert  
 LUT cell Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/eth_buf/U0/COMBINE_RESETS/RESET2PCSPMA_INST_0, with 2 or more inputs, drives asynchronous preset/clear pin(s) Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/eth_buf/U0/COMBINE_RESETS/AXI_RESET_TO_RXCLIENT/ClkB_reset_inst/async_rst0_reg/PRE,
 Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/eth_buf/U0/COMBINE_RESETS/AXI_RESET_TO_RXCLIENT/ClkB_reset_inst/async_rst1_reg/PRE,
@@ -110,7 +52,7 @@ Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/eth_buf/U0/COMBINE_RESETS/AXI_RESET_TO_TX
 Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/eth_buf/U0/COMBINE_RESETS/AXI_RESET_TO_TXCLIENT/ClkB_reset_inst/async_rst4_reg/PRE. The LUT may glitch and trigger an unexpected reset, even if it is a properly timed path.
 Related violations: <none>
 
-LUTAR-1#5 Warning
+LUTAR-1#2 Warning
 LUT drives async reset alert  
 LUT cell Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/eth_buf/U0/COMBINE_RESETS/RESET2TEMACn_INST_0, with 2 or more inputs, drives asynchronous preset/clear pin(s) Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/sync_stats_reset/async_rst0_reg/PRE,
 Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/sync_stats_reset/async_rst1_reg/PRE,
@@ -130,35 +72,35 @@ Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_support_rese
  (the first 15 of 35 listed). The LUT may glitch and trigger an unexpected reset, even if it is a properly timed path.
 Related violations: <none>
 
-LUTAR-1#6 Warning
+LUTAR-1#3 Warning
 LUT drives async reset alert  
 LUT cell dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gwrrd_rst_sync_stage[2].rrst_inst/ngwrdrst.grst.g7serrst.rd_rst_reg[2]_i_1, with 2 or more inputs, drives asynchronous preset/clear pin(s) dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.rd_rst_reg_reg[0]/PRE,
 dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.rd_rst_reg_reg[1]/PRE
 dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.rd_rst_reg_reg[2]/PRE. The LUT may glitch and trigger an unexpected reset, even if it is a properly timed path.
 Related violations: <none>
 
-LUTAR-1#7 Warning
+LUTAR-1#4 Warning
 LUT drives async reset alert  
 LUT cell dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gwrrd_rst_sync_stage[2].wrst_inst/ngwrdrst.grst.g7serrst.wr_rst_reg[2]_i_1, with 2 or more inputs, drives asynchronous preset/clear pin(s) dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.wr_rst_reg_reg[0]/PRE,
 dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.wr_rst_reg_reg[1]/PRE
 dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_RD/U_RD_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_rdfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.wr_rst_reg_reg[2]/PRE. The LUT may glitch and trigger an unexpected reset, even if it is a properly timed path.
 Related violations: <none>
 
-LUTAR-1#8 Warning
+LUTAR-1#5 Warning
 LUT drives async reset alert  
 LUT cell dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gwrrd_rst_sync_stage[2].rrst_inst/ngwrdrst.grst.g7serrst.rd_rst_reg[2]_i_1, with 2 or more inputs, drives asynchronous preset/clear pin(s) dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.rd_rst_reg_reg[0]/PRE,
 dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.rd_rst_reg_reg[1]/PRE
 dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.rd_rst_reg_reg[2]/PRE. The LUT may glitch and trigger an unexpected reset, even if it is a properly timed path.
 Related violations: <none>
 
-LUTAR-1#9 Warning
+LUTAR-1#6 Warning
 LUT drives async reset alert  
 LUT cell dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.gwrrd_rst_sync_stage[2].wrst_inst/ngwrdrst.grst.g7serrst.wr_rst_reg[2]_i_1, with 2 or more inputs, drives asynchronous preset/clear pin(s) dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.wr_rst_reg_reg[0]/PRE,
 dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.wr_rst_reg_reg[1]/PRE
 dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.UUT_MASTER/U_ICON_INTERFACE/U_CMD6_WR/U_WR_FIFO/SUBCORE_FIFO.xsdbm_v3_0_2_wrfifo_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.g7serrst.wr_rst_reg_reg[2]/PRE. The LUT may glitch and trigger an unexpected reset, even if it is a properly timed path.
 Related violations: <none>
 
-LUTAR-1#10 Warning
+LUTAR-1#7 Warning
 LUT drives async reset alert  
 LUT cell dbg_hub/inst/BSCANID.u_xsdbm_id/SWITCH_N_EXT_BSCAN.bscan_switch/m_bscan_sel[0]_INST_0, with 2 or more inputs, drives asynchronous preset/clear pin(s) dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.U_ICON/U_CMD/iTARGET_reg[10]/CLR,
 dbg_hub/inst/BSCANID.u_xsdbm_id/CORE_XSDB.U_ICON/U_CMD/iTARGET_reg[11]/CLR,
@@ -179,138 +121,110 @@ Related violations: <none>
 
 TIMING-18#1 Warning
 Missing input or output delay  
-An input delay is missing on mdio_0_mdio_io relative to the rising and/or falling clock edge(s) of Clean_Imp_i/Clock_reset/clk_wiz_0/inst/clk_in1.
+An output delay is missing on rgmii_0_td[0] relative to the rising and/or falling clock edge(s) of Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_tx_clk.
 Related violations: <none>
 
 TIMING-18#2 Warning
 Missing input or output delay  
-An output delay is missing on led_0 relative to the rising and/or falling clock edge(s) of Clean_Imp_i/Clock_reset/clk_wiz_0/inst/clk_in1.
+An output delay is missing on rgmii_0_td[1] relative to the rising and/or falling clock edge(s) of Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_tx_clk.
 Related violations: <none>
 
 TIMING-18#3 Warning
 Missing input or output delay  
-An output delay is missing on mdio_0_mdc relative to the rising and/or falling clock edge(s) of Clean_Imp_i/Clock_reset/clk_wiz_0/inst/clk_in1.
+An output delay is missing on rgmii_0_td[2] relative to the rising and/or falling clock edge(s) of Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_tx_clk.
 Related violations: <none>
 
 TIMING-18#4 Warning
 Missing input or output delay  
-An output delay is missing on mdio_0_mdio_io relative to the rising and/or falling clock edge(s) of Clean_Imp_i/Clock_reset/clk_wiz_0/inst/clk_in1.
-Related violations: <none>
-
-TIMING-18#5 Warning
-Missing input or output delay  
-An output delay is missing on phy_rst_n_0[0] relative to the rising and/or falling clock edge(s) of Clean_Imp_i/Clock_reset/clk_wiz_0/inst/clk_in1.
-Related violations: <none>
-
-TIMING-18#6 Warning
-Missing input or output delay  
-An output delay is missing on rgmii_0_td[0] relative to the rising and/or falling clock edge(s) of Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_tx_clk.
-Related violations: <none>
-
-TIMING-18#7 Warning
-Missing input or output delay  
-An output delay is missing on rgmii_0_td[1] relative to the rising and/or falling clock edge(s) of Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_tx_clk.
-Related violations: <none>
-
-TIMING-18#8 Warning
-Missing input or output delay  
-An output delay is missing on rgmii_0_td[2] relative to the rising and/or falling clock edge(s) of Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_tx_clk.
-Related violations: <none>
-
-TIMING-18#9 Warning
-Missing input or output delay  
 An output delay is missing on rgmii_0_td[3] relative to the rising and/or falling clock edge(s) of Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_tx_clk.
 Related violations: <none>
 
-TIMING-18#10 Warning
+TIMING-18#5 Warning
 Missing input or output delay  
 An output delay is missing on rgmii_0_tx_ctl relative to the rising and/or falling clock edge(s) of Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_tx_clk.
 Related violations: <none>
 
 TIMING-47#1 Warning
 False path, asynchronous clock group or max delay datapath only constraint between synchronous clocks  
-A False Path timing constraint is set between synchronous clocks Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_rx_clk and rgmii_0_rxc (see constraint position 263 in the Timing Constraint window in Vivado IDE). Masking entire synchronous clock domains via  set_false_path, set_clock_groups or set_max_delay -datapath_only may result in failure in hardware.
+A False Path timing constraint is set between synchronous clocks Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_rx_clk and rgmii_0_rxc (see constraint position 231 in the Timing Constraint window in Vivado IDE). Masking entire synchronous clock domains via  set_false_path, set_clock_groups or set_max_delay -datapath_only may result in failure in hardware.
 Related violations: <none>
 
 TIMING-47#2 Warning
 False path, asynchronous clock group or max delay datapath only constraint between synchronous clocks  
-A False Path timing constraint is set between synchronous clocks Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_rx_clk and rgmii_0_rxc (see constraint position 264 in the Timing Constraint window in Vivado IDE). Masking entire synchronous clock domains via  set_false_path, set_clock_groups or set_max_delay -datapath_only may result in failure in hardware.
+A False Path timing constraint is set between synchronous clocks Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_rx_clk and rgmii_0_rxc (see constraint position 232 in the Timing Constraint window in Vivado IDE). Masking entire synchronous clock domains via  set_false_path, set_clock_groups or set_max_delay -datapath_only may result in failure in hardware.
 Related violations: <none>
 
 TIMING-47#3 Warning
 False path, asynchronous clock group or max delay datapath only constraint between synchronous clocks  
-A False Path timing constraint is set between synchronous clocks Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_rx_clk and rgmii_0_rxc (see constraint position 265 in the Timing Constraint window in Vivado IDE). Masking entire synchronous clock domains via  set_false_path, set_clock_groups or set_max_delay -datapath_only may result in failure in hardware.
+A False Path timing constraint is set between synchronous clocks Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_rx_clk and rgmii_0_rxc (see constraint position 233 in the Timing Constraint window in Vivado IDE). Masking entire synchronous clock domains via  set_false_path, set_clock_groups or set_max_delay -datapath_only may result in failure in hardware.
 Related violations: <none>
 
 TIMING-47#4 Warning
 False path, asynchronous clock group or max delay datapath only constraint between synchronous clocks  
-A False Path timing constraint is set between synchronous clocks Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_rx_clk and rgmii_0_rxc (see constraint position 266 in the Timing Constraint window in Vivado IDE). Masking entire synchronous clock domains via  set_false_path, set_clock_groups or set_max_delay -datapath_only may result in failure in hardware.
+A False Path timing constraint is set between synchronous clocks Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_rx_clk and rgmii_0_rxc (see constraint position 234 in the Timing Constraint window in Vivado IDE). Masking entire synchronous clock domains via  set_false_path, set_clock_groups or set_max_delay -datapath_only may result in failure in hardware.
 Related violations: <none>
 
 TIMING-47#5 Warning
 False path, asynchronous clock group or max delay datapath only constraint between synchronous clocks  
-A False Path timing constraint is set between synchronous clocks Clock_125_Clean_Imp_clk_wiz_0_0 and Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_tx_clk (see constraint position 274 in the Timing Constraint window in Vivado IDE). Masking entire synchronous clock domains via  set_false_path, set_clock_groups or set_max_delay -datapath_only may result in failure in hardware.
+A False Path timing constraint is set between synchronous clocks Clock_125_Clean_Imp_clk_wiz_0_0_1 and Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_tx_clk (see constraint position 242 in the Timing Constraint window in Vivado IDE). Masking entire synchronous clock domains via  set_false_path, set_clock_groups or set_max_delay -datapath_only may result in failure in hardware.
 Related violations: <none>
 
 TIMING-47#6 Warning
 False path, asynchronous clock group or max delay datapath only constraint between synchronous clocks  
-A False Path timing constraint is set between synchronous clocks Clock_125_Clean_Imp_clk_wiz_0_0 and Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_tx_clk (see constraint position 275 in the Timing Constraint window in Vivado IDE). Masking entire synchronous clock domains via  set_false_path, set_clock_groups or set_max_delay -datapath_only may result in failure in hardware.
+A False Path timing constraint is set between synchronous clocks Clock_125_Clean_Imp_clk_wiz_0_0_1 and Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_tx_clk (see constraint position 243 in the Timing Constraint window in Vivado IDE). Masking entire synchronous clock domains via  set_false_path, set_clock_groups or set_max_delay -datapath_only may result in failure in hardware.
 Related violations: <none>
 
 TIMING-47#7 Warning
 False path, asynchronous clock group or max delay datapath only constraint between synchronous clocks  
-A False Path timing constraint is set between synchronous clocks Clock_125_Clean_Imp_clk_wiz_0_0 and Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_tx_clk (see constraint position 276 in the Timing Constraint window in Vivado IDE). Masking entire synchronous clock domains via  set_false_path, set_clock_groups or set_max_delay -datapath_only may result in failure in hardware.
+A False Path timing constraint is set between synchronous clocks Clock_125_Clean_Imp_clk_wiz_0_0_1 and Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_tx_clk (see constraint position 244 in the Timing Constraint window in Vivado IDE). Masking entire synchronous clock domains via  set_false_path, set_clock_groups or set_max_delay -datapath_only may result in failure in hardware.
 Related violations: <none>
 
 TIMING-47#8 Warning
 False path, asynchronous clock group or max delay datapath only constraint between synchronous clocks  
-A False Path timing constraint is set between synchronous clocks Clock_125_Clean_Imp_clk_wiz_0_0 and Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_tx_clk (see constraint position 277 in the Timing Constraint window in Vivado IDE). Masking entire synchronous clock domains via  set_false_path, set_clock_groups or set_max_delay -datapath_only may result in failure in hardware.
-Related violations: <none>
-
-ULMTCS-1#1 Warning
-Control Sets use limits recommend reduction  
-This design uses 1972 control sets (vs. available limit of 17640, determined by 1 control set per CLB). This exceeds the control set use guideline of 7.5 percent. This is at a level where reduction is RECOMMENDED (see UG949). Use report_control_sets to get more details.
+A False Path timing constraint is set between synchronous clocks Clock_125_Clean_Imp_clk_wiz_0_0_1 and Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0_rgmii_tx_clk (see constraint position 245 in the Timing Constraint window in Vivado IDE). Masking entire synchronous clock domains via  set_false_path, set_clock_groups or set_max_delay -datapath_only may result in failure in hardware.
 Related violations: <none>
 
 XDCB-5#1 Warning
 Runtime inefficient way to find pin objects  
-The option '-from : [get_pins -hierarchical -filter {NAME =~ *ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[*].U_TC/allx_typeA_match_detection.ltlib_v1_0_2_allx_typeA_inst/DUT/u_srl_drive/CLK}]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '137' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
-Current XDC: /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_system_ila_1_0/bd_0/ip/ip_0/ila_v6_2/constraints/ila.xdc (Line: 72)
+The option '-from : [get_pins -hierarchical -filter {NAME =~ *ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[*].U_TC/allx_typeA_match_detection.ltlib_v1_0_2_allx_typeA_inst/DUT/u_srl_drive/CLK}]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '103' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
+Current XDC: /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_system_ila_0_2/bd_0/ip/ip_0/ila_v6_2/constraints/ila.xdc (Line: 72)
 Related violations: <none>
 
 XDCB-5#2 Warning
 Runtime inefficient way to find pin objects  
-The option '-from : [get_pins -hierarchical -filter {NAME =~ *ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[*].U_TC/allx_typeA_match_detection.ltlib_v1_0_2_allx_typeA_inst/DUT/u_srl_drive/CLK}]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '193' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
+The option '-from : [get_pins -hierarchical -filter {NAME =~ *ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[*].U_TC/allx_typeA_match_detection.ltlib_v1_0_2_allx_typeA_inst/DUT/u_srl_drive/CLK}]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '163' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
 Current XDC: /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_system_ila_0_0/bd_0/ip/ip_0/ila_v6_2/constraints/ila.xdc (Line: 72)
 Related violations: <none>
 
 XDCB-5#3 Warning
 Runtime inefficient way to find pin objects  
-The option '-from : [get_pins -hierarchical -filter {NAME =~ *ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[*].U_TC/allx_typeA_match_detection.ltlib_v1_0_2_allx_typeA_inst/DUT/u_srl_drive/CLK}]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '82' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
-Current XDC: /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_system_ila_0_1/bd_0/ip/ip_0/ila_v6_2/constraints/ila.xdc (Line: 72)
+The option '-from : [get_pins -hierarchical -filter {NAME =~ *ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[*].U_TC/allx_typeA_match_detection.ltlib_v1_0_2_allx_typeA_inst/DUT/u_srl_drive/CLK}]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '47' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
+Current XDC: /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_system_ila_1_1/bd_0/ip/ip_0/ila_v6_2/constraints/ila.xdc (Line: 72)
 Related violations: <none>
 
 XDCB-5#4 Warning
 Runtime inefficient way to find pin objects  
-The option '-to : [get_pins -hierarchical -filter {NAME =~ *ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[*].U_TC/yes_output_reg.dout_reg_reg/D}]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '137' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
-Current XDC: /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_system_ila_1_0/bd_0/ip/ip_0/ila_v6_2/constraints/ila.xdc (Line: 72)
+The option '-to : [get_pins -hierarchical -filter {NAME =~ *ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[*].U_TC/yes_output_reg.dout_reg_reg/D}]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '103' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
+Current XDC: /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_system_ila_0_2/bd_0/ip/ip_0/ila_v6_2/constraints/ila.xdc (Line: 72)
 Related violations: <none>
 
 XDCB-5#5 Warning
 Runtime inefficient way to find pin objects  
-The option '-to : [get_pins -hierarchical -filter {NAME =~ *ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[*].U_TC/yes_output_reg.dout_reg_reg/D}]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '193' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
+The option '-to : [get_pins -hierarchical -filter {NAME =~ *ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[*].U_TC/yes_output_reg.dout_reg_reg/D}]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '163' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
 Current XDC: /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_system_ila_0_0/bd_0/ip/ip_0/ila_v6_2/constraints/ila.xdc (Line: 72)
 Related violations: <none>
 
 XDCB-5#6 Warning
 Runtime inefficient way to find pin objects  
-The option '-to : [get_pins -hierarchical -filter {NAME =~ *ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[*].U_TC/yes_output_reg.dout_reg_reg/D}]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '82' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
-Current XDC: /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_system_ila_0_1/bd_0/ip/ip_0/ila_v6_2/constraints/ila.xdc (Line: 72)
+The option '-to : [get_pins -hierarchical -filter {NAME =~ *ila_core_inst/u_trig/N_DDR_TC.N_DDR_TC_INST[*].U_TC/yes_output_reg.dout_reg_reg/D}]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '47' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
+Current XDC: /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_system_ila_1_1/bd_0/ip/ip_0/ila_v6_2/constraints/ila.xdc (Line: 72)
 Related violations: <none>
 
-CLKC-56#1 Advisory
-MMCME4 with global clock driver has no LOC  
-The MMCME4_ADV cell Clean_Imp_i/Clock_reset/clk_wiz_0/inst/mmcme4_adv_inst CLKIN1 or CLKIN2 pin is driven by global Clock buffer(s) Clean_Imp_i/DDR4_DMA_PL/ddr4_0/inst/u_ddr4_infrastructure/u_bufg_addn_ui_clk_1 and does not have a LOC constraint. It is recommended to LOC the MMCM and use the CLOCK_DEDICATED_ROUTE constraint on the net(s) driven by the global Clock buffer(s).
+XDCC-7#1 Warning
+Scoped Clock constraint overwritten on the same source  
+A new clock constraint create_clock overrides a previous scoped clock constraint defined on the same source. It is not recommended to override a scoped (typically an IP) clock constraint and could result in unexpected behaviors.
+New: create_clock -period 5.000 -name CLK_IN1_D_0 [get_ports CLK_IN1_D_0_clk_p] (Source: /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.srcs/constrs_1/new/Main_Clean_Master.xdc (Line: 6))
+Previous: create_clock -period 5.000 [get_ports CLK_IN1_D_0_clk_p] (Source: /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_clk_wiz_0_0/Clean_Imp_clk_wiz_0_0.xdc (Line: 53))
 Related violations: <none>
 
 RTGT-1#1 Advisory
@@ -326,6 +240,28 @@ Related violations: <none>
 
 RTGT-1#2 Advisory
 RAM retargeting possibility  
+Identified 7 RAM64X1D primitives that could be retargeted to RAM64M8. Retargeting will save approximately 6 memory LUTs and improve routability. These can usually be achieved using synthesis inference or XPMs. The memories are Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/address_filters[2].configurable_addresses/byte_wide_ram[0].header_field_dist_ram,
+Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/address_filters[2].configurable_addresses/byte_wide_ram[1].header_field_dist_ram,
+Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/address_filters[2].configurable_addresses/byte_wide_ram[2].header_field_dist_ram,
+Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/address_filters[2].configurable_addresses/byte_wide_ram[3].header_field_dist_ram,
+Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/address_filters[2].configurable_addresses/byte_wide_ram[4].header_field_dist_ram,
+Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/address_filters[2].configurable_addresses/byte_wide_ram[5].header_field_dist_ram
+Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/address_filters[2].configurable_addresses/byte_wide_ram[6].header_field_dist_ram
+Related violations: <none>
+
+RTGT-1#3 Advisory
+RAM retargeting possibility  
+Identified 7 RAM64X1D primitives that could be retargeted to RAM64M8. Retargeting will save approximately 6 memory LUTs and improve routability. These can usually be achieved using synthesis inference or XPMs. The memories are Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/address_filters[3].configurable_addresses/byte_wide_ram[0].header_field_dist_ram,
+Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/address_filters[3].configurable_addresses/byte_wide_ram[1].header_field_dist_ram,
+Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/address_filters[3].configurable_addresses/byte_wide_ram[2].header_field_dist_ram,
+Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/address_filters[3].configurable_addresses/byte_wide_ram[3].header_field_dist_ram,
+Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/address_filters[3].configurable_addresses/byte_wide_ram[4].header_field_dist_ram,
+Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/address_filters[3].configurable_addresses/byte_wide_ram[5].header_field_dist_ram
+Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/address_filters[3].configurable_addresses/byte_wide_ram[6].header_field_dist_ram
+Related violations: <none>
+
+RTGT-1#4 Advisory
+RAM retargeting possibility  
 Identified 7 RAM64X1D primitives that could be retargeted to RAM64M8. Retargeting will save approximately 6 memory LUTs and improve routability. These can usually be achieved using synthesis inference or XPMs. The memories are Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/byte_wide_ram[0].header_field_dist_ram,
 Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/byte_wide_ram[1].header_field_dist_ram,
 Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/byte_wide_ram[2].header_field_dist_ram,
@@ -333,17 +269,6 @@ Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_ma
 Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/byte_wide_ram[4].header_field_dist_ram,
 Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/byte_wide_ram[5].header_field_dist_ram
 Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/addr_filter_top/address_filter_inst/byte_wide_ram[6].header_field_dist_ram
-Related violations: <none>
-
-RTGT-1#3 Advisory
-RAM retargeting possibility  
-Identified 7 RAM64X1D primitives that could be retargeted to RAM64M8. Retargeting will save approximately 6 memory LUTs and improve routability. These can usually be achieved using synthesis inference or XPMs. The memories are Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/stats_block.statistics_counters/gen_distributed_parity[0].RAM64X1D_inst,
-Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/stats_block.statistics_counters/gen_distributed_parity[1].RAM64X1D_inst,
-Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/stats_block.statistics_counters/gen_distributed_parity[2].RAM64X1D_inst,
-Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/stats_block.statistics_counters/gen_distributed_parity[3].RAM64X1D_inst,
-Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/stats_block.statistics_counters/gen_distributed_parity[4].RAM64X1D_inst,
-Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/stats_block.statistics_counters/gen_distributed_parity[5].RAM64X1D_inst
-Clean_Imp_i/MAC_UNIT/axi_ethernet_0/U0/mac/U0/tri_mode_ethernet_mac_i/bd_caf1_mac_0_core/stats_block.statistics_counters/gen_distributed_parity[6].RAM64X1D_inst
 Related violations: <none>
 
 

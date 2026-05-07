@@ -2,10 +2,10 @@
 // Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-// Date        : Sun Feb 22 18:26:35 2026
-// Host        : amir running 64-bit Ubuntu 22.04.5 LTS
-// Command     : write_verilog -force -mode funcsim -rename_top Clean_Imp_clk_wiz_0_0 -prefix
-//               Clean_Imp_clk_wiz_0_0_ Clean_Imp_clk_wiz_0_0_sim_netlist.v
+// Date        : Wed May  6 13:31:19 2026
+// Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
+// Command     : write_verilog -force -mode funcsim
+//               /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_clk_wiz_0_0/Clean_Imp_clk_wiz_0_0_sim_netlist.v
 // Design      : Clean_Imp_clk_wiz_0_0
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -19,38 +19,44 @@ module Clean_Imp_clk_wiz_0_0
     Clock_200,
     Clock_100,
     locked,
-    clk_in1);
+    clk_in1_p,
+    clk_in1_n);
   output Clock_125;
   output Clock_200;
   output Clock_100;
   output locked;
-  input clk_in1;
+  input clk_in1_p;
+  input clk_in1_n;
 
   wire Clock_100;
   wire Clock_125;
   wire Clock_200;
-  (* IBUF_LOW_PWR *) wire clk_in1;
+  (* IBUF_LOW_PWR *) wire clk_in1_n;
+  (* IBUF_LOW_PWR *) wire clk_in1_p;
   wire locked;
 
-  Clean_Imp_clk_wiz_0_0_Clean_Imp_clk_wiz_0_0_clk_wiz inst
+  Clean_Imp_clk_wiz_0_0_clk_wiz inst
        (.Clock_100(Clock_100),
         .Clock_125(Clock_125),
         .Clock_200(Clock_200),
-        .clk_in1(clk_in1),
+        .clk_in1_n(clk_in1_n),
+        .clk_in1_p(clk_in1_p),
         .locked(locked));
 endmodule
 
-module Clean_Imp_clk_wiz_0_0_Clean_Imp_clk_wiz_0_0_clk_wiz
+module Clean_Imp_clk_wiz_0_0_clk_wiz
    (Clock_125,
     Clock_200,
     Clock_100,
     locked,
-    clk_in1);
+    clk_in1_p,
+    clk_in1_n);
   output Clock_125;
   output Clock_200;
   output Clock_100;
   output locked;
-  input clk_in1;
+  input clk_in1_p;
+  input clk_in1_n;
 
   wire Clock_100;
   wire Clock_100_Clean_Imp_clk_wiz_0_0;
@@ -58,8 +64,9 @@ module Clean_Imp_clk_wiz_0_0_Clean_Imp_clk_wiz_0_0_clk_wiz
   wire Clock_125_Clean_Imp_clk_wiz_0_0;
   wire Clock_200;
   wire Clock_200_Clean_Imp_clk_wiz_0_0;
-  wire clk_in1;
   wire clk_in1_Clean_Imp_clk_wiz_0_0;
+  wire clk_in1_n;
+  wire clk_in1_p;
   wire locked;
   wire NLW_mmcme4_adv_inst_CDDCDONE_UNCONNECTED;
   wire NLW_mmcme4_adv_inst_CLKFBIN_UNCONNECTED;
@@ -83,10 +90,12 @@ module Clean_Imp_clk_wiz_0_0_Clean_Imp_clk_wiz_0_0_clk_wiz
   (* CAPACITANCE = "DONT_CARE" *) 
   (* IBUF_DELAY_VALUE = "0" *) 
   (* IFD_DELAY_VALUE = "AUTO" *) 
-  IBUF #(
+  IBUFDS #(
+    .DIFF_TERM("FALSE"),
     .IOSTANDARD("DEFAULT")) 
-    clkin1_ibuf
-       (.I(clk_in1),
+    clkin1_ibufds
+       (.I(clk_in1_p),
+        .IB(clk_in1_n),
         .O(clk_in1_Clean_Imp_clk_wiz_0_0));
   (* BOX_TYPE = "PRIMITIVE" *) 
   (* XILINX_LEGACY_PRIM = "BUFG" *) 
@@ -122,10 +131,10 @@ module Clean_Imp_clk_wiz_0_0_Clean_Imp_clk_wiz_0_0_clk_wiz
   (* OPT_MODIFIED = "MLO" *) 
   MMCME4_ADV #(
     .BANDWIDTH("OPTIMIZED"),
-    .CLKFBOUT_MULT_F(15.000000),
+    .CLKFBOUT_MULT_F(7.500000),
     .CLKFBOUT_PHASE(0.000000),
     .CLKFBOUT_USE_FINE_PS("FALSE"),
-    .CLKIN1_PERIOD(10.000000),
+    .CLKIN1_PERIOD(5.000000),
     .CLKIN2_PERIOD(0.000000),
     .CLKOUT0_DIVIDE_F(12.000000),
     .CLKOUT0_DUTY_CYCLE(0.500000),

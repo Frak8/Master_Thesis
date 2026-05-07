@@ -95,48 +95,49 @@ ENTITY Clean_Imp_zynq_ultra_ps_e_0_0 IS
     maxigp2_rready : OUT STD_LOGIC;
     maxigp2_awqos : OUT STD_LOGIC_VECTOR(3 DOWNTO 0);
     maxigp2_arqos : OUT STD_LOGIC_VECTOR(3 DOWNTO 0);
-    saxihp1_fpd_aclk : IN STD_LOGIC;
-    saxigp3_aruser : IN STD_LOGIC;
-    saxigp3_awuser : IN STD_LOGIC;
-    saxigp3_awid : IN STD_LOGIC_VECTOR(5 DOWNTO 0);
-    saxigp3_awaddr : IN STD_LOGIC_VECTOR(48 DOWNTO 0);
-    saxigp3_awlen : IN STD_LOGIC_VECTOR(7 DOWNTO 0);
-    saxigp3_awsize : IN STD_LOGIC_VECTOR(2 DOWNTO 0);
-    saxigp3_awburst : IN STD_LOGIC_VECTOR(1 DOWNTO 0);
-    saxigp3_awlock : IN STD_LOGIC;
-    saxigp3_awcache : IN STD_LOGIC_VECTOR(3 DOWNTO 0);
-    saxigp3_awprot : IN STD_LOGIC_VECTOR(2 DOWNTO 0);
-    saxigp3_awvalid : IN STD_LOGIC;
-    saxigp3_awready : OUT STD_LOGIC;
-    saxigp3_wdata : IN STD_LOGIC_VECTOR(63 DOWNTO 0);
-    saxigp3_wstrb : IN STD_LOGIC_VECTOR(7 DOWNTO 0);
-    saxigp3_wlast : IN STD_LOGIC;
-    saxigp3_wvalid : IN STD_LOGIC;
-    saxigp3_wready : OUT STD_LOGIC;
-    saxigp3_bid : OUT STD_LOGIC_VECTOR(5 DOWNTO 0);
-    saxigp3_bresp : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
-    saxigp3_bvalid : OUT STD_LOGIC;
-    saxigp3_bready : IN STD_LOGIC;
-    saxigp3_arid : IN STD_LOGIC_VECTOR(5 DOWNTO 0);
-    saxigp3_araddr : IN STD_LOGIC_VECTOR(48 DOWNTO 0);
-    saxigp3_arlen : IN STD_LOGIC_VECTOR(7 DOWNTO 0);
-    saxigp3_arsize : IN STD_LOGIC_VECTOR(2 DOWNTO 0);
-    saxigp3_arburst : IN STD_LOGIC_VECTOR(1 DOWNTO 0);
-    saxigp3_arlock : IN STD_LOGIC;
-    saxigp3_arcache : IN STD_LOGIC_VECTOR(3 DOWNTO 0);
-    saxigp3_arprot : IN STD_LOGIC_VECTOR(2 DOWNTO 0);
-    saxigp3_arvalid : IN STD_LOGIC;
-    saxigp3_arready : OUT STD_LOGIC;
-    saxigp3_rid : OUT STD_LOGIC_VECTOR(5 DOWNTO 0);
-    saxigp3_rdata : OUT STD_LOGIC_VECTOR(63 DOWNTO 0);
-    saxigp3_rresp : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
-    saxigp3_rlast : OUT STD_LOGIC;
-    saxigp3_rvalid : OUT STD_LOGIC;
-    saxigp3_rready : IN STD_LOGIC;
-    saxigp3_awqos : IN STD_LOGIC_VECTOR(3 DOWNTO 0);
-    saxigp3_arqos : IN STD_LOGIC_VECTOR(3 DOWNTO 0);
+    saxihpc0_fpd_aclk : IN STD_LOGIC;
+    saxigp0_aruser : IN STD_LOGIC;
+    saxigp0_awuser : IN STD_LOGIC;
+    saxigp0_awid : IN STD_LOGIC_VECTOR(5 DOWNTO 0);
+    saxigp0_awaddr : IN STD_LOGIC_VECTOR(48 DOWNTO 0);
+    saxigp0_awlen : IN STD_LOGIC_VECTOR(7 DOWNTO 0);
+    saxigp0_awsize : IN STD_LOGIC_VECTOR(2 DOWNTO 0);
+    saxigp0_awburst : IN STD_LOGIC_VECTOR(1 DOWNTO 0);
+    saxigp0_awlock : IN STD_LOGIC;
+    saxigp0_awcache : IN STD_LOGIC_VECTOR(3 DOWNTO 0);
+    saxigp0_awprot : IN STD_LOGIC_VECTOR(2 DOWNTO 0);
+    saxigp0_awvalid : IN STD_LOGIC;
+    saxigp0_awready : OUT STD_LOGIC;
+    saxigp0_wdata : IN STD_LOGIC_VECTOR(63 DOWNTO 0);
+    saxigp0_wstrb : IN STD_LOGIC_VECTOR(7 DOWNTO 0);
+    saxigp0_wlast : IN STD_LOGIC;
+    saxigp0_wvalid : IN STD_LOGIC;
+    saxigp0_wready : OUT STD_LOGIC;
+    saxigp0_bid : OUT STD_LOGIC_VECTOR(5 DOWNTO 0);
+    saxigp0_bresp : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
+    saxigp0_bvalid : OUT STD_LOGIC;
+    saxigp0_bready : IN STD_LOGIC;
+    saxigp0_arid : IN STD_LOGIC_VECTOR(5 DOWNTO 0);
+    saxigp0_araddr : IN STD_LOGIC_VECTOR(48 DOWNTO 0);
+    saxigp0_arlen : IN STD_LOGIC_VECTOR(7 DOWNTO 0);
+    saxigp0_arsize : IN STD_LOGIC_VECTOR(2 DOWNTO 0);
+    saxigp0_arburst : IN STD_LOGIC_VECTOR(1 DOWNTO 0);
+    saxigp0_arlock : IN STD_LOGIC;
+    saxigp0_arcache : IN STD_LOGIC_VECTOR(3 DOWNTO 0);
+    saxigp0_arprot : IN STD_LOGIC_VECTOR(2 DOWNTO 0);
+    saxigp0_arvalid : IN STD_LOGIC;
+    saxigp0_arready : OUT STD_LOGIC;
+    saxigp0_rid : OUT STD_LOGIC_VECTOR(5 DOWNTO 0);
+    saxigp0_rdata : OUT STD_LOGIC_VECTOR(63 DOWNTO 0);
+    saxigp0_rresp : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
+    saxigp0_rlast : OUT STD_LOGIC;
+    saxigp0_rvalid : OUT STD_LOGIC;
+    saxigp0_rready : IN STD_LOGIC;
+    saxigp0_awqos : IN STD_LOGIC_VECTOR(3 DOWNTO 0);
+    saxigp0_arqos : IN STD_LOGIC_VECTOR(3 DOWNTO 0);
     pl_ps_irq0 : IN STD_LOGIC_VECTOR(1 DOWNTO 0);
-    pl_resetn0 : OUT STD_LOGIC
+    pl_resetn0 : OUT STD_LOGIC;
+    pl_clk0 : OUT STD_LOGIC
   );
 END Clean_Imp_zynq_ultra_ps_e_0_0;
 
@@ -319,8 +320,8 @@ ARCHITECTURE Clean_Imp_zynq_ultra_ps_e_0_0_arch OF Clean_Imp_zynq_ultra_ps_e_0_0
       saxigp0_awprot : IN STD_LOGIC_VECTOR(2 DOWNTO 0);
       saxigp0_awvalid : IN STD_LOGIC;
       saxigp0_awready : OUT STD_LOGIC;
-      saxigp0_wdata : IN STD_LOGIC_VECTOR(127 DOWNTO 0);
-      saxigp0_wstrb : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
+      saxigp0_wdata : IN STD_LOGIC_VECTOR(63 DOWNTO 0);
+      saxigp0_wstrb : IN STD_LOGIC_VECTOR(7 DOWNTO 0);
       saxigp0_wlast : IN STD_LOGIC;
       saxigp0_wvalid : IN STD_LOGIC;
       saxigp0_wready : OUT STD_LOGIC;
@@ -342,7 +343,7 @@ ARCHITECTURE Clean_Imp_zynq_ultra_ps_e_0_0_arch OF Clean_Imp_zynq_ultra_ps_e_0_0
       saxigp0_arvalid : IN STD_LOGIC;
       saxigp0_arready : OUT STD_LOGIC;
       saxigp0_rid : OUT STD_LOGIC_VECTOR(5 DOWNTO 0);
-      saxigp0_rdata : OUT STD_LOGIC_VECTOR(127 DOWNTO 0);
+      saxigp0_rdata : OUT STD_LOGIC_VECTOR(63 DOWNTO 0);
       saxigp0_rresp : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
       saxigp0_rlast : OUT STD_LOGIC;
       saxigp0_rvalid : OUT STD_LOGIC;
@@ -1678,9 +1679,9 @@ ARCHITECTURE Clean_Imp_zynq_ultra_ps_e_0_0_arch OF Clean_Imp_zynq_ultra_ps_e_0_0
   ATTRIBUTE CHECK_LICENSE_TYPE : STRING;
   ATTRIBUTE CHECK_LICENSE_TYPE OF Clean_Imp_zynq_ultra_ps_e_0_0_arch : ARCHITECTURE IS "Clean_Imp_zynq_ultra_ps_e_0_0,zynq_ultra_ps_e_v3_5_3_zynq_ultra_ps_e,{}";
   ATTRIBUTE CORE_GENERATION_INFO : STRING;
-  ATTRIBUTE CORE_GENERATION_INFO OF Clean_Imp_zynq_ultra_ps_e_0_0_arch: ARCHITECTURE IS "Clean_Imp_zynq_ultra_ps_e_0_0,zynq_ultra_ps_e_v3_5_3_zynq_ultra_ps_e,{x_ipProduct=Vivado 2024.1,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=zynq_ultra_ps_e,x_ipVersion=3.5,x_ipCoreRevision=3,x_ipLanguage=VHDL,x_ipSimLanguage=MIXED,C_DP_USE_AUDIO=0,C_DP_USE_VIDEO=0,C_MAXIGP0_DATA_WIDTH=128,C_MAXIGP1_DATA_WIDTH=128,C_MAXIGP2_DATA_WIDTH=32,C_SAXIGP0_DATA_WIDTH=128,C_SAXIGP1_DATA_WIDTH=128,C_SAXIGP2_DATA_WIDTH=128,C_SAXIGP3_DATA_WIDTH=64,C_SAXIGP4_DATA_WIDTH=128,C_SAXIGP5_DATA_WIDTH=128,C_SAXIGP6_" & 
-"DATA_WIDTH=128,C_USE_DIFF_RW_CLK_GP0=0,C_USE_DIFF_RW_CLK_GP1=0,C_USE_DIFF_RW_CLK_GP2=0,C_USE_DIFF_RW_CLK_GP3=0,C_USE_DIFF_RW_CLK_GP4=0,C_USE_DIFF_RW_CLK_GP5=0,C_USE_DIFF_RW_CLK_GP6=0,C_EN_FIFO_ENET0=0,C_EN_FIFO_ENET1=0,C_EN_FIFO_ENET2=0,C_EN_FIFO_ENET3=0,C_PL_CLK0_BUF=FALSE,C_PL_CLK1_BUF=FALSE,C_PL_CLK2_BUF=FALSE,C_PL_CLK3_BUF=FALSE,C_TRACE_PIPELINE_WIDTH=8,C_EN_EMIO_TRACE=0,C_TRACE_DATA_WIDTH=32,C_USE_DEBUG_TEST=0,C_SD0_INTERNAL_BUS_WIDTH=8,C_SD1_INTERNAL_BUS_WIDTH=4,C_NUM_F2P_0_INTR_INPUTS=2,C" & 
-"_NUM_F2P_1_INTR_INPUTS=1,C_EMIO_GPIO_WIDTH=1,C_NUM_FABRIC_RESETS=1}";
+  ATTRIBUTE CORE_GENERATION_INFO OF Clean_Imp_zynq_ultra_ps_e_0_0_arch: ARCHITECTURE IS "Clean_Imp_zynq_ultra_ps_e_0_0,zynq_ultra_ps_e_v3_5_3_zynq_ultra_ps_e,{x_ipProduct=Vivado 2024.1,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=zynq_ultra_ps_e,x_ipVersion=3.5,x_ipCoreRevision=3,x_ipLanguage=VHDL,x_ipSimLanguage=MIXED,C_DP_USE_AUDIO=0,C_DP_USE_VIDEO=0,C_MAXIGP0_DATA_WIDTH=128,C_MAXIGP1_DATA_WIDTH=128,C_MAXIGP2_DATA_WIDTH=32,C_SAXIGP0_DATA_WIDTH=64,C_SAXIGP1_DATA_WIDTH=128,C_SAXIGP2_DATA_WIDTH=128,C_SAXIGP3_DATA_WIDTH=64,C_SAXIGP4_DATA_WIDTH=128,C_SAXIGP5_DATA_WIDTH=128,C_SAXIGP6_D" & 
+"ATA_WIDTH=128,C_USE_DIFF_RW_CLK_GP0=0,C_USE_DIFF_RW_CLK_GP1=0,C_USE_DIFF_RW_CLK_GP2=0,C_USE_DIFF_RW_CLK_GP3=0,C_USE_DIFF_RW_CLK_GP4=0,C_USE_DIFF_RW_CLK_GP5=0,C_USE_DIFF_RW_CLK_GP6=0,C_EN_FIFO_ENET0=0,C_EN_FIFO_ENET1=0,C_EN_FIFO_ENET2=0,C_EN_FIFO_ENET3=0,C_PL_CLK0_BUF=FALSE,C_PL_CLK1_BUF=FALSE,C_PL_CLK2_BUF=FALSE,C_PL_CLK3_BUF=FALSE,C_TRACE_PIPELINE_WIDTH=8,C_EN_EMIO_TRACE=0,C_TRACE_DATA_WIDTH=32,C_USE_DEBUG_TEST=0,C_SD0_INTERNAL_BUS_WIDTH=8,C_SD1_INTERNAL_BUS_WIDTH=4,C_NUM_F2P_0_INTR_INPUTS=2,C_" & 
+"NUM_F2P_1_INTR_INPUTS=1,C_EMIO_GPIO_WIDTH=1,C_NUM_FABRIC_RESETS=1}";
   ATTRIBUTE X_INTERFACE_INFO : STRING;
   ATTRIBUTE X_INTERFACE_PARAMETER : STRING;
   ATTRIBUTE X_INTERFACE_INFO OF maxigp2_araddr: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM0_LPD ARADDR";
@@ -1726,53 +1727,55 @@ ARCHITECTURE Clean_Imp_zynq_ultra_ps_e_0_0_arch OF Clean_Imp_zynq_ultra_ps_e_0_0
   ATTRIBUTE X_INTERFACE_INFO OF maxigp2_wvalid: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM0_LPD WVALID";
   ATTRIBUTE X_INTERFACE_PARAMETER OF maxihpm0_lpd_aclk: SIGNAL IS "XIL_INTERFACENAME M_AXI_HPM0_LPD_ACLK, ASSOCIATED_BUSIF M_AXI_HPM0_LPD, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, INSERT_VIP 0";
   ATTRIBUTE X_INTERFACE_INFO OF maxihpm0_lpd_aclk: SIGNAL IS "xilinx.com:signal:clock:1.0 M_AXI_HPM0_LPD_ACLK CLK";
+  ATTRIBUTE X_INTERFACE_PARAMETER OF pl_clk0: SIGNAL IS "XIL_INTERFACENAME PL_CLK0, FREQ_HZ 99999001, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN Clean_Imp_zynq_ultra_ps_e_0_0_pl_clk0, INSERT_VIP 0";
+  ATTRIBUTE X_INTERFACE_INFO OF pl_clk0: SIGNAL IS "xilinx.com:signal:clock:1.0 PL_CLK0 CLK";
   ATTRIBUTE X_INTERFACE_PARAMETER OF pl_ps_irq0: SIGNAL IS "XIL_INTERFACENAME PL_PS_IRQ0, SENSITIVITY LEVEL_HIGH, PortWidth 2";
   ATTRIBUTE X_INTERFACE_INFO OF pl_ps_irq0: SIGNAL IS "xilinx.com:signal:interrupt:1.0 PL_PS_IRQ0 INTERRUPT";
   ATTRIBUTE X_INTERFACE_PARAMETER OF pl_resetn0: SIGNAL IS "XIL_INTERFACENAME PL_RESETN0, POLARITY ACTIVE_LOW, INSERT_VIP 0";
   ATTRIBUTE X_INTERFACE_INFO OF pl_resetn0: SIGNAL IS "xilinx.com:signal:reset:1.0 PL_RESETN0 RST";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_araddr: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD ARADDR";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_arburst: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD ARBURST";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_arcache: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD ARCACHE";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_arid: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD ARID";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_arlen: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD ARLEN";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_arlock: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD ARLOCK";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_arprot: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD ARPROT";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_arqos: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD ARQOS";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_arready: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD ARREADY";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_arsize: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD ARSIZE";
-  ATTRIBUTE X_INTERFACE_PARAMETER OF saxigp3_aruser: SIGNAL IS "XIL_INTERFACENAME S_AXI_HP1_FPD, NUM_WRITE_OUTSTANDING 16, NUM_READ_OUTSTANDING 16, DATA_WIDTH 64, PROTOCOL AXI4, FREQ_HZ 100000000, ID_WIDTH 6, ADDR_WIDTH 49, AWUSER_WIDTH 1, ARUSER_WIDTH 1, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 1, HAS_LOCK 1, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 1, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, MAX_BURST_LENGTH 16, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, NUM_READ_THREADS 1, " & 
-"NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_aruser: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD ARUSER";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_arvalid: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD ARVALID";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_awaddr: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD AWADDR";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_awburst: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD AWBURST";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_awcache: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD AWCACHE";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_awid: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD AWID";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_awlen: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD AWLEN";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_awlock: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD AWLOCK";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_awprot: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD AWPROT";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_awqos: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD AWQOS";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_awready: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD AWREADY";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_awsize: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD AWSIZE";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_awuser: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD AWUSER";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_awvalid: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD AWVALID";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_bid: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD BID";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_bready: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD BREADY";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_bresp: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD BRESP";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_bvalid: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD BVALID";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_rdata: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD RDATA";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_rid: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD RID";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_rlast: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD RLAST";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_rready: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD RREADY";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_rresp: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD RRESP";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_rvalid: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD RVALID";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_wdata: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD WDATA";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_wlast: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD WLAST";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_wready: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD WREADY";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_wstrb: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD WSTRB";
-  ATTRIBUTE X_INTERFACE_INFO OF saxigp3_wvalid: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HP1_FPD WVALID";
-  ATTRIBUTE X_INTERFACE_PARAMETER OF saxihp1_fpd_aclk: SIGNAL IS "XIL_INTERFACENAME S_AXI_HP1_FPD_ACLK, ASSOCIATED_BUSIF S_AXI_HP1_FPD, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, INSERT_VIP 0";
-  ATTRIBUTE X_INTERFACE_INFO OF saxihp1_fpd_aclk: SIGNAL IS "xilinx.com:signal:clock:1.0 S_AXI_HP1_FPD_ACLK CLK";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_araddr: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD ARADDR";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_arburst: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD ARBURST";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_arcache: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD ARCACHE";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_arid: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD ARID";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_arlen: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD ARLEN";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_arlock: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD ARLOCK";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_arprot: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD ARPROT";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_arqos: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD ARQOS";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_arready: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD ARREADY";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_arsize: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD ARSIZE";
+  ATTRIBUTE X_INTERFACE_PARAMETER OF saxigp0_aruser: SIGNAL IS "XIL_INTERFACENAME S_AXI_HPC0_FPD, NUM_WRITE_OUTSTANDING 16, NUM_READ_OUTSTANDING 16, DATA_WIDTH 64, PROTOCOL AXI4, FREQ_HZ 100000000, ID_WIDTH 6, ADDR_WIDTH 49, AWUSER_WIDTH 1, ARUSER_WIDTH 1, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 1, HAS_LOCK 1, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 1, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, MAX_BURST_LENGTH 16, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, NUM_READ_THREADS 1," & 
+" NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_aruser: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD ARUSER";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_arvalid: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD ARVALID";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_awaddr: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD AWADDR";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_awburst: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD AWBURST";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_awcache: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD AWCACHE";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_awid: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD AWID";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_awlen: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD AWLEN";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_awlock: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD AWLOCK";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_awprot: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD AWPROT";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_awqos: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD AWQOS";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_awready: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD AWREADY";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_awsize: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD AWSIZE";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_awuser: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD AWUSER";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_awvalid: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD AWVALID";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_bid: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD BID";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_bready: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD BREADY";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_bresp: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD BRESP";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_bvalid: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD BVALID";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_rdata: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD RDATA";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_rid: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD RID";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_rlast: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD RLAST";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_rready: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD RREADY";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_rresp: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD RRESP";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_rvalid: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD RVALID";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_wdata: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD WDATA";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_wlast: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD WLAST";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_wready: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD WREADY";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_wstrb: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD WSTRB";
+  ATTRIBUTE X_INTERFACE_INFO OF saxigp0_wvalid: SIGNAL IS "xilinx.com:interface:aximm:1.0 S_AXI_HPC0_FPD WVALID";
+  ATTRIBUTE X_INTERFACE_PARAMETER OF saxihpc0_fpd_aclk: SIGNAL IS "XIL_INTERFACENAME S_AXI_HPC0_FPD_ACLK, ASSOCIATED_BUSIF S_AXI_HPC0_FPD, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, INSERT_VIP 0";
+  ATTRIBUTE X_INTERFACE_INFO OF saxihpc0_fpd_aclk: SIGNAL IS "xilinx.com:signal:clock:1.0 S_AXI_HPC0_FPD_ACLK CLK";
 BEGIN
   U0 : zynq_ultra_ps_e_v3_5_3_zynq_ultra_ps_e
     GENERIC MAP (
@@ -1781,7 +1784,7 @@ BEGIN
       C_MAXIGP0_DATA_WIDTH => 128,
       C_MAXIGP1_DATA_WIDTH => 128,
       C_MAXIGP2_DATA_WIDTH => 32,
-      C_SAXIGP0_DATA_WIDTH => 128,
+      C_SAXIGP0_DATA_WIDTH => 64,
       C_SAXIGP1_DATA_WIDTH => 128,
       C_SAXIGP2_DATA_WIDTH => 128,
       C_SAXIGP3_DATA_WIDTH => 64,
@@ -1881,38 +1884,49 @@ BEGIN
       maxigp2_arqos => maxigp2_arqos,
       saxihpc0_fpd_rclk => '0',
       saxihpc0_fpd_wclk => '0',
-      saxihpc0_fpd_aclk => '0',
-      saxigp0_aruser => '0',
-      saxigp0_awuser => '0',
-      saxigp0_awid => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 6)),
-      saxigp0_awaddr => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 49)),
-      saxigp0_awlen => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 8)),
-      saxigp0_awsize => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 3)),
-      saxigp0_awburst => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 2)),
-      saxigp0_awlock => '0',
-      saxigp0_awcache => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 4)),
-      saxigp0_awprot => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 3)),
-      saxigp0_awvalid => '0',
-      saxigp0_wdata => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 128)),
-      saxigp0_wstrb => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 16)),
-      saxigp0_wlast => '0',
-      saxigp0_wvalid => '0',
+      saxihpc0_fpd_aclk => saxihpc0_fpd_aclk,
+      saxigp0_aruser => saxigp0_aruser,
+      saxigp0_awuser => saxigp0_awuser,
+      saxigp0_awid => saxigp0_awid,
+      saxigp0_awaddr => saxigp0_awaddr,
+      saxigp0_awlen => saxigp0_awlen,
+      saxigp0_awsize => saxigp0_awsize,
+      saxigp0_awburst => saxigp0_awburst,
+      saxigp0_awlock => saxigp0_awlock,
+      saxigp0_awcache => saxigp0_awcache,
+      saxigp0_awprot => saxigp0_awprot,
+      saxigp0_awvalid => saxigp0_awvalid,
+      saxigp0_awready => saxigp0_awready,
+      saxigp0_wdata => saxigp0_wdata,
+      saxigp0_wstrb => saxigp0_wstrb,
+      saxigp0_wlast => saxigp0_wlast,
+      saxigp0_wvalid => saxigp0_wvalid,
+      saxigp0_wready => saxigp0_wready,
+      saxigp0_bid => saxigp0_bid,
+      saxigp0_bresp => saxigp0_bresp,
       ddrc_ext_refresh_rank0_req => '0',
       ddrc_ext_refresh_rank1_req => '0',
       ddrc_refresh_pl_clk => '0',
-      saxigp0_bready => '0',
-      saxigp0_arid => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 6)),
-      saxigp0_araddr => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 49)),
-      saxigp0_arlen => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 8)),
-      saxigp0_arsize => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 3)),
-      saxigp0_arburst => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 2)),
-      saxigp0_arlock => '0',
-      saxigp0_arcache => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 4)),
-      saxigp0_arprot => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 3)),
-      saxigp0_arvalid => '0',
-      saxigp0_rready => '0',
-      saxigp0_awqos => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 4)),
-      saxigp0_arqos => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 4)),
+      saxigp0_bvalid => saxigp0_bvalid,
+      saxigp0_bready => saxigp0_bready,
+      saxigp0_arid => saxigp0_arid,
+      saxigp0_araddr => saxigp0_araddr,
+      saxigp0_arlen => saxigp0_arlen,
+      saxigp0_arsize => saxigp0_arsize,
+      saxigp0_arburst => saxigp0_arburst,
+      saxigp0_arlock => saxigp0_arlock,
+      saxigp0_arcache => saxigp0_arcache,
+      saxigp0_arprot => saxigp0_arprot,
+      saxigp0_arvalid => saxigp0_arvalid,
+      saxigp0_arready => saxigp0_arready,
+      saxigp0_rid => saxigp0_rid,
+      saxigp0_rdata => saxigp0_rdata,
+      saxigp0_rresp => saxigp0_rresp,
+      saxigp0_rlast => saxigp0_rlast,
+      saxigp0_rvalid => saxigp0_rvalid,
+      saxigp0_rready => saxigp0_rready,
+      saxigp0_awqos => saxigp0_awqos,
+      saxigp0_arqos => saxigp0_arqos,
       saxihpc1_fpd_rclk => '0',
       saxihpc1_fpd_wclk => '0',
       saxihpc1_fpd_aclk => '0',
@@ -1977,46 +1991,35 @@ BEGIN
       saxigp2_arqos => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 4)),
       saxihp1_fpd_rclk => '0',
       saxihp1_fpd_wclk => '0',
-      saxihp1_fpd_aclk => saxihp1_fpd_aclk,
-      saxigp3_aruser => saxigp3_aruser,
-      saxigp3_awuser => saxigp3_awuser,
-      saxigp3_awid => saxigp3_awid,
-      saxigp3_awaddr => saxigp3_awaddr,
-      saxigp3_awlen => saxigp3_awlen,
-      saxigp3_awsize => saxigp3_awsize,
-      saxigp3_awburst => saxigp3_awburst,
-      saxigp3_awlock => saxigp3_awlock,
-      saxigp3_awcache => saxigp3_awcache,
-      saxigp3_awprot => saxigp3_awprot,
-      saxigp3_awvalid => saxigp3_awvalid,
-      saxigp3_awready => saxigp3_awready,
-      saxigp3_wdata => saxigp3_wdata,
-      saxigp3_wstrb => saxigp3_wstrb,
-      saxigp3_wlast => saxigp3_wlast,
-      saxigp3_wvalid => saxigp3_wvalid,
-      saxigp3_wready => saxigp3_wready,
-      saxigp3_bid => saxigp3_bid,
-      saxigp3_bresp => saxigp3_bresp,
-      saxigp3_bvalid => saxigp3_bvalid,
-      saxigp3_bready => saxigp3_bready,
-      saxigp3_arid => saxigp3_arid,
-      saxigp3_araddr => saxigp3_araddr,
-      saxigp3_arlen => saxigp3_arlen,
-      saxigp3_arsize => saxigp3_arsize,
-      saxigp3_arburst => saxigp3_arburst,
-      saxigp3_arlock => saxigp3_arlock,
-      saxigp3_arcache => saxigp3_arcache,
-      saxigp3_arprot => saxigp3_arprot,
-      saxigp3_arvalid => saxigp3_arvalid,
-      saxigp3_arready => saxigp3_arready,
-      saxigp3_rid => saxigp3_rid,
-      saxigp3_rdata => saxigp3_rdata,
-      saxigp3_rresp => saxigp3_rresp,
-      saxigp3_rlast => saxigp3_rlast,
-      saxigp3_rvalid => saxigp3_rvalid,
-      saxigp3_rready => saxigp3_rready,
-      saxigp3_awqos => saxigp3_awqos,
-      saxigp3_arqos => saxigp3_arqos,
+      saxihp1_fpd_aclk => '0',
+      saxigp3_aruser => '0',
+      saxigp3_awuser => '0',
+      saxigp3_awid => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 6)),
+      saxigp3_awaddr => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 49)),
+      saxigp3_awlen => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 8)),
+      saxigp3_awsize => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 3)),
+      saxigp3_awburst => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 2)),
+      saxigp3_awlock => '0',
+      saxigp3_awcache => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 4)),
+      saxigp3_awprot => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 3)),
+      saxigp3_awvalid => '0',
+      saxigp3_wdata => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 64)),
+      saxigp3_wstrb => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 8)),
+      saxigp3_wlast => '0',
+      saxigp3_wvalid => '0',
+      saxigp3_bready => '0',
+      saxigp3_arid => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 6)),
+      saxigp3_araddr => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 49)),
+      saxigp3_arlen => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 8)),
+      saxigp3_arsize => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 3)),
+      saxigp3_arburst => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 2)),
+      saxigp3_arlock => '0',
+      saxigp3_arcache => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 4)),
+      saxigp3_arprot => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 3)),
+      saxigp3_arvalid => '0',
+      saxigp3_rready => '0',
+      saxigp3_awqos => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 4)),
+      saxigp3_arqos => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 4)),
       saxihp2_fpd_rclk => '0',
       saxihp2_fpd_wclk => '0',
       saxihp2_fpd_aclk => '0',
@@ -2370,6 +2373,7 @@ BEGIN
       aib_pmu_afifm_lpd_ack => '0',
       pmu_error_from_pl => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 4)),
       pl_acpinact => '0',
+      pl_clk0 => pl_clk0,
       test_adc_clk => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 4)),
       test_adc_in => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 32)),
       test_adc2_in => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 32)),

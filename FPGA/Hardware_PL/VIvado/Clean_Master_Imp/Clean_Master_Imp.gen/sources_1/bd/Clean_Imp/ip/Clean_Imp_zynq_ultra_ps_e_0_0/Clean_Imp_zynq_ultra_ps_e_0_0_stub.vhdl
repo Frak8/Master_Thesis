@@ -2,10 +2,10 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Sun Feb 22 18:20:57 2026
--- Host        : amir running 64-bit Ubuntu 22.04.5 LTS
--- Command     : write_vhdl -force -mode synth_stub -rename_top Clean_Imp_zynq_ultra_ps_e_0_0 -prefix
---               Clean_Imp_zynq_ultra_ps_e_0_0_ Clean_Imp_zynq_ultra_ps_e_0_0_stub.vhdl
+-- Date        : Wed May  6 13:31:22 2026
+-- Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
+-- Command     : write_vhdl -force -mode synth_stub
+--               /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_zynq_ultra_ps_e_0_0/Clean_Imp_zynq_ultra_ps_e_0_0_stub.vhdl
 -- Design      : Clean_Imp_zynq_ultra_ps_e_0_0
 -- Purpose     : Stub declaration of top-level module interface
 -- Device      : xczu3eg-sfvc784-1-i
@@ -55,48 +55,49 @@ entity Clean_Imp_zynq_ultra_ps_e_0_0 is
     maxigp2_rready : out STD_LOGIC;
     maxigp2_awqos : out STD_LOGIC_VECTOR ( 3 downto 0 );
     maxigp2_arqos : out STD_LOGIC_VECTOR ( 3 downto 0 );
-    saxihp1_fpd_aclk : in STD_LOGIC;
-    saxigp3_aruser : in STD_LOGIC;
-    saxigp3_awuser : in STD_LOGIC;
-    saxigp3_awid : in STD_LOGIC_VECTOR ( 5 downto 0 );
-    saxigp3_awaddr : in STD_LOGIC_VECTOR ( 48 downto 0 );
-    saxigp3_awlen : in STD_LOGIC_VECTOR ( 7 downto 0 );
-    saxigp3_awsize : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    saxigp3_awburst : in STD_LOGIC_VECTOR ( 1 downto 0 );
-    saxigp3_awlock : in STD_LOGIC;
-    saxigp3_awcache : in STD_LOGIC_VECTOR ( 3 downto 0 );
-    saxigp3_awprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    saxigp3_awvalid : in STD_LOGIC;
-    saxigp3_awready : out STD_LOGIC;
-    saxigp3_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
-    saxigp3_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
-    saxigp3_wlast : in STD_LOGIC;
-    saxigp3_wvalid : in STD_LOGIC;
-    saxigp3_wready : out STD_LOGIC;
-    saxigp3_bid : out STD_LOGIC_VECTOR ( 5 downto 0 );
-    saxigp3_bresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
-    saxigp3_bvalid : out STD_LOGIC;
-    saxigp3_bready : in STD_LOGIC;
-    saxigp3_arid : in STD_LOGIC_VECTOR ( 5 downto 0 );
-    saxigp3_araddr : in STD_LOGIC_VECTOR ( 48 downto 0 );
-    saxigp3_arlen : in STD_LOGIC_VECTOR ( 7 downto 0 );
-    saxigp3_arsize : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    saxigp3_arburst : in STD_LOGIC_VECTOR ( 1 downto 0 );
-    saxigp3_arlock : in STD_LOGIC;
-    saxigp3_arcache : in STD_LOGIC_VECTOR ( 3 downto 0 );
-    saxigp3_arprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    saxigp3_arvalid : in STD_LOGIC;
-    saxigp3_arready : out STD_LOGIC;
-    saxigp3_rid : out STD_LOGIC_VECTOR ( 5 downto 0 );
-    saxigp3_rdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
-    saxigp3_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
-    saxigp3_rlast : out STD_LOGIC;
-    saxigp3_rvalid : out STD_LOGIC;
-    saxigp3_rready : in STD_LOGIC;
-    saxigp3_awqos : in STD_LOGIC_VECTOR ( 3 downto 0 );
-    saxigp3_arqos : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    saxihpc0_fpd_aclk : in STD_LOGIC;
+    saxigp0_aruser : in STD_LOGIC;
+    saxigp0_awuser : in STD_LOGIC;
+    saxigp0_awid : in STD_LOGIC_VECTOR ( 5 downto 0 );
+    saxigp0_awaddr : in STD_LOGIC_VECTOR ( 48 downto 0 );
+    saxigp0_awlen : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    saxigp0_awsize : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    saxigp0_awburst : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    saxigp0_awlock : in STD_LOGIC;
+    saxigp0_awcache : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    saxigp0_awprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    saxigp0_awvalid : in STD_LOGIC;
+    saxigp0_awready : out STD_LOGIC;
+    saxigp0_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    saxigp0_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    saxigp0_wlast : in STD_LOGIC;
+    saxigp0_wvalid : in STD_LOGIC;
+    saxigp0_wready : out STD_LOGIC;
+    saxigp0_bid : out STD_LOGIC_VECTOR ( 5 downto 0 );
+    saxigp0_bresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    saxigp0_bvalid : out STD_LOGIC;
+    saxigp0_bready : in STD_LOGIC;
+    saxigp0_arid : in STD_LOGIC_VECTOR ( 5 downto 0 );
+    saxigp0_araddr : in STD_LOGIC_VECTOR ( 48 downto 0 );
+    saxigp0_arlen : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    saxigp0_arsize : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    saxigp0_arburst : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    saxigp0_arlock : in STD_LOGIC;
+    saxigp0_arcache : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    saxigp0_arprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    saxigp0_arvalid : in STD_LOGIC;
+    saxigp0_arready : out STD_LOGIC;
+    saxigp0_rid : out STD_LOGIC_VECTOR ( 5 downto 0 );
+    saxigp0_rdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    saxigp0_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    saxigp0_rlast : out STD_LOGIC;
+    saxigp0_rvalid : out STD_LOGIC;
+    saxigp0_rready : in STD_LOGIC;
+    saxigp0_awqos : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    saxigp0_arqos : in STD_LOGIC_VECTOR ( 3 downto 0 );
     pl_ps_irq0 : in STD_LOGIC_VECTOR ( 1 downto 0 );
-    pl_resetn0 : out STD_LOGIC
+    pl_resetn0 : out STD_LOGIC;
+    pl_clk0 : out STD_LOGIC
   );
 
 end Clean_Imp_zynq_ultra_ps_e_0_0;
@@ -105,7 +106,7 @@ architecture stub of Clean_Imp_zynq_ultra_ps_e_0_0 is
 attribute syn_black_box : boolean;
 attribute black_box_pad_pin : string;
 attribute syn_black_box of stub : architecture is true;
-attribute black_box_pad_pin of stub : architecture is "maxihpm0_lpd_aclk,maxigp2_awid[15:0],maxigp2_awaddr[39:0],maxigp2_awlen[7:0],maxigp2_awsize[2:0],maxigp2_awburst[1:0],maxigp2_awlock,maxigp2_awcache[3:0],maxigp2_awprot[2:0],maxigp2_awvalid,maxigp2_awuser[15:0],maxigp2_awready,maxigp2_wdata[31:0],maxigp2_wstrb[3:0],maxigp2_wlast,maxigp2_wvalid,maxigp2_wready,maxigp2_bid[15:0],maxigp2_bresp[1:0],maxigp2_bvalid,maxigp2_bready,maxigp2_arid[15:0],maxigp2_araddr[39:0],maxigp2_arlen[7:0],maxigp2_arsize[2:0],maxigp2_arburst[1:0],maxigp2_arlock,maxigp2_arcache[3:0],maxigp2_arprot[2:0],maxigp2_arvalid,maxigp2_aruser[15:0],maxigp2_arready,maxigp2_rid[15:0],maxigp2_rdata[31:0],maxigp2_rresp[1:0],maxigp2_rlast,maxigp2_rvalid,maxigp2_rready,maxigp2_awqos[3:0],maxigp2_arqos[3:0],saxihp1_fpd_aclk,saxigp3_aruser,saxigp3_awuser,saxigp3_awid[5:0],saxigp3_awaddr[48:0],saxigp3_awlen[7:0],saxigp3_awsize[2:0],saxigp3_awburst[1:0],saxigp3_awlock,saxigp3_awcache[3:0],saxigp3_awprot[2:0],saxigp3_awvalid,saxigp3_awready,saxigp3_wdata[63:0],saxigp3_wstrb[7:0],saxigp3_wlast,saxigp3_wvalid,saxigp3_wready,saxigp3_bid[5:0],saxigp3_bresp[1:0],saxigp3_bvalid,saxigp3_bready,saxigp3_arid[5:0],saxigp3_araddr[48:0],saxigp3_arlen[7:0],saxigp3_arsize[2:0],saxigp3_arburst[1:0],saxigp3_arlock,saxigp3_arcache[3:0],saxigp3_arprot[2:0],saxigp3_arvalid,saxigp3_arready,saxigp3_rid[5:0],saxigp3_rdata[63:0],saxigp3_rresp[1:0],saxigp3_rlast,saxigp3_rvalid,saxigp3_rready,saxigp3_awqos[3:0],saxigp3_arqos[3:0],pl_ps_irq0[1:0],pl_resetn0";
+attribute black_box_pad_pin of stub : architecture is "maxihpm0_lpd_aclk,maxigp2_awid[15:0],maxigp2_awaddr[39:0],maxigp2_awlen[7:0],maxigp2_awsize[2:0],maxigp2_awburst[1:0],maxigp2_awlock,maxigp2_awcache[3:0],maxigp2_awprot[2:0],maxigp2_awvalid,maxigp2_awuser[15:0],maxigp2_awready,maxigp2_wdata[31:0],maxigp2_wstrb[3:0],maxigp2_wlast,maxigp2_wvalid,maxigp2_wready,maxigp2_bid[15:0],maxigp2_bresp[1:0],maxigp2_bvalid,maxigp2_bready,maxigp2_arid[15:0],maxigp2_araddr[39:0],maxigp2_arlen[7:0],maxigp2_arsize[2:0],maxigp2_arburst[1:0],maxigp2_arlock,maxigp2_arcache[3:0],maxigp2_arprot[2:0],maxigp2_arvalid,maxigp2_aruser[15:0],maxigp2_arready,maxigp2_rid[15:0],maxigp2_rdata[31:0],maxigp2_rresp[1:0],maxigp2_rlast,maxigp2_rvalid,maxigp2_rready,maxigp2_awqos[3:0],maxigp2_arqos[3:0],saxihpc0_fpd_aclk,saxigp0_aruser,saxigp0_awuser,saxigp0_awid[5:0],saxigp0_awaddr[48:0],saxigp0_awlen[7:0],saxigp0_awsize[2:0],saxigp0_awburst[1:0],saxigp0_awlock,saxigp0_awcache[3:0],saxigp0_awprot[2:0],saxigp0_awvalid,saxigp0_awready,saxigp0_wdata[63:0],saxigp0_wstrb[7:0],saxigp0_wlast,saxigp0_wvalid,saxigp0_wready,saxigp0_bid[5:0],saxigp0_bresp[1:0],saxigp0_bvalid,saxigp0_bready,saxigp0_arid[5:0],saxigp0_araddr[48:0],saxigp0_arlen[7:0],saxigp0_arsize[2:0],saxigp0_arburst[1:0],saxigp0_arlock,saxigp0_arcache[3:0],saxigp0_arprot[2:0],saxigp0_arvalid,saxigp0_arready,saxigp0_rid[5:0],saxigp0_rdata[63:0],saxigp0_rresp[1:0],saxigp0_rlast,saxigp0_rvalid,saxigp0_rready,saxigp0_awqos[3:0],saxigp0_arqos[3:0],pl_ps_irq0[1:0],pl_resetn0,pl_clk0";
 attribute x_core_info : string;
 attribute x_core_info of stub : architecture is "zynq_ultra_ps_e_v3_5_3_zynq_ultra_ps_e,Vivado 2024.1";
 begin

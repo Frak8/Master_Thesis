@@ -53,14 +53,14 @@
 //  Output     Output      Phase    Duty Cycle   Pk-to-Pk     Phase
 //   Clock     Freq (MHz)  (degrees)    (%)     Jitter (ps)  Error (ps)
 //----------------------------------------------------------------------------
-// Clock_125__125.00000______0.000______50.0_______92.548_____76.967
-// Clock_200__300.00000______0.000______50.0_______79.341_____76.967
-// Clock_100__100.00000______0.000______50.0_______96.283_____76.967
+// Clock_125__125.00000______0.000______50.0_______91.406_____73.186
+// Clock_200__300.00000______0.000______50.0_______77.345_____73.186
+// Clock_100__100.00000______0.000______50.0_______95.390_____73.186
 //
 //----------------------------------------------------------------------------
 // Input Clock   Freq (MHz)    Input Jitter (UI)
 //----------------------------------------------------------------------------
-// __primary_____________100____________0.010
+// __primary_____________200____________0.010
 
 `timescale 1ps/1ps
 
@@ -73,15 +73,17 @@ module Clean_Imp_clk_wiz_0_0_clk_wiz
   output        Clock_100,
   // Status and control signals
   output        locked,
-  input         clk_in1
+  input         clk_in1_p,
+  input         clk_in1_n
  );
   // Input buffering
   //------------------------------------
 wire clk_in1_Clean_Imp_clk_wiz_0_0;
 wire clk_in2_Clean_Imp_clk_wiz_0_0;
-  IBUF clkin1_ibuf
-   (.O (clk_in1_Clean_Imp_clk_wiz_0_0),
-    .I (clk_in1));
+  IBUFDS clkin1_ibufds
+   (.O  (clk_in1_Clean_Imp_clk_wiz_0_0),
+    .I  (clk_in1_p),
+    .IB (clk_in1_n));
 
 
 
@@ -127,7 +129,7 @@ wire clk_in2_Clean_Imp_clk_wiz_0_0;
     .COMPENSATION         ("AUTO"),
     .STARTUP_WAIT         ("FALSE"),
     .DIVCLK_DIVIDE        (1),
-    .CLKFBOUT_MULT_F      (15.000),
+    .CLKFBOUT_MULT_F      (7.500),
     .CLKFBOUT_PHASE       (0.000),
     .CLKFBOUT_USE_FINE_PS ("FALSE"),
     .CLKOUT0_DIVIDE_F     (12.000),
@@ -142,7 +144,7 @@ wire clk_in2_Clean_Imp_clk_wiz_0_0;
     .CLKOUT2_PHASE        (0.000),
     .CLKOUT2_DUTY_CYCLE   (0.500),
     .CLKOUT2_USE_FINE_PS  ("FALSE"),
-    .CLKIN1_PERIOD        (10.000))
+    .CLKIN1_PERIOD        (5.000))
   
   mmcme4_adv_inst
     // Output clocks

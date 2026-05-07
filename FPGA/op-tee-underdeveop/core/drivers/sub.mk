@@ -68,3 +68,4 @@ subdirs-y += wdt
 subdirs-y += rtc
 subdirs-y += tpm2
 subdirs-y += cem
+subdirs-y += dma

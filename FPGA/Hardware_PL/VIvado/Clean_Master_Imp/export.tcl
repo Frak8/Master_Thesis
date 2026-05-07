@@ -5,7 +5,7 @@ set base_name "Clean_Imp_wrapper"
 set script_dir [file dirname [file normalize [info script]]]
 
 # Output directory relative to the script
-set out_dir [file normalize [file join $script_dir ../../../Software_PS/Run_TEE/FirstTest/hardware]]
+set out_dir [file normalize [file join $script_dir ../../../Run_TEE/FirstTest/hardware]]
 
 # Make sure directory exists
 file mkdir $out_dir

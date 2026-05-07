@@ -7,11 +7,35 @@
 #include <mm/vm.h>
 #include <tee_api_defines.h>
 #include <trace.h>
+#include <tee/cache.h>
 
 #define MMPTA_CMD_REGISTER_BUFS 0
 
-#define MMPTA_UUID { 0x7a9f0001, 0x3333, 0x4444, \
-	{ 0xaa, 0xbb, 0xcc, 0xdd, 0x11, 0x22, 0x33, 0x44 } }
+#define MMPTA_UUID \
+	{ 0x7a9f0001, 0x3333, 0x4444, \
+	  { 0xaa, 0xbb, 0xcc, 0xdd, 0x11, 0x22, 0x33, 0x44 } }
+
+// static void dump_pa_words(const char *name, paddr_t pa, size_t len)
+// {
+// 	vaddr_t va = 0;
+// 	volatile uint32_t *p = NULL;
+// 	size_t i = 0;
+
+// 	va = (vaddr_t)core_mmu_add_mapping(MEM_AREA_RAM_SEC, pa, len);
+// 	if (!va) {
+// 		EMSG("MMPTA: %s add_mapping failed pa=0x%lx",
+// 		     name, (unsigned long)pa);
+// 		return;
+// 	}
+
+// 	p = (volatile uint32_t *)va;
+
+// 	IMSG("MMPTA: %s PA dump pa=0x%lx va=0x%lx",
+// 	     name, (unsigned long)pa, (unsigned long)va);
+
+// 	for (i = 0; i < 4; i++)
+// 		IMSG("MMPTA: %s PA[%zu]=0x%08x", name, i, p[i]);
+// }
 
 static TEE_Result get_one_page_pa(void *buf, uint32_t size, paddr_t *pa)
 {
@@ -28,8 +52,11 @@ static TEE_Result get_one_page_pa(void *buf, uint32_t size, paddr_t *pa)
 	if (size > SMALL_PAGE_SIZE)
 		return TEE_ERROR_BAD_PARAMETERS;
 
-	if ((va & SMALL_PAGE_MASK) + size > SMALL_PAGE_SIZE)
+	if ((va & SMALL_PAGE_MASK) + size > SMALL_PAGE_SIZE) {
+		EMSG("MMPTA: buffer crosses page va=%p size=0x%x",
+		     buf, size);
 		return TEE_ERROR_BAD_PARAMETERS;
+	}
 
 	if (!tsd || !is_user_ta_ctx(tsd->ctx))
 		return TEE_ERROR_ACCESS_DENIED;
@@ -56,8 +83,8 @@ static TEE_Result register_bufs(uint32_t param_types,
 {
 	uint32_t exp = TEE_PARAM_TYPES(TEE_PARAM_TYPE_MEMREF_INPUT,
 				       TEE_PARAM_TYPE_MEMREF_INPUT,
-				       TEE_PARAM_TYPE_NONE,
-				       TEE_PARAM_TYPE_NONE);
+				       TEE_PARAM_TYPE_VALUE_OUTPUT,
+				       TEE_PARAM_TYPE_VALUE_OUTPUT);
 	TEE_Result res = TEE_SUCCESS;
 	paddr_t tx_pa = 0;
 	paddr_t rx_pa = 0;
@@ -84,6 +111,28 @@ static TEE_Result register_bufs(uint32_t param_types,
 	     (unsigned long)tx_pa, params[0].memref.size);
 	IMSG("MMPTA: RX pa=0x%lx size=0x%x",
 	     (unsigned long)rx_pa, params[1].memref.size);
+	IMSG("MMPTA: flushing TX from PTA va=%p size=0x%x",
+     params[0].memref.buffer, params[0].memref.size);
+
+	res = cache_operation(TEE_CACHEFLUSH,
+				params[0].memref.buffer,
+				params[0].memref.size);
+	if (res != TEE_SUCCESS) {
+		EMSG("MMPTA: TX cache flush failed res=0x%x", res);
+		return res;
+	}
+
+	__asm__ volatile("dsb sy" ::: "memory");
+
+IMSG("MMPTA: TX cache flushed from PTA");
+	// dump_pa_words("TX", tx_pa, params[0].memref.size);
+	// dump_pa_words("RX", rx_pa, params[1].memref.size);
+
+	params[2].value.a = (uint32_t)tx_pa;
+	params[2].value.b = (uint32_t)(tx_pa >> 32);
+
+	params[3].value.a = (uint32_t)rx_pa;
+	params[3].value.b = (uint32_t)(rx_pa >> 32);
 
 	return TEE_SUCCESS;
 }
