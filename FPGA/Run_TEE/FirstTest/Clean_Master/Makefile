@@ -1,0 +1,127 @@
+SHELL := /bin/bash
+
+PETALINUX_ENV := /opt/pkg/petalinux/petalinux_2023/settings.sh
+VIVADO_ENV    := $(HOME)/Install_Xilinx/2024.1/Vivado/2024.1/settings64.sh
+
+BOARD_IP   ?= 10.17.130.168
+BOARD_USER ?= petalinux
+BOARD_PASS ?= 1234
+
+CTRL_IP   ?= 10.17.130.212
+CTRL_USER ?= amir
+CTRL_PASS ?= 1234
+
+BOOT_BIN := images/linux/BOOT.BIN
+RPM_DIR  := build/tmp/deploy/rpm/zynqmp_generic_xczu3eg
+TA1_RPM  := $(RPM_DIR)/optee-ta1-1.0-r0.*.zynqmp_generic_xczu3eg.rpm
+
+.PHONY: help env ta1 optee bootargs code-optee code-ta1 install install-ta1 copy-boot hash-boot on off
+
+help:
+	@echo ""
+	@echo "Available commands:"
+	@echo ""
+	@echo "  make env"
+	@echo "      Source PetaLinux and Vivado environments"
+	@echo ""
+	@echo "  make ta1"
+	@echo "      Clean and build optee-ta1"
+	@echo ""
+	@echo "  make optee"
+	@echo "      Clean optee-os, build optee-os, and generate BOOT.BIN"
+	@echo ""
+	@echo "  make bootargs"
+	@echo "      Generate BOOT.BIN using boot_tee.bif"
+	@echo ""
+	@echo "  make code-optee"
+	@echo "      Open OP-TEE OS source in VS Code"
+	@echo ""
+	@echo "  make code-ta1"
+	@echo "      Open optee-ta1 recipe/source in VS Code"
+	@echo ""
+	@echo "  make install"
+	@echo "      Install TA1, copy BOOT.BIN, and compare hash"
+	@echo ""
+	@echo "  make on"
+	@echo "      Turn board ON using board controller"
+	@echo ""
+	@echo "  make off"
+	@echo "      Turn board OFF using board controller"
+	@echo ""
+	@echo "Current settings:"
+	@echo "  BOARD_IP   = $(BOARD_IP)"
+	@echo "  BOARD_USER = $(BOARD_USER)"
+	@echo "  CTRL_IP    = $(CTRL_IP)"
+	@echo "  CTRL_USER  = $(CTRL_USER)"
+	@echo ""
+	@echo "To change IP temporarily:"
+	@echo "  make install BOARD_IP=10.17.130.xxx"
+	@echo "  make on CTRL_IP=10.17.130.xxx"
+	@echo ""
+
+env:
+	@source $(PETALINUX_ENV) && \
+	source $(VIVADO_ENV) && \
+	echo "Environment loaded successfully"
+
+ta1:
+	@source $(PETALINUX_ENV) && \
+	source $(VIVADO_ENV) && \
+	echo "Cleaning optee-ta1..." && \
+	petalinux-build -c optee-ta1 -x cleansstate && \
+	echo "Building optee-ta1..." && \
+	petalinux-build -c optee-ta1
+
+optee:
+	@source $(PETALINUX_ENV) && \
+	source $(VIVADO_ENV) && \
+	echo "Cleaning optee-os..." && \
+	petalinux-build -c optee-os -x cleansstate && \
+	echo "Building optee-os..." && \
+	petalinux-build -c optee-os && \
+	echo "Generating BOOT.BIN..." && \
+	bootgen -arch zynqmp -image ./boot_tee.bif -w -o ./images/linux/BOOT.BIN
+
+bootargs:
+	@source $(PETALINUX_ENV) && \
+	source $(VIVADO_ENV) && \
+	echo "Generating BOOT.BIN..." && \
+	bootgen -arch zynqmp -image ./boot_tee.bif -w -o ./images/linux/BOOT.BIN
+
+code-optee:
+	code /home/user/Project/Master_Thesis/FPGA/Run_TEE/FirstTest/Clean_Master/components/yocto/workspace/sources/optee-os
+
+code-ta1:
+	code project-spec/meta-user/recipes-apps/optee-ta1/
+
+install: install-ta1 copy-boot hash-boot
+
+install-ta1:
+	@source $(PETALINUX_ENV) && \
+	source $(VIVADO_ENV) && \
+	echo "Copying TA1 RPM to $(BOARD_USER)@$(BOARD_IP)..." && \
+	scp $(TA1_RPM) $(BOARD_USER)@$(BOARD_IP):/home/$(BOARD_USER)/ && \
+	echo "Running install-ta1.sh on board..." && \
+	ssh $(BOARD_USER)@$(BOARD_IP) "cd /home/$(BOARD_USER) && echo '$(BOARD_PASS)' | sudo -S ./install-ta1.sh"
+
+copy-boot:
+	@source $(PETALINUX_ENV) && \
+	source $(VIVADO_ENV) && \
+	echo "Copying BOOT.BIN to board home..." && \
+	scp $(BOOT_BIN) $(BOARD_USER)@$(BOARD_IP):/home/$(BOARD_USER)/BOOT.BIN && \
+	echo "Replacing BOOT.BIN on SD boot partition..." && \
+	ssh $(BOARD_USER)@$(BOARD_IP) "echo '$(BOARD_PASS)' | sudo -S rm -f /run/media/BOOT-mmcblk1p1/BOOT.BIN && echo '$(BOARD_PASS)' | sudo -S cp /home/$(BOARD_USER)/BOOT.BIN /run/media/BOOT-mmcblk1p1/BOOT.BIN && sync"
+
+hash-boot:
+	@echo "Local BOOT.BIN hash:" && \
+	sha256sum $(BOOT_BIN) && \
+	echo "Board BOOT.BIN hash:" && \
+	ssh $(BOARD_USER)@$(BOARD_IP) "echo '$(BOARD_PASS)' | sudo -S sha256sum /run/media/BOOT-mmcblk1p1/BOOT.BIN"
+
+on:
+	@echo "Turning board ON via controller $(CTRL_USER)@$(CTRL_IP)..." && \
+	ssh $(CTRL_USER)@$(CTRL_IP) "echo '$(CTRL_PASS)' | sudo -S board on"
+
+off:
+	@echo "Turning board OFF via controller $(CTRL_USER)@$(CTRL_IP)..." && \
+	ssh $(CTRL_USER)@$(CTRL_IP) "echo '$(CTRL_PASS)' | sudo -S board off"
