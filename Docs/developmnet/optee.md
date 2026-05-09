@@ -19,3 +19,6 @@ optee_os/
 ├── mk/                    # build system
 └── out/                   # build output
 ```
+
+in thsi section i try to wriet every thinsg after ward here.
+
