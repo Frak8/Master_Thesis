@@ -18,6 +18,7 @@ the_ROM_image:
   /* enable authentication, but do not check the PPK with the hash stored in the eFuse, this
    * makes it possible to test authentication without having to blow the RSA_EN fuse. */
   [fsbl_config] bh_auth_enable
+  [init] regs.init
 
   /**** --- first stage bootloader settings --- ****/
   [

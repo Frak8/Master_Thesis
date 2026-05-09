@@ -2,8 +2,9 @@ SHELL := /bin/bash
 
 PETALINUX_ENV := /opt/pkg/petalinux/petalinux_2023/settings.sh
 VIVADO_ENV    := $(HOME)/Install_Xilinx/2024.1/Vivado/2024.1/settings64.sh
+BIT_FILE := Clean_master_hardawre/Clean_Master_Imp.runs/impl_1/Clean_Imp_wrapper.bit
 
-BOARD_IP   ?= 10.17.130.168
+BOARD_IP   ?= 10.17.130.169
 BOARD_USER ?= petalinux
 BOARD_PASS ?= 1234
 
@@ -15,7 +16,7 @@ BOOT_BIN := images/linux/BOOT.BIN
 RPM_DIR  := build/tmp/deploy/rpm/zynqmp_generic_xczu3eg
 TA1_RPM  := $(RPM_DIR)/optee-ta1-1.0-r0.*.zynqmp_generic_xczu3eg.rpm
 
-.PHONY: help env ta1 optee bootargs code-optee code-ta1 install install-ta1 copy-boot hash-boot on off
+.PHONY: help env ta1 optee bootargs code-optee code-ta1 install install-ta1 copy-boot hash-boot bit on off
 
 help:
 	@echo ""
@@ -58,6 +59,9 @@ help:
 	@echo "  make install BOARD_IP=10.17.130.xxx"
 	@echo "  make on CTRL_IP=10.17.130.xxx"
 	@echo ""
+	@echo "  make bit"
+	@echo "      Copy bitstream to board and program FPGA using fpgautil"
+	@echo ""
 
 env:
 	@source $(PETALINUX_ENV) && \
@@ -94,11 +98,13 @@ code-optee:
 code-ta1:
 	code project-spec/meta-user/recipes-apps/optee-ta1/
 
-install: install-ta1 copy-boot hash-boot
+install: install-ta1 bit copy-boot hash-boot
 
 install-ta1:
 	@source $(PETALINUX_ENV) && \
 	source $(VIVADO_ENV) && \
+	echo "Removing old TA1 RPM files from board..." && \
+	ssh $(BOARD_USER)@$(BOARD_IP) "rm -f /home/petalinux/optee-ta1-1.0-*" && \
 	echo "Copying TA1 RPM to $(BOARD_USER)@$(BOARD_IP)..." && \
 	scp $(TA1_RPM) $(BOARD_USER)@$(BOARD_IP):/home/$(BOARD_USER)/ && \
 	echo "Running install-ta1.sh on board..." && \
@@ -125,3 +131,12 @@ on:
 off:
 	@echo "Turning board OFF via controller $(CTRL_USER)@$(CTRL_IP)..." && \
 	ssh $(CTRL_USER)@$(CTRL_IP) "echo '$(CTRL_PASS)' | sudo -S board off"
+bit:
+	@source $(PETALINUX_ENV) && \
+	source $(VIVADO_ENV) && \
+	echo "Removing old bitstream files from board..." && \
+	ssh $(BOARD_USER)@$(BOARD_IP) "rm -f /home/$(BOARD_USER)/Clean_Imp_wrapper.bit /home/$(BOARD_USER)/*.bit" && \
+	echo "Copying bitstream to $(BOARD_USER)@$(BOARD_IP)..." && \
+	scp $(BIT_FILE) $(BOARD_USER)@$(BOARD_IP):/home/$(BOARD_USER)/Clean_Imp_wrapper.bit && \
+	echo "Programming FPGA with fpgautil..." && \
+	ssh $(BOARD_USER)@$(BOARD_IP) "cd /home/$(BOARD_USER) && echo '$(BOARD_PASS)' | sudo -S fpgautil -b Clean_Imp_wrapper.bit"	
