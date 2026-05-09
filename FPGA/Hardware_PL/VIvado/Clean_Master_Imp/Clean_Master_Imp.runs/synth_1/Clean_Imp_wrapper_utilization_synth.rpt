@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-| Date         : Wed May  6 16:11:21 2026
+| Date         : Sat May  9 11:06:01 2026
 | Host         : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 | Command      : report_utilization -file Clean_Imp_wrapper_utilization_synth.rpt -pb Clean_Imp_wrapper_utilization_synth.pb
 | Design       : Clean_Imp_wrapper
@@ -165,17 +165,16 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | Clean_Imp_zynq_ultra_ps_e_0_0        |    1 |
 | Clean_Imp_xbar_5                     |    1 |
 | Clean_Imp_xbar_4                     |    1 |
-| Clean_Imp_vio_1_0                    |    1 |
 | Clean_Imp_vio_0_2                    |    1 |
 | Clean_Imp_udp_top_0_0                |    1 |
 | Clean_Imp_system_ila_1_1             |    1 |
 | Clean_Imp_system_ila_0_2             |    1 |
 | Clean_Imp_system_ila_0_0             |    1 |
 | Clean_Imp_smartconnect_0_0           |    1 |
-| Clean_Imp_s01_regslice_111           |    1 |
-| Clean_Imp_s01_regslice_110           |    1 |
-| Clean_Imp_s00_regslice_111           |    1 |
-| Clean_Imp_s00_regslice_110           |    1 |
+| Clean_Imp_s01_regslice_115           |    1 |
+| Clean_Imp_s01_regslice_114           |    1 |
+| Clean_Imp_s00_regslice_115           |    1 |
+| Clean_Imp_s00_regslice_114           |    1 |
 | Clean_Imp_proc_sys_reset_100_0       |    1 |
 | Clean_Imp_proc_sys_reset_0_0         |    1 |
 | Clean_Imp_mac_ip_encode_0_0          |    1 |

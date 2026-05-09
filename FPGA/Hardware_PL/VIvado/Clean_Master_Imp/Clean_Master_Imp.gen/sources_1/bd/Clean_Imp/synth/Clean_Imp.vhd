@@ -2,7 +2,7 @@
 --Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------
 --Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
---Date        : Wed May  6 16:06:25 2026
+--Date        : Sat May  9 11:02:13 2026
 --Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 --Command     : generate_target Clean_Imp.bd
 --Design      : Clean_Imp
@@ -1211,7 +1211,7 @@ entity s00_couplers_imp_5PA1YC is
 end s00_couplers_imp_5PA1YC;
 
 architecture STRUCTURE of s00_couplers_imp_5PA1YC is
-  component Clean_Imp_s00_regslice_111 is
+  component Clean_Imp_s00_regslice_115 is
   port (
     aclk : in STD_LOGIC;
     aresetn : in STD_LOGIC;
@@ -1228,7 +1228,7 @@ architecture STRUCTURE of s00_couplers_imp_5PA1YC is
     m_axis_tkeep : out STD_LOGIC_VECTOR ( 7 downto 0 );
     m_axis_tlast : out STD_LOGIC
   );
-  end component Clean_Imp_s00_regslice_111;
+  end component Clean_Imp_s00_regslice_115;
   signal s00_couplers_to_s00_regslice_TDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal s00_couplers_to_s00_regslice_TKEEP : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal s00_couplers_to_s00_regslice_TLAST : STD_LOGIC;
@@ -1254,7 +1254,7 @@ begin
   s00_couplers_to_s00_regslice_TSTRB(7 downto 0) <= S_AXIS_tstrb(7 downto 0);
   s00_couplers_to_s00_regslice_TVALID <= S_AXIS_tvalid;
   s00_regslice_to_s00_couplers_TREADY <= M_AXIS_tready;
-s00_regslice: component Clean_Imp_s00_regslice_111
+s00_regslice: component Clean_Imp_s00_regslice_115
      port map (
       aclk => S_AXIS_ACLK,
       aresetn => S_AXIS_ARESETN,
@@ -1607,7 +1607,7 @@ entity s00_couplers_imp_FJQ4EB is
 end s00_couplers_imp_FJQ4EB;
 
 architecture STRUCTURE of s00_couplers_imp_FJQ4EB is
-  component Clean_Imp_s00_regslice_110 is
+  component Clean_Imp_s00_regslice_114 is
   port (
     aclk : in STD_LOGIC;
     aresetn : in STD_LOGIC;
@@ -1624,7 +1624,7 @@ architecture STRUCTURE of s00_couplers_imp_FJQ4EB is
     m_axis_tkeep : out STD_LOGIC_VECTOR ( 7 downto 0 );
     m_axis_tlast : out STD_LOGIC
   );
-  end component Clean_Imp_s00_regslice_110;
+  end component Clean_Imp_s00_regslice_114;
   signal s00_couplers_to_s00_regslice_TDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal s00_couplers_to_s00_regslice_TKEEP : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal s00_couplers_to_s00_regslice_TLAST : STD_LOGIC_VECTOR ( 0 to 0 );
@@ -1650,7 +1650,7 @@ begin
   s00_couplers_to_s00_regslice_TSTRB(7 downto 0) <= S_AXIS_tstrb(7 downto 0);
   s00_couplers_to_s00_regslice_TVALID <= S_AXIS_tvalid;
   s00_regslice_to_s00_couplers_TREADY <= M_AXIS_tready;
-s00_regslice: component Clean_Imp_s00_regslice_110
+s00_regslice: component Clean_Imp_s00_regslice_114
      port map (
       aclk => S_AXIS_ACLK,
       aresetn => S_AXIS_ARESETN,
@@ -1694,7 +1694,7 @@ entity s01_couplers_imp_1I85K58 is
 end s01_couplers_imp_1I85K58;
 
 architecture STRUCTURE of s01_couplers_imp_1I85K58 is
-  component Clean_Imp_s01_regslice_111 is
+  component Clean_Imp_s01_regslice_115 is
   port (
     aclk : in STD_LOGIC;
     aresetn : in STD_LOGIC;
@@ -1711,7 +1711,7 @@ architecture STRUCTURE of s01_couplers_imp_1I85K58 is
     m_axis_tkeep : out STD_LOGIC_VECTOR ( 7 downto 0 );
     m_axis_tlast : out STD_LOGIC
   );
-  end component Clean_Imp_s01_regslice_111;
+  end component Clean_Imp_s01_regslice_115;
   signal s01_couplers_to_s01_regslice_TDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal s01_couplers_to_s01_regslice_TKEEP : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal s01_couplers_to_s01_regslice_TLAST : STD_LOGIC_VECTOR ( 0 to 0 );
@@ -1737,7 +1737,7 @@ begin
   s01_couplers_to_s01_regslice_TSTRB(7 downto 0) <= S_AXIS_tstrb(7 downto 0);
   s01_couplers_to_s01_regslice_TVALID <= S_AXIS_tvalid;
   s01_regslice_to_s01_couplers_TREADY <= M_AXIS_tready;
-s01_regslice: component Clean_Imp_s01_regslice_111
+s01_regslice: component Clean_Imp_s01_regslice_115
      port map (
       aclk => S_AXIS_ACLK,
       aresetn => S_AXIS_ARESETN,
@@ -1781,7 +1781,7 @@ entity s01_couplers_imp_1UKHZ17 is
 end s01_couplers_imp_1UKHZ17;
 
 architecture STRUCTURE of s01_couplers_imp_1UKHZ17 is
-  component Clean_Imp_s01_regslice_110 is
+  component Clean_Imp_s01_regslice_114 is
   port (
     aclk : in STD_LOGIC;
     aresetn : in STD_LOGIC;
@@ -1798,7 +1798,7 @@ architecture STRUCTURE of s01_couplers_imp_1UKHZ17 is
     m_axis_tkeep : out STD_LOGIC_VECTOR ( 7 downto 0 );
     m_axis_tlast : out STD_LOGIC
   );
-  end component Clean_Imp_s01_regslice_110;
+  end component Clean_Imp_s01_regslice_114;
   signal s01_couplers_to_s01_regslice_TDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal s01_couplers_to_s01_regslice_TKEEP : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal s01_couplers_to_s01_regslice_TLAST : STD_LOGIC_VECTOR ( 0 to 0 );
@@ -1824,7 +1824,7 @@ begin
   s01_couplers_to_s01_regslice_TSTRB(7 downto 0) <= S_AXIS_tstrb(7 downto 0);
   s01_couplers_to_s01_regslice_TVALID <= S_AXIS_tvalid;
   s01_regslice_to_s01_couplers_TREADY <= M_AXIS_tready;
-s01_regslice: component Clean_Imp_s01_regslice_110
+s01_regslice: component Clean_Imp_s01_regslice_114
      port map (
       aclk => S_AXIS_ACLK,
       aresetn => S_AXIS_ARESETN,
@@ -2313,13 +2313,13 @@ architecture STRUCTURE of Clean_Imp_axis_interconnect_0_0 is
     s_decode_err : out STD_LOGIC_VECTOR ( 1 downto 0 )
   );
   end component Clean_Imp_xbar_4;
-  component Clean_Imp_s_arb_req_suppress_concat_110 is
+  component Clean_Imp_s_arb_req_suppress_concat_114 is
   port (
     In0 : in STD_LOGIC_VECTOR ( 0 to 0 );
     In1 : in STD_LOGIC_VECTOR ( 0 to 0 );
     dout : out STD_LOGIC_VECTOR ( 1 downto 0 )
   );
-  end component Clean_Imp_s_arb_req_suppress_concat_110;
+  end component Clean_Imp_s_arb_req_suppress_concat_114;
   signal axis_interconnect_0_ACLK_net : STD_LOGIC;
   signal axis_interconnect_0_ARESETN_net : STD_LOGIC;
   signal axis_interconnect_0_to_s00_couplers_TDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
@@ -2439,7 +2439,7 @@ s01_couplers: entity work.s01_couplers_imp_1UKHZ17
       S_AXIS_tstrb(7 downto 0) => axis_interconnect_0_to_s01_couplers_TSTRB(7 downto 0),
       S_AXIS_tvalid => axis_interconnect_0_to_s01_couplers_TVALID
     );
-s_arb_req_suppress_concat: component Clean_Imp_s_arb_req_suppress_concat_110
+s_arb_req_suppress_concat: component Clean_Imp_s_arb_req_suppress_concat_114
      port map (
       In0(0) => s00_arb_req_suppress_to_s_arb_req_suppress_concat,
       In1(0) => s01_arb_req_suppress_to_s_arb_req_suppress_concat,
@@ -2529,13 +2529,13 @@ architecture STRUCTURE of Clean_Imp_axis_interconnect_0_1 is
     s_decode_err : out STD_LOGIC_VECTOR ( 1 downto 0 )
   );
   end component Clean_Imp_xbar_5;
-  component Clean_Imp_s_arb_req_suppress_concat_111 is
+  component Clean_Imp_s_arb_req_suppress_concat_115 is
   port (
     In0 : in STD_LOGIC_VECTOR ( 0 to 0 );
     In1 : in STD_LOGIC_VECTOR ( 0 to 0 );
     dout : out STD_LOGIC_VECTOR ( 1 downto 0 )
   );
-  end component Clean_Imp_s_arb_req_suppress_concat_111;
+  end component Clean_Imp_s_arb_req_suppress_concat_115;
   signal axis_interconnect_0_ACLK_net : STD_LOGIC;
   signal axis_interconnect_0_ARESETN_net : STD_LOGIC;
   signal axis_interconnect_0_to_s00_couplers_TDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
@@ -2658,7 +2658,7 @@ s01_couplers: entity work.s01_couplers_imp_1I85K58
       S_AXIS_tstrb(7 downto 0) => axis_interconnect_0_to_s01_couplers_TSTRB(7 downto 0),
       S_AXIS_tvalid => axis_interconnect_0_to_s01_couplers_TVALID
     );
-s_arb_req_suppress_concat: component Clean_Imp_s_arb_req_suppress_concat_111
+s_arb_req_suppress_concat: component Clean_Imp_s_arb_req_suppress_concat_115
      port map (
       In0(0) => s00_arb_req_suppress_to_s_arb_req_suppress_concat,
       In1(0) => s01_arb_req_suppress_to_s_arb_req_suppress_concat,
@@ -4372,7 +4372,7 @@ entity Clean_Imp is
     rgmii_0_txc : out STD_LOGIC
   );
   attribute CORE_GENERATION_INFO : string;
-  attribute CORE_GENERATION_INFO of Clean_Imp : entity is "Clean_Imp,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=Clean_Imp,x_ipVersion=1.00.a,x_ipLanguage=VHDL,numBlks=69,numReposBlks=48,numNonXlnxBlks=6,numHierBlks=21,maxHierDepth=1,numSysgenBlks=0,numHlsBlks=6,numHdlrefBlks=3,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}";
+  attribute CORE_GENERATION_INFO of Clean_Imp : entity is "Clean_Imp,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=Clean_Imp,x_ipVersion=1.00.a,x_ipLanguage=VHDL,numBlks=68,numReposBlks=47,numNonXlnxBlks=6,numHierBlks=21,maxHierDepth=1,numSysgenBlks=0,numHlsBlks=6,numHdlrefBlks=3,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}";
   attribute HW_HANDOFF : string;
   attribute HW_HANDOFF of Clean_Imp : entity is "Clean_Imp.hwdef";
 end Clean_Imp;
@@ -4718,16 +4718,11 @@ architecture STRUCTURE of Clean_Imp is
   component Clean_Imp_vio_0_2 is
   port (
     clk : in STD_LOGIC;
-    probe_out0 : out STD_LOGIC_VECTOR ( 0 to 0 )
+    probe_out0 : out STD_LOGIC_VECTOR ( 0 to 0 );
+    probe_out1 : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    probe_out2 : out STD_LOGIC_VECTOR ( 2 downto 0 )
   );
   end component Clean_Imp_vio_0_2;
-  component Clean_Imp_vio_1_0 is
-  port (
-    clk : in STD_LOGIC;
-    probe_out0 : out STD_LOGIC_VECTOR ( 3 downto 0 );
-    probe_out1 : out STD_LOGIC_VECTOR ( 2 downto 0 )
-  );
-  end component Clean_Imp_vio_1_0;
   signal CLK_IN1_D_0_1_CLK_N : STD_LOGIC;
   signal CLK_IN1_D_0_1_CLK_P : STD_LOGIC;
   signal FAN_dout : STD_LOGIC_VECTOR ( 0 to 0 );
@@ -5379,20 +5374,20 @@ smartconnect_0: component Clean_Imp_smartconnect_0_0
       M00_AXI_wvalid => smartconnect_0_M00_AXI_WVALID,
       S00_AXI_araddr(63 downto 0) => axi_dma_0_M_AXI_ARADDR(63 downto 0),
       S00_AXI_arburst(1 downto 0) => axi_dma_0_M_AXI_ARBURST(1 downto 0),
-      S00_AXI_arcache(3 downto 0) => axi_dma_0_M_AXI_ARCACHE(3 downto 0),
+      S00_AXI_arcache(3 downto 0) => vio_1_probe_out0(3 downto 0),
       S00_AXI_arlen(7 downto 0) => axi_dma_0_M_AXI_ARLEN(7 downto 0),
       S00_AXI_arlock(0) => '0',
-      S00_AXI_arprot(2 downto 0) => axi_dma_0_M_AXI_ARPROT(2 downto 0),
+      S00_AXI_arprot(2 downto 0) => vio_1_probe_out1(2 downto 0),
       S00_AXI_arqos(3 downto 0) => B"0000",
       S00_AXI_arready => axi_dma_0_M_AXI_ARREADY,
       S00_AXI_arsize(2 downto 0) => axi_dma_0_M_AXI_ARSIZE(2 downto 0),
       S00_AXI_arvalid => axi_dma_0_M_AXI_ARVALID,
       S00_AXI_awaddr(63 downto 0) => axi_dma_0_M_AXI_AWADDR(63 downto 0),
       S00_AXI_awburst(1 downto 0) => axi_dma_0_M_AXI_AWBURST(1 downto 0),
-      S00_AXI_awcache(3 downto 0) => axi_dma_0_M_AXI_AWCACHE(3 downto 0),
+      S00_AXI_awcache(3 downto 0) => vio_1_probe_out0(3 downto 0),
       S00_AXI_awlen(7 downto 0) => axi_dma_0_M_AXI_AWLEN(7 downto 0),
       S00_AXI_awlock(0) => '0',
-      S00_AXI_awprot(2 downto 0) => axi_dma_0_M_AXI_AWPROT(2 downto 0),
+      S00_AXI_awprot(2 downto 0) => vio_1_probe_out1(2 downto 0),
       S00_AXI_awqos(3 downto 0) => B"0000",
       S00_AXI_awready => axi_dma_0_M_AXI_AWREADY,
       S00_AXI_awsize(2 downto 0) => axi_dma_0_M_AXI_AWSIZE(2 downto 0),
@@ -5493,13 +5488,9 @@ system_ila_1: component Clean_Imp_system_ila_1_1
 vio_0: component Clean_Imp_vio_0_2
      port map (
       clk => clk_wiz_0_Clock_100,
-      probe_out0(0) => vio_0_probe_out0(0)
-    );
-vio_1: component Clean_Imp_vio_1_0
-     port map (
-      clk => clk_wiz_0_Clock_100,
-      probe_out0(3 downto 0) => vio_1_probe_out0(3 downto 0),
-      probe_out1(2 downto 0) => vio_1_probe_out1(2 downto 0)
+      probe_out0(0) => vio_0_probe_out0(0),
+      probe_out1(3 downto 0) => vio_1_probe_out0(3 downto 0),
+      probe_out2(2 downto 0) => vio_1_probe_out1(2 downto 0)
     );
 xlconcat_0: component Clean_Imp_xlconcat_0_0
      port map (
@@ -5554,11 +5545,11 @@ zynq_ultra_ps_e_0: component Clean_Imp_zynq_ultra_ps_e_0_0
       pl_resetn0 => ext_reset_in_1,
       saxigp0_araddr(48 downto 0) => smartconnect_0_M00_AXI_ARADDR(48 downto 0),
       saxigp0_arburst(1 downto 0) => smartconnect_0_M00_AXI_ARBURST(1 downto 0),
-      saxigp0_arcache(3 downto 0) => vio_1_probe_out0(3 downto 0),
+      saxigp0_arcache(3 downto 0) => smartconnect_0_M00_AXI_ARCACHE(3 downto 0),
       saxigp0_arid(5 downto 0) => B"000000",
       saxigp0_arlen(7 downto 0) => smartconnect_0_M00_AXI_ARLEN(7 downto 0),
       saxigp0_arlock => smartconnect_0_M00_AXI_ARLOCK(0),
-      saxigp0_arprot(2 downto 0) => vio_1_probe_out1(2 downto 0),
+      saxigp0_arprot(2 downto 0) => smartconnect_0_M00_AXI_ARPROT(2 downto 0),
       saxigp0_arqos(3 downto 0) => smartconnect_0_M00_AXI_ARQOS(3 downto 0),
       saxigp0_arready => smartconnect_0_M00_AXI_ARREADY,
       saxigp0_arsize(2 downto 0) => smartconnect_0_M00_AXI_ARSIZE(2 downto 0),
@@ -5566,11 +5557,11 @@ zynq_ultra_ps_e_0: component Clean_Imp_zynq_ultra_ps_e_0_0
       saxigp0_arvalid => smartconnect_0_M00_AXI_ARVALID,
       saxigp0_awaddr(48 downto 0) => smartconnect_0_M00_AXI_AWADDR(48 downto 0),
       saxigp0_awburst(1 downto 0) => smartconnect_0_M00_AXI_AWBURST(1 downto 0),
-      saxigp0_awcache(3 downto 0) => vio_1_probe_out0(3 downto 0),
+      saxigp0_awcache(3 downto 0) => smartconnect_0_M00_AXI_AWCACHE(3 downto 0),
       saxigp0_awid(5 downto 0) => B"000000",
       saxigp0_awlen(7 downto 0) => smartconnect_0_M00_AXI_AWLEN(7 downto 0),
       saxigp0_awlock => smartconnect_0_M00_AXI_AWLOCK(0),
-      saxigp0_awprot(2 downto 0) => vio_1_probe_out1(2 downto 0),
+      saxigp0_awprot(2 downto 0) => smartconnect_0_M00_AXI_AWPROT(2 downto 0),
       saxigp0_awqos(3 downto 0) => smartconnect_0_M00_AXI_AWQOS(3 downto 0),
       saxigp0_awready => smartconnect_0_M00_AXI_AWREADY,
       saxigp0_awsize(2 downto 0) => smartconnect_0_M00_AXI_AWSIZE(2 downto 0),

@@ -54,7 +54,9 @@ ENTITY Clean_Imp_vio_0_2 IS
 PORT (
 CLK : IN STD_LOGIC;
 
-probe_out0 : OUT STD_LOGIC_VECTOR(0 DOWNTO 0) := "0"
+probe_out0 : OUT STD_LOGIC_VECTOR(0 DOWNTO 0) := "0";
+probe_out1 : OUT STD_LOGIC_VECTOR(3 DOWNTO 0) := "1011" ;
+probe_out2 : OUT STD_LOGIC_VECTOR(2 DOWNTO 0) := "010" 
 );
 END Clean_Imp_vio_0_2;
 ARCHITECTURE Clean_Imp_vio_0_2_arch OF Clean_Imp_vio_0_2 IS

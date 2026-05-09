@@ -98,8 +98,7 @@
       "system_ila_0": "",
       "fifo_generator_0": "",
       "system_ila_1": "",
-      "vio_0": "",
-      "vio_1": ""
+      "vio_0": ""
     },
     "interface_ports": {
       "rgmii_0": {
@@ -1642,8 +1641,8 @@
               "s_arb_req_suppress_concat": {
                 "vlnv": "xilinx.com:ip:xlconcat:2.1",
                 "ip_revision": "6",
-                "xci_name": "Clean_Imp_s_arb_req_suppress_concat_110",
-                "xci_path": "ip/Clean_Imp_s_arb_req_suppress_concat_110/Clean_Imp_s_arb_req_suppress_concat_110.xci",
+                "xci_name": "Clean_Imp_s_arb_req_suppress_concat_114",
+                "xci_path": "ip/Clean_Imp_s_arb_req_suppress_concat_114/Clean_Imp_s_arb_req_suppress_concat_114.xci",
                 "inst_hier_path": "MAC_UNIT/axis_interconnect_0/s_arb_req_suppress_concat",
                 "parameters": {
                   "IN0_WIDTH": {
@@ -1708,8 +1707,8 @@
                   "s00_regslice": {
                     "vlnv": "xilinx.com:ip:axis_register_slice:1.1",
                     "ip_revision": "31",
-                    "xci_name": "Clean_Imp_s00_regslice_110",
-                    "xci_path": "ip/Clean_Imp_s00_regslice_110/Clean_Imp_s00_regslice_110.xci",
+                    "xci_name": "Clean_Imp_s00_regslice_114",
+                    "xci_path": "ip/Clean_Imp_s00_regslice_114/Clean_Imp_s00_regslice_114.xci",
                     "inst_hier_path": "MAC_UNIT/axis_interconnect_0/s00_couplers/s00_regslice",
                     "interface_ports": {
                       "S_AXIS": {
@@ -1802,8 +1801,8 @@
                   "s01_regslice": {
                     "vlnv": "xilinx.com:ip:axis_register_slice:1.1",
                     "ip_revision": "31",
-                    "xci_name": "Clean_Imp_s01_regslice_110",
-                    "xci_path": "ip/Clean_Imp_s01_regslice_110/Clean_Imp_s01_regslice_110.xci",
+                    "xci_name": "Clean_Imp_s01_regslice_114",
+                    "xci_path": "ip/Clean_Imp_s01_regslice_114/Clean_Imp_s01_regslice_114.xci",
                     "inst_hier_path": "MAC_UNIT/axis_interconnect_0/s01_couplers/s01_regslice",
                     "interface_ports": {
                       "S_AXIS": {
@@ -3029,8 +3028,8 @@
                   "s_arb_req_suppress_concat": {
                     "vlnv": "xilinx.com:ip:xlconcat:2.1",
                     "ip_revision": "6",
-                    "xci_name": "Clean_Imp_s_arb_req_suppress_concat_111",
-                    "xci_path": "ip/Clean_Imp_s_arb_req_suppress_concat_111/Clean_Imp_s_arb_req_suppress_concat_111.xci",
+                    "xci_name": "Clean_Imp_s_arb_req_suppress_concat_115",
+                    "xci_path": "ip/Clean_Imp_s_arb_req_suppress_concat_115/Clean_Imp_s_arb_req_suppress_concat_115.xci",
                     "inst_hier_path": "my_stack_block/IP_Merge/axis_interconnect_0/s_arb_req_suppress_concat",
                     "parameters": {
                       "IN0_WIDTH": {
@@ -3095,8 +3094,8 @@
                       "s00_regslice": {
                         "vlnv": "xilinx.com:ip:axis_register_slice:1.1",
                         "ip_revision": "31",
-                        "xci_name": "Clean_Imp_s00_regslice_111",
-                        "xci_path": "ip/Clean_Imp_s00_regslice_111/Clean_Imp_s00_regslice_111.xci",
+                        "xci_name": "Clean_Imp_s00_regslice_115",
+                        "xci_path": "ip/Clean_Imp_s00_regslice_115/Clean_Imp_s00_regslice_115.xci",
                         "inst_hier_path": "my_stack_block/IP_Merge/axis_interconnect_0/s00_couplers/s00_regslice",
                         "interface_ports": {
                           "S_AXIS": {
@@ -3189,8 +3188,8 @@
                       "s01_regslice": {
                         "vlnv": "xilinx.com:ip:axis_register_slice:1.1",
                         "ip_revision": "31",
-                        "xci_name": "Clean_Imp_s01_regslice_111",
-                        "xci_path": "ip/Clean_Imp_s01_regslice_111/Clean_Imp_s01_regslice_111.xci",
+                        "xci_name": "Clean_Imp_s01_regslice_115",
+                        "xci_path": "ip/Clean_Imp_s01_regslice_115/Clean_Imp_s01_regslice_115.xci",
                         "inst_hier_path": "my_stack_block/IP_Merge/axis_interconnect_0/s01_couplers/s01_regslice",
                         "interface_ports": {
                           "S_AXIS": {
@@ -4988,29 +4987,20 @@
         "parameters": {
           "C_NUM_PROBE_IN": {
             "value": "0"
-          }
-        }
-      },
-      "vio_1": {
-        "vlnv": "xilinx.com:ip:vio:3.0",
-        "ip_revision": "25",
-        "xci_name": "Clean_Imp_vio_1_0",
-        "xci_path": "ip/Clean_Imp_vio_1_0/Clean_Imp_vio_1_0.xci",
-        "inst_hier_path": "vio_1",
-        "parameters": {
-          "C_NUM_PROBE_IN": {
-            "value": "0"
           },
           "C_NUM_PROBE_OUT": {
-            "value": "2"
+            "value": "3"
           },
-          "C_PROBE_OUT0_INIT_VAL": {
-            "value": "0xF"
-          },
-          "C_PROBE_OUT0_WIDTH": {
-            "value": "4"
+          "C_PROBE_OUT1_INIT_VAL": {
+            "value": "0xB"
           },
           "C_PROBE_OUT1_WIDTH": {
+            "value": "4"
+          },
+          "C_PROBE_OUT2_INIT_VAL": {
+            "value": "0x2"
+          },
+          "C_PROBE_OUT2_WIDTH": {
             "value": "3"
           }
         }
@@ -5137,8 +5127,7 @@
           "system_ila_0/clk",
           "fifo_generator_0/s_aclk",
           "system_ila_1/clk",
-          "vio_0/clk",
-          "vio_1/clk"
+          "vio_0/clk"
         ]
       },
       "clk_wiz_0_Clock_125": {
@@ -5173,16 +5162,16 @@
       },
       "vio_1_probe_out0": {
         "ports": [
-          "vio_1/probe_out0",
-          "zynq_ultra_ps_e_0/saxigp0_awcache",
-          "zynq_ultra_ps_e_0/saxigp0_arcache"
+          "vio_0/probe_out1",
+          "smartconnect_0/S00_AXI_awcache",
+          "smartconnect_0/S00_AXI_arcache"
         ]
       },
       "vio_1_probe_out1": {
         "ports": [
-          "vio_1/probe_out1",
-          "zynq_ultra_ps_e_0/saxigp0_awprot",
-          "zynq_ultra_ps_e_0/saxigp0_arprot"
+          "vio_0/probe_out2",
+          "smartconnect_0/S00_AXI_awprot",
+          "smartconnect_0/S00_AXI_arprot"
         ]
       },
       "xlconcat_0_dout": {

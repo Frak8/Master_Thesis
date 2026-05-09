@@ -2,7 +2,7 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Wed May  6 13:31:20 2026
+-- Date        : Sat May  9 11:05:02 2026
 -- Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 -- Command     : write_vhdl -force -mode synth_stub
 --               /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_vio_0_2/Clean_Imp_vio_0_2_stub.vhdl
@@ -16,7 +16,9 @@ use IEEE.STD_LOGIC_1164.ALL;
 entity Clean_Imp_vio_0_2 is
   Port ( 
     clk : in STD_LOGIC;
-    probe_out0 : out STD_LOGIC_VECTOR ( 0 to 0 )
+    probe_out0 : out STD_LOGIC_VECTOR ( 0 to 0 );
+    probe_out1 : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    probe_out2 : out STD_LOGIC_VECTOR ( 2 downto 0 )
   );
 
 end Clean_Imp_vio_0_2;
@@ -25,7 +27,7 @@ architecture stub of Clean_Imp_vio_0_2 is
 attribute syn_black_box : boolean;
 attribute black_box_pad_pin : string;
 attribute syn_black_box of stub : architecture is true;
-attribute black_box_pad_pin of stub : architecture is "clk,probe_out0[0:0]";
+attribute black_box_pad_pin of stub : architecture is "clk,probe_out0[0:0],probe_out1[3:0],probe_out2[2:0]";
 attribute X_CORE_INFO : string;
 attribute X_CORE_INFO of stub : architecture is "vio,Vivado 2024.1";
 begin

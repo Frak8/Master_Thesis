@@ -111,20 +111,20 @@ static TEE_Result register_bufs(uint32_t param_types,
 	     (unsigned long)tx_pa, params[0].memref.size);
 	IMSG("MMPTA: RX pa=0x%lx size=0x%x",
 	     (unsigned long)rx_pa, params[1].memref.size);
-	IMSG("MMPTA: flushing TX from PTA va=%p size=0x%x",
-     params[0].memref.buffer, params[0].memref.size);
+// 	IMSG("MMPTA: flushing TX from PTA va=%p size=0x%x",
+//      params[0].memref.buffer, params[0].memref.size);
 
-	res = cache_operation(TEE_CACHEFLUSH,
-				params[0].memref.buffer,
-				params[0].memref.size);
-	if (res != TEE_SUCCESS) {
-		EMSG("MMPTA: TX cache flush failed res=0x%x", res);
-		return res;
-	}
+// 	res = cache_operation(TEE_CACHEFLUSH,
+// 				params[0].memref.buffer,
+// 				params[0].memref.size);
+// 	if (res != TEE_SUCCESS) {
+// 		EMSG("MMPTA: TX cache flush failed res=0x%x", res);
+// 		return res;
+// 	}
 
-	__asm__ volatile("dsb sy" ::: "memory");
+// 	__asm__ volatile("dsb sy" ::: "memory");
 
-IMSG("MMPTA: TX cache flushed from PTA");
+// IMSG("MMPTA: TX cache flushed from PTA");
 	// dump_pa_words("TX", tx_pa, params[0].memref.size);
 	// dump_pa_words("RX", rx_pa, params[1].memref.size);
 

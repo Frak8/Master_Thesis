@@ -9,13 +9,13 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="531"></ZoomStartTime>
-      <ZoomEndTime time="546"></ZoomEndTime>
-      <Cursor1Time time="538"></Cursor1Time>
+      <ZoomStartTime time="538"></ZoomStartTime>
+      <ZoomEndTime time="549"></ZoomEndTime>
+      <Cursor1Time time="543"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="311"></NameColumnWidth>
-      <ValueColumnWidth column_width="66"></ValueColumnWidth>
+      <NameColumnWidth column_width="622"></NameColumnWidth>
+      <ValueColumnWidth column_width="124"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="2" />
    <wave_markers>
@@ -29,7 +29,8 @@
       <obj_property name="CustomSignalColor">OliveDrab</obj_property>
       <obj_property name="UseCustomSignalColor">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
-      <wvobject type="group" fp_name="group965">
+      <obj_property name="isExpanded"></obj_property>
+      <wvobject type="group" fp_name="group271">
          <obj_property name="label">slot_0 : axi_dma_0_M_AXI : Read Transactions 0</obj_property>
          <obj_property name="DisplayName">label</obj_property>
          <obj_property name="Detail_Data">ila_2___slot_0___axi_dma_0_M_AXI___Read_Transactions_0_tooltip</obj_property>
@@ -369,8 +370,7 @@
       <obj_property name="CustomSignalColor">OliveDrab</obj_property>
       <obj_property name="UseCustomSignalColor">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_ENUM_TRANSACTION</obj_property>
-      <obj_property name="isExpanded"></obj_property>
-      <wvobject type="group" fp_name="group966">
+      <wvobject type="group" fp_name="group272">
          <obj_property name="label">slot_1 : smartconnect_0_M00_AXI : Read Transactions 0</obj_property>
          <obj_property name="DisplayName">label</obj_property>
          <obj_property name="Detail_Data">ila_2___slot_1___smartconnect_0_M00_AXI___Read_Transactions_0_tooltip</obj_property>

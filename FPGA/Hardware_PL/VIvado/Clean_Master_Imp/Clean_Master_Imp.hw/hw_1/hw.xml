@@ -71,6 +71,8 @@
     <Object name="Clean_Imp_i/DDR4_DMA_PL/vio_0_probe_out4[31:0]" gui_info="dashboard_1/hw_vio_1=4"/>
     <Object name="Clean_Imp_i/DDR4_DMA_PL/vio_0_probe_out5[31:0]" gui_info="dashboard_1/hw_vio_1=7"/>
     <Object name="Clean_Imp_i/DDR4_DMA_PL/vio_0_probe_out6[31:0]" gui_info="dashboard_1/hw_vio_1=8"/>
+    <Object name="Clean_Imp_i/S00_AXI_awcache[3:0]" gui_info="dashboard_1/hw_vio_1=1"/>
+    <Object name="Clean_Imp_i/S00_AXI_awprot[2:0]" gui_info="dashboard_1/hw_vio_1=2"/>
     <Object name="Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/inst/probe0_1[31:0]" gui_info="Trigger Setup=0"/>
     <Object name="Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/inst/probe1_1[31:0]" gui_info=""/>
     <Object name="Clean_Imp_i/my_stack_block/IP_Handler/MAC_IP_probe_out0[31:0]" gui_info="hw_vios/hw_vio_1=0"/>
@@ -6789,6 +6791,41 @@
         <net name="Clean_Imp_i/DDR4_DMA_PL/vio_0_probe_out6[2]"/>
         <net name="Clean_Imp_i/DDR4_DMA_PL/vio_0_probe_out6[1]"/>
         <net name="Clean_Imp_i/DDR4_DMA_PL/vio_0_probe_out6[0]"/>
+      </nets>
+    </probe>
+    <probe type="vio_output" busType="net" source="netlist" spec="VIO_OUTPUT_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_VIO" value="Clean_Imp_i/vio_1"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="OUTPUT_VALUE" value=""/>
+        <Option Id="OUTPUT_VALUE_RADIX" value="HEX"/>
+        <Option Id="SOURCE" value="netlist"/>
+      </probeOptions>
+      <nets>
+        <net name="Clean_Imp_i/S00_AXI_awcache[3]"/>
+        <net name="Clean_Imp_i/S00_AXI_awcache[2]"/>
+        <net name="Clean_Imp_i/S00_AXI_awcache[1]"/>
+        <net name="Clean_Imp_i/S00_AXI_awcache[0]"/>
+      </nets>
+    </probe>
+    <probe type="vio_output" busType="net" source="netlist" spec="VIO_OUTPUT_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_VIO" value="Clean_Imp_i/vio_1"/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="OUTPUT_VALUE" value=""/>
+        <Option Id="OUTPUT_VALUE_RADIX" value="HEX"/>
+        <Option Id="SOURCE" value="netlist"/>
+      </probeOptions>
+      <nets>
+        <net name="Clean_Imp_i/S00_AXI_awprot[2]"/>
+        <net name="Clean_Imp_i/S00_AXI_awprot[1]"/>
+        <net name="Clean_Imp_i/S00_AXI_awprot[0]"/>
       </nets>
     </probe>
     <probe type="vio_output" busType="net" source="netlist" spec="VIO_OUTPUT_V2_RT">
