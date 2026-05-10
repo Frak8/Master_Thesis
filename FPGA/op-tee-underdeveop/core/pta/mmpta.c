@@ -7,6 +7,7 @@
 #include <tee_api_defines.h>
 #include <trace.h>
 #include <string.h>
+#include <cempta_mm.h>
 
 #define MMPTA_CMD_REGISTER_SOCKET 1
 #define MMPTA_CMD_CLOSE_SOCKET    2
@@ -121,17 +122,16 @@ static TEE_Result register_socket(uint32_t param_types,
 				       TEE_PARAM_TYPE_NONE);
 	struct user_ta_ctx *utc = NULL;
 	struct mmpta_socket *s = NULL;
+	struct cempta_buf_info tx_info[MMPTA_RING_COUNT] = { };
+	struct cempta_buf_info rx_info[MMPTA_RING_COUNT] = { };
+	uint64_t owner_ta = 0;
 	int sid = -1;
+	size_t i = 0;
 	TEE_Result res = TEE_SUCCESS;
 
 	if (param_types != exp)
 		return TEE_ERROR_BAD_PARAMETERS;
 
-	/*
-	 * p[0] = TX data:   8 pages
-	 * p[1] = RX data:   8 pages
-	 * p[2] = DESC page: 1 page
-	 */
 	if (params[0].memref.size != MMPTA_RING_COUNT * MMPTA_PAGE_SIZE)
 		return TEE_ERROR_BAD_PARAMETERS;
 
@@ -157,6 +157,7 @@ static TEE_Result register_socket(uint32_t param_types,
 	s->used = true;
 	s->socket_id = sid;
 	s->owner = utc;
+	owner_ta = (uint64_t)(uintptr_t)utc;
 
 	s->tx.va = params[0].memref.buffer;
 	s->tx.size = params[0].memref.size;
@@ -167,13 +168,8 @@ static TEE_Result register_socket(uint32_t param_types,
 	s->desc.va = params[2].memref.buffer;
 	s->desc.size = params[2].memref.size;
 
-	IMSG("MMPTA: register socket=%u", s->socket_id);
-	IMSG("MMPTA: socket=%u TX   va=%p size=0x%x",
-	     s->socket_id, s->tx.va, (uint32_t)s->tx.size);
-	IMSG("MMPTA: socket=%u RX   va=%p size=0x%x",
-	     s->socket_id, s->rx.va, (uint32_t)s->rx.size);
-	IMSG("MMPTA: socket=%u DESC va=%p size=0x%x",
-	     s->socket_id, s->desc.va, (uint32_t)s->desc.size);
+	IMSG("MMPTA: register socket=%u owner=0x%lx",
+	     s->socket_id, (unsigned long)owner_ta);
 
 	res = get_region_pages_pa(utc, s->tx.va, s->tx.size,
 				  s->tx.pa, MMPTA_RING_COUNT, "TX",
@@ -204,6 +200,23 @@ static TEE_Result register_socket(uint32_t param_types,
 	     (void *)((vaddr_t)s->desc.va + MMPTA_DESC_RX_OFF),
 	     (unsigned long)(s->desc.pa[0] + MMPTA_DESC_RX_OFF),
 	     MMPTA_DESC_RX_OFF);
+
+	for (i = 0; i < MMPTA_RING_COUNT; i++) {
+		tx_info[i].va = (vaddr_t)s->tx.va + i * MMPTA_PAGE_SIZE;
+		tx_info[i].pa = s->tx.pa[i];
+		tx_info[i].size = MMPTA_PAGE_SIZE;
+
+		rx_info[i].va = (vaddr_t)s->rx.va + i * MMPTA_PAGE_SIZE;
+		rx_info[i].pa = s->rx.pa[i];
+		rx_info[i].size = MMPTA_PAGE_SIZE;
+	}
+
+	res = cempta_register_socket_caps(s->socket_id, owner_ta,
+					  tx_info, rx_info);
+	if (res != TEE_SUCCESS) {
+		EMSG("MMPTA: CEMPTA register caps failed res=0x%x", res);
+		goto err;
+	}
 
 	IMSG("MMPTA: socket registered socket_id=%u ring_count=%u",
 	     s->socket_id, MMPTA_RING_COUNT);
@@ -246,6 +259,13 @@ static TEE_Result close_socket(uint32_t param_types,
 	if (sockets[sid].owner != utc) {
 		EMSG("MMPTA: close socket=%u denied: wrong TA", sid);
 		return TEE_ERROR_ACCESS_DENIED;
+	}
+
+	res = cempta_close_socket_caps(sid);
+	if (res != TEE_SUCCESS) {
+		EMSG("MMPTA: CEMPTA close caps failed socket=%u res=0x%x",
+		     sid, res);
+		return res;
 	}
 
 	IMSG("MMPTA: close socket_id=%u", sid);

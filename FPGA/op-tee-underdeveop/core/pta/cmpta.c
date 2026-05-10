@@ -1,14 +1,15 @@
 /* SPDX-License-Identifier: BSD-2-Clause */
 
-#include <drivers/axi_dma.h>
 #include <kernel/pseudo_ta.h>
-#include <kernel/thread.h>
-#include <kernel/user_ta.h>
-#include <kernel/user_mode_ctx.h>
-#include <mm/mobj.h>
-#include <mm/vm.h>
+#include <mm/core_mmu.h>
+#include <tee_api_defines.h>
 #include <tee_api_types.h>
 #include <trace.h>
+#include <types_ext.h>
+#include <stdint.h>
+#include <string.h>
+
+#include <cempta_mm.h>
 
 #define PTA_NAME "cmpta.pta"
 
@@ -16,113 +17,252 @@
 	{ 0x8b4f2c10, 0x1111, 0x2222, \
 	  { 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff, 0x12, 0x34 } }
 
-#define CMPTA_CMD_MOBJ_TEST	0
-#define CMPTA_CMD_MAP_CEM	1
-#define CMPTA_CMD_DUMP_CEM	2
+#define CMPTA_CMD_INIT_CAP_PAGE  10
+#define CMPTA_CMD_DUMP_CAP_PAGE  11
 
-static struct mobj *dma_mobj;
+#define CEM_CAP_PAGE_SIZE        4096
+#define CEM_MAX_SOCKETS          4
+#define CEM_RING_COUNT           8
+#define CEM_CAP_ENTRY_SIZE       64
 
-static TEE_Result cmpta_get_dma_mobj(void)
+#define CEM_SOCKET_AREA_SIZE     1024
+#define CEM_TX_CAP_OFF           0x000
+#define CEM_RX_CAP_OFF           0x200
+
+#define CEM_DIR_TX               1
+#define CEM_DIR_RX               2
+
+struct cem_mem_cap64 {
+	uint32_t socket_id;
+	uint32_t index;
+
+	uint64_t owner_ta;
+
+	uint64_t va;
+	uint64_t pa;
+
+	uint32_t size;
+	uint32_t direction;
+
+	uint32_t valid;
+	uint32_t reserved0;
+
+	uint8_t reserved[16];
+} __packed;
+
+static uint8_t cap_page[CEM_CAP_PAGE_SIZE] __aligned(CEM_CAP_PAGE_SIZE);
+static paddr_t cap_page_pa;
+static bool cap_page_ready;
+
+static struct cem_mem_cap64 *get_cap_entry(uint32_t socket_id,
+					   uint32_t direction,
+					   uint32_t index)
 {
-	paddr_t pa = 0;
-	TEE_Result res = TEE_SUCCESS;
+	uintptr_t base = (uintptr_t)cap_page;
+	uintptr_t off = 0;
 
-	if (dma_mobj)
+	if (socket_id >= CEM_MAX_SOCKETS || index >= CEM_RING_COUNT)
+		return NULL;
+
+	off = socket_id * CEM_SOCKET_AREA_SIZE;
+
+	if (direction == CEM_DIR_TX)
+		off += CEM_TX_CAP_OFF;
+	else if (direction == CEM_DIR_RX)
+		off += CEM_RX_CAP_OFF;
+	else
+		return NULL;
+
+	off += index * CEM_CAP_ENTRY_SIZE;
+
+	return (struct cem_mem_cap64 *)(base + off);
+}
+
+static paddr_t get_cap_entry_pa(uint32_t socket_id,
+				uint32_t direction,
+				uint32_t index)
+{
+	paddr_t off = 0;
+
+	off = socket_id * CEM_SOCKET_AREA_SIZE;
+
+	if (direction == CEM_DIR_TX)
+		off += CEM_TX_CAP_OFF;
+	else
+		off += CEM_RX_CAP_OFF;
+
+	off += index * CEM_CAP_ENTRY_SIZE;
+
+	return cap_page_pa + off;
+}
+
+static TEE_Result cempta_init_cap_page_internal(void)
+{
+	if (cap_page_ready)
 		return TEE_SUCCESS;
 
-	IMSG("CMPTA: creating AXI DMA IO mobj PA=0x%x size=0x%x",
-	     AXI_DMA_BASE_PA, AXI_DMA_SIZE);
+	memset(cap_page, 0, sizeof(cap_page));
 
-	dma_mobj = mobj_phys_io_alloc(AXI_DMA_BASE_PA, AXI_DMA_SIZE);
-	if (!dma_mobj) {
-		EMSG("CMPTA: mobj_phys_io_alloc failed");
+	if (!arch_va2pa_helper(cap_page, &cap_page_pa)) {
+		EMSG("CMPTA: arch_va2pa_helper failed");
 		return TEE_ERROR_GENERIC;
 	}
 
-	res = mobj_get_pa(dma_mobj, 0, SMALL_PAGE_SIZE, &pa);
-	if (res) {
-		EMSG("CMPTA: mobj_get_pa failed res=0x%x", res);
-		return res;
-	}
+	cap_page_ready = true;
 
-	IMSG("CMPTA: AXI DMA mobj created, PA=0x%" PRIxPA, pa);
+	IMSG("CMPTA: cap page VA=0x%" PRIxVA
+	     " PA=0x%" PRIxPA
+	     " size=0x%x",
+	     (vaddr_t)cap_page, cap_page_pa, CEM_CAP_PAGE_SIZE);
 
 	return TEE_SUCCESS;
 }
 
-static TEE_Result cmpta_mobj_test(uint32_t types,
-				  TEE_Param params[TEE_NUM_PARAMS] __unused)
-{
-	if (types != TEE_PARAM_TYPES(TEE_PARAM_TYPE_NONE,
-				     TEE_PARAM_TYPE_NONE,
-				     TEE_PARAM_TYPE_NONE,
-				     TEE_PARAM_TYPE_NONE))
-		return TEE_ERROR_BAD_PARAMETERS;
-
-	IMSG("CMPTA: AXI DMA mobj test start");
-
-	return cmpta_get_dma_mobj();
-}
-
-static TEE_Result cmpta_dump_dma(uint32_t types,
-				 TEE_Param params[TEE_NUM_PARAMS] __unused)
-{
-	if (types != TEE_PARAM_TYPES(TEE_PARAM_TYPE_NONE,
-				     TEE_PARAM_TYPE_NONE,
-				     TEE_PARAM_TYPE_NONE,
-				     TEE_PARAM_TYPE_NONE))
-		return TEE_ERROR_BAD_PARAMETERS;
-
-	IMSG("CMPTA: dump AXI DMA status");
-
-	return axi_dma_dump_status();
-}
-
-static TEE_Result cmpta_map_dma(uint32_t types,
-				TEE_Param params[TEE_NUM_PARAMS])
+TEE_Result cempta_register_socket_caps(uint32_t socket_id,
+				       uint64_t owner_ta,
+				       struct cempta_buf_info tx[CEMPTA_RING_COUNT],
+				       struct cempta_buf_info rx[CEMPTA_RING_COUNT])
 {
 	TEE_Result res = TEE_SUCCESS;
-	struct thread_specific_data *tsd = thread_get_tsd();
-	struct user_ta_ctx *utc = NULL;
-	vaddr_t va = 0;
+	uint32_t i = 0;
 
-	if (types != TEE_PARAM_TYPES(TEE_PARAM_TYPE_VALUE_OUTPUT,
-				     TEE_PARAM_TYPE_VALUE_OUTPUT,
+	if (socket_id >= CEM_MAX_SOCKETS || !tx || !rx)
+		return TEE_ERROR_BAD_PARAMETERS;
+
+	res = cempta_init_cap_page_internal();
+	if (res != TEE_SUCCESS)
+		return res;
+
+	for (i = 0; i < CEM_RING_COUNT; i++) {
+		struct cem_mem_cap64 *tx_cap = NULL;
+		struct cem_mem_cap64 *rx_cap = NULL;
+
+		tx_cap = get_cap_entry(socket_id, CEM_DIR_TX, i);
+		rx_cap = get_cap_entry(socket_id, CEM_DIR_RX, i);
+
+		if (!tx_cap || !rx_cap)
+			return TEE_ERROR_BAD_PARAMETERS;
+
+		memset(tx_cap, 0, sizeof(*tx_cap));
+		tx_cap->socket_id = socket_id;
+		tx_cap->index = i;
+		tx_cap->owner_ta = owner_ta;
+		tx_cap->va = tx[i].va;
+		tx_cap->pa = tx[i].pa;
+		tx_cap->size = tx[i].size;
+		tx_cap->direction = CEM_DIR_TX;
+		tx_cap->valid = 1;
+
+		memset(rx_cap, 0, sizeof(*rx_cap));
+		rx_cap->socket_id = socket_id;
+		rx_cap->index = i;
+		rx_cap->owner_ta = owner_ta;
+		rx_cap->va = rx[i].va;
+		rx_cap->pa = rx[i].pa;
+		rx_cap->size = rx[i].size;
+		rx_cap->direction = CEM_DIR_RX;
+		rx_cap->valid = 1;
+
+		IMSG("CMPTA: S%u TX_CAP[%u] cap_va=0x%" PRIxVA
+		     " cap_pa=0x%" PRIxPA
+		     " owner=0x%lx buf_va=0x%" PRIx64
+		     " buf_pa=0x%" PRIx64,
+		     socket_id, i,
+		     (vaddr_t)tx_cap,
+		     get_cap_entry_pa(socket_id, CEM_DIR_TX, i),
+		     (unsigned long)owner_ta,
+		     tx_cap->va,
+		     tx_cap->pa);
+
+		IMSG("CMPTA: S%u RX_CAP[%u] cap_va=0x%" PRIxVA
+		     " cap_pa=0x%" PRIxPA
+		     " owner=0x%lx buf_va=0x%" PRIx64
+		     " buf_pa=0x%" PRIx64,
+		     socket_id, i,
+		     (vaddr_t)rx_cap,
+		     get_cap_entry_pa(socket_id, CEM_DIR_RX, i),
+		     (unsigned long)owner_ta,
+		     rx_cap->va,
+		     rx_cap->pa);
+	}
+
+	return TEE_SUCCESS;
+}
+
+TEE_Result cempta_close_socket_caps(uint32_t socket_id)
+{
+	uintptr_t off = 0;
+
+	if (socket_id >= CEM_MAX_SOCKETS)
+		return TEE_ERROR_BAD_PARAMETERS;
+
+	if (!cap_page_ready)
+		return TEE_SUCCESS;
+
+	off = socket_id * CEM_SOCKET_AREA_SIZE;
+	memset(cap_page + off, 0, CEM_SOCKET_AREA_SIZE);
+
+	IMSG("CMPTA: cleared caps for socket=%u", socket_id);
+
+	return TEE_SUCCESS;
+}
+
+static TEE_Result cmpta_init_cap_page(uint32_t types,
+				      TEE_Param params[TEE_NUM_PARAMS] __unused)
+{
+	if (types != TEE_PARAM_TYPES(TEE_PARAM_TYPE_NONE,
+				     TEE_PARAM_TYPE_NONE,
 				     TEE_PARAM_TYPE_NONE,
 				     TEE_PARAM_TYPE_NONE))
 		return TEE_ERROR_BAD_PARAMETERS;
 
-	if (!tsd || !is_user_ta_ctx(tsd->ctx)) {
-		EMSG("CMPTA: current context is not user TA");
-		return TEE_ERROR_ACCESS_DENIED;
+	return cempta_init_cap_page_internal();
+}
+
+static TEE_Result cmpta_dump_cap_page(uint32_t types,
+				      TEE_Param params[TEE_NUM_PARAMS] __unused)
+{
+	uint32_t s = 0;
+	uint32_t i = 0;
+
+	if (types != TEE_PARAM_TYPES(TEE_PARAM_TYPE_NONE,
+				     TEE_PARAM_TYPE_NONE,
+				     TEE_PARAM_TYPE_NONE,
+				     TEE_PARAM_TYPE_NONE))
+		return TEE_ERROR_BAD_PARAMETERS;
+
+	if (!cap_page_ready)
+		return TEE_ERROR_BAD_STATE;
+
+	IMSG("CMPTA: dump cap page VA=0x%" PRIxVA
+	     " PA=0x%" PRIxPA,
+	     (vaddr_t)cap_page, cap_page_pa);
+
+	for (s = 0; s < CEM_MAX_SOCKETS; s++) {
+		for (i = 0; i < CEM_RING_COUNT; i++) {
+			struct cem_mem_cap64 *tx = NULL;
+			struct cem_mem_cap64 *rx = NULL;
+
+			tx = get_cap_entry(s, CEM_DIR_TX, i);
+			rx = get_cap_entry(s, CEM_DIR_RX, i);
+
+			IMSG("CMPTA: S%u TX[%u] valid=%u owner=0x%lx va=0x%" PRIx64
+			     " pa=0x%" PRIx64,
+			     s, i,
+			     tx->valid,
+			     (unsigned long)tx->owner_ta,
+			     tx->va,
+			     tx->pa);
+
+			IMSG("CMPTA: S%u RX[%u] valid=%u owner=0x%lx va=0x%" PRIx64
+			     " pa=0x%" PRIx64,
+			     s, i,
+			     rx->valid,
+			     (unsigned long)rx->owner_ta,
+			     rx->va,
+			     rx->pa);
+		}
 	}
-
-	utc = to_user_ta_ctx(tsd->ctx);
-
-	res = cmpta_get_dma_mobj();
-	if (res)
-		return res;
-
-	IMSG("CMPTA: mapping AXI DMA into TA VA space");
-
-	res = vm_map(&utc->uctx,
-		     &va,
-		     AXI_DMA_SIZE,
-		     TEE_MATTR_URW,
-		     0,
-		     dma_mobj,
-		     0);
-	if (res) {
-		EMSG("CMPTA: vm_map failed res=0x%x", res);
-		return res;
-	}
-
-	IMSG("CMPTA: AXI DMA mapped to TA VA=0x%" PRIxVA " size=0x%x",
-	     va, AXI_DMA_SIZE);
-
-	params[0].value.a = (uint32_t)va;
-	params[0].value.b = (uint32_t)(va >> 32);
-	params[1].value.a = AXI_DMA_SIZE;
 
 	return TEE_SUCCESS;
 }
@@ -133,12 +273,10 @@ static TEE_Result invoke_command(void *sess_ctx __unused,
 				 TEE_Param params[TEE_NUM_PARAMS])
 {
 	switch (cmd) {
-	case CMPTA_CMD_MOBJ_TEST:
-		return cmpta_mobj_test(types, params);
-	case CMPTA_CMD_MAP_CEM:
-		return cmpta_map_dma(types, params);
-	case CMPTA_CMD_DUMP_CEM:
-		return cmpta_dump_dma(types, params);
+	case CMPTA_CMD_INIT_CAP_PAGE:
+		return cmpta_init_cap_page(types, params);
+	case CMPTA_CMD_DUMP_CAP_PAGE:
+		return cmpta_dump_cap_page(types, params);
 	default:
 		return TEE_ERROR_NOT_SUPPORTED;
 	}
