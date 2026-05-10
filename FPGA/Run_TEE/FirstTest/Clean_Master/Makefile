@@ -4,7 +4,7 @@ PETALINUX_ENV := /opt/pkg/petalinux/petalinux_2023/settings.sh
 VIVADO_ENV    := $(HOME)/Install_Xilinx/2024.1/Vivado/2024.1/settings64.sh
 BIT_FILE := Clean_master_hardawre/Clean_Master_Imp.runs/impl_1/Clean_Imp_wrapper.bit
 
-BOARD_IP   ?= 10.17.130.169
+BOARD_IP   ?= 10.17.130.176
 BOARD_USER ?= petalinux
 BOARD_PASS ?= 1234
 

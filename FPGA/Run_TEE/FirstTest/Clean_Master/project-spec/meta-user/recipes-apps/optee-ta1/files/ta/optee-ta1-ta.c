@@ -38,6 +38,7 @@ static TEE_Result start_transaction(uint32_t param_types,
 				    TEE_Param params[4] __unused)
 {
 	int fd = -1;
+	int fd2 = -1;
 
 	if (param_types != TEE_PARAM_TYPES(TEE_PARAM_TYPE_NONE,
 					   TEE_PARAM_TYPE_NONE,
@@ -53,10 +54,18 @@ static TEE_Result start_transaction(uint32_t param_types,
 		return TEE_ERROR_GENERIC;
 	}
 
-	IMSG("TA1: cem_socket success, DMA configured");
+	IMSG("TA1: cem_socket1 success");
+
+	fd2 = cem_socket(CEM_AF_INET, CEM_SOCK_STREAM, 0);
+	if (fd2 < 0) {
+		EMSG("TA1: cem_socket failed");
+		return TEE_ERROR_GENERIC;
+	}
+
+	IMSG("TA1: cem_socket1 success");	
 
 	cem_close(fd);
-
+	cem_close(fd2);
 	IMSG("TA1: transaction setup completed");
 	return TEE_SUCCESS;
 }
