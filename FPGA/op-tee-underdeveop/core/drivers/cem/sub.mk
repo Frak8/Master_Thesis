@@ -1,1 +1,1 @@
-# srcs-y += cem.c
+ srcs-y += cem.c

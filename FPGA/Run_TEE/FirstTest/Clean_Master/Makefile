@@ -3,6 +3,7 @@ SHELL := /bin/bash
 PETALINUX_ENV := /opt/pkg/petalinux/petalinux_2023/settings.sh
 VIVADO_ENV    := $(HOME)/Install_Xilinx/2024.1/Vivado/2024.1/settings64.sh
 BIT_FILE := Clean_master_hardawre/Clean_Master_Imp.runs/impl_1/Clean_Imp_wrapper.bit
+SYSTEM_BIT := images/linux/system.bit
 
 BOARD_IP   ?= 10.17.130.176
 BOARD_USER ?= petalinux
@@ -16,8 +17,7 @@ BOOT_BIN := images/linux/BOOT.BIN
 RPM_DIR  := build/tmp/deploy/rpm/zynqmp_generic_xczu3eg
 TA1_RPM  := $(RPM_DIR)/optee-ta1-1.0-r0.*.zynqmp_generic_xczu3eg.rpm
 
-.PHONY: help env ta1 optee bootargs code-optee code-ta1 install install-ta1 copy-boot hash-boot bit on off
-
+.PHONY: help env ta1 optee bootargs code-optee code-ta1 install install-ta1 copy-boot hash-boot bit update-bitstream on off
 help:
 	@echo ""
 	@echo "Available commands:"
@@ -68,6 +68,14 @@ env:
 	source $(VIVADO_ENV) && \
 	echo "Environment loaded successfully"
 
+update-bitstream:
+	@echo "Updating images/linux/system.bit from Vivado bitstream..."
+	@test -f $(BIT_FILE) || (echo "ERROR: bitstream not found: $(BIT_FILE)" && exit 1)
+	@mkdir -p images/linux
+	@cp -f $(BIT_FILE) $(SYSTEM_BIT)
+	@echo "Updated: $(SYSTEM_BIT)"
+	@ls -lh $(SYSTEM_BIT)	
+
 ta1:
 	@source $(PETALINUX_ENV) && \
 	source $(VIVADO_ENV) && \
@@ -76,7 +84,7 @@ ta1:
 	echo "Building optee-ta1..." && \
 	petalinux-build -c optee-ta1
 
-optee:
+optee: update-bitstream
 	@source $(PETALINUX_ENV) && \
 	source $(VIVADO_ENV) && \
 	echo "Cleaning optee-os..." && \
@@ -86,7 +94,7 @@ optee:
 	echo "Generating BOOT.BIN..." && \
 	bootgen -arch zynqmp -image ./boot_tee.bif -w -o ./images/linux/BOOT.BIN
 
-bootargs:
+bootargs: update-bitstream
 	@source $(PETALINUX_ENV) && \
 	source $(VIVADO_ENV) && \
 	echo "Generating BOOT.BIN..." && \

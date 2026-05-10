@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2024.1 (64-bit)
+# SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
+# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+# Start of session at: Sun May 10 22:47:06 2026
+# Process ID: 1157753
+# Current directory: /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/Clean_Imp_system_ila_2_0_synth_1
+# Command line: vivado -log Clean_Imp_system_ila_2_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source Clean_Imp_system_ila_2_0.tcl
+# Log file: /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/Clean_Imp_system_ila_2_0_synth_1/Clean_Imp_system_ila_2_0.vds
+# Journal file: /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/Clean_Imp_system_ila_2_0_synth_1/vivado.jou
+# Running On        :xilinx-vm-2
+# Platform          :Ubuntu
+# Operating System  :Ubuntu 22.04.4 LTS
+# Processor Detail  :QEMU Virtual CPU version 2.5+
+# CPU Frequency     :2694.936 MHz
+# CPU Physical cores:32
+# CPU Logical cores :32
+# Host memory       :66227 MB
+# Swap memory       :8589 MB
+# Total Virtual     :74817 MB
+# Available Virtual :68370 MB
+#-----------------------------------------------------------
+source Clean_Imp_system_ila_2_0.tcl -notrace

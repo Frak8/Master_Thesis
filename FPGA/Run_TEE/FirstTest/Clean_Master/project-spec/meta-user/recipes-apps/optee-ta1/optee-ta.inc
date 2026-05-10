@@ -26,6 +26,7 @@ SRC_URI = " \
     file://ta/sub.mk \
     file://ta/include/optee-ta1-ta.h \
     file://ta/include/cemlib.h \
+    file://ta/include/cemprint.h \
     file://ta/cemlib/cemlib.c \
 "
 

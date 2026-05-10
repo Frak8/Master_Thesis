@@ -16,7 +16,8 @@ struct cempta_buf_info {
 TEE_Result cempta_register_socket_caps(uint32_t socket_id,
 				       uint64_t owner_ta,
 				       struct cempta_buf_info tx[CEMPTA_RING_COUNT],
-				       struct cempta_buf_info rx[CEMPTA_RING_COUNT]);
+				       struct cempta_buf_info rx[CEMPTA_RING_COUNT],
+				       vaddr_t *socket_mmio_va);
 
 TEE_Result cempta_close_socket_caps(uint32_t socket_id);
 

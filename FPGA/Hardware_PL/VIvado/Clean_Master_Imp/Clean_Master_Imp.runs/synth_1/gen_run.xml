@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xczu3eg-sfvc784-1-i" LaunchTime="1778324655" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/Clean_Imp_wrapper.dcp">
+<GenRun Id="synth_1" LaunchPart="xczu3eg-sfvc784-1-i" LaunchTime="1778453220" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/Clean_Imp_wrapper.dcp">
   <File Type="VDS-TIMING-PB" Name="Clean_Imp_wrapper_timing_summary_synth.pb"/>
   <File Type="VDS-TIMINGSUMMARY" Name="Clean_Imp_wrapper_timing_summary_synth.rpt"/>
   <File Type="RDS-DCP" Name="Clean_Imp_wrapper.dcp"/>
@@ -32,6 +32,13 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
+    <File Path="$PSRCDIR/sources_1/new/CEM.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
     <File Path="$PSRCDIR/sources_1/bd/Clean_Imp/Clean_Imp.bd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
@@ -56,14 +63,6 @@
       <FileInfo>
         <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
-        <Attr Name="UsedIn" Val="simulation"/>
-      </FileInfo>
-    </File>
-    <File Path="$PSRCDIR/sources_1/new/CEM.v">
-      <FileInfo>
-        <Attr Name="AutoDisabled" Val="1"/>
-        <Attr Name="UsedIn" Val="synthesis"/>
-        <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
@@ -111,6 +110,8 @@
     <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2024"/>
     <Step Id="synth_design"/>
   </Strategy>
+  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_system_ila_2_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_AXI_LITE_CEM_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_vio_0_2"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_clk_wiz_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_zynq_ultra_ps_e_0_0"/>

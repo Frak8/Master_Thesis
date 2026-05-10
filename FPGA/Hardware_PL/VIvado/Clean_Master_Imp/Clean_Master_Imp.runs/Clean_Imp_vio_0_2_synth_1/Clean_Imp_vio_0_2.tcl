@@ -57,8 +57,7 @@ if {$::dispatch::connected} {
 
 OPTRACE "Clean_Imp_vio_0_2_synth_1" START { ROLLUP_AUTO }
 set_param bd.open.in_stealth_mode 5
-set_param tcl.collectionResultDisplayLimit 0
-set_param xicom.use_bs_reader 1
+set_msg_config -id {HDL-1065} -limit 10000
 set_msg_config  -id {[BD 41-1306]}  -suppress 
 set_msg_config  -id {[BD 41-1271]}  -suppress 
 set_param project.vivado.isBlockSynthRun true

@@ -39,6 +39,8 @@ static TEE_Result start_transaction(uint32_t param_types,
 {
 	int fd = -1;
 	int fd2 = -1;
+	int fd3 = -1;
+	int fd4 = -1;
 
 	if (param_types != TEE_PARAM_TYPES(TEE_PARAM_TYPE_NONE,
 					   TEE_PARAM_TYPE_NONE,
@@ -46,7 +48,7 @@ static TEE_Result start_transaction(uint32_t param_types,
 					   TEE_PARAM_TYPE_NONE))
 		return TEE_ERROR_BAD_PARAMETERS;
 
-	IMSG("TA1: start transaction");
+	IMSG("TA0: start transaction");
 
 	fd = cem_socket(CEM_AF_INET, CEM_SOCK_STREAM, 0);
 	if (fd < 0) {
@@ -54,7 +56,7 @@ static TEE_Result start_transaction(uint32_t param_types,
 		return TEE_ERROR_GENERIC;
 	}
 
-	IMSG("TA1: cem_socket1 success");
+	IMSG("TA0: cem_socket1 success");
 
 	fd2 = cem_socket(CEM_AF_INET, CEM_SOCK_STREAM, 0);
 	if (fd2 < 0) {
@@ -62,10 +64,26 @@ static TEE_Result start_transaction(uint32_t param_types,
 		return TEE_ERROR_GENERIC;
 	}
 
-	IMSG("TA1: cem_socket1 success");	
+	IMSG("TA0: cem_socket2 success");	
 
+		fd3 = cem_socket(CEM_AF_INET, CEM_SOCK_STREAM, 0);
+	if (fd3 < 0) {
+		EMSG("TA1: cem_socket failed");
+		return TEE_ERROR_GENERIC;
+	}
+
+	IMSG("TA0: cem_socket3 success");	
+
+		fd4 = cem_socket(CEM_AF_INET, CEM_SOCK_STREAM, 0);
+	if (fd4 < 0) {
+		EMSG("TA1: cem_socket failed");
+		return TEE_ERROR_GENERIC;
+	}
+	IMSG("TA0: cem_socket4 success");	
 	cem_close(fd);
 	cem_close(fd2);
+	cem_close(fd3);
+	cem_close(fd4);
 	IMSG("TA1: transaction setup completed");
 	return TEE_SUCCESS;
 }
