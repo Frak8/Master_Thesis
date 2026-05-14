@@ -39,16 +39,16 @@ entity bd_a9ca is
     SLOT_0_AXI_bready : in STD_LOGIC;
     SLOT_0_AXI_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     SLOT_0_AXI_bvalid : in STD_LOGIC;
-    SLOT_0_AXI_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    SLOT_0_AXI_rdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     SLOT_0_AXI_rid : in STD_LOGIC_VECTOR ( 15 downto 0 );
     SLOT_0_AXI_rlast : in STD_LOGIC;
     SLOT_0_AXI_rready : in STD_LOGIC;
     SLOT_0_AXI_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     SLOT_0_AXI_rvalid : in STD_LOGIC;
-    SLOT_0_AXI_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    SLOT_0_AXI_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     SLOT_0_AXI_wlast : in STD_LOGIC;
     SLOT_0_AXI_wready : in STD_LOGIC;
-    SLOT_0_AXI_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    SLOT_0_AXI_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
     SLOT_0_AXI_wvalid : in STD_LOGIC;
     clk : in STD_LOGIC;
     resetn : in STD_LOGIC
@@ -89,11 +89,11 @@ architecture STRUCTURE of bd_a9ca is
     probe23 : in STD_LOGIC_VECTOR ( 15 downto 0 );
     probe24 : in STD_LOGIC_VECTOR ( 1 downto 0 );
     probe25 : in STD_LOGIC_VECTOR ( 1 downto 0 );
-    probe26 : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    probe26 : in STD_LOGIC_VECTOR ( 63 downto 0 );
     probe27 : in STD_LOGIC_VECTOR ( 15 downto 0 );
     probe28 : in STD_LOGIC_VECTOR ( 1 downto 0 );
-    probe29 : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    probe30 : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    probe29 : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    probe30 : in STD_LOGIC_VECTOR ( 7 downto 0 );
     probe31 : in STD_LOGIC_VECTOR ( 1 downto 0 );
     probe32 : in STD_LOGIC_VECTOR ( 2 downto 0 );
     probe33 : in STD_LOGIC_VECTOR ( 1 downto 0 );
@@ -119,8 +119,8 @@ architecture STRUCTURE of bd_a9ca is
     slot_0_axi_awlock : in STD_LOGIC_VECTOR ( 0 to 0 );
     slot_0_axi_awvalid : in STD_LOGIC;
     slot_0_axi_awready : in STD_LOGIC;
-    slot_0_axi_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    slot_0_axi_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    slot_0_axi_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    slot_0_axi_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
     slot_0_axi_wlast : in STD_LOGIC;
     slot_0_axi_wvalid : in STD_LOGIC;
     slot_0_axi_wready : in STD_LOGIC;
@@ -139,7 +139,7 @@ architecture STRUCTURE of bd_a9ca is
     slot_0_axi_arvalid : in STD_LOGIC;
     slot_0_axi_arready : in STD_LOGIC;
     slot_0_axi_rid : in STD_LOGIC_VECTOR ( 15 downto 0 );
-    slot_0_axi_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    slot_0_axi_rdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     slot_0_axi_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     slot_0_axi_rlast : in STD_LOGIC;
     slot_0_axi_rvalid : in STD_LOGIC;
@@ -154,8 +154,8 @@ architecture STRUCTURE of bd_a9ca is
     m_slot_0_axi_awlock : out STD_LOGIC_VECTOR ( 0 to 0 );
     m_slot_0_axi_awvalid : out STD_LOGIC;
     m_slot_0_axi_awready : out STD_LOGIC;
-    m_slot_0_axi_wdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
-    m_slot_0_axi_wstrb : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_slot_0_axi_wdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    m_slot_0_axi_wstrb : out STD_LOGIC_VECTOR ( 7 downto 0 );
     m_slot_0_axi_wlast : out STD_LOGIC;
     m_slot_0_axi_wvalid : out STD_LOGIC;
     m_slot_0_axi_wready : out STD_LOGIC;
@@ -174,7 +174,7 @@ architecture STRUCTURE of bd_a9ca is
     m_slot_0_axi_arvalid : out STD_LOGIC;
     m_slot_0_axi_arready : out STD_LOGIC;
     m_slot_0_axi_rid : out STD_LOGIC_VECTOR ( 15 downto 0 );
-    m_slot_0_axi_rdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    m_slot_0_axi_rdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
     m_slot_0_axi_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
     m_slot_0_axi_rlast : out STD_LOGIC;
     m_slot_0_axi_rvalid : out STD_LOGIC;
@@ -254,16 +254,16 @@ architecture STRUCTURE of bd_a9ca is
   signal Conn_BREADY : STD_LOGIC;
   signal Conn_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal Conn_BVALID : STD_LOGIC;
-  signal Conn_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal Conn_RDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal Conn_RID : STD_LOGIC_VECTOR ( 15 downto 0 );
   signal Conn_RLAST : STD_LOGIC;
   signal Conn_RREADY : STD_LOGIC;
   signal Conn_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal Conn_RVALID : STD_LOGIC;
-  signal Conn_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal Conn_WDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal Conn_WLAST : STD_LOGIC;
   signal Conn_WREADY : STD_LOGIC;
-  signal Conn_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal Conn_WSTRB : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal Conn_WVALID : STD_LOGIC;
   signal clk_1 : STD_LOGIC;
   signal net_slot_0_axi_ar_cnt : STD_LOGIC_VECTOR ( 1 downto 0 );
@@ -302,17 +302,17 @@ architecture STRUCTURE of bd_a9ca is
   signal net_slot_0_axi_bvalid : STD_LOGIC;
   signal net_slot_0_axi_r_cnt : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal net_slot_0_axi_r_ctrl : STD_LOGIC_VECTOR ( 2 downto 0 );
-  signal net_slot_0_axi_rdata : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal net_slot_0_axi_rdata : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal net_slot_0_axi_rid : STD_LOGIC_VECTOR ( 15 downto 0 );
   signal net_slot_0_axi_rlast : STD_LOGIC;
   signal net_slot_0_axi_rready : STD_LOGIC;
   signal net_slot_0_axi_rresp : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal net_slot_0_axi_rvalid : STD_LOGIC;
   signal net_slot_0_axi_w_ctrl : STD_LOGIC_VECTOR ( 2 downto 0 );
-  signal net_slot_0_axi_wdata : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal net_slot_0_axi_wdata : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal net_slot_0_axi_wlast : STD_LOGIC;
   signal net_slot_0_axi_wready : STD_LOGIC;
-  signal net_slot_0_axi_wstrb : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal net_slot_0_axi_wstrb : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal net_slot_0_axi_wvalid : STD_LOGIC;
   signal resetn_1 : STD_LOGIC;
   attribute X_INTERFACE_INFO : string;
@@ -334,7 +334,7 @@ architecture STRUCTURE of bd_a9ca is
   attribute X_INTERFACE_INFO of resetn : signal is "xilinx.com:signal:reset:1.0 RST.RESETN RST";
   attribute X_INTERFACE_PARAMETER of resetn : signal is "XIL_INTERFACENAME RST.RESETN, INSERT_VIP 0, POLARITY ACTIVE_LOW";
   attribute X_INTERFACE_INFO of SLOT_0_AXI_araddr : signal is "xilinx.com:interface:aximm:1.0 SLOT_0_AXI ARADDR";
-  attribute X_INTERFACE_PARAMETER of SLOT_0_AXI_araddr : signal is "XIL_INTERFACENAME SLOT_0_AXI, ADDR_WIDTH 40, ARUSER_WIDTH 16, AWUSER_WIDTH 16, BUSER_WIDTH 0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, DATA_WIDTH 32, FREQ_HZ 100000000, HAS_BRESP 1, HAS_BURST 1, HAS_CACHE 1, HAS_LOCK 1, HAS_PROT 1, HAS_QOS 1, HAS_REGION 0, HAS_RRESP 1, HAS_WSTRB 1, ID_WIDTH 16, INSERT_VIP 0, MAX_BURST_LENGTH 256, NUM_READ_OUTSTANDING 8, NUM_READ_THREADS 4, NUM_WRITE_OUTSTANDING 8, NUM_WRITE_THREADS 4, PHASE 0.0, PROTOCOL AXI4, READ_WRITE_MODE READ_WRITE, RUSER_BITS_PER_BYTE 0, RUSER_WIDTH 0, SUPPORTS_NARROW_BURST 1, WUSER_BITS_PER_BYTE 0, WUSER_WIDTH 0";
+  attribute X_INTERFACE_PARAMETER of SLOT_0_AXI_araddr : signal is "XIL_INTERFACENAME SLOT_0_AXI, ADDR_WIDTH 40, ARUSER_WIDTH 16, AWUSER_WIDTH 16, BUSER_WIDTH 0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, DATA_WIDTH 64, FREQ_HZ 100000000, HAS_BRESP 1, HAS_BURST 1, HAS_CACHE 1, HAS_LOCK 1, HAS_PROT 1, HAS_QOS 1, HAS_REGION 0, HAS_RRESP 1, HAS_WSTRB 1, ID_WIDTH 16, INSERT_VIP 0, MAX_BURST_LENGTH 256, NUM_READ_OUTSTANDING 8, NUM_READ_THREADS 4, NUM_WRITE_OUTSTANDING 8, NUM_WRITE_THREADS 4, PHASE 0.0, PROTOCOL AXI4, READ_WRITE_MODE READ_WRITE, RUSER_BITS_PER_BYTE 0, RUSER_WIDTH 0, SUPPORTS_NARROW_BURST 1, WUSER_BITS_PER_BYTE 0, WUSER_WIDTH 0";
   attribute X_INTERFACE_INFO of SLOT_0_AXI_arburst : signal is "xilinx.com:interface:aximm:1.0 SLOT_0_AXI ARBURST";
   attribute X_INTERFACE_INFO of SLOT_0_AXI_arcache : signal is "xilinx.com:interface:aximm:1.0 SLOT_0_AXI ARCACHE";
   attribute X_INTERFACE_INFO of SLOT_0_AXI_arid : signal is "xilinx.com:interface:aximm:1.0 SLOT_0_AXI ARID";
@@ -390,16 +390,16 @@ begin
   Conn_BREADY <= SLOT_0_AXI_bready;
   Conn_BRESP(1 downto 0) <= SLOT_0_AXI_bresp(1 downto 0);
   Conn_BVALID <= SLOT_0_AXI_bvalid;
-  Conn_RDATA(31 downto 0) <= SLOT_0_AXI_rdata(31 downto 0);
+  Conn_RDATA(63 downto 0) <= SLOT_0_AXI_rdata(63 downto 0);
   Conn_RID(15 downto 0) <= SLOT_0_AXI_rid(15 downto 0);
   Conn_RLAST <= SLOT_0_AXI_rlast;
   Conn_RREADY <= SLOT_0_AXI_rready;
   Conn_RRESP(1 downto 0) <= SLOT_0_AXI_rresp(1 downto 0);
   Conn_RVALID <= SLOT_0_AXI_rvalid;
-  Conn_WDATA(31 downto 0) <= SLOT_0_AXI_wdata(31 downto 0);
+  Conn_WDATA(63 downto 0) <= SLOT_0_AXI_wdata(63 downto 0);
   Conn_WLAST <= SLOT_0_AXI_wlast;
   Conn_WREADY <= SLOT_0_AXI_wready;
-  Conn_WSTRB(3 downto 0) <= SLOT_0_AXI_wstrb(3 downto 0);
+  Conn_WSTRB(7 downto 0) <= SLOT_0_AXI_wstrb(7 downto 0);
   Conn_WVALID <= SLOT_0_AXI_wvalid;
   clk_1 <= clk;
   resetn_1 <= resetn;
@@ -439,16 +439,16 @@ g_inst: component bd_a9ca_g_inst_0
       m_slot_0_axi_bresp(1 downto 0) => net_slot_0_axi_bresp(1 downto 0),
       m_slot_0_axi_bvalid => net_slot_0_axi_bvalid,
       m_slot_0_axi_r_cnt(1 downto 0) => net_slot_0_axi_r_cnt(1 downto 0),
-      m_slot_0_axi_rdata(31 downto 0) => net_slot_0_axi_rdata(31 downto 0),
+      m_slot_0_axi_rdata(63 downto 0) => net_slot_0_axi_rdata(63 downto 0),
       m_slot_0_axi_rid(15 downto 0) => net_slot_0_axi_rid(15 downto 0),
       m_slot_0_axi_rlast => net_slot_0_axi_rlast,
       m_slot_0_axi_rready => net_slot_0_axi_rready,
       m_slot_0_axi_rresp(1 downto 0) => net_slot_0_axi_rresp(1 downto 0),
       m_slot_0_axi_rvalid => net_slot_0_axi_rvalid,
-      m_slot_0_axi_wdata(31 downto 0) => net_slot_0_axi_wdata(31 downto 0),
+      m_slot_0_axi_wdata(63 downto 0) => net_slot_0_axi_wdata(63 downto 0),
       m_slot_0_axi_wlast => net_slot_0_axi_wlast,
       m_slot_0_axi_wready => net_slot_0_axi_wready,
-      m_slot_0_axi_wstrb(3 downto 0) => net_slot_0_axi_wstrb(3 downto 0),
+      m_slot_0_axi_wstrb(7 downto 0) => net_slot_0_axi_wstrb(7 downto 0),
       m_slot_0_axi_wvalid => net_slot_0_axi_wvalid,
       slot_0_axi_araddr(39 downto 0) => Conn_ARADDR(39 downto 0),
       slot_0_axi_arburst(1 downto 0) => Conn_ARBURST(1 downto 0),
@@ -478,16 +478,16 @@ g_inst: component bd_a9ca_g_inst_0
       slot_0_axi_bready => Conn_BREADY,
       slot_0_axi_bresp(1 downto 0) => Conn_BRESP(1 downto 0),
       slot_0_axi_bvalid => Conn_BVALID,
-      slot_0_axi_rdata(31 downto 0) => Conn_RDATA(31 downto 0),
+      slot_0_axi_rdata(63 downto 0) => Conn_RDATA(63 downto 0),
       slot_0_axi_rid(15 downto 0) => Conn_RID(15 downto 0),
       slot_0_axi_rlast => Conn_RLAST,
       slot_0_axi_rready => Conn_RREADY,
       slot_0_axi_rresp(1 downto 0) => Conn_RRESP(1 downto 0),
       slot_0_axi_rvalid => Conn_RVALID,
-      slot_0_axi_wdata(31 downto 0) => Conn_WDATA(31 downto 0),
+      slot_0_axi_wdata(63 downto 0) => Conn_WDATA(63 downto 0),
       slot_0_axi_wlast => Conn_WLAST,
       slot_0_axi_wready => Conn_WREADY,
-      slot_0_axi_wstrb(3 downto 0) => Conn_WSTRB(3 downto 0),
+      slot_0_axi_wstrb(7 downto 0) => Conn_WSTRB(7 downto 0),
       slot_0_axi_wvalid => Conn_WVALID
     );
 ila_lib: component bd_a9ca_ila_lib_0
@@ -512,12 +512,12 @@ ila_lib: component bd_a9ca_ila_lib_0
       probe23(15 downto 0) => net_slot_0_axi_bid(15 downto 0),
       probe24(1 downto 0) => net_slot_0_axi_bresp(1 downto 0),
       probe25(1 downto 0) => net_slot_0_axi_r_cnt(1 downto 0),
-      probe26(31 downto 0) => net_slot_0_axi_rdata(31 downto 0),
+      probe26(63 downto 0) => net_slot_0_axi_rdata(63 downto 0),
       probe27(15 downto 0) => net_slot_0_axi_rid(15 downto 0),
       probe28(1 downto 0) => net_slot_0_axi_rresp(1 downto 0),
-      probe29(31 downto 0) => net_slot_0_axi_wdata(31 downto 0),
+      probe29(63 downto 0) => net_slot_0_axi_wdata(63 downto 0),
       probe3(3 downto 0) => net_slot_0_axi_arcache(3 downto 0),
-      probe30(3 downto 0) => net_slot_0_axi_wstrb(3 downto 0),
+      probe30(7 downto 0) => net_slot_0_axi_wstrb(7 downto 0),
       probe31(1 downto 0) => net_slot_0_axi_aw_ctrl(1 downto 0),
       probe32(2 downto 0) => net_slot_0_axi_w_ctrl(2 downto 0),
       probe33(1 downto 0) => net_slot_0_axi_b_ctrl(1 downto 0),

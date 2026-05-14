@@ -55,6 +55,46 @@ USE ieee.numeric_std.ALL;
 
 ENTITY Clean_Imp_zynq_ultra_ps_e_0_0 IS
   PORT (
+    maxihpm1_fpd_aclk : IN STD_LOGIC;
+    maxigp1_awid : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
+    maxigp1_awaddr : OUT STD_LOGIC_VECTOR(39 DOWNTO 0);
+    maxigp1_awlen : OUT STD_LOGIC_VECTOR(7 DOWNTO 0);
+    maxigp1_awsize : OUT STD_LOGIC_VECTOR(2 DOWNTO 0);
+    maxigp1_awburst : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
+    maxigp1_awlock : OUT STD_LOGIC;
+    maxigp1_awcache : OUT STD_LOGIC_VECTOR(3 DOWNTO 0);
+    maxigp1_awprot : OUT STD_LOGIC_VECTOR(2 DOWNTO 0);
+    maxigp1_awvalid : OUT STD_LOGIC;
+    maxigp1_awuser : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
+    maxigp1_awready : IN STD_LOGIC;
+    maxigp1_wdata : OUT STD_LOGIC_VECTOR(63 DOWNTO 0);
+    maxigp1_wstrb : OUT STD_LOGIC_VECTOR(7 DOWNTO 0);
+    maxigp1_wlast : OUT STD_LOGIC;
+    maxigp1_wvalid : OUT STD_LOGIC;
+    maxigp1_wready : IN STD_LOGIC;
+    maxigp1_bid : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
+    maxigp1_bresp : IN STD_LOGIC_VECTOR(1 DOWNTO 0);
+    maxigp1_bvalid : IN STD_LOGIC;
+    maxigp1_bready : OUT STD_LOGIC;
+    maxigp1_arid : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
+    maxigp1_araddr : OUT STD_LOGIC_VECTOR(39 DOWNTO 0);
+    maxigp1_arlen : OUT STD_LOGIC_VECTOR(7 DOWNTO 0);
+    maxigp1_arsize : OUT STD_LOGIC_VECTOR(2 DOWNTO 0);
+    maxigp1_arburst : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
+    maxigp1_arlock : OUT STD_LOGIC;
+    maxigp1_arcache : OUT STD_LOGIC_VECTOR(3 DOWNTO 0);
+    maxigp1_arprot : OUT STD_LOGIC_VECTOR(2 DOWNTO 0);
+    maxigp1_arvalid : OUT STD_LOGIC;
+    maxigp1_aruser : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
+    maxigp1_arready : IN STD_LOGIC;
+    maxigp1_rid : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
+    maxigp1_rdata : IN STD_LOGIC_VECTOR(63 DOWNTO 0);
+    maxigp1_rresp : IN STD_LOGIC_VECTOR(1 DOWNTO 0);
+    maxigp1_rlast : IN STD_LOGIC;
+    maxigp1_rvalid : IN STD_LOGIC;
+    maxigp1_rready : OUT STD_LOGIC;
+    maxigp1_awqos : OUT STD_LOGIC_VECTOR(3 DOWNTO 0);
+    maxigp1_arqos : OUT STD_LOGIC_VECTOR(3 DOWNTO 0);
     maxihpm0_lpd_aclk : IN STD_LOGIC;
     maxigp2_awid : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
     maxigp2_awaddr : OUT STD_LOGIC_VECTOR(39 DOWNTO 0);
@@ -67,8 +107,8 @@ ENTITY Clean_Imp_zynq_ultra_ps_e_0_0 IS
     maxigp2_awvalid : OUT STD_LOGIC;
     maxigp2_awuser : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
     maxigp2_awready : IN STD_LOGIC;
-    maxigp2_wdata : OUT STD_LOGIC_VECTOR(31 DOWNTO 0);
-    maxigp2_wstrb : OUT STD_LOGIC_VECTOR(3 DOWNTO 0);
+    maxigp2_wdata : OUT STD_LOGIC_VECTOR(63 DOWNTO 0);
+    maxigp2_wstrb : OUT STD_LOGIC_VECTOR(7 DOWNTO 0);
     maxigp2_wlast : OUT STD_LOGIC;
     maxigp2_wvalid : OUT STD_LOGIC;
     maxigp2_wready : IN STD_LOGIC;
@@ -88,7 +128,7 @@ ENTITY Clean_Imp_zynq_ultra_ps_e_0_0 IS
     maxigp2_aruser : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
     maxigp2_arready : IN STD_LOGIC;
     maxigp2_rid : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
-    maxigp2_rdata : IN STD_LOGIC_VECTOR(31 DOWNTO 0);
+    maxigp2_rdata : IN STD_LOGIC_VECTOR(63 DOWNTO 0);
     maxigp2_rresp : IN STD_LOGIC_VECTOR(1 DOWNTO 0);
     maxigp2_rlast : IN STD_LOGIC;
     maxigp2_rvalid : IN STD_LOGIC;
@@ -237,8 +277,8 @@ ARCHITECTURE Clean_Imp_zynq_ultra_ps_e_0_0_arch OF Clean_Imp_zynq_ultra_ps_e_0_0
       maxigp1_awvalid : OUT STD_LOGIC;
       maxigp1_awuser : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
       maxigp1_awready : IN STD_LOGIC;
-      maxigp1_wdata : OUT STD_LOGIC_VECTOR(127 DOWNTO 0);
-      maxigp1_wstrb : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
+      maxigp1_wdata : OUT STD_LOGIC_VECTOR(63 DOWNTO 0);
+      maxigp1_wstrb : OUT STD_LOGIC_VECTOR(7 DOWNTO 0);
       maxigp1_wlast : OUT STD_LOGIC;
       maxigp1_wvalid : OUT STD_LOGIC;
       maxigp1_wready : IN STD_LOGIC;
@@ -258,7 +298,7 @@ ARCHITECTURE Clean_Imp_zynq_ultra_ps_e_0_0_arch OF Clean_Imp_zynq_ultra_ps_e_0_0
       maxigp1_aruser : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
       maxigp1_arready : IN STD_LOGIC;
       maxigp1_rid : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
-      maxigp1_rdata : IN STD_LOGIC_VECTOR(127 DOWNTO 0);
+      maxigp1_rdata : IN STD_LOGIC_VECTOR(63 DOWNTO 0);
       maxigp1_rresp : IN STD_LOGIC_VECTOR(1 DOWNTO 0);
       maxigp1_rlast : IN STD_LOGIC;
       maxigp1_rvalid : IN STD_LOGIC;
@@ -277,8 +317,8 @@ ARCHITECTURE Clean_Imp_zynq_ultra_ps_e_0_0_arch OF Clean_Imp_zynq_ultra_ps_e_0_0
       maxigp2_awvalid : OUT STD_LOGIC;
       maxigp2_awuser : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
       maxigp2_awready : IN STD_LOGIC;
-      maxigp2_wdata : OUT STD_LOGIC_VECTOR(31 DOWNTO 0);
-      maxigp2_wstrb : OUT STD_LOGIC_VECTOR(3 DOWNTO 0);
+      maxigp2_wdata : OUT STD_LOGIC_VECTOR(63 DOWNTO 0);
+      maxigp2_wstrb : OUT STD_LOGIC_VECTOR(7 DOWNTO 0);
       maxigp2_wlast : OUT STD_LOGIC;
       maxigp2_wvalid : OUT STD_LOGIC;
       maxigp2_wready : IN STD_LOGIC;
@@ -298,7 +338,7 @@ ARCHITECTURE Clean_Imp_zynq_ultra_ps_e_0_0_arch OF Clean_Imp_zynq_ultra_ps_e_0_0
       maxigp2_aruser : OUT STD_LOGIC_VECTOR(15 DOWNTO 0);
       maxigp2_arready : IN STD_LOGIC;
       maxigp2_rid : IN STD_LOGIC_VECTOR(15 DOWNTO 0);
-      maxigp2_rdata : IN STD_LOGIC_VECTOR(31 DOWNTO 0);
+      maxigp2_rdata : IN STD_LOGIC_VECTOR(63 DOWNTO 0);
       maxigp2_rresp : IN STD_LOGIC_VECTOR(1 DOWNTO 0);
       maxigp2_rlast : IN STD_LOGIC;
       maxigp2_rvalid : IN STD_LOGIC;
@@ -1679,11 +1719,52 @@ ARCHITECTURE Clean_Imp_zynq_ultra_ps_e_0_0_arch OF Clean_Imp_zynq_ultra_ps_e_0_0
   ATTRIBUTE CHECK_LICENSE_TYPE : STRING;
   ATTRIBUTE CHECK_LICENSE_TYPE OF Clean_Imp_zynq_ultra_ps_e_0_0_arch : ARCHITECTURE IS "Clean_Imp_zynq_ultra_ps_e_0_0,zynq_ultra_ps_e_v3_5_3_zynq_ultra_ps_e,{}";
   ATTRIBUTE CORE_GENERATION_INFO : STRING;
-  ATTRIBUTE CORE_GENERATION_INFO OF Clean_Imp_zynq_ultra_ps_e_0_0_arch: ARCHITECTURE IS "Clean_Imp_zynq_ultra_ps_e_0_0,zynq_ultra_ps_e_v3_5_3_zynq_ultra_ps_e,{x_ipProduct=Vivado 2024.1,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=zynq_ultra_ps_e,x_ipVersion=3.5,x_ipCoreRevision=3,x_ipLanguage=VHDL,x_ipSimLanguage=MIXED,C_DP_USE_AUDIO=0,C_DP_USE_VIDEO=0,C_MAXIGP0_DATA_WIDTH=128,C_MAXIGP1_DATA_WIDTH=128,C_MAXIGP2_DATA_WIDTH=32,C_SAXIGP0_DATA_WIDTH=64,C_SAXIGP1_DATA_WIDTH=128,C_SAXIGP2_DATA_WIDTH=128,C_SAXIGP3_DATA_WIDTH=64,C_SAXIGP4_DATA_WIDTH=128,C_SAXIGP5_DATA_WIDTH=128,C_SAXIGP6_D" & 
-"ATA_WIDTH=128,C_USE_DIFF_RW_CLK_GP0=0,C_USE_DIFF_RW_CLK_GP1=0,C_USE_DIFF_RW_CLK_GP2=0,C_USE_DIFF_RW_CLK_GP3=0,C_USE_DIFF_RW_CLK_GP4=0,C_USE_DIFF_RW_CLK_GP5=0,C_USE_DIFF_RW_CLK_GP6=0,C_EN_FIFO_ENET0=0,C_EN_FIFO_ENET1=0,C_EN_FIFO_ENET2=0,C_EN_FIFO_ENET3=0,C_PL_CLK0_BUF=FALSE,C_PL_CLK1_BUF=FALSE,C_PL_CLK2_BUF=FALSE,C_PL_CLK3_BUF=FALSE,C_TRACE_PIPELINE_WIDTH=8,C_EN_EMIO_TRACE=0,C_TRACE_DATA_WIDTH=32,C_USE_DEBUG_TEST=0,C_SD0_INTERNAL_BUS_WIDTH=8,C_SD1_INTERNAL_BUS_WIDTH=4,C_NUM_F2P_0_INTR_INPUTS=2,C_" & 
-"NUM_F2P_1_INTR_INPUTS=1,C_EMIO_GPIO_WIDTH=1,C_NUM_FABRIC_RESETS=1}";
+  ATTRIBUTE CORE_GENERATION_INFO OF Clean_Imp_zynq_ultra_ps_e_0_0_arch: ARCHITECTURE IS "Clean_Imp_zynq_ultra_ps_e_0_0,zynq_ultra_ps_e_v3_5_3_zynq_ultra_ps_e,{x_ipProduct=Vivado 2024.1,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=zynq_ultra_ps_e,x_ipVersion=3.5,x_ipCoreRevision=3,x_ipLanguage=VHDL,x_ipSimLanguage=MIXED,C_DP_USE_AUDIO=0,C_DP_USE_VIDEO=0,C_MAXIGP0_DATA_WIDTH=128,C_MAXIGP1_DATA_WIDTH=64,C_MAXIGP2_DATA_WIDTH=64,C_SAXIGP0_DATA_WIDTH=64,C_SAXIGP1_DATA_WIDTH=128,C_SAXIGP2_DATA_WIDTH=128,C_SAXIGP3_DATA_WIDTH=64,C_SAXIGP4_DATA_WIDTH=128,C_SAXIGP5_DATA_WIDTH=128,C_SAXIGP6_DA" & 
+"TA_WIDTH=128,C_USE_DIFF_RW_CLK_GP0=0,C_USE_DIFF_RW_CLK_GP1=0,C_USE_DIFF_RW_CLK_GP2=0,C_USE_DIFF_RW_CLK_GP3=0,C_USE_DIFF_RW_CLK_GP4=0,C_USE_DIFF_RW_CLK_GP5=0,C_USE_DIFF_RW_CLK_GP6=0,C_EN_FIFO_ENET0=0,C_EN_FIFO_ENET1=0,C_EN_FIFO_ENET2=0,C_EN_FIFO_ENET3=0,C_PL_CLK0_BUF=FALSE,C_PL_CLK1_BUF=FALSE,C_PL_CLK2_BUF=FALSE,C_PL_CLK3_BUF=FALSE,C_TRACE_PIPELINE_WIDTH=8,C_EN_EMIO_TRACE=0,C_TRACE_DATA_WIDTH=32,C_USE_DEBUG_TEST=0,C_SD0_INTERNAL_BUS_WIDTH=8,C_SD1_INTERNAL_BUS_WIDTH=4,C_NUM_F2P_0_INTR_INPUTS=2,C_N" & 
+"UM_F2P_1_INTR_INPUTS=1,C_EMIO_GPIO_WIDTH=1,C_NUM_FABRIC_RESETS=1}";
   ATTRIBUTE X_INTERFACE_INFO : STRING;
   ATTRIBUTE X_INTERFACE_PARAMETER : STRING;
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_araddr: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD ARADDR";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_arburst: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD ARBURST";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_arcache: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD ARCACHE";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_arid: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD ARID";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_arlen: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD ARLEN";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_arlock: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD ARLOCK";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_arprot: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD ARPROT";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_arqos: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD ARQOS";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_arready: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD ARREADY";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_arsize: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD ARSIZE";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_aruser: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD ARUSER";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_arvalid: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD ARVALID";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_awaddr: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD AWADDR";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_awburst: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD AWBURST";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_awcache: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD AWCACHE";
+  ATTRIBUTE X_INTERFACE_PARAMETER OF maxigp1_awid: SIGNAL IS "XIL_INTERFACENAME M_AXI_HPM1_FPD, NUM_WRITE_OUTSTANDING 8, NUM_READ_OUTSTANDING 8, DATA_WIDTH 64, PROTOCOL AXI4, FREQ_HZ 100000000, ID_WIDTH 16, ADDR_WIDTH 40, AWUSER_WIDTH 16, ARUSER_WIDTH 16, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 1, HAS_LOCK 1, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 1, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 1, MAX_BURST_LENGTH 256, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, NUM_READ_THREADS " & 
+"4, NUM_WRITE_THREADS 4, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_awid: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD AWID";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_awlen: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD AWLEN";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_awlock: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD AWLOCK";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_awprot: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD AWPROT";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_awqos: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD AWQOS";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_awready: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD AWREADY";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_awsize: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD AWSIZE";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_awuser: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD AWUSER";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_awvalid: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD AWVALID";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_bid: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD BID";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_bready: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD BREADY";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_bresp: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD BRESP";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_bvalid: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD BVALID";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_rdata: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD RDATA";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_rid: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD RID";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_rlast: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD RLAST";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_rready: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD RREADY";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_rresp: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD RRESP";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_rvalid: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD RVALID";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_wdata: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD WDATA";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_wlast: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD WLAST";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_wready: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD WREADY";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_wstrb: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD WSTRB";
+  ATTRIBUTE X_INTERFACE_INFO OF maxigp1_wvalid: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM1_FPD WVALID";
   ATTRIBUTE X_INTERFACE_INFO OF maxigp2_araddr: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM0_LPD ARADDR";
   ATTRIBUTE X_INTERFACE_INFO OF maxigp2_arburst: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM0_LPD ARBURST";
   ATTRIBUTE X_INTERFACE_INFO OF maxigp2_arcache: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM0_LPD ARCACHE";
@@ -1699,7 +1780,7 @@ ARCHITECTURE Clean_Imp_zynq_ultra_ps_e_0_0_arch OF Clean_Imp_zynq_ultra_ps_e_0_0
   ATTRIBUTE X_INTERFACE_INFO OF maxigp2_awaddr: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM0_LPD AWADDR";
   ATTRIBUTE X_INTERFACE_INFO OF maxigp2_awburst: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM0_LPD AWBURST";
   ATTRIBUTE X_INTERFACE_INFO OF maxigp2_awcache: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM0_LPD AWCACHE";
-  ATTRIBUTE X_INTERFACE_PARAMETER OF maxigp2_awid: SIGNAL IS "XIL_INTERFACENAME M_AXI_HPM0_LPD, NUM_WRITE_OUTSTANDING 8, NUM_READ_OUTSTANDING 8, DATA_WIDTH 32, PROTOCOL AXI4, FREQ_HZ 100000000, ID_WIDTH 16, ADDR_WIDTH 40, AWUSER_WIDTH 16, ARUSER_WIDTH 16, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 1, HAS_LOCK 1, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 1, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 1, MAX_BURST_LENGTH 256, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, NUM_READ_THREADS " & 
+  ATTRIBUTE X_INTERFACE_PARAMETER OF maxigp2_awid: SIGNAL IS "XIL_INTERFACENAME M_AXI_HPM0_LPD, NUM_WRITE_OUTSTANDING 8, NUM_READ_OUTSTANDING 8, DATA_WIDTH 64, PROTOCOL AXI4, FREQ_HZ 100000000, ID_WIDTH 16, ADDR_WIDTH 40, AWUSER_WIDTH 16, ARUSER_WIDTH 16, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 1, HAS_LOCK 1, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 1, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 1, MAX_BURST_LENGTH 256, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, NUM_READ_THREADS " & 
 "4, NUM_WRITE_THREADS 4, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0";
   ATTRIBUTE X_INTERFACE_INFO OF maxigp2_awid: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM0_LPD AWID";
   ATTRIBUTE X_INTERFACE_INFO OF maxigp2_awlen: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM0_LPD AWLEN";
@@ -1727,6 +1808,8 @@ ARCHITECTURE Clean_Imp_zynq_ultra_ps_e_0_0_arch OF Clean_Imp_zynq_ultra_ps_e_0_0
   ATTRIBUTE X_INTERFACE_INFO OF maxigp2_wvalid: SIGNAL IS "xilinx.com:interface:aximm:1.0 M_AXI_HPM0_LPD WVALID";
   ATTRIBUTE X_INTERFACE_PARAMETER OF maxihpm0_lpd_aclk: SIGNAL IS "XIL_INTERFACENAME M_AXI_HPM0_LPD_ACLK, ASSOCIATED_BUSIF M_AXI_HPM0_LPD, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, INSERT_VIP 0";
   ATTRIBUTE X_INTERFACE_INFO OF maxihpm0_lpd_aclk: SIGNAL IS "xilinx.com:signal:clock:1.0 M_AXI_HPM0_LPD_ACLK CLK";
+  ATTRIBUTE X_INTERFACE_PARAMETER OF maxihpm1_fpd_aclk: SIGNAL IS "XIL_INTERFACENAME M_AXI_HPM1_FPD_ACLK, ASSOCIATED_BUSIF M_AXI_HPM1_FPD, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, INSERT_VIP 0";
+  ATTRIBUTE X_INTERFACE_INFO OF maxihpm1_fpd_aclk: SIGNAL IS "xilinx.com:signal:clock:1.0 M_AXI_HPM1_FPD_ACLK CLK";
   ATTRIBUTE X_INTERFACE_PARAMETER OF pl_clk0: SIGNAL IS "XIL_INTERFACENAME PL_CLK0, FREQ_HZ 99999001, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN Clean_Imp_zynq_ultra_ps_e_0_0_pl_clk0, INSERT_VIP 0";
   ATTRIBUTE X_INTERFACE_INFO OF pl_clk0: SIGNAL IS "xilinx.com:signal:clock:1.0 PL_CLK0 CLK";
   ATTRIBUTE X_INTERFACE_PARAMETER OF pl_ps_irq0: SIGNAL IS "XIL_INTERFACENAME PL_PS_IRQ0, SENSITIVITY LEVEL_HIGH, PortWidth 2";
@@ -1782,8 +1865,8 @@ BEGIN
       C_DP_USE_AUDIO => 0,
       C_DP_USE_VIDEO => 0,
       C_MAXIGP0_DATA_WIDTH => 128,
-      C_MAXIGP1_DATA_WIDTH => 128,
-      C_MAXIGP2_DATA_WIDTH => 32,
+      C_MAXIGP1_DATA_WIDTH => 64,
+      C_MAXIGP2_DATA_WIDTH => 64,
       C_SAXIGP0_DATA_WIDTH => 64,
       C_SAXIGP1_DATA_WIDTH => 128,
       C_SAXIGP2_DATA_WIDTH => 128,
@@ -1830,18 +1913,46 @@ BEGIN
       maxigp0_rresp => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 2)),
       maxigp0_rlast => '0',
       maxigp0_rvalid => '0',
-      maxihpm1_fpd_aclk => '0',
-      maxigp1_awready => '0',
-      maxigp1_wready => '0',
-      maxigp1_bid => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 16)),
-      maxigp1_bresp => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 2)),
-      maxigp1_bvalid => '0',
-      maxigp1_arready => '0',
-      maxigp1_rid => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 16)),
-      maxigp1_rdata => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 128)),
-      maxigp1_rresp => STD_LOGIC_VECTOR(TO_UNSIGNED(0, 2)),
-      maxigp1_rlast => '0',
-      maxigp1_rvalid => '0',
+      maxihpm1_fpd_aclk => maxihpm1_fpd_aclk,
+      maxigp1_awid => maxigp1_awid,
+      maxigp1_awaddr => maxigp1_awaddr,
+      maxigp1_awlen => maxigp1_awlen,
+      maxigp1_awsize => maxigp1_awsize,
+      maxigp1_awburst => maxigp1_awburst,
+      maxigp1_awlock => maxigp1_awlock,
+      maxigp1_awcache => maxigp1_awcache,
+      maxigp1_awprot => maxigp1_awprot,
+      maxigp1_awvalid => maxigp1_awvalid,
+      maxigp1_awuser => maxigp1_awuser,
+      maxigp1_awready => maxigp1_awready,
+      maxigp1_wdata => maxigp1_wdata,
+      maxigp1_wstrb => maxigp1_wstrb,
+      maxigp1_wlast => maxigp1_wlast,
+      maxigp1_wvalid => maxigp1_wvalid,
+      maxigp1_wready => maxigp1_wready,
+      maxigp1_bid => maxigp1_bid,
+      maxigp1_bresp => maxigp1_bresp,
+      maxigp1_bvalid => maxigp1_bvalid,
+      maxigp1_bready => maxigp1_bready,
+      maxigp1_arid => maxigp1_arid,
+      maxigp1_araddr => maxigp1_araddr,
+      maxigp1_arlen => maxigp1_arlen,
+      maxigp1_arsize => maxigp1_arsize,
+      maxigp1_arburst => maxigp1_arburst,
+      maxigp1_arlock => maxigp1_arlock,
+      maxigp1_arcache => maxigp1_arcache,
+      maxigp1_arprot => maxigp1_arprot,
+      maxigp1_arvalid => maxigp1_arvalid,
+      maxigp1_aruser => maxigp1_aruser,
+      maxigp1_arready => maxigp1_arready,
+      maxigp1_rid => maxigp1_rid,
+      maxigp1_rdata => maxigp1_rdata,
+      maxigp1_rresp => maxigp1_rresp,
+      maxigp1_rlast => maxigp1_rlast,
+      maxigp1_rvalid => maxigp1_rvalid,
+      maxigp1_rready => maxigp1_rready,
+      maxigp1_awqos => maxigp1_awqos,
+      maxigp1_arqos => maxigp1_arqos,
       maxihpm0_lpd_aclk => maxihpm0_lpd_aclk,
       maxigp2_awid => maxigp2_awid,
       maxigp2_awaddr => maxigp2_awaddr,

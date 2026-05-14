@@ -64,8 +64,8 @@ Clean_Imp_zynq_ultra_ps_e_0_0_sc::Clean_Imp_zynq_ultra_ps_e_0_0_sc(const sc_core
     model_param_props.addLong("C_DP_USE_AUDIO", "0");
     model_param_props.addLong("C_DP_USE_VIDEO", "0");
     model_param_props.addLong("C_MAXIGP0_DATA_WIDTH", "128");
-    model_param_props.addLong("C_MAXIGP1_DATA_WIDTH", "128");
-    model_param_props.addLong("C_MAXIGP2_DATA_WIDTH", "32");
+    model_param_props.addLong("C_MAXIGP1_DATA_WIDTH", "64");
+    model_param_props.addLong("C_MAXIGP2_DATA_WIDTH", "64");
     model_param_props.addLong("C_SAXIGP0_DATA_WIDTH", "64");
     model_param_props.addLong("C_SAXIGP1_DATA_WIDTH", "128");
     model_param_props.addLong("C_SAXIGP2_DATA_WIDTH", "128");
@@ -103,6 +103,8 @@ Clean_Imp_zynq_ultra_ps_e_0_0_sc::Clean_Imp_zynq_ultra_ps_e_0_0_sc(const sc_core
   mp_impl = new zynq_ultra_ps_e_tlm("inst", model_param_props);
 
   // initialize AXI sockets
+  M_AXI_HPM1_FPD_rd_socket = mp_impl->M_AXI_HPM1_FPD_rd_socket;
+  M_AXI_HPM1_FPD_wr_socket = mp_impl->M_AXI_HPM1_FPD_wr_socket;
   M_AXI_HPM0_LPD_rd_socket = mp_impl->M_AXI_HPM0_LPD_rd_socket;
   M_AXI_HPM0_LPD_wr_socket = mp_impl->M_AXI_HPM0_LPD_wr_socket;
   S_AXI_HPC0_FPD_rd_socket = mp_impl->S_AXI_HPC0_FPD_rd_socket;

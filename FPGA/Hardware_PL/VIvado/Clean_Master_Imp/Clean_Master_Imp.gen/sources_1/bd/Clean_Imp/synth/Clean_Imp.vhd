@@ -2,7 +2,7 @@
 --Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------
 --Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
---Date        : Sun May 10 22:45:22 2026
+--Date        : Thu May 14 20:36:28 2026
 --Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 --Command     : generate_target Clean_Imp.bd
 --Design      : Clean_Imp
@@ -1088,6 +1088,950 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
+entity m00_couplers_imp_1FFRBHB is
+  port (
+    M_ACLK : in STD_LOGIC;
+    M_ARESETN : in STD_LOGIC;
+    M_AXI_araddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    M_AXI_arprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    M_AXI_arready : in STD_LOGIC;
+    M_AXI_arvalid : out STD_LOGIC;
+    M_AXI_awaddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    M_AXI_awprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    M_AXI_awready : in STD_LOGIC;
+    M_AXI_awvalid : out STD_LOGIC;
+    M_AXI_bready : out STD_LOGIC;
+    M_AXI_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    M_AXI_bvalid : in STD_LOGIC;
+    M_AXI_rdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    M_AXI_rready : out STD_LOGIC;
+    M_AXI_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    M_AXI_rvalid : in STD_LOGIC;
+    M_AXI_wdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    M_AXI_wready : in STD_LOGIC;
+    M_AXI_wstrb : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    M_AXI_wvalid : out STD_LOGIC;
+    S_ACLK : in STD_LOGIC;
+    S_ARESETN : in STD_LOGIC;
+    S_AXI_araddr : in STD_LOGIC_VECTOR ( 39 downto 0 );
+    S_AXI_arprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    S_AXI_arready : out STD_LOGIC;
+    S_AXI_arvalid : in STD_LOGIC;
+    S_AXI_awaddr : in STD_LOGIC_VECTOR ( 39 downto 0 );
+    S_AXI_awprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    S_AXI_awready : out STD_LOGIC;
+    S_AXI_awvalid : in STD_LOGIC;
+    S_AXI_bready : in STD_LOGIC;
+    S_AXI_bresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    S_AXI_bvalid : out STD_LOGIC;
+    S_AXI_rdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    S_AXI_rready : in STD_LOGIC;
+    S_AXI_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    S_AXI_rvalid : out STD_LOGIC;
+    S_AXI_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    S_AXI_wready : out STD_LOGIC;
+    S_AXI_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    S_AXI_wvalid : in STD_LOGIC
+  );
+end m00_couplers_imp_1FFRBHB;
+
+architecture STRUCTURE of m00_couplers_imp_1FFRBHB is
+  signal m00_couplers_to_m00_couplers_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal m00_couplers_to_m00_couplers_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal m00_couplers_to_m00_couplers_ARREADY : STD_LOGIC;
+  signal m00_couplers_to_m00_couplers_ARVALID : STD_LOGIC;
+  signal m00_couplers_to_m00_couplers_AWADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal m00_couplers_to_m00_couplers_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal m00_couplers_to_m00_couplers_AWREADY : STD_LOGIC;
+  signal m00_couplers_to_m00_couplers_AWVALID : STD_LOGIC;
+  signal m00_couplers_to_m00_couplers_BREADY : STD_LOGIC;
+  signal m00_couplers_to_m00_couplers_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal m00_couplers_to_m00_couplers_BVALID : STD_LOGIC;
+  signal m00_couplers_to_m00_couplers_RDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal m00_couplers_to_m00_couplers_RREADY : STD_LOGIC;
+  signal m00_couplers_to_m00_couplers_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal m00_couplers_to_m00_couplers_RVALID : STD_LOGIC;
+  signal m00_couplers_to_m00_couplers_WDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal m00_couplers_to_m00_couplers_WREADY : STD_LOGIC;
+  signal m00_couplers_to_m00_couplers_WSTRB : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal m00_couplers_to_m00_couplers_WVALID : STD_LOGIC;
+begin
+  M_AXI_araddr(39 downto 0) <= m00_couplers_to_m00_couplers_ARADDR(39 downto 0);
+  M_AXI_arprot(2 downto 0) <= m00_couplers_to_m00_couplers_ARPROT(2 downto 0);
+  M_AXI_arvalid <= m00_couplers_to_m00_couplers_ARVALID;
+  M_AXI_awaddr(39 downto 0) <= m00_couplers_to_m00_couplers_AWADDR(39 downto 0);
+  M_AXI_awprot(2 downto 0) <= m00_couplers_to_m00_couplers_AWPROT(2 downto 0);
+  M_AXI_awvalid <= m00_couplers_to_m00_couplers_AWVALID;
+  M_AXI_bready <= m00_couplers_to_m00_couplers_BREADY;
+  M_AXI_rready <= m00_couplers_to_m00_couplers_RREADY;
+  M_AXI_wdata(63 downto 0) <= m00_couplers_to_m00_couplers_WDATA(63 downto 0);
+  M_AXI_wstrb(7 downto 0) <= m00_couplers_to_m00_couplers_WSTRB(7 downto 0);
+  M_AXI_wvalid <= m00_couplers_to_m00_couplers_WVALID;
+  S_AXI_arready <= m00_couplers_to_m00_couplers_ARREADY;
+  S_AXI_awready <= m00_couplers_to_m00_couplers_AWREADY;
+  S_AXI_bresp(1 downto 0) <= m00_couplers_to_m00_couplers_BRESP(1 downto 0);
+  S_AXI_bvalid <= m00_couplers_to_m00_couplers_BVALID;
+  S_AXI_rdata(63 downto 0) <= m00_couplers_to_m00_couplers_RDATA(63 downto 0);
+  S_AXI_rresp(1 downto 0) <= m00_couplers_to_m00_couplers_RRESP(1 downto 0);
+  S_AXI_rvalid <= m00_couplers_to_m00_couplers_RVALID;
+  S_AXI_wready <= m00_couplers_to_m00_couplers_WREADY;
+  m00_couplers_to_m00_couplers_ARADDR(39 downto 0) <= S_AXI_araddr(39 downto 0);
+  m00_couplers_to_m00_couplers_ARPROT(2 downto 0) <= S_AXI_arprot(2 downto 0);
+  m00_couplers_to_m00_couplers_ARREADY <= M_AXI_arready;
+  m00_couplers_to_m00_couplers_ARVALID <= S_AXI_arvalid;
+  m00_couplers_to_m00_couplers_AWADDR(39 downto 0) <= S_AXI_awaddr(39 downto 0);
+  m00_couplers_to_m00_couplers_AWPROT(2 downto 0) <= S_AXI_awprot(2 downto 0);
+  m00_couplers_to_m00_couplers_AWREADY <= M_AXI_awready;
+  m00_couplers_to_m00_couplers_AWVALID <= S_AXI_awvalid;
+  m00_couplers_to_m00_couplers_BREADY <= S_AXI_bready;
+  m00_couplers_to_m00_couplers_BRESP(1 downto 0) <= M_AXI_bresp(1 downto 0);
+  m00_couplers_to_m00_couplers_BVALID <= M_AXI_bvalid;
+  m00_couplers_to_m00_couplers_RDATA(63 downto 0) <= M_AXI_rdata(63 downto 0);
+  m00_couplers_to_m00_couplers_RREADY <= S_AXI_rready;
+  m00_couplers_to_m00_couplers_RRESP(1 downto 0) <= M_AXI_rresp(1 downto 0);
+  m00_couplers_to_m00_couplers_RVALID <= M_AXI_rvalid;
+  m00_couplers_to_m00_couplers_WDATA(63 downto 0) <= S_AXI_wdata(63 downto 0);
+  m00_couplers_to_m00_couplers_WREADY <= M_AXI_wready;
+  m00_couplers_to_m00_couplers_WSTRB(7 downto 0) <= S_AXI_wstrb(7 downto 0);
+  m00_couplers_to_m00_couplers_WVALID <= S_AXI_wvalid;
+end STRUCTURE;
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+library UNISIM;
+use UNISIM.VCOMPONENTS.ALL;
+entity m00_couplers_imp_9GAN0R is
+  port (
+    M_ACLK : in STD_LOGIC;
+    M_ARESETN : in STD_LOGIC;
+    M_AXI_araddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    M_AXI_arprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    M_AXI_arready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    M_AXI_arvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
+    M_AXI_awaddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    M_AXI_awprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    M_AXI_awready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    M_AXI_awvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
+    M_AXI_bready : out STD_LOGIC_VECTOR ( 0 to 0 );
+    M_AXI_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    M_AXI_bvalid : in STD_LOGIC_VECTOR ( 0 to 0 );
+    M_AXI_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    M_AXI_rready : out STD_LOGIC_VECTOR ( 0 to 0 );
+    M_AXI_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    M_AXI_rvalid : in STD_LOGIC_VECTOR ( 0 to 0 );
+    M_AXI_wdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    M_AXI_wready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    M_AXI_wstrb : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    M_AXI_wvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
+    S_ACLK : in STD_LOGIC;
+    S_ARESETN : in STD_LOGIC;
+    S_AXI_araddr : in STD_LOGIC_VECTOR ( 39 downto 0 );
+    S_AXI_arprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    S_AXI_arready : out STD_LOGIC_VECTOR ( 0 to 0 );
+    S_AXI_arvalid : in STD_LOGIC_VECTOR ( 0 to 0 );
+    S_AXI_awaddr : in STD_LOGIC_VECTOR ( 39 downto 0 );
+    S_AXI_awprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    S_AXI_awready : out STD_LOGIC_VECTOR ( 0 to 0 );
+    S_AXI_awvalid : in STD_LOGIC_VECTOR ( 0 to 0 );
+    S_AXI_bready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    S_AXI_bresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    S_AXI_bvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
+    S_AXI_rdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    S_AXI_rready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    S_AXI_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    S_AXI_rvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
+    S_AXI_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    S_AXI_wready : out STD_LOGIC_VECTOR ( 0 to 0 );
+    S_AXI_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    S_AXI_wvalid : in STD_LOGIC_VECTOR ( 0 to 0 )
+  );
+end m00_couplers_imp_9GAN0R;
+
+architecture STRUCTURE of m00_couplers_imp_9GAN0R is
+  signal m00_couplers_to_m00_couplers_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal m00_couplers_to_m00_couplers_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal m00_couplers_to_m00_couplers_ARREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_m00_couplers_ARVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_m00_couplers_AWADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal m00_couplers_to_m00_couplers_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal m00_couplers_to_m00_couplers_AWREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_m00_couplers_AWVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_m00_couplers_BREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_m00_couplers_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal m00_couplers_to_m00_couplers_BVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_m00_couplers_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal m00_couplers_to_m00_couplers_RREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_m00_couplers_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal m00_couplers_to_m00_couplers_RVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_m00_couplers_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal m00_couplers_to_m00_couplers_WREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_m00_couplers_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal m00_couplers_to_m00_couplers_WVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+begin
+  M_AXI_araddr(39 downto 0) <= m00_couplers_to_m00_couplers_ARADDR(39 downto 0);
+  M_AXI_arprot(2 downto 0) <= m00_couplers_to_m00_couplers_ARPROT(2 downto 0);
+  M_AXI_arvalid(0) <= m00_couplers_to_m00_couplers_ARVALID(0);
+  M_AXI_awaddr(39 downto 0) <= m00_couplers_to_m00_couplers_AWADDR(39 downto 0);
+  M_AXI_awprot(2 downto 0) <= m00_couplers_to_m00_couplers_AWPROT(2 downto 0);
+  M_AXI_awvalid(0) <= m00_couplers_to_m00_couplers_AWVALID(0);
+  M_AXI_bready(0) <= m00_couplers_to_m00_couplers_BREADY(0);
+  M_AXI_rready(0) <= m00_couplers_to_m00_couplers_RREADY(0);
+  M_AXI_wdata(31 downto 0) <= m00_couplers_to_m00_couplers_WDATA(31 downto 0);
+  M_AXI_wstrb(3 downto 0) <= m00_couplers_to_m00_couplers_WSTRB(3 downto 0);
+  M_AXI_wvalid(0) <= m00_couplers_to_m00_couplers_WVALID(0);
+  S_AXI_arready(0) <= m00_couplers_to_m00_couplers_ARREADY(0);
+  S_AXI_awready(0) <= m00_couplers_to_m00_couplers_AWREADY(0);
+  S_AXI_bresp(1 downto 0) <= m00_couplers_to_m00_couplers_BRESP(1 downto 0);
+  S_AXI_bvalid(0) <= m00_couplers_to_m00_couplers_BVALID(0);
+  S_AXI_rdata(31 downto 0) <= m00_couplers_to_m00_couplers_RDATA(31 downto 0);
+  S_AXI_rresp(1 downto 0) <= m00_couplers_to_m00_couplers_RRESP(1 downto 0);
+  S_AXI_rvalid(0) <= m00_couplers_to_m00_couplers_RVALID(0);
+  S_AXI_wready(0) <= m00_couplers_to_m00_couplers_WREADY(0);
+  m00_couplers_to_m00_couplers_ARADDR(39 downto 0) <= S_AXI_araddr(39 downto 0);
+  m00_couplers_to_m00_couplers_ARPROT(2 downto 0) <= S_AXI_arprot(2 downto 0);
+  m00_couplers_to_m00_couplers_ARREADY(0) <= M_AXI_arready(0);
+  m00_couplers_to_m00_couplers_ARVALID(0) <= S_AXI_arvalid(0);
+  m00_couplers_to_m00_couplers_AWADDR(39 downto 0) <= S_AXI_awaddr(39 downto 0);
+  m00_couplers_to_m00_couplers_AWPROT(2 downto 0) <= S_AXI_awprot(2 downto 0);
+  m00_couplers_to_m00_couplers_AWREADY(0) <= M_AXI_awready(0);
+  m00_couplers_to_m00_couplers_AWVALID(0) <= S_AXI_awvalid(0);
+  m00_couplers_to_m00_couplers_BREADY(0) <= S_AXI_bready(0);
+  m00_couplers_to_m00_couplers_BRESP(1 downto 0) <= M_AXI_bresp(1 downto 0);
+  m00_couplers_to_m00_couplers_BVALID(0) <= M_AXI_bvalid(0);
+  m00_couplers_to_m00_couplers_RDATA(31 downto 0) <= M_AXI_rdata(31 downto 0);
+  m00_couplers_to_m00_couplers_RREADY(0) <= S_AXI_rready(0);
+  m00_couplers_to_m00_couplers_RRESP(1 downto 0) <= M_AXI_rresp(1 downto 0);
+  m00_couplers_to_m00_couplers_RVALID(0) <= M_AXI_rvalid(0);
+  m00_couplers_to_m00_couplers_WDATA(31 downto 0) <= S_AXI_wdata(31 downto 0);
+  m00_couplers_to_m00_couplers_WREADY(0) <= M_AXI_wready(0);
+  m00_couplers_to_m00_couplers_WSTRB(3 downto 0) <= S_AXI_wstrb(3 downto 0);
+  m00_couplers_to_m00_couplers_WVALID(0) <= S_AXI_wvalid(0);
+end STRUCTURE;
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+library UNISIM;
+use UNISIM.VCOMPONENTS.ALL;
+entity m01_couplers_imp_UNR7GN is
+  port (
+    M_ACLK : in STD_LOGIC;
+    M_ARESETN : in STD_LOGIC;
+    M_AXI_araddr : out STD_LOGIC_VECTOR ( 11 downto 0 );
+    M_AXI_arprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    M_AXI_arready : in STD_LOGIC;
+    M_AXI_arvalid : out STD_LOGIC;
+    M_AXI_awaddr : out STD_LOGIC_VECTOR ( 11 downto 0 );
+    M_AXI_awprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    M_AXI_awready : in STD_LOGIC;
+    M_AXI_awvalid : out STD_LOGIC;
+    M_AXI_bready : out STD_LOGIC;
+    M_AXI_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    M_AXI_bvalid : in STD_LOGIC;
+    M_AXI_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    M_AXI_rready : out STD_LOGIC;
+    M_AXI_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    M_AXI_rvalid : in STD_LOGIC;
+    M_AXI_wdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    M_AXI_wready : in STD_LOGIC;
+    M_AXI_wstrb : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    M_AXI_wvalid : out STD_LOGIC;
+    S_ACLK : in STD_LOGIC;
+    S_ARESETN : in STD_LOGIC;
+    S_AXI_araddr : in STD_LOGIC_VECTOR ( 39 downto 0 );
+    S_AXI_arprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    S_AXI_arready : out STD_LOGIC;
+    S_AXI_arvalid : in STD_LOGIC;
+    S_AXI_awaddr : in STD_LOGIC_VECTOR ( 39 downto 0 );
+    S_AXI_awprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    S_AXI_awready : out STD_LOGIC;
+    S_AXI_awvalid : in STD_LOGIC;
+    S_AXI_bready : in STD_LOGIC;
+    S_AXI_bresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    S_AXI_bvalid : out STD_LOGIC;
+    S_AXI_rdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    S_AXI_rready : in STD_LOGIC;
+    S_AXI_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    S_AXI_rvalid : out STD_LOGIC;
+    S_AXI_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    S_AXI_wready : out STD_LOGIC;
+    S_AXI_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    S_AXI_wvalid : in STD_LOGIC
+  );
+end m01_couplers_imp_UNR7GN;
+
+architecture STRUCTURE of m01_couplers_imp_UNR7GN is
+  component Clean_Imp_auto_ds_0 is
+  port (
+    s_axi_aclk : in STD_LOGIC;
+    s_axi_aresetn : in STD_LOGIC;
+    s_axi_awaddr : in STD_LOGIC_VECTOR ( 11 downto 0 );
+    s_axi_awprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axi_awvalid : in STD_LOGIC;
+    s_axi_awready : out STD_LOGIC;
+    s_axi_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    s_axi_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    s_axi_wvalid : in STD_LOGIC;
+    s_axi_wready : out STD_LOGIC;
+    s_axi_bresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_bvalid : out STD_LOGIC;
+    s_axi_bready : in STD_LOGIC;
+    s_axi_araddr : in STD_LOGIC_VECTOR ( 11 downto 0 );
+    s_axi_arprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axi_arvalid : in STD_LOGIC;
+    s_axi_arready : out STD_LOGIC;
+    s_axi_rdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    s_axi_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_rvalid : out STD_LOGIC;
+    s_axi_rready : in STD_LOGIC;
+    m_axi_awaddr : out STD_LOGIC_VECTOR ( 11 downto 0 );
+    m_axi_awprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    m_axi_awvalid : out STD_LOGIC;
+    m_axi_awready : in STD_LOGIC;
+    m_axi_wdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    m_axi_wstrb : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_wvalid : out STD_LOGIC;
+    m_axi_wready : in STD_LOGIC;
+    m_axi_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_bvalid : in STD_LOGIC;
+    m_axi_bready : out STD_LOGIC;
+    m_axi_araddr : out STD_LOGIC_VECTOR ( 11 downto 0 );
+    m_axi_arprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    m_axi_arvalid : out STD_LOGIC;
+    m_axi_arready : in STD_LOGIC;
+    m_axi_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    m_axi_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_rvalid : in STD_LOGIC;
+    m_axi_rready : out STD_LOGIC
+  );
+  end component Clean_Imp_auto_ds_0;
+  signal S_ACLK_1 : STD_LOGIC;
+  signal S_ARESETN_1 : STD_LOGIC;
+  signal auto_ds_to_m01_couplers_ARADDR : STD_LOGIC_VECTOR ( 11 downto 0 );
+  signal auto_ds_to_m01_couplers_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal auto_ds_to_m01_couplers_ARREADY : STD_LOGIC;
+  signal auto_ds_to_m01_couplers_ARVALID : STD_LOGIC;
+  signal auto_ds_to_m01_couplers_AWADDR : STD_LOGIC_VECTOR ( 11 downto 0 );
+  signal auto_ds_to_m01_couplers_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal auto_ds_to_m01_couplers_AWREADY : STD_LOGIC;
+  signal auto_ds_to_m01_couplers_AWVALID : STD_LOGIC;
+  signal auto_ds_to_m01_couplers_BREADY : STD_LOGIC;
+  signal auto_ds_to_m01_couplers_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal auto_ds_to_m01_couplers_BVALID : STD_LOGIC;
+  signal auto_ds_to_m01_couplers_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal auto_ds_to_m01_couplers_RREADY : STD_LOGIC;
+  signal auto_ds_to_m01_couplers_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal auto_ds_to_m01_couplers_RVALID : STD_LOGIC;
+  signal auto_ds_to_m01_couplers_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal auto_ds_to_m01_couplers_WREADY : STD_LOGIC;
+  signal auto_ds_to_m01_couplers_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal auto_ds_to_m01_couplers_WVALID : STD_LOGIC;
+  signal m01_couplers_to_auto_ds_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal m01_couplers_to_auto_ds_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal m01_couplers_to_auto_ds_ARREADY : STD_LOGIC;
+  signal m01_couplers_to_auto_ds_ARVALID : STD_LOGIC;
+  signal m01_couplers_to_auto_ds_AWADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal m01_couplers_to_auto_ds_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal m01_couplers_to_auto_ds_AWREADY : STD_LOGIC;
+  signal m01_couplers_to_auto_ds_AWVALID : STD_LOGIC;
+  signal m01_couplers_to_auto_ds_BREADY : STD_LOGIC;
+  signal m01_couplers_to_auto_ds_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal m01_couplers_to_auto_ds_BVALID : STD_LOGIC;
+  signal m01_couplers_to_auto_ds_RDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal m01_couplers_to_auto_ds_RREADY : STD_LOGIC;
+  signal m01_couplers_to_auto_ds_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal m01_couplers_to_auto_ds_RVALID : STD_LOGIC;
+  signal m01_couplers_to_auto_ds_WDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal m01_couplers_to_auto_ds_WREADY : STD_LOGIC;
+  signal m01_couplers_to_auto_ds_WSTRB : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal m01_couplers_to_auto_ds_WVALID : STD_LOGIC;
+begin
+  M_AXI_araddr(11 downto 0) <= auto_ds_to_m01_couplers_ARADDR(11 downto 0);
+  M_AXI_arprot(2 downto 0) <= auto_ds_to_m01_couplers_ARPROT(2 downto 0);
+  M_AXI_arvalid <= auto_ds_to_m01_couplers_ARVALID;
+  M_AXI_awaddr(11 downto 0) <= auto_ds_to_m01_couplers_AWADDR(11 downto 0);
+  M_AXI_awprot(2 downto 0) <= auto_ds_to_m01_couplers_AWPROT(2 downto 0);
+  M_AXI_awvalid <= auto_ds_to_m01_couplers_AWVALID;
+  M_AXI_bready <= auto_ds_to_m01_couplers_BREADY;
+  M_AXI_rready <= auto_ds_to_m01_couplers_RREADY;
+  M_AXI_wdata(31 downto 0) <= auto_ds_to_m01_couplers_WDATA(31 downto 0);
+  M_AXI_wstrb(3 downto 0) <= auto_ds_to_m01_couplers_WSTRB(3 downto 0);
+  M_AXI_wvalid <= auto_ds_to_m01_couplers_WVALID;
+  S_ACLK_1 <= S_ACLK;
+  S_ARESETN_1 <= S_ARESETN;
+  S_AXI_arready <= m01_couplers_to_auto_ds_ARREADY;
+  S_AXI_awready <= m01_couplers_to_auto_ds_AWREADY;
+  S_AXI_bresp(1 downto 0) <= m01_couplers_to_auto_ds_BRESP(1 downto 0);
+  S_AXI_bvalid <= m01_couplers_to_auto_ds_BVALID;
+  S_AXI_rdata(63 downto 0) <= m01_couplers_to_auto_ds_RDATA(63 downto 0);
+  S_AXI_rresp(1 downto 0) <= m01_couplers_to_auto_ds_RRESP(1 downto 0);
+  S_AXI_rvalid <= m01_couplers_to_auto_ds_RVALID;
+  S_AXI_wready <= m01_couplers_to_auto_ds_WREADY;
+  auto_ds_to_m01_couplers_ARREADY <= M_AXI_arready;
+  auto_ds_to_m01_couplers_AWREADY <= M_AXI_awready;
+  auto_ds_to_m01_couplers_BRESP(1 downto 0) <= M_AXI_bresp(1 downto 0);
+  auto_ds_to_m01_couplers_BVALID <= M_AXI_bvalid;
+  auto_ds_to_m01_couplers_RDATA(31 downto 0) <= M_AXI_rdata(31 downto 0);
+  auto_ds_to_m01_couplers_RRESP(1 downto 0) <= M_AXI_rresp(1 downto 0);
+  auto_ds_to_m01_couplers_RVALID <= M_AXI_rvalid;
+  auto_ds_to_m01_couplers_WREADY <= M_AXI_wready;
+  m01_couplers_to_auto_ds_ARADDR(39 downto 0) <= S_AXI_araddr(39 downto 0);
+  m01_couplers_to_auto_ds_ARPROT(2 downto 0) <= S_AXI_arprot(2 downto 0);
+  m01_couplers_to_auto_ds_ARVALID <= S_AXI_arvalid;
+  m01_couplers_to_auto_ds_AWADDR(39 downto 0) <= S_AXI_awaddr(39 downto 0);
+  m01_couplers_to_auto_ds_AWPROT(2 downto 0) <= S_AXI_awprot(2 downto 0);
+  m01_couplers_to_auto_ds_AWVALID <= S_AXI_awvalid;
+  m01_couplers_to_auto_ds_BREADY <= S_AXI_bready;
+  m01_couplers_to_auto_ds_RREADY <= S_AXI_rready;
+  m01_couplers_to_auto_ds_WDATA(63 downto 0) <= S_AXI_wdata(63 downto 0);
+  m01_couplers_to_auto_ds_WSTRB(7 downto 0) <= S_AXI_wstrb(7 downto 0);
+  m01_couplers_to_auto_ds_WVALID <= S_AXI_wvalid;
+auto_ds: component Clean_Imp_auto_ds_0
+     port map (
+      m_axi_araddr(11 downto 0) => auto_ds_to_m01_couplers_ARADDR(11 downto 0),
+      m_axi_arprot(2 downto 0) => auto_ds_to_m01_couplers_ARPROT(2 downto 0),
+      m_axi_arready => auto_ds_to_m01_couplers_ARREADY,
+      m_axi_arvalid => auto_ds_to_m01_couplers_ARVALID,
+      m_axi_awaddr(11 downto 0) => auto_ds_to_m01_couplers_AWADDR(11 downto 0),
+      m_axi_awprot(2 downto 0) => auto_ds_to_m01_couplers_AWPROT(2 downto 0),
+      m_axi_awready => auto_ds_to_m01_couplers_AWREADY,
+      m_axi_awvalid => auto_ds_to_m01_couplers_AWVALID,
+      m_axi_bready => auto_ds_to_m01_couplers_BREADY,
+      m_axi_bresp(1 downto 0) => auto_ds_to_m01_couplers_BRESP(1 downto 0),
+      m_axi_bvalid => auto_ds_to_m01_couplers_BVALID,
+      m_axi_rdata(31 downto 0) => auto_ds_to_m01_couplers_RDATA(31 downto 0),
+      m_axi_rready => auto_ds_to_m01_couplers_RREADY,
+      m_axi_rresp(1 downto 0) => auto_ds_to_m01_couplers_RRESP(1 downto 0),
+      m_axi_rvalid => auto_ds_to_m01_couplers_RVALID,
+      m_axi_wdata(31 downto 0) => auto_ds_to_m01_couplers_WDATA(31 downto 0),
+      m_axi_wready => auto_ds_to_m01_couplers_WREADY,
+      m_axi_wstrb(3 downto 0) => auto_ds_to_m01_couplers_WSTRB(3 downto 0),
+      m_axi_wvalid => auto_ds_to_m01_couplers_WVALID,
+      s_axi_aclk => S_ACLK_1,
+      s_axi_araddr(11 downto 0) => m01_couplers_to_auto_ds_ARADDR(11 downto 0),
+      s_axi_aresetn => S_ARESETN_1,
+      s_axi_arprot(2 downto 0) => m01_couplers_to_auto_ds_ARPROT(2 downto 0),
+      s_axi_arready => m01_couplers_to_auto_ds_ARREADY,
+      s_axi_arvalid => m01_couplers_to_auto_ds_ARVALID,
+      s_axi_awaddr(11 downto 0) => m01_couplers_to_auto_ds_AWADDR(11 downto 0),
+      s_axi_awprot(2 downto 0) => m01_couplers_to_auto_ds_AWPROT(2 downto 0),
+      s_axi_awready => m01_couplers_to_auto_ds_AWREADY,
+      s_axi_awvalid => m01_couplers_to_auto_ds_AWVALID,
+      s_axi_bready => m01_couplers_to_auto_ds_BREADY,
+      s_axi_bresp(1 downto 0) => m01_couplers_to_auto_ds_BRESP(1 downto 0),
+      s_axi_bvalid => m01_couplers_to_auto_ds_BVALID,
+      s_axi_rdata(63 downto 0) => m01_couplers_to_auto_ds_RDATA(63 downto 0),
+      s_axi_rready => m01_couplers_to_auto_ds_RREADY,
+      s_axi_rresp(1 downto 0) => m01_couplers_to_auto_ds_RRESP(1 downto 0),
+      s_axi_rvalid => m01_couplers_to_auto_ds_RVALID,
+      s_axi_wdata(63 downto 0) => m01_couplers_to_auto_ds_WDATA(63 downto 0),
+      s_axi_wready => m01_couplers_to_auto_ds_WREADY,
+      s_axi_wstrb(7 downto 0) => m01_couplers_to_auto_ds_WSTRB(7 downto 0),
+      s_axi_wvalid => m01_couplers_to_auto_ds_WVALID
+    );
+end STRUCTURE;
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+library UNISIM;
+use UNISIM.VCOMPONENTS.ALL;
+entity s00_couplers_imp_1FO6M3B is
+  port (
+    M_ACLK : in STD_LOGIC;
+    M_ARESETN : in STD_LOGIC;
+    M_AXI_araddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    M_AXI_arprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    M_AXI_arready : in STD_LOGIC;
+    M_AXI_arvalid : out STD_LOGIC;
+    M_AXI_awaddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    M_AXI_awprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    M_AXI_awready : in STD_LOGIC;
+    M_AXI_awvalid : out STD_LOGIC;
+    M_AXI_bready : out STD_LOGIC;
+    M_AXI_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    M_AXI_bvalid : in STD_LOGIC;
+    M_AXI_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    M_AXI_rready : out STD_LOGIC;
+    M_AXI_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    M_AXI_rvalid : in STD_LOGIC;
+    M_AXI_wdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    M_AXI_wready : in STD_LOGIC;
+    M_AXI_wstrb : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    M_AXI_wvalid : out STD_LOGIC;
+    S_ACLK : in STD_LOGIC;
+    S_ARESETN : in STD_LOGIC;
+    S_AXI_araddr : in STD_LOGIC_VECTOR ( 39 downto 0 );
+    S_AXI_arburst : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    S_AXI_arcache : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    S_AXI_arid : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    S_AXI_arlen : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    S_AXI_arlock : in STD_LOGIC_VECTOR ( 0 to 0 );
+    S_AXI_arprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    S_AXI_arqos : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    S_AXI_arready : out STD_LOGIC;
+    S_AXI_arsize : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    S_AXI_arvalid : in STD_LOGIC;
+    S_AXI_awaddr : in STD_LOGIC_VECTOR ( 39 downto 0 );
+    S_AXI_awburst : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    S_AXI_awcache : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    S_AXI_awid : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    S_AXI_awlen : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    S_AXI_awlock : in STD_LOGIC_VECTOR ( 0 to 0 );
+    S_AXI_awprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    S_AXI_awqos : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    S_AXI_awready : out STD_LOGIC;
+    S_AXI_awsize : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    S_AXI_awvalid : in STD_LOGIC;
+    S_AXI_bid : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    S_AXI_bready : in STD_LOGIC;
+    S_AXI_bresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    S_AXI_bvalid : out STD_LOGIC;
+    S_AXI_rdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    S_AXI_rid : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    S_AXI_rlast : out STD_LOGIC;
+    S_AXI_rready : in STD_LOGIC;
+    S_AXI_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    S_AXI_rvalid : out STD_LOGIC;
+    S_AXI_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    S_AXI_wlast : in STD_LOGIC;
+    S_AXI_wready : out STD_LOGIC;
+    S_AXI_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    S_AXI_wvalid : in STD_LOGIC
+  );
+end s00_couplers_imp_1FO6M3B;
+
+architecture STRUCTURE of s00_couplers_imp_1FO6M3B is
+  component Clean_Imp_auto_ds_1 is
+  port (
+    s_axi_aclk : in STD_LOGIC;
+    s_axi_aresetn : in STD_LOGIC;
+    s_axi_awid : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    s_axi_awaddr : in STD_LOGIC_VECTOR ( 39 downto 0 );
+    s_axi_awlen : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    s_axi_awsize : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axi_awburst : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_awlock : in STD_LOGIC_VECTOR ( 0 to 0 );
+    s_axi_awcache : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_awprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axi_awregion : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_awqos : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_awvalid : in STD_LOGIC;
+    s_axi_awready : out STD_LOGIC;
+    s_axi_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    s_axi_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    s_axi_wlast : in STD_LOGIC;
+    s_axi_wvalid : in STD_LOGIC;
+    s_axi_wready : out STD_LOGIC;
+    s_axi_bid : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    s_axi_bresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_bvalid : out STD_LOGIC;
+    s_axi_bready : in STD_LOGIC;
+    s_axi_arid : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    s_axi_araddr : in STD_LOGIC_VECTOR ( 39 downto 0 );
+    s_axi_arlen : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    s_axi_arsize : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axi_arburst : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_arlock : in STD_LOGIC_VECTOR ( 0 to 0 );
+    s_axi_arcache : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_arprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axi_arregion : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_arqos : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_arvalid : in STD_LOGIC;
+    s_axi_arready : out STD_LOGIC;
+    s_axi_rid : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    s_axi_rdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    s_axi_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_rlast : out STD_LOGIC;
+    s_axi_rvalid : out STD_LOGIC;
+    s_axi_rready : in STD_LOGIC;
+    m_axi_awaddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    m_axi_awlen : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    m_axi_awsize : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    m_axi_awburst : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_awlock : out STD_LOGIC_VECTOR ( 0 to 0 );
+    m_axi_awcache : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_awprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    m_axi_awregion : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_awqos : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_awvalid : out STD_LOGIC;
+    m_axi_awready : in STD_LOGIC;
+    m_axi_wdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    m_axi_wstrb : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_wlast : out STD_LOGIC;
+    m_axi_wvalid : out STD_LOGIC;
+    m_axi_wready : in STD_LOGIC;
+    m_axi_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_bvalid : in STD_LOGIC;
+    m_axi_bready : out STD_LOGIC;
+    m_axi_araddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    m_axi_arlen : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    m_axi_arsize : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    m_axi_arburst : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_arlock : out STD_LOGIC_VECTOR ( 0 to 0 );
+    m_axi_arcache : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_arprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    m_axi_arregion : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_arqos : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_arvalid : out STD_LOGIC;
+    m_axi_arready : in STD_LOGIC;
+    m_axi_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    m_axi_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_rlast : in STD_LOGIC;
+    m_axi_rvalid : in STD_LOGIC;
+    m_axi_rready : out STD_LOGIC
+  );
+  end component Clean_Imp_auto_ds_1;
+  component Clean_Imp_auto_pc_1 is
+  port (
+    aclk : in STD_LOGIC;
+    aresetn : in STD_LOGIC;
+    s_axi_awaddr : in STD_LOGIC_VECTOR ( 39 downto 0 );
+    s_axi_awlen : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    s_axi_awsize : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axi_awburst : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_awlock : in STD_LOGIC_VECTOR ( 0 to 0 );
+    s_axi_awcache : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_awprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axi_awregion : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_awqos : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_awvalid : in STD_LOGIC;
+    s_axi_awready : out STD_LOGIC;
+    s_axi_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    s_axi_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_wlast : in STD_LOGIC;
+    s_axi_wvalid : in STD_LOGIC;
+    s_axi_wready : out STD_LOGIC;
+    s_axi_bresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_bvalid : out STD_LOGIC;
+    s_axi_bready : in STD_LOGIC;
+    s_axi_araddr : in STD_LOGIC_VECTOR ( 39 downto 0 );
+    s_axi_arlen : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    s_axi_arsize : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axi_arburst : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_arlock : in STD_LOGIC_VECTOR ( 0 to 0 );
+    s_axi_arcache : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_arprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axi_arregion : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_arqos : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_arvalid : in STD_LOGIC;
+    s_axi_arready : out STD_LOGIC;
+    s_axi_rdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    s_axi_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_rlast : out STD_LOGIC;
+    s_axi_rvalid : out STD_LOGIC;
+    s_axi_rready : in STD_LOGIC;
+    m_axi_awaddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    m_axi_awprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    m_axi_awvalid : out STD_LOGIC;
+    m_axi_awready : in STD_LOGIC;
+    m_axi_wdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    m_axi_wstrb : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_wvalid : out STD_LOGIC;
+    m_axi_wready : in STD_LOGIC;
+    m_axi_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_bvalid : in STD_LOGIC;
+    m_axi_bready : out STD_LOGIC;
+    m_axi_araddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    m_axi_arprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    m_axi_arvalid : out STD_LOGIC;
+    m_axi_arready : in STD_LOGIC;
+    m_axi_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    m_axi_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_rvalid : in STD_LOGIC;
+    m_axi_rready : out STD_LOGIC
+  );
+  end component Clean_Imp_auto_pc_1;
+  signal S_ACLK_1 : STD_LOGIC;
+  signal S_ARESETN_1 : STD_LOGIC;
+  signal auto_ds_to_auto_pc_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal auto_ds_to_auto_pc_ARBURST : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal auto_ds_to_auto_pc_ARCACHE : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal auto_ds_to_auto_pc_ARLEN : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal auto_ds_to_auto_pc_ARLOCK : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal auto_ds_to_auto_pc_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal auto_ds_to_auto_pc_ARQOS : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal auto_ds_to_auto_pc_ARREADY : STD_LOGIC;
+  signal auto_ds_to_auto_pc_ARREGION : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal auto_ds_to_auto_pc_ARSIZE : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal auto_ds_to_auto_pc_ARVALID : STD_LOGIC;
+  signal auto_ds_to_auto_pc_AWADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal auto_ds_to_auto_pc_AWBURST : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal auto_ds_to_auto_pc_AWCACHE : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal auto_ds_to_auto_pc_AWLEN : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal auto_ds_to_auto_pc_AWLOCK : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal auto_ds_to_auto_pc_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal auto_ds_to_auto_pc_AWQOS : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal auto_ds_to_auto_pc_AWREADY : STD_LOGIC;
+  signal auto_ds_to_auto_pc_AWREGION : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal auto_ds_to_auto_pc_AWSIZE : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal auto_ds_to_auto_pc_AWVALID : STD_LOGIC;
+  signal auto_ds_to_auto_pc_BREADY : STD_LOGIC;
+  signal auto_ds_to_auto_pc_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal auto_ds_to_auto_pc_BVALID : STD_LOGIC;
+  signal auto_ds_to_auto_pc_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal auto_ds_to_auto_pc_RLAST : STD_LOGIC;
+  signal auto_ds_to_auto_pc_RREADY : STD_LOGIC;
+  signal auto_ds_to_auto_pc_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal auto_ds_to_auto_pc_RVALID : STD_LOGIC;
+  signal auto_ds_to_auto_pc_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal auto_ds_to_auto_pc_WLAST : STD_LOGIC;
+  signal auto_ds_to_auto_pc_WREADY : STD_LOGIC;
+  signal auto_ds_to_auto_pc_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal auto_ds_to_auto_pc_WVALID : STD_LOGIC;
+  signal auto_pc_to_s00_couplers_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal auto_pc_to_s00_couplers_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal auto_pc_to_s00_couplers_ARREADY : STD_LOGIC;
+  signal auto_pc_to_s00_couplers_ARVALID : STD_LOGIC;
+  signal auto_pc_to_s00_couplers_AWADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal auto_pc_to_s00_couplers_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal auto_pc_to_s00_couplers_AWREADY : STD_LOGIC;
+  signal auto_pc_to_s00_couplers_AWVALID : STD_LOGIC;
+  signal auto_pc_to_s00_couplers_BREADY : STD_LOGIC;
+  signal auto_pc_to_s00_couplers_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal auto_pc_to_s00_couplers_BVALID : STD_LOGIC;
+  signal auto_pc_to_s00_couplers_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal auto_pc_to_s00_couplers_RREADY : STD_LOGIC;
+  signal auto_pc_to_s00_couplers_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal auto_pc_to_s00_couplers_RVALID : STD_LOGIC;
+  signal auto_pc_to_s00_couplers_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal auto_pc_to_s00_couplers_WREADY : STD_LOGIC;
+  signal auto_pc_to_s00_couplers_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal auto_pc_to_s00_couplers_WVALID : STD_LOGIC;
+  signal s00_couplers_to_auto_ds_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal s00_couplers_to_auto_ds_ARBURST : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal s00_couplers_to_auto_ds_ARCACHE : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal s00_couplers_to_auto_ds_ARID : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal s00_couplers_to_auto_ds_ARLEN : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal s00_couplers_to_auto_ds_ARLOCK : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s00_couplers_to_auto_ds_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal s00_couplers_to_auto_ds_ARQOS : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal s00_couplers_to_auto_ds_ARREADY : STD_LOGIC;
+  signal s00_couplers_to_auto_ds_ARSIZE : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal s00_couplers_to_auto_ds_ARVALID : STD_LOGIC;
+  signal s00_couplers_to_auto_ds_AWADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal s00_couplers_to_auto_ds_AWBURST : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal s00_couplers_to_auto_ds_AWCACHE : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal s00_couplers_to_auto_ds_AWID : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal s00_couplers_to_auto_ds_AWLEN : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal s00_couplers_to_auto_ds_AWLOCK : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s00_couplers_to_auto_ds_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal s00_couplers_to_auto_ds_AWQOS : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal s00_couplers_to_auto_ds_AWREADY : STD_LOGIC;
+  signal s00_couplers_to_auto_ds_AWSIZE : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal s00_couplers_to_auto_ds_AWVALID : STD_LOGIC;
+  signal s00_couplers_to_auto_ds_BID : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal s00_couplers_to_auto_ds_BREADY : STD_LOGIC;
+  signal s00_couplers_to_auto_ds_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal s00_couplers_to_auto_ds_BVALID : STD_LOGIC;
+  signal s00_couplers_to_auto_ds_RDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal s00_couplers_to_auto_ds_RID : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal s00_couplers_to_auto_ds_RLAST : STD_LOGIC;
+  signal s00_couplers_to_auto_ds_RREADY : STD_LOGIC;
+  signal s00_couplers_to_auto_ds_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal s00_couplers_to_auto_ds_RVALID : STD_LOGIC;
+  signal s00_couplers_to_auto_ds_WDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal s00_couplers_to_auto_ds_WLAST : STD_LOGIC;
+  signal s00_couplers_to_auto_ds_WREADY : STD_LOGIC;
+  signal s00_couplers_to_auto_ds_WSTRB : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal s00_couplers_to_auto_ds_WVALID : STD_LOGIC;
+begin
+  M_AXI_araddr(39 downto 0) <= auto_pc_to_s00_couplers_ARADDR(39 downto 0);
+  M_AXI_arprot(2 downto 0) <= auto_pc_to_s00_couplers_ARPROT(2 downto 0);
+  M_AXI_arvalid <= auto_pc_to_s00_couplers_ARVALID;
+  M_AXI_awaddr(39 downto 0) <= auto_pc_to_s00_couplers_AWADDR(39 downto 0);
+  M_AXI_awprot(2 downto 0) <= auto_pc_to_s00_couplers_AWPROT(2 downto 0);
+  M_AXI_awvalid <= auto_pc_to_s00_couplers_AWVALID;
+  M_AXI_bready <= auto_pc_to_s00_couplers_BREADY;
+  M_AXI_rready <= auto_pc_to_s00_couplers_RREADY;
+  M_AXI_wdata(31 downto 0) <= auto_pc_to_s00_couplers_WDATA(31 downto 0);
+  M_AXI_wstrb(3 downto 0) <= auto_pc_to_s00_couplers_WSTRB(3 downto 0);
+  M_AXI_wvalid <= auto_pc_to_s00_couplers_WVALID;
+  S_ACLK_1 <= S_ACLK;
+  S_ARESETN_1 <= S_ARESETN;
+  S_AXI_arready <= s00_couplers_to_auto_ds_ARREADY;
+  S_AXI_awready <= s00_couplers_to_auto_ds_AWREADY;
+  S_AXI_bid(15 downto 0) <= s00_couplers_to_auto_ds_BID(15 downto 0);
+  S_AXI_bresp(1 downto 0) <= s00_couplers_to_auto_ds_BRESP(1 downto 0);
+  S_AXI_bvalid <= s00_couplers_to_auto_ds_BVALID;
+  S_AXI_rdata(63 downto 0) <= s00_couplers_to_auto_ds_RDATA(63 downto 0);
+  S_AXI_rid(15 downto 0) <= s00_couplers_to_auto_ds_RID(15 downto 0);
+  S_AXI_rlast <= s00_couplers_to_auto_ds_RLAST;
+  S_AXI_rresp(1 downto 0) <= s00_couplers_to_auto_ds_RRESP(1 downto 0);
+  S_AXI_rvalid <= s00_couplers_to_auto_ds_RVALID;
+  S_AXI_wready <= s00_couplers_to_auto_ds_WREADY;
+  auto_pc_to_s00_couplers_ARREADY <= M_AXI_arready;
+  auto_pc_to_s00_couplers_AWREADY <= M_AXI_awready;
+  auto_pc_to_s00_couplers_BRESP(1 downto 0) <= M_AXI_bresp(1 downto 0);
+  auto_pc_to_s00_couplers_BVALID <= M_AXI_bvalid;
+  auto_pc_to_s00_couplers_RDATA(31 downto 0) <= M_AXI_rdata(31 downto 0);
+  auto_pc_to_s00_couplers_RRESP(1 downto 0) <= M_AXI_rresp(1 downto 0);
+  auto_pc_to_s00_couplers_RVALID <= M_AXI_rvalid;
+  auto_pc_to_s00_couplers_WREADY <= M_AXI_wready;
+  s00_couplers_to_auto_ds_ARADDR(39 downto 0) <= S_AXI_araddr(39 downto 0);
+  s00_couplers_to_auto_ds_ARBURST(1 downto 0) <= S_AXI_arburst(1 downto 0);
+  s00_couplers_to_auto_ds_ARCACHE(3 downto 0) <= S_AXI_arcache(3 downto 0);
+  s00_couplers_to_auto_ds_ARID(15 downto 0) <= S_AXI_arid(15 downto 0);
+  s00_couplers_to_auto_ds_ARLEN(7 downto 0) <= S_AXI_arlen(7 downto 0);
+  s00_couplers_to_auto_ds_ARLOCK(0) <= S_AXI_arlock(0);
+  s00_couplers_to_auto_ds_ARPROT(2 downto 0) <= S_AXI_arprot(2 downto 0);
+  s00_couplers_to_auto_ds_ARQOS(3 downto 0) <= S_AXI_arqos(3 downto 0);
+  s00_couplers_to_auto_ds_ARSIZE(2 downto 0) <= S_AXI_arsize(2 downto 0);
+  s00_couplers_to_auto_ds_ARVALID <= S_AXI_arvalid;
+  s00_couplers_to_auto_ds_AWADDR(39 downto 0) <= S_AXI_awaddr(39 downto 0);
+  s00_couplers_to_auto_ds_AWBURST(1 downto 0) <= S_AXI_awburst(1 downto 0);
+  s00_couplers_to_auto_ds_AWCACHE(3 downto 0) <= S_AXI_awcache(3 downto 0);
+  s00_couplers_to_auto_ds_AWID(15 downto 0) <= S_AXI_awid(15 downto 0);
+  s00_couplers_to_auto_ds_AWLEN(7 downto 0) <= S_AXI_awlen(7 downto 0);
+  s00_couplers_to_auto_ds_AWLOCK(0) <= S_AXI_awlock(0);
+  s00_couplers_to_auto_ds_AWPROT(2 downto 0) <= S_AXI_awprot(2 downto 0);
+  s00_couplers_to_auto_ds_AWQOS(3 downto 0) <= S_AXI_awqos(3 downto 0);
+  s00_couplers_to_auto_ds_AWSIZE(2 downto 0) <= S_AXI_awsize(2 downto 0);
+  s00_couplers_to_auto_ds_AWVALID <= S_AXI_awvalid;
+  s00_couplers_to_auto_ds_BREADY <= S_AXI_bready;
+  s00_couplers_to_auto_ds_RREADY <= S_AXI_rready;
+  s00_couplers_to_auto_ds_WDATA(63 downto 0) <= S_AXI_wdata(63 downto 0);
+  s00_couplers_to_auto_ds_WLAST <= S_AXI_wlast;
+  s00_couplers_to_auto_ds_WSTRB(7 downto 0) <= S_AXI_wstrb(7 downto 0);
+  s00_couplers_to_auto_ds_WVALID <= S_AXI_wvalid;
+auto_ds: component Clean_Imp_auto_ds_1
+     port map (
+      m_axi_araddr(39 downto 0) => auto_ds_to_auto_pc_ARADDR(39 downto 0),
+      m_axi_arburst(1 downto 0) => auto_ds_to_auto_pc_ARBURST(1 downto 0),
+      m_axi_arcache(3 downto 0) => auto_ds_to_auto_pc_ARCACHE(3 downto 0),
+      m_axi_arlen(7 downto 0) => auto_ds_to_auto_pc_ARLEN(7 downto 0),
+      m_axi_arlock(0) => auto_ds_to_auto_pc_ARLOCK(0),
+      m_axi_arprot(2 downto 0) => auto_ds_to_auto_pc_ARPROT(2 downto 0),
+      m_axi_arqos(3 downto 0) => auto_ds_to_auto_pc_ARQOS(3 downto 0),
+      m_axi_arready => auto_ds_to_auto_pc_ARREADY,
+      m_axi_arregion(3 downto 0) => auto_ds_to_auto_pc_ARREGION(3 downto 0),
+      m_axi_arsize(2 downto 0) => auto_ds_to_auto_pc_ARSIZE(2 downto 0),
+      m_axi_arvalid => auto_ds_to_auto_pc_ARVALID,
+      m_axi_awaddr(39 downto 0) => auto_ds_to_auto_pc_AWADDR(39 downto 0),
+      m_axi_awburst(1 downto 0) => auto_ds_to_auto_pc_AWBURST(1 downto 0),
+      m_axi_awcache(3 downto 0) => auto_ds_to_auto_pc_AWCACHE(3 downto 0),
+      m_axi_awlen(7 downto 0) => auto_ds_to_auto_pc_AWLEN(7 downto 0),
+      m_axi_awlock(0) => auto_ds_to_auto_pc_AWLOCK(0),
+      m_axi_awprot(2 downto 0) => auto_ds_to_auto_pc_AWPROT(2 downto 0),
+      m_axi_awqos(3 downto 0) => auto_ds_to_auto_pc_AWQOS(3 downto 0),
+      m_axi_awready => auto_ds_to_auto_pc_AWREADY,
+      m_axi_awregion(3 downto 0) => auto_ds_to_auto_pc_AWREGION(3 downto 0),
+      m_axi_awsize(2 downto 0) => auto_ds_to_auto_pc_AWSIZE(2 downto 0),
+      m_axi_awvalid => auto_ds_to_auto_pc_AWVALID,
+      m_axi_bready => auto_ds_to_auto_pc_BREADY,
+      m_axi_bresp(1 downto 0) => auto_ds_to_auto_pc_BRESP(1 downto 0),
+      m_axi_bvalid => auto_ds_to_auto_pc_BVALID,
+      m_axi_rdata(31 downto 0) => auto_ds_to_auto_pc_RDATA(31 downto 0),
+      m_axi_rlast => auto_ds_to_auto_pc_RLAST,
+      m_axi_rready => auto_ds_to_auto_pc_RREADY,
+      m_axi_rresp(1 downto 0) => auto_ds_to_auto_pc_RRESP(1 downto 0),
+      m_axi_rvalid => auto_ds_to_auto_pc_RVALID,
+      m_axi_wdata(31 downto 0) => auto_ds_to_auto_pc_WDATA(31 downto 0),
+      m_axi_wlast => auto_ds_to_auto_pc_WLAST,
+      m_axi_wready => auto_ds_to_auto_pc_WREADY,
+      m_axi_wstrb(3 downto 0) => auto_ds_to_auto_pc_WSTRB(3 downto 0),
+      m_axi_wvalid => auto_ds_to_auto_pc_WVALID,
+      s_axi_aclk => S_ACLK_1,
+      s_axi_araddr(39 downto 0) => s00_couplers_to_auto_ds_ARADDR(39 downto 0),
+      s_axi_arburst(1 downto 0) => s00_couplers_to_auto_ds_ARBURST(1 downto 0),
+      s_axi_arcache(3 downto 0) => s00_couplers_to_auto_ds_ARCACHE(3 downto 0),
+      s_axi_aresetn => S_ARESETN_1,
+      s_axi_arid(15 downto 0) => s00_couplers_to_auto_ds_ARID(15 downto 0),
+      s_axi_arlen(7 downto 0) => s00_couplers_to_auto_ds_ARLEN(7 downto 0),
+      s_axi_arlock(0) => s00_couplers_to_auto_ds_ARLOCK(0),
+      s_axi_arprot(2 downto 0) => s00_couplers_to_auto_ds_ARPROT(2 downto 0),
+      s_axi_arqos(3 downto 0) => s00_couplers_to_auto_ds_ARQOS(3 downto 0),
+      s_axi_arready => s00_couplers_to_auto_ds_ARREADY,
+      s_axi_arregion(3 downto 0) => B"0000",
+      s_axi_arsize(2 downto 0) => s00_couplers_to_auto_ds_ARSIZE(2 downto 0),
+      s_axi_arvalid => s00_couplers_to_auto_ds_ARVALID,
+      s_axi_awaddr(39 downto 0) => s00_couplers_to_auto_ds_AWADDR(39 downto 0),
+      s_axi_awburst(1 downto 0) => s00_couplers_to_auto_ds_AWBURST(1 downto 0),
+      s_axi_awcache(3 downto 0) => s00_couplers_to_auto_ds_AWCACHE(3 downto 0),
+      s_axi_awid(15 downto 0) => s00_couplers_to_auto_ds_AWID(15 downto 0),
+      s_axi_awlen(7 downto 0) => s00_couplers_to_auto_ds_AWLEN(7 downto 0),
+      s_axi_awlock(0) => s00_couplers_to_auto_ds_AWLOCK(0),
+      s_axi_awprot(2 downto 0) => s00_couplers_to_auto_ds_AWPROT(2 downto 0),
+      s_axi_awqos(3 downto 0) => s00_couplers_to_auto_ds_AWQOS(3 downto 0),
+      s_axi_awready => s00_couplers_to_auto_ds_AWREADY,
+      s_axi_awregion(3 downto 0) => B"0000",
+      s_axi_awsize(2 downto 0) => s00_couplers_to_auto_ds_AWSIZE(2 downto 0),
+      s_axi_awvalid => s00_couplers_to_auto_ds_AWVALID,
+      s_axi_bid(15 downto 0) => s00_couplers_to_auto_ds_BID(15 downto 0),
+      s_axi_bready => s00_couplers_to_auto_ds_BREADY,
+      s_axi_bresp(1 downto 0) => s00_couplers_to_auto_ds_BRESP(1 downto 0),
+      s_axi_bvalid => s00_couplers_to_auto_ds_BVALID,
+      s_axi_rdata(63 downto 0) => s00_couplers_to_auto_ds_RDATA(63 downto 0),
+      s_axi_rid(15 downto 0) => s00_couplers_to_auto_ds_RID(15 downto 0),
+      s_axi_rlast => s00_couplers_to_auto_ds_RLAST,
+      s_axi_rready => s00_couplers_to_auto_ds_RREADY,
+      s_axi_rresp(1 downto 0) => s00_couplers_to_auto_ds_RRESP(1 downto 0),
+      s_axi_rvalid => s00_couplers_to_auto_ds_RVALID,
+      s_axi_wdata(63 downto 0) => s00_couplers_to_auto_ds_WDATA(63 downto 0),
+      s_axi_wlast => s00_couplers_to_auto_ds_WLAST,
+      s_axi_wready => s00_couplers_to_auto_ds_WREADY,
+      s_axi_wstrb(7 downto 0) => s00_couplers_to_auto_ds_WSTRB(7 downto 0),
+      s_axi_wvalid => s00_couplers_to_auto_ds_WVALID
+    );
+auto_pc: component Clean_Imp_auto_pc_1
+     port map (
+      aclk => S_ACLK_1,
+      aresetn => S_ARESETN_1,
+      m_axi_araddr(39 downto 0) => auto_pc_to_s00_couplers_ARADDR(39 downto 0),
+      m_axi_arprot(2 downto 0) => auto_pc_to_s00_couplers_ARPROT(2 downto 0),
+      m_axi_arready => auto_pc_to_s00_couplers_ARREADY,
+      m_axi_arvalid => auto_pc_to_s00_couplers_ARVALID,
+      m_axi_awaddr(39 downto 0) => auto_pc_to_s00_couplers_AWADDR(39 downto 0),
+      m_axi_awprot(2 downto 0) => auto_pc_to_s00_couplers_AWPROT(2 downto 0),
+      m_axi_awready => auto_pc_to_s00_couplers_AWREADY,
+      m_axi_awvalid => auto_pc_to_s00_couplers_AWVALID,
+      m_axi_bready => auto_pc_to_s00_couplers_BREADY,
+      m_axi_bresp(1 downto 0) => auto_pc_to_s00_couplers_BRESP(1 downto 0),
+      m_axi_bvalid => auto_pc_to_s00_couplers_BVALID,
+      m_axi_rdata(31 downto 0) => auto_pc_to_s00_couplers_RDATA(31 downto 0),
+      m_axi_rready => auto_pc_to_s00_couplers_RREADY,
+      m_axi_rresp(1 downto 0) => auto_pc_to_s00_couplers_RRESP(1 downto 0),
+      m_axi_rvalid => auto_pc_to_s00_couplers_RVALID,
+      m_axi_wdata(31 downto 0) => auto_pc_to_s00_couplers_WDATA(31 downto 0),
+      m_axi_wready => auto_pc_to_s00_couplers_WREADY,
+      m_axi_wstrb(3 downto 0) => auto_pc_to_s00_couplers_WSTRB(3 downto 0),
+      m_axi_wvalid => auto_pc_to_s00_couplers_WVALID,
+      s_axi_araddr(39 downto 0) => auto_ds_to_auto_pc_ARADDR(39 downto 0),
+      s_axi_arburst(1 downto 0) => auto_ds_to_auto_pc_ARBURST(1 downto 0),
+      s_axi_arcache(3 downto 0) => auto_ds_to_auto_pc_ARCACHE(3 downto 0),
+      s_axi_arlen(7 downto 0) => auto_ds_to_auto_pc_ARLEN(7 downto 0),
+      s_axi_arlock(0) => auto_ds_to_auto_pc_ARLOCK(0),
+      s_axi_arprot(2 downto 0) => auto_ds_to_auto_pc_ARPROT(2 downto 0),
+      s_axi_arqos(3 downto 0) => auto_ds_to_auto_pc_ARQOS(3 downto 0),
+      s_axi_arready => auto_ds_to_auto_pc_ARREADY,
+      s_axi_arregion(3 downto 0) => auto_ds_to_auto_pc_ARREGION(3 downto 0),
+      s_axi_arsize(2 downto 0) => auto_ds_to_auto_pc_ARSIZE(2 downto 0),
+      s_axi_arvalid => auto_ds_to_auto_pc_ARVALID,
+      s_axi_awaddr(39 downto 0) => auto_ds_to_auto_pc_AWADDR(39 downto 0),
+      s_axi_awburst(1 downto 0) => auto_ds_to_auto_pc_AWBURST(1 downto 0),
+      s_axi_awcache(3 downto 0) => auto_ds_to_auto_pc_AWCACHE(3 downto 0),
+      s_axi_awlen(7 downto 0) => auto_ds_to_auto_pc_AWLEN(7 downto 0),
+      s_axi_awlock(0) => auto_ds_to_auto_pc_AWLOCK(0),
+      s_axi_awprot(2 downto 0) => auto_ds_to_auto_pc_AWPROT(2 downto 0),
+      s_axi_awqos(3 downto 0) => auto_ds_to_auto_pc_AWQOS(3 downto 0),
+      s_axi_awready => auto_ds_to_auto_pc_AWREADY,
+      s_axi_awregion(3 downto 0) => auto_ds_to_auto_pc_AWREGION(3 downto 0),
+      s_axi_awsize(2 downto 0) => auto_ds_to_auto_pc_AWSIZE(2 downto 0),
+      s_axi_awvalid => auto_ds_to_auto_pc_AWVALID,
+      s_axi_bready => auto_ds_to_auto_pc_BREADY,
+      s_axi_bresp(1 downto 0) => auto_ds_to_auto_pc_BRESP(1 downto 0),
+      s_axi_bvalid => auto_ds_to_auto_pc_BVALID,
+      s_axi_rdata(31 downto 0) => auto_ds_to_auto_pc_RDATA(31 downto 0),
+      s_axi_rlast => auto_ds_to_auto_pc_RLAST,
+      s_axi_rready => auto_ds_to_auto_pc_RREADY,
+      s_axi_rresp(1 downto 0) => auto_ds_to_auto_pc_RRESP(1 downto 0),
+      s_axi_rvalid => auto_ds_to_auto_pc_RVALID,
+      s_axi_wdata(31 downto 0) => auto_ds_to_auto_pc_WDATA(31 downto 0),
+      s_axi_wlast => auto_ds_to_auto_pc_WLAST,
+      s_axi_wready => auto_ds_to_auto_pc_WREADY,
+      s_axi_wstrb(3 downto 0) => auto_ds_to_auto_pc_WSTRB(3 downto 0),
+      s_axi_wvalid => auto_ds_to_auto_pc_WVALID
+    );
+end STRUCTURE;
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+library UNISIM;
+use UNISIM.VCOMPONENTS.ALL;
 entity s00_couplers_imp_1XG9ID4 is
   port (
     M_ACLK : in STD_LOGIC;
@@ -1211,7 +2155,7 @@ entity s00_couplers_imp_5PA1YC is
 end s00_couplers_imp_5PA1YC;
 
 architecture STRUCTURE of s00_couplers_imp_5PA1YC is
-  component Clean_Imp_s00_regslice_123 is
+  component Clean_Imp_s00_regslice_31 is
   port (
     aclk : in STD_LOGIC;
     aresetn : in STD_LOGIC;
@@ -1228,7 +2172,7 @@ architecture STRUCTURE of s00_couplers_imp_5PA1YC is
     m_axis_tkeep : out STD_LOGIC_VECTOR ( 7 downto 0 );
     m_axis_tlast : out STD_LOGIC
   );
-  end component Clean_Imp_s00_regslice_123;
+  end component Clean_Imp_s00_regslice_31;
   signal s00_couplers_to_s00_regslice_TDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal s00_couplers_to_s00_regslice_TKEEP : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal s00_couplers_to_s00_regslice_TLAST : STD_LOGIC;
@@ -1254,7 +2198,7 @@ begin
   s00_couplers_to_s00_regslice_TSTRB(7 downto 0) <= S_AXIS_tstrb(7 downto 0);
   s00_couplers_to_s00_regslice_TVALID <= S_AXIS_tvalid;
   s00_regslice_to_s00_couplers_TREADY <= M_AXIS_tready;
-s00_regslice: component Clean_Imp_s00_regslice_123
+s00_regslice: component Clean_Imp_s00_regslice_31
      port map (
       aclk => S_AXIS_ACLK,
       aresetn => S_AXIS_ARESETN,
@@ -1281,21 +2225,23 @@ entity s00_couplers_imp_98HY83 is
     M_ACLK : in STD_LOGIC;
     M_ARESETN : in STD_LOGIC;
     M_AXI_araddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    M_AXI_arprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
     M_AXI_arready : in STD_LOGIC;
     M_AXI_arvalid : out STD_LOGIC;
     M_AXI_awaddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    M_AXI_awprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
     M_AXI_awready : in STD_LOGIC;
     M_AXI_awvalid : out STD_LOGIC;
     M_AXI_bready : out STD_LOGIC;
     M_AXI_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     M_AXI_bvalid : in STD_LOGIC;
-    M_AXI_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    M_AXI_rdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     M_AXI_rready : out STD_LOGIC;
     M_AXI_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     M_AXI_rvalid : in STD_LOGIC;
-    M_AXI_wdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    M_AXI_wdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
     M_AXI_wready : in STD_LOGIC;
-    M_AXI_wstrb : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    M_AXI_wstrb : out STD_LOGIC_VECTOR ( 7 downto 0 );
     M_AXI_wvalid : out STD_LOGIC;
     S_ACLK : in STD_LOGIC;
     S_ARESETN : in STD_LOGIC;
@@ -1327,16 +2273,16 @@ entity s00_couplers_imp_98HY83 is
     S_AXI_bready : in STD_LOGIC;
     S_AXI_bresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
     S_AXI_bvalid : out STD_LOGIC;
-    S_AXI_rdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    S_AXI_rdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
     S_AXI_rid : out STD_LOGIC_VECTOR ( 15 downto 0 );
     S_AXI_rlast : out STD_LOGIC;
     S_AXI_rready : in STD_LOGIC;
     S_AXI_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
     S_AXI_rvalid : out STD_LOGIC;
-    S_AXI_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    S_AXI_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     S_AXI_wlast : in STD_LOGIC;
     S_AXI_wready : out STD_LOGIC;
-    S_AXI_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    S_AXI_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
     S_AXI_wvalid : in STD_LOGIC
   );
 end s00_couplers_imp_98HY83;
@@ -1358,8 +2304,8 @@ architecture STRUCTURE of s00_couplers_imp_98HY83 is
     s_axi_awqos : in STD_LOGIC_VECTOR ( 3 downto 0 );
     s_axi_awvalid : in STD_LOGIC;
     s_axi_awready : out STD_LOGIC;
-    s_axi_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    s_axi_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    s_axi_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
     s_axi_wlast : in STD_LOGIC;
     s_axi_wvalid : in STD_LOGIC;
     s_axi_wready : out STD_LOGIC;
@@ -1380,7 +2326,7 @@ architecture STRUCTURE of s00_couplers_imp_98HY83 is
     s_axi_arvalid : in STD_LOGIC;
     s_axi_arready : out STD_LOGIC;
     s_axi_rid : out STD_LOGIC_VECTOR ( 15 downto 0 );
-    s_axi_rdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    s_axi_rdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
     s_axi_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
     s_axi_rlast : out STD_LOGIC;
     s_axi_rvalid : out STD_LOGIC;
@@ -1389,8 +2335,8 @@ architecture STRUCTURE of s00_couplers_imp_98HY83 is
     m_axi_awprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
     m_axi_awvalid : out STD_LOGIC;
     m_axi_awready : in STD_LOGIC;
-    m_axi_wdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
-    m_axi_wstrb : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_wdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    m_axi_wstrb : out STD_LOGIC_VECTOR ( 7 downto 0 );
     m_axi_wvalid : out STD_LOGIC;
     m_axi_wready : in STD_LOGIC;
     m_axi_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
@@ -1400,7 +2346,7 @@ architecture STRUCTURE of s00_couplers_imp_98HY83 is
     m_axi_arprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
     m_axi_arvalid : out STD_LOGIC;
     m_axi_arready : in STD_LOGIC;
-    m_axi_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    m_axi_rdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     m_axi_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     m_axi_rvalid : in STD_LOGIC;
     m_axi_rready : out STD_LOGIC
@@ -1409,21 +2355,23 @@ architecture STRUCTURE of s00_couplers_imp_98HY83 is
   signal S_ACLK_1 : STD_LOGIC;
   signal S_ARESETN_1 : STD_LOGIC;
   signal auto_pc_to_s00_couplers_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal auto_pc_to_s00_couplers_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
   signal auto_pc_to_s00_couplers_ARREADY : STD_LOGIC;
   signal auto_pc_to_s00_couplers_ARVALID : STD_LOGIC;
   signal auto_pc_to_s00_couplers_AWADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal auto_pc_to_s00_couplers_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
   signal auto_pc_to_s00_couplers_AWREADY : STD_LOGIC;
   signal auto_pc_to_s00_couplers_AWVALID : STD_LOGIC;
   signal auto_pc_to_s00_couplers_BREADY : STD_LOGIC;
   signal auto_pc_to_s00_couplers_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal auto_pc_to_s00_couplers_BVALID : STD_LOGIC;
-  signal auto_pc_to_s00_couplers_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal auto_pc_to_s00_couplers_RDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal auto_pc_to_s00_couplers_RREADY : STD_LOGIC;
   signal auto_pc_to_s00_couplers_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal auto_pc_to_s00_couplers_RVALID : STD_LOGIC;
-  signal auto_pc_to_s00_couplers_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal auto_pc_to_s00_couplers_WDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal auto_pc_to_s00_couplers_WREADY : STD_LOGIC;
-  signal auto_pc_to_s00_couplers_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal auto_pc_to_s00_couplers_WSTRB : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal auto_pc_to_s00_couplers_WVALID : STD_LOGIC;
   signal s00_couplers_to_auto_pc_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
   signal s00_couplers_to_auto_pc_ARBURST : STD_LOGIC_VECTOR ( 1 downto 0 );
@@ -1451,28 +2399,28 @@ architecture STRUCTURE of s00_couplers_imp_98HY83 is
   signal s00_couplers_to_auto_pc_BREADY : STD_LOGIC;
   signal s00_couplers_to_auto_pc_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal s00_couplers_to_auto_pc_BVALID : STD_LOGIC;
-  signal s00_couplers_to_auto_pc_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal s00_couplers_to_auto_pc_RDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal s00_couplers_to_auto_pc_RID : STD_LOGIC_VECTOR ( 15 downto 0 );
   signal s00_couplers_to_auto_pc_RLAST : STD_LOGIC;
   signal s00_couplers_to_auto_pc_RREADY : STD_LOGIC;
   signal s00_couplers_to_auto_pc_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal s00_couplers_to_auto_pc_RVALID : STD_LOGIC;
-  signal s00_couplers_to_auto_pc_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal s00_couplers_to_auto_pc_WDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal s00_couplers_to_auto_pc_WLAST : STD_LOGIC;
   signal s00_couplers_to_auto_pc_WREADY : STD_LOGIC;
-  signal s00_couplers_to_auto_pc_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal s00_couplers_to_auto_pc_WSTRB : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal s00_couplers_to_auto_pc_WVALID : STD_LOGIC;
-  signal NLW_auto_pc_m_axi_arprot_UNCONNECTED : STD_LOGIC_VECTOR ( 2 downto 0 );
-  signal NLW_auto_pc_m_axi_awprot_UNCONNECTED : STD_LOGIC_VECTOR ( 2 downto 0 );
 begin
   M_AXI_araddr(39 downto 0) <= auto_pc_to_s00_couplers_ARADDR(39 downto 0);
+  M_AXI_arprot(2 downto 0) <= auto_pc_to_s00_couplers_ARPROT(2 downto 0);
   M_AXI_arvalid <= auto_pc_to_s00_couplers_ARVALID;
   M_AXI_awaddr(39 downto 0) <= auto_pc_to_s00_couplers_AWADDR(39 downto 0);
+  M_AXI_awprot(2 downto 0) <= auto_pc_to_s00_couplers_AWPROT(2 downto 0);
   M_AXI_awvalid <= auto_pc_to_s00_couplers_AWVALID;
   M_AXI_bready <= auto_pc_to_s00_couplers_BREADY;
   M_AXI_rready <= auto_pc_to_s00_couplers_RREADY;
-  M_AXI_wdata(31 downto 0) <= auto_pc_to_s00_couplers_WDATA(31 downto 0);
-  M_AXI_wstrb(3 downto 0) <= auto_pc_to_s00_couplers_WSTRB(3 downto 0);
+  M_AXI_wdata(63 downto 0) <= auto_pc_to_s00_couplers_WDATA(63 downto 0);
+  M_AXI_wstrb(7 downto 0) <= auto_pc_to_s00_couplers_WSTRB(7 downto 0);
   M_AXI_wvalid <= auto_pc_to_s00_couplers_WVALID;
   S_ACLK_1 <= S_ACLK;
   S_ARESETN_1 <= S_ARESETN;
@@ -1481,7 +2429,7 @@ begin
   S_AXI_bid(15 downto 0) <= s00_couplers_to_auto_pc_BID(15 downto 0);
   S_AXI_bresp(1 downto 0) <= s00_couplers_to_auto_pc_BRESP(1 downto 0);
   S_AXI_bvalid <= s00_couplers_to_auto_pc_BVALID;
-  S_AXI_rdata(31 downto 0) <= s00_couplers_to_auto_pc_RDATA(31 downto 0);
+  S_AXI_rdata(63 downto 0) <= s00_couplers_to_auto_pc_RDATA(63 downto 0);
   S_AXI_rid(15 downto 0) <= s00_couplers_to_auto_pc_RID(15 downto 0);
   S_AXI_rlast <= s00_couplers_to_auto_pc_RLAST;
   S_AXI_rresp(1 downto 0) <= s00_couplers_to_auto_pc_RRESP(1 downto 0);
@@ -1491,7 +2439,7 @@ begin
   auto_pc_to_s00_couplers_AWREADY <= M_AXI_awready;
   auto_pc_to_s00_couplers_BRESP(1 downto 0) <= M_AXI_bresp(1 downto 0);
   auto_pc_to_s00_couplers_BVALID <= M_AXI_bvalid;
-  auto_pc_to_s00_couplers_RDATA(31 downto 0) <= M_AXI_rdata(31 downto 0);
+  auto_pc_to_s00_couplers_RDATA(63 downto 0) <= M_AXI_rdata(63 downto 0);
   auto_pc_to_s00_couplers_RRESP(1 downto 0) <= M_AXI_rresp(1 downto 0);
   auto_pc_to_s00_couplers_RVALID <= M_AXI_rvalid;
   auto_pc_to_s00_couplers_WREADY <= M_AXI_wready;
@@ -1517,32 +2465,32 @@ begin
   s00_couplers_to_auto_pc_AWVALID <= S_AXI_awvalid;
   s00_couplers_to_auto_pc_BREADY <= S_AXI_bready;
   s00_couplers_to_auto_pc_RREADY <= S_AXI_rready;
-  s00_couplers_to_auto_pc_WDATA(31 downto 0) <= S_AXI_wdata(31 downto 0);
+  s00_couplers_to_auto_pc_WDATA(63 downto 0) <= S_AXI_wdata(63 downto 0);
   s00_couplers_to_auto_pc_WLAST <= S_AXI_wlast;
-  s00_couplers_to_auto_pc_WSTRB(3 downto 0) <= S_AXI_wstrb(3 downto 0);
+  s00_couplers_to_auto_pc_WSTRB(7 downto 0) <= S_AXI_wstrb(7 downto 0);
   s00_couplers_to_auto_pc_WVALID <= S_AXI_wvalid;
 auto_pc: component Clean_Imp_auto_pc_0
      port map (
       aclk => S_ACLK_1,
       aresetn => S_ARESETN_1,
       m_axi_araddr(39 downto 0) => auto_pc_to_s00_couplers_ARADDR(39 downto 0),
-      m_axi_arprot(2 downto 0) => NLW_auto_pc_m_axi_arprot_UNCONNECTED(2 downto 0),
+      m_axi_arprot(2 downto 0) => auto_pc_to_s00_couplers_ARPROT(2 downto 0),
       m_axi_arready => auto_pc_to_s00_couplers_ARREADY,
       m_axi_arvalid => auto_pc_to_s00_couplers_ARVALID,
       m_axi_awaddr(39 downto 0) => auto_pc_to_s00_couplers_AWADDR(39 downto 0),
-      m_axi_awprot(2 downto 0) => NLW_auto_pc_m_axi_awprot_UNCONNECTED(2 downto 0),
+      m_axi_awprot(2 downto 0) => auto_pc_to_s00_couplers_AWPROT(2 downto 0),
       m_axi_awready => auto_pc_to_s00_couplers_AWREADY,
       m_axi_awvalid => auto_pc_to_s00_couplers_AWVALID,
       m_axi_bready => auto_pc_to_s00_couplers_BREADY,
       m_axi_bresp(1 downto 0) => auto_pc_to_s00_couplers_BRESP(1 downto 0),
       m_axi_bvalid => auto_pc_to_s00_couplers_BVALID,
-      m_axi_rdata(31 downto 0) => auto_pc_to_s00_couplers_RDATA(31 downto 0),
+      m_axi_rdata(63 downto 0) => auto_pc_to_s00_couplers_RDATA(63 downto 0),
       m_axi_rready => auto_pc_to_s00_couplers_RREADY,
       m_axi_rresp(1 downto 0) => auto_pc_to_s00_couplers_RRESP(1 downto 0),
       m_axi_rvalid => auto_pc_to_s00_couplers_RVALID,
-      m_axi_wdata(31 downto 0) => auto_pc_to_s00_couplers_WDATA(31 downto 0),
+      m_axi_wdata(63 downto 0) => auto_pc_to_s00_couplers_WDATA(63 downto 0),
       m_axi_wready => auto_pc_to_s00_couplers_WREADY,
-      m_axi_wstrb(3 downto 0) => auto_pc_to_s00_couplers_WSTRB(3 downto 0),
+      m_axi_wstrb(7 downto 0) => auto_pc_to_s00_couplers_WSTRB(7 downto 0),
       m_axi_wvalid => auto_pc_to_s00_couplers_WVALID,
       s_axi_araddr(39 downto 0) => s00_couplers_to_auto_pc_ARADDR(39 downto 0),
       s_axi_arburst(1 downto 0) => s00_couplers_to_auto_pc_ARBURST(1 downto 0),
@@ -1572,16 +2520,16 @@ auto_pc: component Clean_Imp_auto_pc_0
       s_axi_bready => s00_couplers_to_auto_pc_BREADY,
       s_axi_bresp(1 downto 0) => s00_couplers_to_auto_pc_BRESP(1 downto 0),
       s_axi_bvalid => s00_couplers_to_auto_pc_BVALID,
-      s_axi_rdata(31 downto 0) => s00_couplers_to_auto_pc_RDATA(31 downto 0),
+      s_axi_rdata(63 downto 0) => s00_couplers_to_auto_pc_RDATA(63 downto 0),
       s_axi_rid(15 downto 0) => s00_couplers_to_auto_pc_RID(15 downto 0),
       s_axi_rlast => s00_couplers_to_auto_pc_RLAST,
       s_axi_rready => s00_couplers_to_auto_pc_RREADY,
       s_axi_rresp(1 downto 0) => s00_couplers_to_auto_pc_RRESP(1 downto 0),
       s_axi_rvalid => s00_couplers_to_auto_pc_RVALID,
-      s_axi_wdata(31 downto 0) => s00_couplers_to_auto_pc_WDATA(31 downto 0),
+      s_axi_wdata(63 downto 0) => s00_couplers_to_auto_pc_WDATA(63 downto 0),
       s_axi_wlast => s00_couplers_to_auto_pc_WLAST,
       s_axi_wready => s00_couplers_to_auto_pc_WREADY,
-      s_axi_wstrb(3 downto 0) => s00_couplers_to_auto_pc_WSTRB(3 downto 0),
+      s_axi_wstrb(7 downto 0) => s00_couplers_to_auto_pc_WSTRB(7 downto 0),
       s_axi_wvalid => s00_couplers_to_auto_pc_WVALID
     );
 end STRUCTURE;
@@ -1611,7 +2559,7 @@ entity s00_couplers_imp_FJQ4EB is
 end s00_couplers_imp_FJQ4EB;
 
 architecture STRUCTURE of s00_couplers_imp_FJQ4EB is
-  component Clean_Imp_s00_regslice_122 is
+  component Clean_Imp_s00_regslice_30 is
   port (
     aclk : in STD_LOGIC;
     aresetn : in STD_LOGIC;
@@ -1628,7 +2576,7 @@ architecture STRUCTURE of s00_couplers_imp_FJQ4EB is
     m_axis_tkeep : out STD_LOGIC_VECTOR ( 7 downto 0 );
     m_axis_tlast : out STD_LOGIC
   );
-  end component Clean_Imp_s00_regslice_122;
+  end component Clean_Imp_s00_regslice_30;
   signal s00_couplers_to_s00_regslice_TDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal s00_couplers_to_s00_regslice_TKEEP : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal s00_couplers_to_s00_regslice_TLAST : STD_LOGIC_VECTOR ( 0 to 0 );
@@ -1654,7 +2602,7 @@ begin
   s00_couplers_to_s00_regslice_TSTRB(7 downto 0) <= S_AXIS_tstrb(7 downto 0);
   s00_couplers_to_s00_regslice_TVALID <= S_AXIS_tvalid;
   s00_regslice_to_s00_couplers_TREADY <= M_AXIS_tready;
-s00_regslice: component Clean_Imp_s00_regslice_122
+s00_regslice: component Clean_Imp_s00_regslice_30
      port map (
       aclk => S_AXIS_ACLK,
       aresetn => S_AXIS_ARESETN,
@@ -1698,7 +2646,7 @@ entity s01_couplers_imp_1I85K58 is
 end s01_couplers_imp_1I85K58;
 
 architecture STRUCTURE of s01_couplers_imp_1I85K58 is
-  component Clean_Imp_s01_regslice_123 is
+  component Clean_Imp_s01_regslice_31 is
   port (
     aclk : in STD_LOGIC;
     aresetn : in STD_LOGIC;
@@ -1715,7 +2663,7 @@ architecture STRUCTURE of s01_couplers_imp_1I85K58 is
     m_axis_tkeep : out STD_LOGIC_VECTOR ( 7 downto 0 );
     m_axis_tlast : out STD_LOGIC
   );
-  end component Clean_Imp_s01_regslice_123;
+  end component Clean_Imp_s01_regslice_31;
   signal s01_couplers_to_s01_regslice_TDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal s01_couplers_to_s01_regslice_TKEEP : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal s01_couplers_to_s01_regslice_TLAST : STD_LOGIC_VECTOR ( 0 to 0 );
@@ -1741,7 +2689,7 @@ begin
   s01_couplers_to_s01_regslice_TSTRB(7 downto 0) <= S_AXIS_tstrb(7 downto 0);
   s01_couplers_to_s01_regslice_TVALID <= S_AXIS_tvalid;
   s01_regslice_to_s01_couplers_TREADY <= M_AXIS_tready;
-s01_regslice: component Clean_Imp_s01_regslice_123
+s01_regslice: component Clean_Imp_s01_regslice_31
      port map (
       aclk => S_AXIS_ACLK,
       aresetn => S_AXIS_ARESETN,
@@ -1785,7 +2733,7 @@ entity s01_couplers_imp_1UKHZ17 is
 end s01_couplers_imp_1UKHZ17;
 
 architecture STRUCTURE of s01_couplers_imp_1UKHZ17 is
-  component Clean_Imp_s01_regslice_122 is
+  component Clean_Imp_s01_regslice_30 is
   port (
     aclk : in STD_LOGIC;
     aresetn : in STD_LOGIC;
@@ -1802,7 +2750,7 @@ architecture STRUCTURE of s01_couplers_imp_1UKHZ17 is
     m_axis_tkeep : out STD_LOGIC_VECTOR ( 7 downto 0 );
     m_axis_tlast : out STD_LOGIC
   );
-  end component Clean_Imp_s01_regslice_122;
+  end component Clean_Imp_s01_regslice_30;
   signal s01_couplers_to_s01_regslice_TDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal s01_couplers_to_s01_regslice_TKEEP : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal s01_couplers_to_s01_regslice_TLAST : STD_LOGIC_VECTOR ( 0 to 0 );
@@ -1828,7 +2776,7 @@ begin
   s01_couplers_to_s01_regslice_TSTRB(7 downto 0) <= S_AXIS_tstrb(7 downto 0);
   s01_couplers_to_s01_regslice_TVALID <= S_AXIS_tvalid;
   s01_regslice_to_s01_couplers_TREADY <= M_AXIS_tready;
-s01_regslice: component Clean_Imp_s01_regslice_122
+s01_regslice: component Clean_Imp_s01_regslice_30
      port map (
       aclk => S_AXIS_ACLK,
       aresetn => S_AXIS_ARESETN,
@@ -1850,6 +2798,72 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
+entity s01_couplers_imp_UH8IKV is
+  port (
+    M_ACLK : in STD_LOGIC;
+    M_ARESETN : in STD_LOGIC;
+    M_AXI_awaddr : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    M_AXI_awready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    M_AXI_awvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
+    M_AXI_bready : out STD_LOGIC_VECTOR ( 0 to 0 );
+    M_AXI_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    M_AXI_bvalid : in STD_LOGIC_VECTOR ( 0 to 0 );
+    M_AXI_wdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    M_AXI_wready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    M_AXI_wstrb : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    M_AXI_wvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
+    S_ACLK : in STD_LOGIC;
+    S_ARESETN : in STD_LOGIC;
+    S_AXI_awaddr : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    S_AXI_awready : out STD_LOGIC_VECTOR ( 0 to 0 );
+    S_AXI_awvalid : in STD_LOGIC_VECTOR ( 0 to 0 );
+    S_AXI_bready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    S_AXI_bresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    S_AXI_bvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
+    S_AXI_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    S_AXI_wready : out STD_LOGIC_VECTOR ( 0 to 0 );
+    S_AXI_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    S_AXI_wvalid : in STD_LOGIC_VECTOR ( 0 to 0 )
+  );
+end s01_couplers_imp_UH8IKV;
+
+architecture STRUCTURE of s01_couplers_imp_UH8IKV is
+  signal s01_couplers_to_s01_couplers_AWADDR : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal s01_couplers_to_s01_couplers_AWREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s01_couplers_to_s01_couplers_AWVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s01_couplers_to_s01_couplers_BREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s01_couplers_to_s01_couplers_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal s01_couplers_to_s01_couplers_BVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s01_couplers_to_s01_couplers_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal s01_couplers_to_s01_couplers_WREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s01_couplers_to_s01_couplers_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal s01_couplers_to_s01_couplers_WVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+begin
+  M_AXI_awaddr(15 downto 0) <= s01_couplers_to_s01_couplers_AWADDR(15 downto 0);
+  M_AXI_awvalid(0) <= s01_couplers_to_s01_couplers_AWVALID(0);
+  M_AXI_bready(0) <= s01_couplers_to_s01_couplers_BREADY(0);
+  M_AXI_wdata(31 downto 0) <= s01_couplers_to_s01_couplers_WDATA(31 downto 0);
+  M_AXI_wstrb(3 downto 0) <= s01_couplers_to_s01_couplers_WSTRB(3 downto 0);
+  M_AXI_wvalid(0) <= s01_couplers_to_s01_couplers_WVALID(0);
+  S_AXI_awready(0) <= s01_couplers_to_s01_couplers_AWREADY(0);
+  S_AXI_bresp(1 downto 0) <= s01_couplers_to_s01_couplers_BRESP(1 downto 0);
+  S_AXI_bvalid(0) <= s01_couplers_to_s01_couplers_BVALID(0);
+  S_AXI_wready(0) <= s01_couplers_to_s01_couplers_WREADY(0);
+  s01_couplers_to_s01_couplers_AWADDR(15 downto 0) <= S_AXI_awaddr(15 downto 0);
+  s01_couplers_to_s01_couplers_AWREADY(0) <= M_AXI_awready(0);
+  s01_couplers_to_s01_couplers_AWVALID(0) <= S_AXI_awvalid(0);
+  s01_couplers_to_s01_couplers_BREADY(0) <= S_AXI_bready(0);
+  s01_couplers_to_s01_couplers_BRESP(1 downto 0) <= M_AXI_bresp(1 downto 0);
+  s01_couplers_to_s01_couplers_BVALID(0) <= M_AXI_bvalid(0);
+  s01_couplers_to_s01_couplers_WDATA(31 downto 0) <= S_AXI_wdata(31 downto 0);
+  s01_couplers_to_s01_couplers_WREADY(0) <= M_AXI_wready(0);
+  s01_couplers_to_s01_couplers_WSTRB(3 downto 0) <= S_AXI_wstrb(3 downto 0);
+  s01_couplers_to_s01_couplers_WVALID(0) <= S_AXI_wvalid(0);
+end STRUCTURE;
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+library UNISIM;
+use UNISIM.VCOMPONENTS.ALL;
 entity Clean_Imp_axi_interconnect_0_0 is
   port (
     ACLK : in STD_LOGIC;
@@ -1857,22 +2871,45 @@ entity Clean_Imp_axi_interconnect_0_0 is
     M00_ACLK : in STD_LOGIC;
     M00_ARESETN : in STD_LOGIC;
     M00_AXI_araddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    M00_AXI_arprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
     M00_AXI_arready : in STD_LOGIC;
     M00_AXI_arvalid : out STD_LOGIC;
     M00_AXI_awaddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    M00_AXI_awprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
     M00_AXI_awready : in STD_LOGIC;
     M00_AXI_awvalid : out STD_LOGIC;
     M00_AXI_bready : out STD_LOGIC;
     M00_AXI_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     M00_AXI_bvalid : in STD_LOGIC;
-    M00_AXI_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    M00_AXI_rdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     M00_AXI_rready : out STD_LOGIC;
     M00_AXI_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     M00_AXI_rvalid : in STD_LOGIC;
-    M00_AXI_wdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    M00_AXI_wdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
     M00_AXI_wready : in STD_LOGIC;
-    M00_AXI_wstrb : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    M00_AXI_wstrb : out STD_LOGIC_VECTOR ( 7 downto 0 );
     M00_AXI_wvalid : out STD_LOGIC;
+    M01_ACLK : in STD_LOGIC;
+    M01_ARESETN : in STD_LOGIC;
+    M01_AXI_araddr : out STD_LOGIC_VECTOR ( 11 downto 0 );
+    M01_AXI_arprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    M01_AXI_arready : in STD_LOGIC;
+    M01_AXI_arvalid : out STD_LOGIC;
+    M01_AXI_awaddr : out STD_LOGIC_VECTOR ( 11 downto 0 );
+    M01_AXI_awprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    M01_AXI_awready : in STD_LOGIC;
+    M01_AXI_awvalid : out STD_LOGIC;
+    M01_AXI_bready : out STD_LOGIC;
+    M01_AXI_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    M01_AXI_bvalid : in STD_LOGIC;
+    M01_AXI_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    M01_AXI_rready : out STD_LOGIC;
+    M01_AXI_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    M01_AXI_rvalid : in STD_LOGIC;
+    M01_AXI_wdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    M01_AXI_wready : in STD_LOGIC;
+    M01_AXI_wstrb : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    M01_AXI_wvalid : out STD_LOGIC;
     S00_ACLK : in STD_LOGIC;
     S00_ARESETN : in STD_LOGIC;
     S00_AXI_araddr : in STD_LOGIC_VECTOR ( 39 downto 0 );
@@ -1903,23 +2940,65 @@ entity Clean_Imp_axi_interconnect_0_0 is
     S00_AXI_bready : in STD_LOGIC;
     S00_AXI_bresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
     S00_AXI_bvalid : out STD_LOGIC;
-    S00_AXI_rdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    S00_AXI_rdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
     S00_AXI_rid : out STD_LOGIC_VECTOR ( 15 downto 0 );
     S00_AXI_rlast : out STD_LOGIC;
     S00_AXI_rready : in STD_LOGIC;
     S00_AXI_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
     S00_AXI_rvalid : out STD_LOGIC;
-    S00_AXI_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    S00_AXI_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     S00_AXI_wlast : in STD_LOGIC;
     S00_AXI_wready : out STD_LOGIC;
-    S00_AXI_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    S00_AXI_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
     S00_AXI_wvalid : in STD_LOGIC
   );
 end Clean_Imp_axi_interconnect_0_0;
 
 architecture STRUCTURE of Clean_Imp_axi_interconnect_0_0 is
-  signal S00_ACLK_1 : STD_LOGIC;
-  signal S00_ARESETN_1 : STD_LOGIC;
+  component Clean_Imp_xbar_7 is
+  port (
+    aclk : in STD_LOGIC;
+    aresetn : in STD_LOGIC;
+    s_axi_awaddr : in STD_LOGIC_VECTOR ( 39 downto 0 );
+    s_axi_awprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axi_awvalid : in STD_LOGIC_VECTOR ( 0 to 0 );
+    s_axi_awready : out STD_LOGIC_VECTOR ( 0 to 0 );
+    s_axi_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    s_axi_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    s_axi_wvalid : in STD_LOGIC_VECTOR ( 0 to 0 );
+    s_axi_wready : out STD_LOGIC_VECTOR ( 0 to 0 );
+    s_axi_bresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_bvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
+    s_axi_bready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    s_axi_araddr : in STD_LOGIC_VECTOR ( 39 downto 0 );
+    s_axi_arprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axi_arvalid : in STD_LOGIC_VECTOR ( 0 to 0 );
+    s_axi_arready : out STD_LOGIC_VECTOR ( 0 to 0 );
+    s_axi_rdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    s_axi_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_rvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
+    s_axi_rready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    m_axi_awaddr : out STD_LOGIC_VECTOR ( 79 downto 0 );
+    m_axi_awprot : out STD_LOGIC_VECTOR ( 5 downto 0 );
+    m_axi_awvalid : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_awready : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_wdata : out STD_LOGIC_VECTOR ( 127 downto 0 );
+    m_axi_wstrb : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    m_axi_wvalid : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_wready : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_bresp : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_bvalid : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_bready : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_araddr : out STD_LOGIC_VECTOR ( 79 downto 0 );
+    m_axi_arprot : out STD_LOGIC_VECTOR ( 5 downto 0 );
+    m_axi_arvalid : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_arready : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_rdata : in STD_LOGIC_VECTOR ( 127 downto 0 );
+    m_axi_rresp : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_rvalid : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_rready : out STD_LOGIC_VECTOR ( 1 downto 0 )
+  );
+  end component Clean_Imp_xbar_7;
   signal axi_interconnect_0_ACLK_net : STD_LOGIC;
   signal axi_interconnect_0_ARESETN_net : STD_LOGIC;
   signal axi_interconnect_0_to_s00_couplers_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
@@ -1950,59 +3029,148 @@ architecture STRUCTURE of Clean_Imp_axi_interconnect_0_0 is
   signal axi_interconnect_0_to_s00_couplers_BREADY : STD_LOGIC;
   signal axi_interconnect_0_to_s00_couplers_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal axi_interconnect_0_to_s00_couplers_BVALID : STD_LOGIC;
-  signal axi_interconnect_0_to_s00_couplers_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal axi_interconnect_0_to_s00_couplers_RDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal axi_interconnect_0_to_s00_couplers_RID : STD_LOGIC_VECTOR ( 15 downto 0 );
   signal axi_interconnect_0_to_s00_couplers_RLAST : STD_LOGIC;
   signal axi_interconnect_0_to_s00_couplers_RREADY : STD_LOGIC;
   signal axi_interconnect_0_to_s00_couplers_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal axi_interconnect_0_to_s00_couplers_RVALID : STD_LOGIC;
-  signal axi_interconnect_0_to_s00_couplers_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal axi_interconnect_0_to_s00_couplers_WDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal axi_interconnect_0_to_s00_couplers_WLAST : STD_LOGIC;
   signal axi_interconnect_0_to_s00_couplers_WREADY : STD_LOGIC;
-  signal axi_interconnect_0_to_s00_couplers_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal axi_interconnect_0_to_s00_couplers_WSTRB : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal axi_interconnect_0_to_s00_couplers_WVALID : STD_LOGIC;
-  signal s00_couplers_to_axi_interconnect_0_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
-  signal s00_couplers_to_axi_interconnect_0_ARREADY : STD_LOGIC;
-  signal s00_couplers_to_axi_interconnect_0_ARVALID : STD_LOGIC;
-  signal s00_couplers_to_axi_interconnect_0_AWADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
-  signal s00_couplers_to_axi_interconnect_0_AWREADY : STD_LOGIC;
-  signal s00_couplers_to_axi_interconnect_0_AWVALID : STD_LOGIC;
-  signal s00_couplers_to_axi_interconnect_0_BREADY : STD_LOGIC;
-  signal s00_couplers_to_axi_interconnect_0_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
-  signal s00_couplers_to_axi_interconnect_0_BVALID : STD_LOGIC;
-  signal s00_couplers_to_axi_interconnect_0_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
-  signal s00_couplers_to_axi_interconnect_0_RREADY : STD_LOGIC;
-  signal s00_couplers_to_axi_interconnect_0_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
-  signal s00_couplers_to_axi_interconnect_0_RVALID : STD_LOGIC;
-  signal s00_couplers_to_axi_interconnect_0_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
-  signal s00_couplers_to_axi_interconnect_0_WREADY : STD_LOGIC;
-  signal s00_couplers_to_axi_interconnect_0_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
-  signal s00_couplers_to_axi_interconnect_0_WVALID : STD_LOGIC;
+  signal m00_couplers_to_axi_interconnect_0_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal m00_couplers_to_axi_interconnect_0_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal m00_couplers_to_axi_interconnect_0_ARREADY : STD_LOGIC;
+  signal m00_couplers_to_axi_interconnect_0_ARVALID : STD_LOGIC;
+  signal m00_couplers_to_axi_interconnect_0_AWADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal m00_couplers_to_axi_interconnect_0_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal m00_couplers_to_axi_interconnect_0_AWREADY : STD_LOGIC;
+  signal m00_couplers_to_axi_interconnect_0_AWVALID : STD_LOGIC;
+  signal m00_couplers_to_axi_interconnect_0_BREADY : STD_LOGIC;
+  signal m00_couplers_to_axi_interconnect_0_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal m00_couplers_to_axi_interconnect_0_BVALID : STD_LOGIC;
+  signal m00_couplers_to_axi_interconnect_0_RDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal m00_couplers_to_axi_interconnect_0_RREADY : STD_LOGIC;
+  signal m00_couplers_to_axi_interconnect_0_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal m00_couplers_to_axi_interconnect_0_RVALID : STD_LOGIC;
+  signal m00_couplers_to_axi_interconnect_0_WDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal m00_couplers_to_axi_interconnect_0_WREADY : STD_LOGIC;
+  signal m00_couplers_to_axi_interconnect_0_WSTRB : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal m00_couplers_to_axi_interconnect_0_WVALID : STD_LOGIC;
+  signal m01_couplers_to_axi_interconnect_0_ARADDR : STD_LOGIC_VECTOR ( 11 downto 0 );
+  signal m01_couplers_to_axi_interconnect_0_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal m01_couplers_to_axi_interconnect_0_ARREADY : STD_LOGIC;
+  signal m01_couplers_to_axi_interconnect_0_ARVALID : STD_LOGIC;
+  signal m01_couplers_to_axi_interconnect_0_AWADDR : STD_LOGIC_VECTOR ( 11 downto 0 );
+  signal m01_couplers_to_axi_interconnect_0_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal m01_couplers_to_axi_interconnect_0_AWREADY : STD_LOGIC;
+  signal m01_couplers_to_axi_interconnect_0_AWVALID : STD_LOGIC;
+  signal m01_couplers_to_axi_interconnect_0_BREADY : STD_LOGIC;
+  signal m01_couplers_to_axi_interconnect_0_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal m01_couplers_to_axi_interconnect_0_BVALID : STD_LOGIC;
+  signal m01_couplers_to_axi_interconnect_0_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal m01_couplers_to_axi_interconnect_0_RREADY : STD_LOGIC;
+  signal m01_couplers_to_axi_interconnect_0_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal m01_couplers_to_axi_interconnect_0_RVALID : STD_LOGIC;
+  signal m01_couplers_to_axi_interconnect_0_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal m01_couplers_to_axi_interconnect_0_WREADY : STD_LOGIC;
+  signal m01_couplers_to_axi_interconnect_0_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal m01_couplers_to_axi_interconnect_0_WVALID : STD_LOGIC;
+  signal s00_couplers_to_xbar_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal s00_couplers_to_xbar_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal s00_couplers_to_xbar_ARREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s00_couplers_to_xbar_ARVALID : STD_LOGIC;
+  signal s00_couplers_to_xbar_AWADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal s00_couplers_to_xbar_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal s00_couplers_to_xbar_AWREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s00_couplers_to_xbar_AWVALID : STD_LOGIC;
+  signal s00_couplers_to_xbar_BREADY : STD_LOGIC;
+  signal s00_couplers_to_xbar_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal s00_couplers_to_xbar_BVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s00_couplers_to_xbar_RDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal s00_couplers_to_xbar_RREADY : STD_LOGIC;
+  signal s00_couplers_to_xbar_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal s00_couplers_to_xbar_RVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s00_couplers_to_xbar_WDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal s00_couplers_to_xbar_WREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s00_couplers_to_xbar_WSTRB : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal s00_couplers_to_xbar_WVALID : STD_LOGIC;
+  signal xbar_to_m00_couplers_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal xbar_to_m00_couplers_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal xbar_to_m00_couplers_ARREADY : STD_LOGIC;
+  signal xbar_to_m00_couplers_ARVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal xbar_to_m00_couplers_AWADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal xbar_to_m00_couplers_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal xbar_to_m00_couplers_AWREADY : STD_LOGIC;
+  signal xbar_to_m00_couplers_AWVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal xbar_to_m00_couplers_BREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal xbar_to_m00_couplers_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal xbar_to_m00_couplers_BVALID : STD_LOGIC;
+  signal xbar_to_m00_couplers_RDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal xbar_to_m00_couplers_RREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal xbar_to_m00_couplers_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal xbar_to_m00_couplers_RVALID : STD_LOGIC;
+  signal xbar_to_m00_couplers_WDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal xbar_to_m00_couplers_WREADY : STD_LOGIC;
+  signal xbar_to_m00_couplers_WSTRB : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal xbar_to_m00_couplers_WVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal xbar_to_m01_couplers_ARADDR : STD_LOGIC_VECTOR ( 79 downto 40 );
+  signal xbar_to_m01_couplers_ARPROT : STD_LOGIC_VECTOR ( 5 downto 3 );
+  signal xbar_to_m01_couplers_ARREADY : STD_LOGIC;
+  signal xbar_to_m01_couplers_ARVALID : STD_LOGIC_VECTOR ( 1 to 1 );
+  signal xbar_to_m01_couplers_AWADDR : STD_LOGIC_VECTOR ( 79 downto 40 );
+  signal xbar_to_m01_couplers_AWPROT : STD_LOGIC_VECTOR ( 5 downto 3 );
+  signal xbar_to_m01_couplers_AWREADY : STD_LOGIC;
+  signal xbar_to_m01_couplers_AWVALID : STD_LOGIC_VECTOR ( 1 to 1 );
+  signal xbar_to_m01_couplers_BREADY : STD_LOGIC_VECTOR ( 1 to 1 );
+  signal xbar_to_m01_couplers_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal xbar_to_m01_couplers_BVALID : STD_LOGIC;
+  signal xbar_to_m01_couplers_RDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal xbar_to_m01_couplers_RREADY : STD_LOGIC_VECTOR ( 1 to 1 );
+  signal xbar_to_m01_couplers_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal xbar_to_m01_couplers_RVALID : STD_LOGIC;
+  signal xbar_to_m01_couplers_WDATA : STD_LOGIC_VECTOR ( 127 downto 64 );
+  signal xbar_to_m01_couplers_WREADY : STD_LOGIC;
+  signal xbar_to_m01_couplers_WSTRB : STD_LOGIC_VECTOR ( 15 downto 8 );
+  signal xbar_to_m01_couplers_WVALID : STD_LOGIC_VECTOR ( 1 to 1 );
 begin
-  M00_AXI_araddr(39 downto 0) <= s00_couplers_to_axi_interconnect_0_ARADDR(39 downto 0);
-  M00_AXI_arvalid <= s00_couplers_to_axi_interconnect_0_ARVALID;
-  M00_AXI_awaddr(39 downto 0) <= s00_couplers_to_axi_interconnect_0_AWADDR(39 downto 0);
-  M00_AXI_awvalid <= s00_couplers_to_axi_interconnect_0_AWVALID;
-  M00_AXI_bready <= s00_couplers_to_axi_interconnect_0_BREADY;
-  M00_AXI_rready <= s00_couplers_to_axi_interconnect_0_RREADY;
-  M00_AXI_wdata(31 downto 0) <= s00_couplers_to_axi_interconnect_0_WDATA(31 downto 0);
-  M00_AXI_wstrb(3 downto 0) <= s00_couplers_to_axi_interconnect_0_WSTRB(3 downto 0);
-  M00_AXI_wvalid <= s00_couplers_to_axi_interconnect_0_WVALID;
-  S00_ACLK_1 <= S00_ACLK;
-  S00_ARESETN_1 <= S00_ARESETN;
+  M00_AXI_araddr(39 downto 0) <= m00_couplers_to_axi_interconnect_0_ARADDR(39 downto 0);
+  M00_AXI_arprot(2 downto 0) <= m00_couplers_to_axi_interconnect_0_ARPROT(2 downto 0);
+  M00_AXI_arvalid <= m00_couplers_to_axi_interconnect_0_ARVALID;
+  M00_AXI_awaddr(39 downto 0) <= m00_couplers_to_axi_interconnect_0_AWADDR(39 downto 0);
+  M00_AXI_awprot(2 downto 0) <= m00_couplers_to_axi_interconnect_0_AWPROT(2 downto 0);
+  M00_AXI_awvalid <= m00_couplers_to_axi_interconnect_0_AWVALID;
+  M00_AXI_bready <= m00_couplers_to_axi_interconnect_0_BREADY;
+  M00_AXI_rready <= m00_couplers_to_axi_interconnect_0_RREADY;
+  M00_AXI_wdata(63 downto 0) <= m00_couplers_to_axi_interconnect_0_WDATA(63 downto 0);
+  M00_AXI_wstrb(7 downto 0) <= m00_couplers_to_axi_interconnect_0_WSTRB(7 downto 0);
+  M00_AXI_wvalid <= m00_couplers_to_axi_interconnect_0_WVALID;
+  M01_AXI_araddr(11 downto 0) <= m01_couplers_to_axi_interconnect_0_ARADDR(11 downto 0);
+  M01_AXI_arprot(2 downto 0) <= m01_couplers_to_axi_interconnect_0_ARPROT(2 downto 0);
+  M01_AXI_arvalid <= m01_couplers_to_axi_interconnect_0_ARVALID;
+  M01_AXI_awaddr(11 downto 0) <= m01_couplers_to_axi_interconnect_0_AWADDR(11 downto 0);
+  M01_AXI_awprot(2 downto 0) <= m01_couplers_to_axi_interconnect_0_AWPROT(2 downto 0);
+  M01_AXI_awvalid <= m01_couplers_to_axi_interconnect_0_AWVALID;
+  M01_AXI_bready <= m01_couplers_to_axi_interconnect_0_BREADY;
+  M01_AXI_rready <= m01_couplers_to_axi_interconnect_0_RREADY;
+  M01_AXI_wdata(31 downto 0) <= m01_couplers_to_axi_interconnect_0_WDATA(31 downto 0);
+  M01_AXI_wstrb(3 downto 0) <= m01_couplers_to_axi_interconnect_0_WSTRB(3 downto 0);
+  M01_AXI_wvalid <= m01_couplers_to_axi_interconnect_0_WVALID;
   S00_AXI_arready <= axi_interconnect_0_to_s00_couplers_ARREADY;
   S00_AXI_awready <= axi_interconnect_0_to_s00_couplers_AWREADY;
   S00_AXI_bid(15 downto 0) <= axi_interconnect_0_to_s00_couplers_BID(15 downto 0);
   S00_AXI_bresp(1 downto 0) <= axi_interconnect_0_to_s00_couplers_BRESP(1 downto 0);
   S00_AXI_bvalid <= axi_interconnect_0_to_s00_couplers_BVALID;
-  S00_AXI_rdata(31 downto 0) <= axi_interconnect_0_to_s00_couplers_RDATA(31 downto 0);
+  S00_AXI_rdata(63 downto 0) <= axi_interconnect_0_to_s00_couplers_RDATA(63 downto 0);
   S00_AXI_rid(15 downto 0) <= axi_interconnect_0_to_s00_couplers_RID(15 downto 0);
   S00_AXI_rlast <= axi_interconnect_0_to_s00_couplers_RLAST;
   S00_AXI_rresp(1 downto 0) <= axi_interconnect_0_to_s00_couplers_RRESP(1 downto 0);
   S00_AXI_rvalid <= axi_interconnect_0_to_s00_couplers_RVALID;
   S00_AXI_wready <= axi_interconnect_0_to_s00_couplers_WREADY;
-  axi_interconnect_0_ACLK_net <= M00_ACLK;
-  axi_interconnect_0_ARESETN_net <= M00_ARESETN;
+  axi_interconnect_0_ACLK_net <= ACLK;
+  axi_interconnect_0_ARESETN_net <= ARESETN;
   axi_interconnect_0_to_s00_couplers_ARADDR(39 downto 0) <= S00_AXI_araddr(39 downto 0);
   axi_interconnect_0_to_s00_couplers_ARBURST(1 downto 0) <= S00_AXI_arburst(1 downto 0);
   axi_interconnect_0_to_s00_couplers_ARCACHE(3 downto 0) <= S00_AXI_arcache(3 downto 0);
@@ -2027,41 +3195,141 @@ begin
   axi_interconnect_0_to_s00_couplers_AWVALID <= S00_AXI_awvalid;
   axi_interconnect_0_to_s00_couplers_BREADY <= S00_AXI_bready;
   axi_interconnect_0_to_s00_couplers_RREADY <= S00_AXI_rready;
-  axi_interconnect_0_to_s00_couplers_WDATA(31 downto 0) <= S00_AXI_wdata(31 downto 0);
+  axi_interconnect_0_to_s00_couplers_WDATA(63 downto 0) <= S00_AXI_wdata(63 downto 0);
   axi_interconnect_0_to_s00_couplers_WLAST <= S00_AXI_wlast;
-  axi_interconnect_0_to_s00_couplers_WSTRB(3 downto 0) <= S00_AXI_wstrb(3 downto 0);
+  axi_interconnect_0_to_s00_couplers_WSTRB(7 downto 0) <= S00_AXI_wstrb(7 downto 0);
   axi_interconnect_0_to_s00_couplers_WVALID <= S00_AXI_wvalid;
-  s00_couplers_to_axi_interconnect_0_ARREADY <= M00_AXI_arready;
-  s00_couplers_to_axi_interconnect_0_AWREADY <= M00_AXI_awready;
-  s00_couplers_to_axi_interconnect_0_BRESP(1 downto 0) <= M00_AXI_bresp(1 downto 0);
-  s00_couplers_to_axi_interconnect_0_BVALID <= M00_AXI_bvalid;
-  s00_couplers_to_axi_interconnect_0_RDATA(31 downto 0) <= M00_AXI_rdata(31 downto 0);
-  s00_couplers_to_axi_interconnect_0_RRESP(1 downto 0) <= M00_AXI_rresp(1 downto 0);
-  s00_couplers_to_axi_interconnect_0_RVALID <= M00_AXI_rvalid;
-  s00_couplers_to_axi_interconnect_0_WREADY <= M00_AXI_wready;
+  m00_couplers_to_axi_interconnect_0_ARREADY <= M00_AXI_arready;
+  m00_couplers_to_axi_interconnect_0_AWREADY <= M00_AXI_awready;
+  m00_couplers_to_axi_interconnect_0_BRESP(1 downto 0) <= M00_AXI_bresp(1 downto 0);
+  m00_couplers_to_axi_interconnect_0_BVALID <= M00_AXI_bvalid;
+  m00_couplers_to_axi_interconnect_0_RDATA(63 downto 0) <= M00_AXI_rdata(63 downto 0);
+  m00_couplers_to_axi_interconnect_0_RRESP(1 downto 0) <= M00_AXI_rresp(1 downto 0);
+  m00_couplers_to_axi_interconnect_0_RVALID <= M00_AXI_rvalid;
+  m00_couplers_to_axi_interconnect_0_WREADY <= M00_AXI_wready;
+  m01_couplers_to_axi_interconnect_0_ARREADY <= M01_AXI_arready;
+  m01_couplers_to_axi_interconnect_0_AWREADY <= M01_AXI_awready;
+  m01_couplers_to_axi_interconnect_0_BRESP(1 downto 0) <= M01_AXI_bresp(1 downto 0);
+  m01_couplers_to_axi_interconnect_0_BVALID <= M01_AXI_bvalid;
+  m01_couplers_to_axi_interconnect_0_RDATA(31 downto 0) <= M01_AXI_rdata(31 downto 0);
+  m01_couplers_to_axi_interconnect_0_RRESP(1 downto 0) <= M01_AXI_rresp(1 downto 0);
+  m01_couplers_to_axi_interconnect_0_RVALID <= M01_AXI_rvalid;
+  m01_couplers_to_axi_interconnect_0_WREADY <= M01_AXI_wready;
+m00_couplers: entity work.m00_couplers_imp_1FFRBHB
+     port map (
+      M_ACLK => axi_interconnect_0_ACLK_net,
+      M_ARESETN => axi_interconnect_0_ARESETN_net,
+      M_AXI_araddr(39 downto 0) => m00_couplers_to_axi_interconnect_0_ARADDR(39 downto 0),
+      M_AXI_arprot(2 downto 0) => m00_couplers_to_axi_interconnect_0_ARPROT(2 downto 0),
+      M_AXI_arready => m00_couplers_to_axi_interconnect_0_ARREADY,
+      M_AXI_arvalid => m00_couplers_to_axi_interconnect_0_ARVALID,
+      M_AXI_awaddr(39 downto 0) => m00_couplers_to_axi_interconnect_0_AWADDR(39 downto 0),
+      M_AXI_awprot(2 downto 0) => m00_couplers_to_axi_interconnect_0_AWPROT(2 downto 0),
+      M_AXI_awready => m00_couplers_to_axi_interconnect_0_AWREADY,
+      M_AXI_awvalid => m00_couplers_to_axi_interconnect_0_AWVALID,
+      M_AXI_bready => m00_couplers_to_axi_interconnect_0_BREADY,
+      M_AXI_bresp(1 downto 0) => m00_couplers_to_axi_interconnect_0_BRESP(1 downto 0),
+      M_AXI_bvalid => m00_couplers_to_axi_interconnect_0_BVALID,
+      M_AXI_rdata(63 downto 0) => m00_couplers_to_axi_interconnect_0_RDATA(63 downto 0),
+      M_AXI_rready => m00_couplers_to_axi_interconnect_0_RREADY,
+      M_AXI_rresp(1 downto 0) => m00_couplers_to_axi_interconnect_0_RRESP(1 downto 0),
+      M_AXI_rvalid => m00_couplers_to_axi_interconnect_0_RVALID,
+      M_AXI_wdata(63 downto 0) => m00_couplers_to_axi_interconnect_0_WDATA(63 downto 0),
+      M_AXI_wready => m00_couplers_to_axi_interconnect_0_WREADY,
+      M_AXI_wstrb(7 downto 0) => m00_couplers_to_axi_interconnect_0_WSTRB(7 downto 0),
+      M_AXI_wvalid => m00_couplers_to_axi_interconnect_0_WVALID,
+      S_ACLK => axi_interconnect_0_ACLK_net,
+      S_ARESETN => axi_interconnect_0_ARESETN_net,
+      S_AXI_araddr(39 downto 0) => xbar_to_m00_couplers_ARADDR(39 downto 0),
+      S_AXI_arprot(2 downto 0) => xbar_to_m00_couplers_ARPROT(2 downto 0),
+      S_AXI_arready => xbar_to_m00_couplers_ARREADY,
+      S_AXI_arvalid => xbar_to_m00_couplers_ARVALID(0),
+      S_AXI_awaddr(39 downto 0) => xbar_to_m00_couplers_AWADDR(39 downto 0),
+      S_AXI_awprot(2 downto 0) => xbar_to_m00_couplers_AWPROT(2 downto 0),
+      S_AXI_awready => xbar_to_m00_couplers_AWREADY,
+      S_AXI_awvalid => xbar_to_m00_couplers_AWVALID(0),
+      S_AXI_bready => xbar_to_m00_couplers_BREADY(0),
+      S_AXI_bresp(1 downto 0) => xbar_to_m00_couplers_BRESP(1 downto 0),
+      S_AXI_bvalid => xbar_to_m00_couplers_BVALID,
+      S_AXI_rdata(63 downto 0) => xbar_to_m00_couplers_RDATA(63 downto 0),
+      S_AXI_rready => xbar_to_m00_couplers_RREADY(0),
+      S_AXI_rresp(1 downto 0) => xbar_to_m00_couplers_RRESP(1 downto 0),
+      S_AXI_rvalid => xbar_to_m00_couplers_RVALID,
+      S_AXI_wdata(63 downto 0) => xbar_to_m00_couplers_WDATA(63 downto 0),
+      S_AXI_wready => xbar_to_m00_couplers_WREADY,
+      S_AXI_wstrb(7 downto 0) => xbar_to_m00_couplers_WSTRB(7 downto 0),
+      S_AXI_wvalid => xbar_to_m00_couplers_WVALID(0)
+    );
+m01_couplers: entity work.m01_couplers_imp_UNR7GN
+     port map (
+      M_ACLK => axi_interconnect_0_ACLK_net,
+      M_ARESETN => axi_interconnect_0_ARESETN_net,
+      M_AXI_araddr(11 downto 0) => m01_couplers_to_axi_interconnect_0_ARADDR(11 downto 0),
+      M_AXI_arprot(2 downto 0) => m01_couplers_to_axi_interconnect_0_ARPROT(2 downto 0),
+      M_AXI_arready => m01_couplers_to_axi_interconnect_0_ARREADY,
+      M_AXI_arvalid => m01_couplers_to_axi_interconnect_0_ARVALID,
+      M_AXI_awaddr(11 downto 0) => m01_couplers_to_axi_interconnect_0_AWADDR(11 downto 0),
+      M_AXI_awprot(2 downto 0) => m01_couplers_to_axi_interconnect_0_AWPROT(2 downto 0),
+      M_AXI_awready => m01_couplers_to_axi_interconnect_0_AWREADY,
+      M_AXI_awvalid => m01_couplers_to_axi_interconnect_0_AWVALID,
+      M_AXI_bready => m01_couplers_to_axi_interconnect_0_BREADY,
+      M_AXI_bresp(1 downto 0) => m01_couplers_to_axi_interconnect_0_BRESP(1 downto 0),
+      M_AXI_bvalid => m01_couplers_to_axi_interconnect_0_BVALID,
+      M_AXI_rdata(31 downto 0) => m01_couplers_to_axi_interconnect_0_RDATA(31 downto 0),
+      M_AXI_rready => m01_couplers_to_axi_interconnect_0_RREADY,
+      M_AXI_rresp(1 downto 0) => m01_couplers_to_axi_interconnect_0_RRESP(1 downto 0),
+      M_AXI_rvalid => m01_couplers_to_axi_interconnect_0_RVALID,
+      M_AXI_wdata(31 downto 0) => m01_couplers_to_axi_interconnect_0_WDATA(31 downto 0),
+      M_AXI_wready => m01_couplers_to_axi_interconnect_0_WREADY,
+      M_AXI_wstrb(3 downto 0) => m01_couplers_to_axi_interconnect_0_WSTRB(3 downto 0),
+      M_AXI_wvalid => m01_couplers_to_axi_interconnect_0_WVALID,
+      S_ACLK => axi_interconnect_0_ACLK_net,
+      S_ARESETN => axi_interconnect_0_ARESETN_net,
+      S_AXI_araddr(39 downto 0) => xbar_to_m01_couplers_ARADDR(79 downto 40),
+      S_AXI_arprot(2 downto 0) => xbar_to_m01_couplers_ARPROT(5 downto 3),
+      S_AXI_arready => xbar_to_m01_couplers_ARREADY,
+      S_AXI_arvalid => xbar_to_m01_couplers_ARVALID(1),
+      S_AXI_awaddr(39 downto 0) => xbar_to_m01_couplers_AWADDR(79 downto 40),
+      S_AXI_awprot(2 downto 0) => xbar_to_m01_couplers_AWPROT(5 downto 3),
+      S_AXI_awready => xbar_to_m01_couplers_AWREADY,
+      S_AXI_awvalid => xbar_to_m01_couplers_AWVALID(1),
+      S_AXI_bready => xbar_to_m01_couplers_BREADY(1),
+      S_AXI_bresp(1 downto 0) => xbar_to_m01_couplers_BRESP(1 downto 0),
+      S_AXI_bvalid => xbar_to_m01_couplers_BVALID,
+      S_AXI_rdata(63 downto 0) => xbar_to_m01_couplers_RDATA(63 downto 0),
+      S_AXI_rready => xbar_to_m01_couplers_RREADY(1),
+      S_AXI_rresp(1 downto 0) => xbar_to_m01_couplers_RRESP(1 downto 0),
+      S_AXI_rvalid => xbar_to_m01_couplers_RVALID,
+      S_AXI_wdata(63 downto 0) => xbar_to_m01_couplers_WDATA(127 downto 64),
+      S_AXI_wready => xbar_to_m01_couplers_WREADY,
+      S_AXI_wstrb(7 downto 0) => xbar_to_m01_couplers_WSTRB(15 downto 8),
+      S_AXI_wvalid => xbar_to_m01_couplers_WVALID(1)
+    );
 s00_couplers: entity work.s00_couplers_imp_98HY83
      port map (
       M_ACLK => axi_interconnect_0_ACLK_net,
       M_ARESETN => axi_interconnect_0_ARESETN_net,
-      M_AXI_araddr(39 downto 0) => s00_couplers_to_axi_interconnect_0_ARADDR(39 downto 0),
-      M_AXI_arready => s00_couplers_to_axi_interconnect_0_ARREADY,
-      M_AXI_arvalid => s00_couplers_to_axi_interconnect_0_ARVALID,
-      M_AXI_awaddr(39 downto 0) => s00_couplers_to_axi_interconnect_0_AWADDR(39 downto 0),
-      M_AXI_awready => s00_couplers_to_axi_interconnect_0_AWREADY,
-      M_AXI_awvalid => s00_couplers_to_axi_interconnect_0_AWVALID,
-      M_AXI_bready => s00_couplers_to_axi_interconnect_0_BREADY,
-      M_AXI_bresp(1 downto 0) => s00_couplers_to_axi_interconnect_0_BRESP(1 downto 0),
-      M_AXI_bvalid => s00_couplers_to_axi_interconnect_0_BVALID,
-      M_AXI_rdata(31 downto 0) => s00_couplers_to_axi_interconnect_0_RDATA(31 downto 0),
-      M_AXI_rready => s00_couplers_to_axi_interconnect_0_RREADY,
-      M_AXI_rresp(1 downto 0) => s00_couplers_to_axi_interconnect_0_RRESP(1 downto 0),
-      M_AXI_rvalid => s00_couplers_to_axi_interconnect_0_RVALID,
-      M_AXI_wdata(31 downto 0) => s00_couplers_to_axi_interconnect_0_WDATA(31 downto 0),
-      M_AXI_wready => s00_couplers_to_axi_interconnect_0_WREADY,
-      M_AXI_wstrb(3 downto 0) => s00_couplers_to_axi_interconnect_0_WSTRB(3 downto 0),
-      M_AXI_wvalid => s00_couplers_to_axi_interconnect_0_WVALID,
-      S_ACLK => S00_ACLK_1,
-      S_ARESETN => S00_ARESETN_1,
+      M_AXI_araddr(39 downto 0) => s00_couplers_to_xbar_ARADDR(39 downto 0),
+      M_AXI_arprot(2 downto 0) => s00_couplers_to_xbar_ARPROT(2 downto 0),
+      M_AXI_arready => s00_couplers_to_xbar_ARREADY(0),
+      M_AXI_arvalid => s00_couplers_to_xbar_ARVALID,
+      M_AXI_awaddr(39 downto 0) => s00_couplers_to_xbar_AWADDR(39 downto 0),
+      M_AXI_awprot(2 downto 0) => s00_couplers_to_xbar_AWPROT(2 downto 0),
+      M_AXI_awready => s00_couplers_to_xbar_AWREADY(0),
+      M_AXI_awvalid => s00_couplers_to_xbar_AWVALID,
+      M_AXI_bready => s00_couplers_to_xbar_BREADY,
+      M_AXI_bresp(1 downto 0) => s00_couplers_to_xbar_BRESP(1 downto 0),
+      M_AXI_bvalid => s00_couplers_to_xbar_BVALID(0),
+      M_AXI_rdata(63 downto 0) => s00_couplers_to_xbar_RDATA(63 downto 0),
+      M_AXI_rready => s00_couplers_to_xbar_RREADY,
+      M_AXI_rresp(1 downto 0) => s00_couplers_to_xbar_RRESP(1 downto 0),
+      M_AXI_rvalid => s00_couplers_to_xbar_RVALID(0),
+      M_AXI_wdata(63 downto 0) => s00_couplers_to_xbar_WDATA(63 downto 0),
+      M_AXI_wready => s00_couplers_to_xbar_WREADY(0),
+      M_AXI_wstrb(7 downto 0) => s00_couplers_to_xbar_WSTRB(7 downto 0),
+      M_AXI_wvalid => s00_couplers_to_xbar_WVALID,
+      S_ACLK => axi_interconnect_0_ACLK_net,
+      S_ARESETN => axi_interconnect_0_ARESETN_net,
       S_AXI_araddr(39 downto 0) => axi_interconnect_0_to_s00_couplers_ARADDR(39 downto 0),
       S_AXI_arburst(1 downto 0) => axi_interconnect_0_to_s00_couplers_ARBURST(1 downto 0),
       S_AXI_arcache(3 downto 0) => axi_interconnect_0_to_s00_couplers_ARCACHE(3 downto 0),
@@ -2090,17 +3358,79 @@ s00_couplers: entity work.s00_couplers_imp_98HY83
       S_AXI_bready => axi_interconnect_0_to_s00_couplers_BREADY,
       S_AXI_bresp(1 downto 0) => axi_interconnect_0_to_s00_couplers_BRESP(1 downto 0),
       S_AXI_bvalid => axi_interconnect_0_to_s00_couplers_BVALID,
-      S_AXI_rdata(31 downto 0) => axi_interconnect_0_to_s00_couplers_RDATA(31 downto 0),
+      S_AXI_rdata(63 downto 0) => axi_interconnect_0_to_s00_couplers_RDATA(63 downto 0),
       S_AXI_rid(15 downto 0) => axi_interconnect_0_to_s00_couplers_RID(15 downto 0),
       S_AXI_rlast => axi_interconnect_0_to_s00_couplers_RLAST,
       S_AXI_rready => axi_interconnect_0_to_s00_couplers_RREADY,
       S_AXI_rresp(1 downto 0) => axi_interconnect_0_to_s00_couplers_RRESP(1 downto 0),
       S_AXI_rvalid => axi_interconnect_0_to_s00_couplers_RVALID,
-      S_AXI_wdata(31 downto 0) => axi_interconnect_0_to_s00_couplers_WDATA(31 downto 0),
+      S_AXI_wdata(63 downto 0) => axi_interconnect_0_to_s00_couplers_WDATA(63 downto 0),
       S_AXI_wlast => axi_interconnect_0_to_s00_couplers_WLAST,
       S_AXI_wready => axi_interconnect_0_to_s00_couplers_WREADY,
-      S_AXI_wstrb(3 downto 0) => axi_interconnect_0_to_s00_couplers_WSTRB(3 downto 0),
+      S_AXI_wstrb(7 downto 0) => axi_interconnect_0_to_s00_couplers_WSTRB(7 downto 0),
       S_AXI_wvalid => axi_interconnect_0_to_s00_couplers_WVALID
+    );
+xbar: component Clean_Imp_xbar_7
+     port map (
+      aclk => axi_interconnect_0_ACLK_net,
+      aresetn => axi_interconnect_0_ARESETN_net,
+      m_axi_araddr(79 downto 40) => xbar_to_m01_couplers_ARADDR(79 downto 40),
+      m_axi_araddr(39 downto 0) => xbar_to_m00_couplers_ARADDR(39 downto 0),
+      m_axi_arprot(5 downto 3) => xbar_to_m01_couplers_ARPROT(5 downto 3),
+      m_axi_arprot(2 downto 0) => xbar_to_m00_couplers_ARPROT(2 downto 0),
+      m_axi_arready(1) => xbar_to_m01_couplers_ARREADY,
+      m_axi_arready(0) => xbar_to_m00_couplers_ARREADY,
+      m_axi_arvalid(1) => xbar_to_m01_couplers_ARVALID(1),
+      m_axi_arvalid(0) => xbar_to_m00_couplers_ARVALID(0),
+      m_axi_awaddr(79 downto 40) => xbar_to_m01_couplers_AWADDR(79 downto 40),
+      m_axi_awaddr(39 downto 0) => xbar_to_m00_couplers_AWADDR(39 downto 0),
+      m_axi_awprot(5 downto 3) => xbar_to_m01_couplers_AWPROT(5 downto 3),
+      m_axi_awprot(2 downto 0) => xbar_to_m00_couplers_AWPROT(2 downto 0),
+      m_axi_awready(1) => xbar_to_m01_couplers_AWREADY,
+      m_axi_awready(0) => xbar_to_m00_couplers_AWREADY,
+      m_axi_awvalid(1) => xbar_to_m01_couplers_AWVALID(1),
+      m_axi_awvalid(0) => xbar_to_m00_couplers_AWVALID(0),
+      m_axi_bready(1) => xbar_to_m01_couplers_BREADY(1),
+      m_axi_bready(0) => xbar_to_m00_couplers_BREADY(0),
+      m_axi_bresp(3 downto 2) => xbar_to_m01_couplers_BRESP(1 downto 0),
+      m_axi_bresp(1 downto 0) => xbar_to_m00_couplers_BRESP(1 downto 0),
+      m_axi_bvalid(1) => xbar_to_m01_couplers_BVALID,
+      m_axi_bvalid(0) => xbar_to_m00_couplers_BVALID,
+      m_axi_rdata(127 downto 64) => xbar_to_m01_couplers_RDATA(63 downto 0),
+      m_axi_rdata(63 downto 0) => xbar_to_m00_couplers_RDATA(63 downto 0),
+      m_axi_rready(1) => xbar_to_m01_couplers_RREADY(1),
+      m_axi_rready(0) => xbar_to_m00_couplers_RREADY(0),
+      m_axi_rresp(3 downto 2) => xbar_to_m01_couplers_RRESP(1 downto 0),
+      m_axi_rresp(1 downto 0) => xbar_to_m00_couplers_RRESP(1 downto 0),
+      m_axi_rvalid(1) => xbar_to_m01_couplers_RVALID,
+      m_axi_rvalid(0) => xbar_to_m00_couplers_RVALID,
+      m_axi_wdata(127 downto 64) => xbar_to_m01_couplers_WDATA(127 downto 64),
+      m_axi_wdata(63 downto 0) => xbar_to_m00_couplers_WDATA(63 downto 0),
+      m_axi_wready(1) => xbar_to_m01_couplers_WREADY,
+      m_axi_wready(0) => xbar_to_m00_couplers_WREADY,
+      m_axi_wstrb(15 downto 8) => xbar_to_m01_couplers_WSTRB(15 downto 8),
+      m_axi_wstrb(7 downto 0) => xbar_to_m00_couplers_WSTRB(7 downto 0),
+      m_axi_wvalid(1) => xbar_to_m01_couplers_WVALID(1),
+      m_axi_wvalid(0) => xbar_to_m00_couplers_WVALID(0),
+      s_axi_araddr(39 downto 0) => s00_couplers_to_xbar_ARADDR(39 downto 0),
+      s_axi_arprot(2 downto 0) => s00_couplers_to_xbar_ARPROT(2 downto 0),
+      s_axi_arready(0) => s00_couplers_to_xbar_ARREADY(0),
+      s_axi_arvalid(0) => s00_couplers_to_xbar_ARVALID,
+      s_axi_awaddr(39 downto 0) => s00_couplers_to_xbar_AWADDR(39 downto 0),
+      s_axi_awprot(2 downto 0) => s00_couplers_to_xbar_AWPROT(2 downto 0),
+      s_axi_awready(0) => s00_couplers_to_xbar_AWREADY(0),
+      s_axi_awvalid(0) => s00_couplers_to_xbar_AWVALID,
+      s_axi_bready(0) => s00_couplers_to_xbar_BREADY,
+      s_axi_bresp(1 downto 0) => s00_couplers_to_xbar_BRESP(1 downto 0),
+      s_axi_bvalid(0) => s00_couplers_to_xbar_BVALID(0),
+      s_axi_rdata(63 downto 0) => s00_couplers_to_xbar_RDATA(63 downto 0),
+      s_axi_rready(0) => s00_couplers_to_xbar_RREADY,
+      s_axi_rresp(1 downto 0) => s00_couplers_to_xbar_RRESP(1 downto 0),
+      s_axi_rvalid(0) => s00_couplers_to_xbar_RVALID(0),
+      s_axi_wdata(63 downto 0) => s00_couplers_to_xbar_WDATA(63 downto 0),
+      s_axi_wready(0) => s00_couplers_to_xbar_WREADY(0),
+      s_axi_wstrb(7 downto 0) => s00_couplers_to_xbar_WSTRB(7 downto 0),
+      s_axi_wvalid(0) => s00_couplers_to_xbar_WVALID
     );
 end STRUCTURE;
 library IEEE;
@@ -2276,6 +3606,522 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
+entity Clean_Imp_axi_interconnect_1_0 is
+  port (
+    ACLK : in STD_LOGIC;
+    ARESETN : in STD_LOGIC;
+    M00_ACLK : in STD_LOGIC;
+    M00_ARESETN : in STD_LOGIC;
+    M00_AXI_araddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    M00_AXI_arprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    M00_AXI_arready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    M00_AXI_arvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
+    M00_AXI_awaddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    M00_AXI_awprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    M00_AXI_awready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    M00_AXI_awvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
+    M00_AXI_bready : out STD_LOGIC_VECTOR ( 0 to 0 );
+    M00_AXI_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    M00_AXI_bvalid : in STD_LOGIC_VECTOR ( 0 to 0 );
+    M00_AXI_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    M00_AXI_rready : out STD_LOGIC_VECTOR ( 0 to 0 );
+    M00_AXI_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    M00_AXI_rvalid : in STD_LOGIC_VECTOR ( 0 to 0 );
+    M00_AXI_wdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    M00_AXI_wready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    M00_AXI_wstrb : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    M00_AXI_wvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
+    S00_ACLK : in STD_LOGIC;
+    S00_ARESETN : in STD_LOGIC;
+    S00_AXI_araddr : in STD_LOGIC_VECTOR ( 39 downto 0 );
+    S00_AXI_arburst : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    S00_AXI_arcache : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    S00_AXI_arid : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    S00_AXI_arlen : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    S00_AXI_arlock : in STD_LOGIC_VECTOR ( 0 to 0 );
+    S00_AXI_arprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    S00_AXI_arqos : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    S00_AXI_arready : out STD_LOGIC;
+    S00_AXI_arsize : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    S00_AXI_arvalid : in STD_LOGIC;
+    S00_AXI_awaddr : in STD_LOGIC_VECTOR ( 39 downto 0 );
+    S00_AXI_awburst : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    S00_AXI_awcache : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    S00_AXI_awid : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    S00_AXI_awlen : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    S00_AXI_awlock : in STD_LOGIC_VECTOR ( 0 to 0 );
+    S00_AXI_awprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    S00_AXI_awqos : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    S00_AXI_awready : out STD_LOGIC;
+    S00_AXI_awsize : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    S00_AXI_awvalid : in STD_LOGIC;
+    S00_AXI_bid : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    S00_AXI_bready : in STD_LOGIC;
+    S00_AXI_bresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    S00_AXI_bvalid : out STD_LOGIC;
+    S00_AXI_rdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    S00_AXI_rid : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    S00_AXI_rlast : out STD_LOGIC;
+    S00_AXI_rready : in STD_LOGIC;
+    S00_AXI_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    S00_AXI_rvalid : out STD_LOGIC;
+    S00_AXI_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    S00_AXI_wlast : in STD_LOGIC;
+    S00_AXI_wready : out STD_LOGIC;
+    S00_AXI_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    S00_AXI_wvalid : in STD_LOGIC;
+    S01_ACLK : in STD_LOGIC;
+    S01_ARESETN : in STD_LOGIC;
+    S01_AXI_awaddr : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    S01_AXI_awready : out STD_LOGIC_VECTOR ( 0 to 0 );
+    S01_AXI_awvalid : in STD_LOGIC_VECTOR ( 0 to 0 );
+    S01_AXI_bready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    S01_AXI_bresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    S01_AXI_bvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
+    S01_AXI_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    S01_AXI_wready : out STD_LOGIC_VECTOR ( 0 to 0 );
+    S01_AXI_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    S01_AXI_wvalid : in STD_LOGIC_VECTOR ( 0 to 0 )
+  );
+end Clean_Imp_axi_interconnect_1_0;
+
+architecture STRUCTURE of Clean_Imp_axi_interconnect_1_0 is
+  component Clean_Imp_xbar_6 is
+  port (
+    aclk : in STD_LOGIC;
+    aresetn : in STD_LOGIC;
+    s_axi_awaddr : in STD_LOGIC_VECTOR ( 79 downto 0 );
+    s_axi_awprot : in STD_LOGIC_VECTOR ( 5 downto 0 );
+    s_axi_awvalid : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_awready : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    s_axi_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    s_axi_wvalid : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_wready : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_bresp : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_bvalid : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_bready : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_araddr : in STD_LOGIC_VECTOR ( 79 downto 0 );
+    s_axi_arprot : in STD_LOGIC_VECTOR ( 5 downto 0 );
+    s_axi_arvalid : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_arready : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_rdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    s_axi_rresp : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_rvalid : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_rready : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_awaddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    m_axi_awprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    m_axi_awvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
+    m_axi_awready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    m_axi_wdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    m_axi_wstrb : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_wvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
+    m_axi_wready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    m_axi_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_bvalid : in STD_LOGIC_VECTOR ( 0 to 0 );
+    m_axi_bready : out STD_LOGIC_VECTOR ( 0 to 0 );
+    m_axi_araddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    m_axi_arprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    m_axi_arvalid : out STD_LOGIC_VECTOR ( 0 to 0 );
+    m_axi_arready : in STD_LOGIC_VECTOR ( 0 to 0 );
+    m_axi_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    m_axi_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_rvalid : in STD_LOGIC_VECTOR ( 0 to 0 );
+    m_axi_rready : out STD_LOGIC_VECTOR ( 0 to 0 )
+  );
+  end component Clean_Imp_xbar_6;
+  signal axi_interconnect_1_ACLK_net : STD_LOGIC;
+  signal axi_interconnect_1_ARESETN_net : STD_LOGIC;
+  signal axi_interconnect_1_to_s00_couplers_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_ARBURST : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_ARCACHE : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_ARID : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_ARLEN : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_ARLOCK : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal axi_interconnect_1_to_s00_couplers_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_ARQOS : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_ARREADY : STD_LOGIC;
+  signal axi_interconnect_1_to_s00_couplers_ARSIZE : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_ARVALID : STD_LOGIC;
+  signal axi_interconnect_1_to_s00_couplers_AWADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_AWBURST : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_AWCACHE : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_AWID : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_AWLEN : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_AWLOCK : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal axi_interconnect_1_to_s00_couplers_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_AWQOS : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_AWREADY : STD_LOGIC;
+  signal axi_interconnect_1_to_s00_couplers_AWSIZE : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_AWVALID : STD_LOGIC;
+  signal axi_interconnect_1_to_s00_couplers_BID : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_BREADY : STD_LOGIC;
+  signal axi_interconnect_1_to_s00_couplers_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_BVALID : STD_LOGIC;
+  signal axi_interconnect_1_to_s00_couplers_RDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_RID : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_RLAST : STD_LOGIC;
+  signal axi_interconnect_1_to_s00_couplers_RREADY : STD_LOGIC;
+  signal axi_interconnect_1_to_s00_couplers_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_RVALID : STD_LOGIC;
+  signal axi_interconnect_1_to_s00_couplers_WDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_WLAST : STD_LOGIC;
+  signal axi_interconnect_1_to_s00_couplers_WREADY : STD_LOGIC;
+  signal axi_interconnect_1_to_s00_couplers_WSTRB : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal axi_interconnect_1_to_s00_couplers_WVALID : STD_LOGIC;
+  signal axi_interconnect_1_to_s01_couplers_AWADDR : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal axi_interconnect_1_to_s01_couplers_AWREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal axi_interconnect_1_to_s01_couplers_AWVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal axi_interconnect_1_to_s01_couplers_BREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal axi_interconnect_1_to_s01_couplers_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal axi_interconnect_1_to_s01_couplers_BVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal axi_interconnect_1_to_s01_couplers_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal axi_interconnect_1_to_s01_couplers_WREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal axi_interconnect_1_to_s01_couplers_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal axi_interconnect_1_to_s01_couplers_WVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_axi_interconnect_1_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal m00_couplers_to_axi_interconnect_1_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal m00_couplers_to_axi_interconnect_1_ARREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_axi_interconnect_1_ARVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_axi_interconnect_1_AWADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal m00_couplers_to_axi_interconnect_1_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal m00_couplers_to_axi_interconnect_1_AWREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_axi_interconnect_1_AWVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_axi_interconnect_1_BREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_axi_interconnect_1_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal m00_couplers_to_axi_interconnect_1_BVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_axi_interconnect_1_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal m00_couplers_to_axi_interconnect_1_RREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_axi_interconnect_1_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal m00_couplers_to_axi_interconnect_1_RVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_axi_interconnect_1_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal m00_couplers_to_axi_interconnect_1_WREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal m00_couplers_to_axi_interconnect_1_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal m00_couplers_to_axi_interconnect_1_WVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s00_couplers_to_xbar_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal s00_couplers_to_xbar_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal s00_couplers_to_xbar_ARREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s00_couplers_to_xbar_ARVALID : STD_LOGIC;
+  signal s00_couplers_to_xbar_AWADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal s00_couplers_to_xbar_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal s00_couplers_to_xbar_AWREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s00_couplers_to_xbar_AWVALID : STD_LOGIC;
+  signal s00_couplers_to_xbar_BREADY : STD_LOGIC;
+  signal s00_couplers_to_xbar_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal s00_couplers_to_xbar_BVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s00_couplers_to_xbar_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal s00_couplers_to_xbar_RREADY : STD_LOGIC;
+  signal s00_couplers_to_xbar_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal s00_couplers_to_xbar_RVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s00_couplers_to_xbar_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal s00_couplers_to_xbar_WREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s00_couplers_to_xbar_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal s00_couplers_to_xbar_WVALID : STD_LOGIC;
+  signal s01_couplers_to_xbar_AWADDR : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal s01_couplers_to_xbar_AWREADY : STD_LOGIC_VECTOR ( 1 to 1 );
+  signal s01_couplers_to_xbar_AWVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s01_couplers_to_xbar_BREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal s01_couplers_to_xbar_BRESP : STD_LOGIC_VECTOR ( 3 downto 2 );
+  signal s01_couplers_to_xbar_BVALID : STD_LOGIC_VECTOR ( 1 to 1 );
+  signal s01_couplers_to_xbar_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal s01_couplers_to_xbar_WREADY : STD_LOGIC_VECTOR ( 1 to 1 );
+  signal s01_couplers_to_xbar_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal s01_couplers_to_xbar_WVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal xbar_to_m00_couplers_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal xbar_to_m00_couplers_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal xbar_to_m00_couplers_ARREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal xbar_to_m00_couplers_ARVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal xbar_to_m00_couplers_AWADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal xbar_to_m00_couplers_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal xbar_to_m00_couplers_AWREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal xbar_to_m00_couplers_AWVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal xbar_to_m00_couplers_BREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal xbar_to_m00_couplers_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal xbar_to_m00_couplers_BVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal xbar_to_m00_couplers_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal xbar_to_m00_couplers_RREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal xbar_to_m00_couplers_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal xbar_to_m00_couplers_RVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal xbar_to_m00_couplers_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal xbar_to_m00_couplers_WREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal xbar_to_m00_couplers_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal xbar_to_m00_couplers_WVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal NLW_xbar_s_axi_arready_UNCONNECTED : STD_LOGIC_VECTOR ( 1 to 1 );
+  signal NLW_xbar_s_axi_rdata_UNCONNECTED : STD_LOGIC_VECTOR ( 63 downto 32 );
+  signal NLW_xbar_s_axi_rresp_UNCONNECTED : STD_LOGIC_VECTOR ( 3 downto 2 );
+  signal NLW_xbar_s_axi_rvalid_UNCONNECTED : STD_LOGIC_VECTOR ( 1 to 1 );
+begin
+  M00_AXI_araddr(39 downto 0) <= m00_couplers_to_axi_interconnect_1_ARADDR(39 downto 0);
+  M00_AXI_arprot(2 downto 0) <= m00_couplers_to_axi_interconnect_1_ARPROT(2 downto 0);
+  M00_AXI_arvalid(0) <= m00_couplers_to_axi_interconnect_1_ARVALID(0);
+  M00_AXI_awaddr(39 downto 0) <= m00_couplers_to_axi_interconnect_1_AWADDR(39 downto 0);
+  M00_AXI_awprot(2 downto 0) <= m00_couplers_to_axi_interconnect_1_AWPROT(2 downto 0);
+  M00_AXI_awvalid(0) <= m00_couplers_to_axi_interconnect_1_AWVALID(0);
+  M00_AXI_bready(0) <= m00_couplers_to_axi_interconnect_1_BREADY(0);
+  M00_AXI_rready(0) <= m00_couplers_to_axi_interconnect_1_RREADY(0);
+  M00_AXI_wdata(31 downto 0) <= m00_couplers_to_axi_interconnect_1_WDATA(31 downto 0);
+  M00_AXI_wstrb(3 downto 0) <= m00_couplers_to_axi_interconnect_1_WSTRB(3 downto 0);
+  M00_AXI_wvalid(0) <= m00_couplers_to_axi_interconnect_1_WVALID(0);
+  S00_AXI_arready <= axi_interconnect_1_to_s00_couplers_ARREADY;
+  S00_AXI_awready <= axi_interconnect_1_to_s00_couplers_AWREADY;
+  S00_AXI_bid(15 downto 0) <= axi_interconnect_1_to_s00_couplers_BID(15 downto 0);
+  S00_AXI_bresp(1 downto 0) <= axi_interconnect_1_to_s00_couplers_BRESP(1 downto 0);
+  S00_AXI_bvalid <= axi_interconnect_1_to_s00_couplers_BVALID;
+  S00_AXI_rdata(63 downto 0) <= axi_interconnect_1_to_s00_couplers_RDATA(63 downto 0);
+  S00_AXI_rid(15 downto 0) <= axi_interconnect_1_to_s00_couplers_RID(15 downto 0);
+  S00_AXI_rlast <= axi_interconnect_1_to_s00_couplers_RLAST;
+  S00_AXI_rresp(1 downto 0) <= axi_interconnect_1_to_s00_couplers_RRESP(1 downto 0);
+  S00_AXI_rvalid <= axi_interconnect_1_to_s00_couplers_RVALID;
+  S00_AXI_wready <= axi_interconnect_1_to_s00_couplers_WREADY;
+  S01_AXI_awready(0) <= axi_interconnect_1_to_s01_couplers_AWREADY(0);
+  S01_AXI_bresp(1 downto 0) <= axi_interconnect_1_to_s01_couplers_BRESP(1 downto 0);
+  S01_AXI_bvalid(0) <= axi_interconnect_1_to_s01_couplers_BVALID(0);
+  S01_AXI_wready(0) <= axi_interconnect_1_to_s01_couplers_WREADY(0);
+  axi_interconnect_1_ACLK_net <= ACLK;
+  axi_interconnect_1_ARESETN_net <= ARESETN;
+  axi_interconnect_1_to_s00_couplers_ARADDR(39 downto 0) <= S00_AXI_araddr(39 downto 0);
+  axi_interconnect_1_to_s00_couplers_ARBURST(1 downto 0) <= S00_AXI_arburst(1 downto 0);
+  axi_interconnect_1_to_s00_couplers_ARCACHE(3 downto 0) <= S00_AXI_arcache(3 downto 0);
+  axi_interconnect_1_to_s00_couplers_ARID(15 downto 0) <= S00_AXI_arid(15 downto 0);
+  axi_interconnect_1_to_s00_couplers_ARLEN(7 downto 0) <= S00_AXI_arlen(7 downto 0);
+  axi_interconnect_1_to_s00_couplers_ARLOCK(0) <= S00_AXI_arlock(0);
+  axi_interconnect_1_to_s00_couplers_ARPROT(2 downto 0) <= S00_AXI_arprot(2 downto 0);
+  axi_interconnect_1_to_s00_couplers_ARQOS(3 downto 0) <= S00_AXI_arqos(3 downto 0);
+  axi_interconnect_1_to_s00_couplers_ARSIZE(2 downto 0) <= S00_AXI_arsize(2 downto 0);
+  axi_interconnect_1_to_s00_couplers_ARVALID <= S00_AXI_arvalid;
+  axi_interconnect_1_to_s00_couplers_AWADDR(39 downto 0) <= S00_AXI_awaddr(39 downto 0);
+  axi_interconnect_1_to_s00_couplers_AWBURST(1 downto 0) <= S00_AXI_awburst(1 downto 0);
+  axi_interconnect_1_to_s00_couplers_AWCACHE(3 downto 0) <= S00_AXI_awcache(3 downto 0);
+  axi_interconnect_1_to_s00_couplers_AWID(15 downto 0) <= S00_AXI_awid(15 downto 0);
+  axi_interconnect_1_to_s00_couplers_AWLEN(7 downto 0) <= S00_AXI_awlen(7 downto 0);
+  axi_interconnect_1_to_s00_couplers_AWLOCK(0) <= S00_AXI_awlock(0);
+  axi_interconnect_1_to_s00_couplers_AWPROT(2 downto 0) <= S00_AXI_awprot(2 downto 0);
+  axi_interconnect_1_to_s00_couplers_AWQOS(3 downto 0) <= S00_AXI_awqos(3 downto 0);
+  axi_interconnect_1_to_s00_couplers_AWSIZE(2 downto 0) <= S00_AXI_awsize(2 downto 0);
+  axi_interconnect_1_to_s00_couplers_AWVALID <= S00_AXI_awvalid;
+  axi_interconnect_1_to_s00_couplers_BREADY <= S00_AXI_bready;
+  axi_interconnect_1_to_s00_couplers_RREADY <= S00_AXI_rready;
+  axi_interconnect_1_to_s00_couplers_WDATA(63 downto 0) <= S00_AXI_wdata(63 downto 0);
+  axi_interconnect_1_to_s00_couplers_WLAST <= S00_AXI_wlast;
+  axi_interconnect_1_to_s00_couplers_WSTRB(7 downto 0) <= S00_AXI_wstrb(7 downto 0);
+  axi_interconnect_1_to_s00_couplers_WVALID <= S00_AXI_wvalid;
+  axi_interconnect_1_to_s01_couplers_AWADDR(15 downto 0) <= S01_AXI_awaddr(15 downto 0);
+  axi_interconnect_1_to_s01_couplers_AWVALID(0) <= S01_AXI_awvalid(0);
+  axi_interconnect_1_to_s01_couplers_BREADY(0) <= S01_AXI_bready(0);
+  axi_interconnect_1_to_s01_couplers_WDATA(31 downto 0) <= S01_AXI_wdata(31 downto 0);
+  axi_interconnect_1_to_s01_couplers_WSTRB(3 downto 0) <= S01_AXI_wstrb(3 downto 0);
+  axi_interconnect_1_to_s01_couplers_WVALID(0) <= S01_AXI_wvalid(0);
+  m00_couplers_to_axi_interconnect_1_ARREADY(0) <= M00_AXI_arready(0);
+  m00_couplers_to_axi_interconnect_1_AWREADY(0) <= M00_AXI_awready(0);
+  m00_couplers_to_axi_interconnect_1_BRESP(1 downto 0) <= M00_AXI_bresp(1 downto 0);
+  m00_couplers_to_axi_interconnect_1_BVALID(0) <= M00_AXI_bvalid(0);
+  m00_couplers_to_axi_interconnect_1_RDATA(31 downto 0) <= M00_AXI_rdata(31 downto 0);
+  m00_couplers_to_axi_interconnect_1_RRESP(1 downto 0) <= M00_AXI_rresp(1 downto 0);
+  m00_couplers_to_axi_interconnect_1_RVALID(0) <= M00_AXI_rvalid(0);
+  m00_couplers_to_axi_interconnect_1_WREADY(0) <= M00_AXI_wready(0);
+m00_couplers: entity work.m00_couplers_imp_9GAN0R
+     port map (
+      M_ACLK => axi_interconnect_1_ACLK_net,
+      M_ARESETN => axi_interconnect_1_ARESETN_net,
+      M_AXI_araddr(39 downto 0) => m00_couplers_to_axi_interconnect_1_ARADDR(39 downto 0),
+      M_AXI_arprot(2 downto 0) => m00_couplers_to_axi_interconnect_1_ARPROT(2 downto 0),
+      M_AXI_arready(0) => m00_couplers_to_axi_interconnect_1_ARREADY(0),
+      M_AXI_arvalid(0) => m00_couplers_to_axi_interconnect_1_ARVALID(0),
+      M_AXI_awaddr(39 downto 0) => m00_couplers_to_axi_interconnect_1_AWADDR(39 downto 0),
+      M_AXI_awprot(2 downto 0) => m00_couplers_to_axi_interconnect_1_AWPROT(2 downto 0),
+      M_AXI_awready(0) => m00_couplers_to_axi_interconnect_1_AWREADY(0),
+      M_AXI_awvalid(0) => m00_couplers_to_axi_interconnect_1_AWVALID(0),
+      M_AXI_bready(0) => m00_couplers_to_axi_interconnect_1_BREADY(0),
+      M_AXI_bresp(1 downto 0) => m00_couplers_to_axi_interconnect_1_BRESP(1 downto 0),
+      M_AXI_bvalid(0) => m00_couplers_to_axi_interconnect_1_BVALID(0),
+      M_AXI_rdata(31 downto 0) => m00_couplers_to_axi_interconnect_1_RDATA(31 downto 0),
+      M_AXI_rready(0) => m00_couplers_to_axi_interconnect_1_RREADY(0),
+      M_AXI_rresp(1 downto 0) => m00_couplers_to_axi_interconnect_1_RRESP(1 downto 0),
+      M_AXI_rvalid(0) => m00_couplers_to_axi_interconnect_1_RVALID(0),
+      M_AXI_wdata(31 downto 0) => m00_couplers_to_axi_interconnect_1_WDATA(31 downto 0),
+      M_AXI_wready(0) => m00_couplers_to_axi_interconnect_1_WREADY(0),
+      M_AXI_wstrb(3 downto 0) => m00_couplers_to_axi_interconnect_1_WSTRB(3 downto 0),
+      M_AXI_wvalid(0) => m00_couplers_to_axi_interconnect_1_WVALID(0),
+      S_ACLK => axi_interconnect_1_ACLK_net,
+      S_ARESETN => axi_interconnect_1_ARESETN_net,
+      S_AXI_araddr(39 downto 0) => xbar_to_m00_couplers_ARADDR(39 downto 0),
+      S_AXI_arprot(2 downto 0) => xbar_to_m00_couplers_ARPROT(2 downto 0),
+      S_AXI_arready(0) => xbar_to_m00_couplers_ARREADY(0),
+      S_AXI_arvalid(0) => xbar_to_m00_couplers_ARVALID(0),
+      S_AXI_awaddr(39 downto 0) => xbar_to_m00_couplers_AWADDR(39 downto 0),
+      S_AXI_awprot(2 downto 0) => xbar_to_m00_couplers_AWPROT(2 downto 0),
+      S_AXI_awready(0) => xbar_to_m00_couplers_AWREADY(0),
+      S_AXI_awvalid(0) => xbar_to_m00_couplers_AWVALID(0),
+      S_AXI_bready(0) => xbar_to_m00_couplers_BREADY(0),
+      S_AXI_bresp(1 downto 0) => xbar_to_m00_couplers_BRESP(1 downto 0),
+      S_AXI_bvalid(0) => xbar_to_m00_couplers_BVALID(0),
+      S_AXI_rdata(31 downto 0) => xbar_to_m00_couplers_RDATA(31 downto 0),
+      S_AXI_rready(0) => xbar_to_m00_couplers_RREADY(0),
+      S_AXI_rresp(1 downto 0) => xbar_to_m00_couplers_RRESP(1 downto 0),
+      S_AXI_rvalid(0) => xbar_to_m00_couplers_RVALID(0),
+      S_AXI_wdata(31 downto 0) => xbar_to_m00_couplers_WDATA(31 downto 0),
+      S_AXI_wready(0) => xbar_to_m00_couplers_WREADY(0),
+      S_AXI_wstrb(3 downto 0) => xbar_to_m00_couplers_WSTRB(3 downto 0),
+      S_AXI_wvalid(0) => xbar_to_m00_couplers_WVALID(0)
+    );
+s00_couplers: entity work.s00_couplers_imp_1FO6M3B
+     port map (
+      M_ACLK => axi_interconnect_1_ACLK_net,
+      M_ARESETN => axi_interconnect_1_ARESETN_net,
+      M_AXI_araddr(39 downto 0) => s00_couplers_to_xbar_ARADDR(39 downto 0),
+      M_AXI_arprot(2 downto 0) => s00_couplers_to_xbar_ARPROT(2 downto 0),
+      M_AXI_arready => s00_couplers_to_xbar_ARREADY(0),
+      M_AXI_arvalid => s00_couplers_to_xbar_ARVALID,
+      M_AXI_awaddr(39 downto 0) => s00_couplers_to_xbar_AWADDR(39 downto 0),
+      M_AXI_awprot(2 downto 0) => s00_couplers_to_xbar_AWPROT(2 downto 0),
+      M_AXI_awready => s00_couplers_to_xbar_AWREADY(0),
+      M_AXI_awvalid => s00_couplers_to_xbar_AWVALID,
+      M_AXI_bready => s00_couplers_to_xbar_BREADY,
+      M_AXI_bresp(1 downto 0) => s00_couplers_to_xbar_BRESP(1 downto 0),
+      M_AXI_bvalid => s00_couplers_to_xbar_BVALID(0),
+      M_AXI_rdata(31 downto 0) => s00_couplers_to_xbar_RDATA(31 downto 0),
+      M_AXI_rready => s00_couplers_to_xbar_RREADY,
+      M_AXI_rresp(1 downto 0) => s00_couplers_to_xbar_RRESP(1 downto 0),
+      M_AXI_rvalid => s00_couplers_to_xbar_RVALID(0),
+      M_AXI_wdata(31 downto 0) => s00_couplers_to_xbar_WDATA(31 downto 0),
+      M_AXI_wready => s00_couplers_to_xbar_WREADY(0),
+      M_AXI_wstrb(3 downto 0) => s00_couplers_to_xbar_WSTRB(3 downto 0),
+      M_AXI_wvalid => s00_couplers_to_xbar_WVALID,
+      S_ACLK => axi_interconnect_1_ACLK_net,
+      S_ARESETN => axi_interconnect_1_ARESETN_net,
+      S_AXI_araddr(39 downto 0) => axi_interconnect_1_to_s00_couplers_ARADDR(39 downto 0),
+      S_AXI_arburst(1 downto 0) => axi_interconnect_1_to_s00_couplers_ARBURST(1 downto 0),
+      S_AXI_arcache(3 downto 0) => axi_interconnect_1_to_s00_couplers_ARCACHE(3 downto 0),
+      S_AXI_arid(15 downto 0) => axi_interconnect_1_to_s00_couplers_ARID(15 downto 0),
+      S_AXI_arlen(7 downto 0) => axi_interconnect_1_to_s00_couplers_ARLEN(7 downto 0),
+      S_AXI_arlock(0) => axi_interconnect_1_to_s00_couplers_ARLOCK(0),
+      S_AXI_arprot(2 downto 0) => axi_interconnect_1_to_s00_couplers_ARPROT(2 downto 0),
+      S_AXI_arqos(3 downto 0) => axi_interconnect_1_to_s00_couplers_ARQOS(3 downto 0),
+      S_AXI_arready => axi_interconnect_1_to_s00_couplers_ARREADY,
+      S_AXI_arsize(2 downto 0) => axi_interconnect_1_to_s00_couplers_ARSIZE(2 downto 0),
+      S_AXI_arvalid => axi_interconnect_1_to_s00_couplers_ARVALID,
+      S_AXI_awaddr(39 downto 0) => axi_interconnect_1_to_s00_couplers_AWADDR(39 downto 0),
+      S_AXI_awburst(1 downto 0) => axi_interconnect_1_to_s00_couplers_AWBURST(1 downto 0),
+      S_AXI_awcache(3 downto 0) => axi_interconnect_1_to_s00_couplers_AWCACHE(3 downto 0),
+      S_AXI_awid(15 downto 0) => axi_interconnect_1_to_s00_couplers_AWID(15 downto 0),
+      S_AXI_awlen(7 downto 0) => axi_interconnect_1_to_s00_couplers_AWLEN(7 downto 0),
+      S_AXI_awlock(0) => axi_interconnect_1_to_s00_couplers_AWLOCK(0),
+      S_AXI_awprot(2 downto 0) => axi_interconnect_1_to_s00_couplers_AWPROT(2 downto 0),
+      S_AXI_awqos(3 downto 0) => axi_interconnect_1_to_s00_couplers_AWQOS(3 downto 0),
+      S_AXI_awready => axi_interconnect_1_to_s00_couplers_AWREADY,
+      S_AXI_awsize(2 downto 0) => axi_interconnect_1_to_s00_couplers_AWSIZE(2 downto 0),
+      S_AXI_awvalid => axi_interconnect_1_to_s00_couplers_AWVALID,
+      S_AXI_bid(15 downto 0) => axi_interconnect_1_to_s00_couplers_BID(15 downto 0),
+      S_AXI_bready => axi_interconnect_1_to_s00_couplers_BREADY,
+      S_AXI_bresp(1 downto 0) => axi_interconnect_1_to_s00_couplers_BRESP(1 downto 0),
+      S_AXI_bvalid => axi_interconnect_1_to_s00_couplers_BVALID,
+      S_AXI_rdata(63 downto 0) => axi_interconnect_1_to_s00_couplers_RDATA(63 downto 0),
+      S_AXI_rid(15 downto 0) => axi_interconnect_1_to_s00_couplers_RID(15 downto 0),
+      S_AXI_rlast => axi_interconnect_1_to_s00_couplers_RLAST,
+      S_AXI_rready => axi_interconnect_1_to_s00_couplers_RREADY,
+      S_AXI_rresp(1 downto 0) => axi_interconnect_1_to_s00_couplers_RRESP(1 downto 0),
+      S_AXI_rvalid => axi_interconnect_1_to_s00_couplers_RVALID,
+      S_AXI_wdata(63 downto 0) => axi_interconnect_1_to_s00_couplers_WDATA(63 downto 0),
+      S_AXI_wlast => axi_interconnect_1_to_s00_couplers_WLAST,
+      S_AXI_wready => axi_interconnect_1_to_s00_couplers_WREADY,
+      S_AXI_wstrb(7 downto 0) => axi_interconnect_1_to_s00_couplers_WSTRB(7 downto 0),
+      S_AXI_wvalid => axi_interconnect_1_to_s00_couplers_WVALID
+    );
+s01_couplers: entity work.s01_couplers_imp_UH8IKV
+     port map (
+      M_ACLK => axi_interconnect_1_ACLK_net,
+      M_ARESETN => axi_interconnect_1_ARESETN_net,
+      M_AXI_awaddr(15 downto 0) => s01_couplers_to_xbar_AWADDR(15 downto 0),
+      M_AXI_awready(0) => s01_couplers_to_xbar_AWREADY(1),
+      M_AXI_awvalid(0) => s01_couplers_to_xbar_AWVALID(0),
+      M_AXI_bready(0) => s01_couplers_to_xbar_BREADY(0),
+      M_AXI_bresp(1 downto 0) => s01_couplers_to_xbar_BRESP(3 downto 2),
+      M_AXI_bvalid(0) => s01_couplers_to_xbar_BVALID(1),
+      M_AXI_wdata(31 downto 0) => s01_couplers_to_xbar_WDATA(31 downto 0),
+      M_AXI_wready(0) => s01_couplers_to_xbar_WREADY(1),
+      M_AXI_wstrb(3 downto 0) => s01_couplers_to_xbar_WSTRB(3 downto 0),
+      M_AXI_wvalid(0) => s01_couplers_to_xbar_WVALID(0),
+      S_ACLK => axi_interconnect_1_ACLK_net,
+      S_ARESETN => axi_interconnect_1_ARESETN_net,
+      S_AXI_awaddr(15 downto 0) => axi_interconnect_1_to_s01_couplers_AWADDR(15 downto 0),
+      S_AXI_awready(0) => axi_interconnect_1_to_s01_couplers_AWREADY(0),
+      S_AXI_awvalid(0) => axi_interconnect_1_to_s01_couplers_AWVALID(0),
+      S_AXI_bready(0) => axi_interconnect_1_to_s01_couplers_BREADY(0),
+      S_AXI_bresp(1 downto 0) => axi_interconnect_1_to_s01_couplers_BRESP(1 downto 0),
+      S_AXI_bvalid(0) => axi_interconnect_1_to_s01_couplers_BVALID(0),
+      S_AXI_wdata(31 downto 0) => axi_interconnect_1_to_s01_couplers_WDATA(31 downto 0),
+      S_AXI_wready(0) => axi_interconnect_1_to_s01_couplers_WREADY(0),
+      S_AXI_wstrb(3 downto 0) => axi_interconnect_1_to_s01_couplers_WSTRB(3 downto 0),
+      S_AXI_wvalid(0) => axi_interconnect_1_to_s01_couplers_WVALID(0)
+    );
+xbar: component Clean_Imp_xbar_6
+     port map (
+      aclk => axi_interconnect_1_ACLK_net,
+      aresetn => axi_interconnect_1_ARESETN_net,
+      m_axi_araddr(39 downto 0) => xbar_to_m00_couplers_ARADDR(39 downto 0),
+      m_axi_arprot(2 downto 0) => xbar_to_m00_couplers_ARPROT(2 downto 0),
+      m_axi_arready(0) => xbar_to_m00_couplers_ARREADY(0),
+      m_axi_arvalid(0) => xbar_to_m00_couplers_ARVALID(0),
+      m_axi_awaddr(39 downto 0) => xbar_to_m00_couplers_AWADDR(39 downto 0),
+      m_axi_awprot(2 downto 0) => xbar_to_m00_couplers_AWPROT(2 downto 0),
+      m_axi_awready(0) => xbar_to_m00_couplers_AWREADY(0),
+      m_axi_awvalid(0) => xbar_to_m00_couplers_AWVALID(0),
+      m_axi_bready(0) => xbar_to_m00_couplers_BREADY(0),
+      m_axi_bresp(1 downto 0) => xbar_to_m00_couplers_BRESP(1 downto 0),
+      m_axi_bvalid(0) => xbar_to_m00_couplers_BVALID(0),
+      m_axi_rdata(31 downto 0) => xbar_to_m00_couplers_RDATA(31 downto 0),
+      m_axi_rready(0) => xbar_to_m00_couplers_RREADY(0),
+      m_axi_rresp(1 downto 0) => xbar_to_m00_couplers_RRESP(1 downto 0),
+      m_axi_rvalid(0) => xbar_to_m00_couplers_RVALID(0),
+      m_axi_wdata(31 downto 0) => xbar_to_m00_couplers_WDATA(31 downto 0),
+      m_axi_wready(0) => xbar_to_m00_couplers_WREADY(0),
+      m_axi_wstrb(3 downto 0) => xbar_to_m00_couplers_WSTRB(3 downto 0),
+      m_axi_wvalid(0) => xbar_to_m00_couplers_WVALID(0),
+      s_axi_araddr(79 downto 40) => B"0000000000000000000000000000000000000000",
+      s_axi_araddr(39 downto 0) => s00_couplers_to_xbar_ARADDR(39 downto 0),
+      s_axi_arprot(5 downto 3) => B"000",
+      s_axi_arprot(2 downto 0) => s00_couplers_to_xbar_ARPROT(2 downto 0),
+      s_axi_arready(1) => NLW_xbar_s_axi_arready_UNCONNECTED(1),
+      s_axi_arready(0) => s00_couplers_to_xbar_ARREADY(0),
+      s_axi_arvalid(1) => '0',
+      s_axi_arvalid(0) => s00_couplers_to_xbar_ARVALID,
+      s_axi_awaddr(79 downto 56) => B"000000000000000000000000",
+      s_axi_awaddr(55 downto 40) => s01_couplers_to_xbar_AWADDR(15 downto 0),
+      s_axi_awaddr(39 downto 0) => s00_couplers_to_xbar_AWADDR(39 downto 0),
+      s_axi_awprot(5 downto 3) => B"000",
+      s_axi_awprot(2 downto 0) => s00_couplers_to_xbar_AWPROT(2 downto 0),
+      s_axi_awready(1) => s01_couplers_to_xbar_AWREADY(1),
+      s_axi_awready(0) => s00_couplers_to_xbar_AWREADY(0),
+      s_axi_awvalid(1) => s01_couplers_to_xbar_AWVALID(0),
+      s_axi_awvalid(0) => s00_couplers_to_xbar_AWVALID,
+      s_axi_bready(1) => s01_couplers_to_xbar_BREADY(0),
+      s_axi_bready(0) => s00_couplers_to_xbar_BREADY,
+      s_axi_bresp(3 downto 2) => s01_couplers_to_xbar_BRESP(3 downto 2),
+      s_axi_bresp(1 downto 0) => s00_couplers_to_xbar_BRESP(1 downto 0),
+      s_axi_bvalid(1) => s01_couplers_to_xbar_BVALID(1),
+      s_axi_bvalid(0) => s00_couplers_to_xbar_BVALID(0),
+      s_axi_rdata(63 downto 32) => NLW_xbar_s_axi_rdata_UNCONNECTED(63 downto 32),
+      s_axi_rdata(31 downto 0) => s00_couplers_to_xbar_RDATA(31 downto 0),
+      s_axi_rready(1) => '0',
+      s_axi_rready(0) => s00_couplers_to_xbar_RREADY,
+      s_axi_rresp(3 downto 2) => NLW_xbar_s_axi_rresp_UNCONNECTED(3 downto 2),
+      s_axi_rresp(1 downto 0) => s00_couplers_to_xbar_RRESP(1 downto 0),
+      s_axi_rvalid(1) => NLW_xbar_s_axi_rvalid_UNCONNECTED(1),
+      s_axi_rvalid(0) => s00_couplers_to_xbar_RVALID(0),
+      s_axi_wdata(63 downto 32) => s01_couplers_to_xbar_WDATA(31 downto 0),
+      s_axi_wdata(31 downto 0) => s00_couplers_to_xbar_WDATA(31 downto 0),
+      s_axi_wready(1) => s01_couplers_to_xbar_WREADY(1),
+      s_axi_wready(0) => s00_couplers_to_xbar_WREADY(0),
+      s_axi_wstrb(7 downto 4) => s01_couplers_to_xbar_WSTRB(3 downto 0),
+      s_axi_wstrb(3 downto 0) => s00_couplers_to_xbar_WSTRB(3 downto 0),
+      s_axi_wvalid(1) => s01_couplers_to_xbar_WVALID(0),
+      s_axi_wvalid(0) => s00_couplers_to_xbar_WVALID
+    );
+end STRUCTURE;
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+library UNISIM;
+use UNISIM.VCOMPONENTS.ALL;
 entity Clean_Imp_axis_interconnect_0_0 is
   port (
     ACLK : in STD_LOGIC;
@@ -2329,13 +4175,13 @@ architecture STRUCTURE of Clean_Imp_axis_interconnect_0_0 is
     s_decode_err : out STD_LOGIC_VECTOR ( 1 downto 0 )
   );
   end component Clean_Imp_xbar_4;
-  component Clean_Imp_s_arb_req_suppress_concat_122 is
+  component Clean_Imp_s_arb_req_suppress_concat_30 is
   port (
     In0 : in STD_LOGIC_VECTOR ( 0 to 0 );
     In1 : in STD_LOGIC_VECTOR ( 0 to 0 );
     dout : out STD_LOGIC_VECTOR ( 1 downto 0 )
   );
-  end component Clean_Imp_s_arb_req_suppress_concat_122;
+  end component Clean_Imp_s_arb_req_suppress_concat_30;
   signal axis_interconnect_0_ACLK_net : STD_LOGIC;
   signal axis_interconnect_0_ARESETN_net : STD_LOGIC;
   signal axis_interconnect_0_to_s00_couplers_TDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
@@ -2455,7 +4301,7 @@ s01_couplers: entity work.s01_couplers_imp_1UKHZ17
       S_AXIS_tstrb(7 downto 0) => axis_interconnect_0_to_s01_couplers_TSTRB(7 downto 0),
       S_AXIS_tvalid => axis_interconnect_0_to_s01_couplers_TVALID
     );
-s_arb_req_suppress_concat: component Clean_Imp_s_arb_req_suppress_concat_122
+s_arb_req_suppress_concat: component Clean_Imp_s_arb_req_suppress_concat_30
      port map (
       In0(0) => s00_arb_req_suppress_to_s_arb_req_suppress_concat,
       In1(0) => s01_arb_req_suppress_to_s_arb_req_suppress_concat,
@@ -2545,13 +4391,13 @@ architecture STRUCTURE of Clean_Imp_axis_interconnect_0_1 is
     s_decode_err : out STD_LOGIC_VECTOR ( 1 downto 0 )
   );
   end component Clean_Imp_xbar_5;
-  component Clean_Imp_s_arb_req_suppress_concat_123 is
+  component Clean_Imp_s_arb_req_suppress_concat_31 is
   port (
     In0 : in STD_LOGIC_VECTOR ( 0 to 0 );
     In1 : in STD_LOGIC_VECTOR ( 0 to 0 );
     dout : out STD_LOGIC_VECTOR ( 1 downto 0 )
   );
-  end component Clean_Imp_s_arb_req_suppress_concat_123;
+  end component Clean_Imp_s_arb_req_suppress_concat_31;
   signal axis_interconnect_0_ACLK_net : STD_LOGIC;
   signal axis_interconnect_0_ARESETN_net : STD_LOGIC;
   signal axis_interconnect_0_to_s00_couplers_TDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
@@ -2674,7 +4520,7 @@ s01_couplers: entity work.s01_couplers_imp_1I85K58
       S_AXIS_tstrb(7 downto 0) => axis_interconnect_0_to_s01_couplers_TSTRB(7 downto 0),
       S_AXIS_tvalid => axis_interconnect_0_to_s01_couplers_TVALID
     );
-s_arb_req_suppress_concat: component Clean_Imp_s_arb_req_suppress_concat_123
+s_arb_req_suppress_concat: component Clean_Imp_s_arb_req_suppress_concat_31
      port map (
       In0(0) => s00_arb_req_suppress_to_s_arb_req_suppress_concat,
       In1(0) => s01_arb_req_suppress_to_s_arb_req_suppress_concat,
@@ -4388,7 +6234,7 @@ entity Clean_Imp is
     rgmii_0_txc : out STD_LOGIC
   );
   attribute CORE_GENERATION_INFO : string;
-  attribute CORE_GENERATION_INFO of Clean_Imp : entity is "Clean_Imp,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=Clean_Imp,x_ipVersion=1.00.a,x_ipLanguage=VHDL,numBlks=70,numReposBlks=49,numNonXlnxBlks=6,numHierBlks=21,maxHierDepth=1,numSysgenBlks=0,numHlsBlks=6,numHdlrefBlks=4,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}";
+  attribute CORE_GENERATION_INFO of Clean_Imp : entity is "Clean_Imp,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=Clean_Imp,x_ipVersion=1.00.a,x_ipLanguage=VHDL,numBlks=86,numReposBlks=59,numNonXlnxBlks=6,numHierBlks=27,maxHierDepth=1,numSysgenBlks=0,numHlsBlks=6,numHdlrefBlks=4,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}";
   attribute HW_HANDOFF : string;
   attribute HW_HANDOFF of Clean_Imp : entity is "Clean_Imp.hwdef";
 end Clean_Imp;
@@ -4396,6 +6242,46 @@ end Clean_Imp;
 architecture STRUCTURE of Clean_Imp is
   component Clean_Imp_zynq_ultra_ps_e_0_0 is
   port (
+    maxihpm1_fpd_aclk : in STD_LOGIC;
+    maxigp1_awid : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    maxigp1_awaddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    maxigp1_awlen : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    maxigp1_awsize : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    maxigp1_awburst : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    maxigp1_awlock : out STD_LOGIC;
+    maxigp1_awcache : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    maxigp1_awprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    maxigp1_awvalid : out STD_LOGIC;
+    maxigp1_awuser : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    maxigp1_awready : in STD_LOGIC;
+    maxigp1_wdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    maxigp1_wstrb : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    maxigp1_wlast : out STD_LOGIC;
+    maxigp1_wvalid : out STD_LOGIC;
+    maxigp1_wready : in STD_LOGIC;
+    maxigp1_bid : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    maxigp1_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    maxigp1_bvalid : in STD_LOGIC;
+    maxigp1_bready : out STD_LOGIC;
+    maxigp1_arid : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    maxigp1_araddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    maxigp1_arlen : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    maxigp1_arsize : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    maxigp1_arburst : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    maxigp1_arlock : out STD_LOGIC;
+    maxigp1_arcache : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    maxigp1_arprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    maxigp1_arvalid : out STD_LOGIC;
+    maxigp1_aruser : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    maxigp1_arready : in STD_LOGIC;
+    maxigp1_rid : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    maxigp1_rdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    maxigp1_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    maxigp1_rlast : in STD_LOGIC;
+    maxigp1_rvalid : in STD_LOGIC;
+    maxigp1_rready : out STD_LOGIC;
+    maxigp1_awqos : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    maxigp1_arqos : out STD_LOGIC_VECTOR ( 3 downto 0 );
     maxihpm0_lpd_aclk : in STD_LOGIC;
     maxigp2_awid : out STD_LOGIC_VECTOR ( 15 downto 0 );
     maxigp2_awaddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
@@ -4408,8 +6294,8 @@ architecture STRUCTURE of Clean_Imp is
     maxigp2_awvalid : out STD_LOGIC;
     maxigp2_awuser : out STD_LOGIC_VECTOR ( 15 downto 0 );
     maxigp2_awready : in STD_LOGIC;
-    maxigp2_wdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
-    maxigp2_wstrb : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    maxigp2_wdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    maxigp2_wstrb : out STD_LOGIC_VECTOR ( 7 downto 0 );
     maxigp2_wlast : out STD_LOGIC;
     maxigp2_wvalid : out STD_LOGIC;
     maxigp2_wready : in STD_LOGIC;
@@ -4429,7 +6315,7 @@ architecture STRUCTURE of Clean_Imp is
     maxigp2_aruser : out STD_LOGIC_VECTOR ( 15 downto 0 );
     maxigp2_arready : in STD_LOGIC;
     maxigp2_rid : in STD_LOGIC_VECTOR ( 15 downto 0 );
-    maxigp2_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    maxigp2_rdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     maxigp2_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     maxigp2_rlast : in STD_LOGIC;
     maxigp2_rvalid : in STD_LOGIC;
@@ -4673,42 +6559,54 @@ architecture STRUCTURE of Clean_Imp is
     probe_out2 : out STD_LOGIC_VECTOR ( 2 downto 0 )
   );
   end component Clean_Imp_vio_0_2;
-  component Clean_Imp_AXI_LITE_CEM_0_0 is
-  port (
-    S_AXI_ACLK : in STD_LOGIC;
-    S_AXI_ARESETN : in STD_LOGIC;
-    S_AXI_AWADDR : in STD_LOGIC_VECTOR ( 14 downto 0 );
-    S_AXI_AWVALID : in STD_LOGIC;
-    S_AXI_AWREADY : out STD_LOGIC;
-    S_AXI_WDATA : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    S_AXI_WSTRB : in STD_LOGIC_VECTOR ( 3 downto 0 );
-    S_AXI_WVALID : in STD_LOGIC;
-    S_AXI_WREADY : out STD_LOGIC;
-    S_AXI_BRESP : out STD_LOGIC_VECTOR ( 1 downto 0 );
-    S_AXI_BVALID : out STD_LOGIC;
-    S_AXI_BREADY : in STD_LOGIC;
-    S_AXI_ARADDR : in STD_LOGIC_VECTOR ( 14 downto 0 );
-    S_AXI_ARVALID : in STD_LOGIC;
-    S_AXI_ARREADY : out STD_LOGIC;
-    S_AXI_RDATA : out STD_LOGIC_VECTOR ( 31 downto 0 );
-    S_AXI_RRESP : out STD_LOGIC_VECTOR ( 1 downto 0 );
-    S_AXI_RVALID : out STD_LOGIC;
-    S_AXI_RREADY : in STD_LOGIC;
-    cempta_regs_flat : out STD_LOGIC_VECTOR ( 1023 downto 0 );
-    socket0_regs_flat : out STD_LOGIC_VECTOR ( 127 downto 0 );
-    socket1_regs_flat : out STD_LOGIC_VECTOR ( 127 downto 0 );
-    socket2_regs_flat : out STD_LOGIC_VECTOR ( 127 downto 0 );
-    socket3_regs_flat : out STD_LOGIC_VECTOR ( 127 downto 0 )
-  );
-  end component Clean_Imp_AXI_LITE_CEM_0_0;
   component Clean_Imp_system_ila_0_3 is
   port (
     clk : in STD_LOGIC;
-    probe0 : in STD_LOGIC_VECTOR ( 1023 downto 0 );
-    probe1 : in STD_LOGIC_VECTOR ( 127 downto 0 );
-    probe2 : in STD_LOGIC_VECTOR ( 127 downto 0 );
-    probe3 : in STD_LOGIC_VECTOR ( 127 downto 0 );
-    probe4 : in STD_LOGIC_VECTOR ( 127 downto 0 )
+    SLOT_0_AXIS_tdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    SLOT_0_AXIS_tlast : in STD_LOGIC;
+    SLOT_0_AXIS_tuser : in STD_LOGIC_VECTOR ( 23 downto 0 );
+    SLOT_0_AXIS_tvalid : in STD_LOGIC;
+    SLOT_0_AXIS_tready : in STD_LOGIC;
+    SLOT_1_AXI_awaddr : in STD_LOGIC_VECTOR ( 24 downto 0 );
+    SLOT_1_AXI_awvalid : in STD_LOGIC;
+    SLOT_1_AXI_awready : in STD_LOGIC;
+    SLOT_1_AXI_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    SLOT_1_AXI_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    SLOT_1_AXI_wvalid : in STD_LOGIC;
+    SLOT_1_AXI_wready : in STD_LOGIC;
+    SLOT_1_AXI_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    SLOT_1_AXI_bvalid : in STD_LOGIC;
+    SLOT_1_AXI_bready : in STD_LOGIC;
+    SLOT_1_AXI_araddr : in STD_LOGIC_VECTOR ( 24 downto 0 );
+    SLOT_1_AXI_arvalid : in STD_LOGIC;
+    SLOT_1_AXI_arready : in STD_LOGIC;
+    SLOT_1_AXI_rdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    SLOT_1_AXI_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    SLOT_1_AXI_rvalid : in STD_LOGIC;
+    SLOT_1_AXI_rready : in STD_LOGIC;
+    SLOT_2_AXI_awaddr : in STD_LOGIC_VECTOR ( 11 downto 0 );
+    SLOT_2_AXI_awvalid : in STD_LOGIC;
+    SLOT_2_AXI_awready : in STD_LOGIC;
+    SLOT_2_AXI_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    SLOT_2_AXI_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    SLOT_2_AXI_wvalid : in STD_LOGIC;
+    SLOT_2_AXI_wready : in STD_LOGIC;
+    SLOT_2_AXI_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    SLOT_2_AXI_bvalid : in STD_LOGIC;
+    SLOT_2_AXI_bready : in STD_LOGIC;
+    SLOT_2_AXI_araddr : in STD_LOGIC_VECTOR ( 11 downto 0 );
+    SLOT_2_AXI_arvalid : in STD_LOGIC;
+    SLOT_2_AXI_arready : in STD_LOGIC;
+    SLOT_2_AXI_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    SLOT_2_AXI_rvalid : in STD_LOGIC;
+    SLOT_2_AXI_rready : in STD_LOGIC;
+    resetn : in STD_LOGIC;
+    probe0 : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    SLOT_2_AXI_arprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    SLOT_2_AXI_awprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    SLOT_2_AXI_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    SLOT_1_AXI_arprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    SLOT_1_AXI_awprot : in STD_LOGIC_VECTOR ( 2 downto 0 )
   );
   end component Clean_Imp_system_ila_0_3;
   component Clean_Imp_system_ila_2_0 is
@@ -4726,8 +6624,8 @@ architecture STRUCTURE of Clean_Imp is
     SLOT_0_AXI_awuser : in STD_LOGIC_VECTOR ( 15 downto 0 );
     SLOT_0_AXI_awvalid : in STD_LOGIC;
     SLOT_0_AXI_awready : in STD_LOGIC;
-    SLOT_0_AXI_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    SLOT_0_AXI_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    SLOT_0_AXI_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    SLOT_0_AXI_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
     SLOT_0_AXI_wlast : in STD_LOGIC;
     SLOT_0_AXI_wvalid : in STD_LOGIC;
     SLOT_0_AXI_wready : in STD_LOGIC;
@@ -4748,7 +6646,7 @@ architecture STRUCTURE of Clean_Imp is
     SLOT_0_AXI_arvalid : in STD_LOGIC;
     SLOT_0_AXI_arready : in STD_LOGIC;
     SLOT_0_AXI_rid : in STD_LOGIC_VECTOR ( 15 downto 0 );
-    SLOT_0_AXI_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    SLOT_0_AXI_rdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     SLOT_0_AXI_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     SLOT_0_AXI_rlast : in STD_LOGIC;
     SLOT_0_AXI_rvalid : in STD_LOGIC;
@@ -4756,16 +6654,282 @@ architecture STRUCTURE of Clean_Imp is
     resetn : in STD_LOGIC
   );
   end component Clean_Imp_system_ila_2_0;
-  signal AXI_LITE_CEM_0_cempta_regs_flat : STD_LOGIC_VECTOR ( 1023 downto 0 );
-  signal AXI_LITE_CEM_0_socket0_regs_flat : STD_LOGIC_VECTOR ( 127 downto 0 );
-  signal AXI_LITE_CEM_0_socket1_regs_flat : STD_LOGIC_VECTOR ( 127 downto 0 );
-  signal AXI_LITE_CEM_0_socket2_regs_flat : STD_LOGIC_VECTOR ( 127 downto 0 );
-  signal AXI_LITE_CEM_0_socket3_regs_flat : STD_LOGIC_VECTOR ( 127 downto 0 );
+  component Clean_Imp_vio_1_0 is
+  port (
+    clk : in STD_LOGIC;
+    probe_out0 : out STD_LOGIC_VECTOR ( 0 to 0 )
+  );
+  end component Clean_Imp_vio_1_0;
+  component Clean_Imp_blk_mem_gen_0_0 is
+  port (
+    clka : in STD_LOGIC;
+    rsta : in STD_LOGIC;
+    ena : in STD_LOGIC;
+    wea : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    addra : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    dina : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    douta : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    clkb : in STD_LOGIC;
+    rstb : in STD_LOGIC;
+    enb : in STD_LOGIC;
+    web : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    addrb : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    dinb : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    doutb : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    rsta_busy : out STD_LOGIC;
+    rstb_busy : out STD_LOGIC
+  );
+  end component Clean_Imp_blk_mem_gen_0_0;
+  component Clean_Imp_axi_bram_ctrl_0_0 is
+  port (
+    s_axi_aclk : in STD_LOGIC;
+    s_axi_aresetn : in STD_LOGIC;
+    s_axi_awaddr : in STD_LOGIC_VECTOR ( 11 downto 0 );
+    s_axi_awprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axi_awvalid : in STD_LOGIC;
+    s_axi_awready : out STD_LOGIC;
+    s_axi_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    s_axi_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_wvalid : in STD_LOGIC;
+    s_axi_wready : out STD_LOGIC;
+    s_axi_bresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_bvalid : out STD_LOGIC;
+    s_axi_bready : in STD_LOGIC;
+    s_axi_araddr : in STD_LOGIC_VECTOR ( 11 downto 0 );
+    s_axi_arprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axi_arvalid : in STD_LOGIC;
+    s_axi_arready : out STD_LOGIC;
+    s_axi_rdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    s_axi_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_rvalid : out STD_LOGIC;
+    s_axi_rready : in STD_LOGIC;
+    bram_rst_a : out STD_LOGIC;
+    bram_clk_a : out STD_LOGIC;
+    bram_en_a : out STD_LOGIC;
+    bram_we_a : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    bram_addr_a : out STD_LOGIC_VECTOR ( 11 downto 0 );
+    bram_wrdata_a : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    bram_rddata_a : in STD_LOGIC_VECTOR ( 31 downto 0 )
+  );
+  end component Clean_Imp_axi_bram_ctrl_0_0;
+  component Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0 is
+  port (
+    clk : in STD_LOGIC;
+    rstn : in STD_LOGIC;
+    S_AXI_AWADDR : in STD_LOGIC_VECTOR ( 24 downto 0 );
+    S_AXI_AWVALID : in STD_LOGIC;
+    S_AXI_AWREADY : out STD_LOGIC;
+    S_AXI_WDATA : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    S_AXI_WSTRB : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    S_AXI_WVALID : in STD_LOGIC;
+    S_AXI_WREADY : out STD_LOGIC;
+    S_AXI_BRESP : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    S_AXI_BVALID : out STD_LOGIC;
+    S_AXI_BREADY : in STD_LOGIC;
+    S_AXI_ARADDR : in STD_LOGIC_VECTOR ( 24 downto 0 );
+    S_AXI_ARVALID : in STD_LOGIC;
+    S_AXI_ARREADY : out STD_LOGIC;
+    S_AXI_RDATA : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    S_AXI_RRESP : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    S_AXI_RVALID : out STD_LOGIC;
+    S_AXI_RREADY : in STD_LOGIC;
+    M_AXI_AWADDR : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    M_AXI_AWVALID : out STD_LOGIC;
+    M_AXI_AWREADY : in STD_LOGIC;
+    M_AXI_WDATA : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    M_AXI_WSTRB : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    M_AXI_WVALID : out STD_LOGIC;
+    M_AXI_WREADY : in STD_LOGIC;
+    M_AXI_BRESP : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    M_AXI_BVALID : in STD_LOGIC;
+    M_AXI_BREADY : out STD_LOGIC;
+    M_AXIS_TDATA : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    M_AXIS_TUSER : out STD_LOGIC_VECTOR ( 23 downto 0 );
+    M_AXIS_TVALID : out STD_LOGIC;
+    M_AXIS_TREADY : in STD_LOGIC;
+    M_AXIS_TLAST : out STD_LOGIC;
+    dbg_state : out STD_LOGIC_VECTOR ( 2 downto 0 )
+  );
+  end component Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0;
+  component Clean_Imp_fifo_generator_1_0 is
+  port (
+    s_aclk : in STD_LOGIC;
+    s_aresetn : in STD_LOGIC;
+    s_axis_tvalid : in STD_LOGIC;
+    s_axis_tready : out STD_LOGIC;
+    s_axis_tdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    s_axis_tlast : in STD_LOGIC;
+    s_axis_tuser : in STD_LOGIC_VECTOR ( 23 downto 0 );
+    m_axis_tvalid : out STD_LOGIC;
+    m_axis_tready : in STD_LOGIC;
+    m_axis_tdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    m_axis_tlast : out STD_LOGIC;
+    m_axis_tuser : out STD_LOGIC_VECTOR ( 23 downto 0 )
+  );
+  end component Clean_Imp_fifo_generator_1_0;
+  component Clean_Imp_axi_bram_ctrl_0_1 is
+  port (
+    s_axi_aclk : in STD_LOGIC;
+    s_axi_aresetn : in STD_LOGIC;
+    s_axi_awaddr : in STD_LOGIC_VECTOR ( 11 downto 0 );
+    s_axi_awprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axi_awvalid : in STD_LOGIC;
+    s_axi_awready : out STD_LOGIC;
+    s_axi_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    s_axi_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_wvalid : in STD_LOGIC;
+    s_axi_wready : out STD_LOGIC;
+    s_axi_bresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_bvalid : out STD_LOGIC;
+    s_axi_bready : in STD_LOGIC;
+    s_axi_araddr : in STD_LOGIC_VECTOR ( 11 downto 0 );
+    s_axi_arprot : in STD_LOGIC_VECTOR ( 2 downto 0 );
+    s_axi_arvalid : in STD_LOGIC;
+    s_axi_arready : out STD_LOGIC;
+    s_axi_rdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    s_axi_rresp : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_rvalid : out STD_LOGIC;
+    s_axi_rready : in STD_LOGIC;
+    bram_rst_a : out STD_LOGIC;
+    bram_clk_a : out STD_LOGIC;
+    bram_en_a : out STD_LOGIC;
+    bram_we_a : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    bram_addr_a : out STD_LOGIC_VECTOR ( 11 downto 0 );
+    bram_wrdata_a : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    bram_rddata_a : in STD_LOGIC_VECTOR ( 31 downto 0 )
+  );
+  end component Clean_Imp_axi_bram_ctrl_0_1;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI1_AWADDR : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI1_AWREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI1_AWVALID : STD_LOGIC;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI1_BREADY : STD_LOGIC;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI1_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI1_BVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI1_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI1_WREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI1_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI1_WVALID : STD_LOGIC;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXIS_TDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXIS_TLAST : STD_LOGIC;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXIS_TREADY : STD_LOGIC;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXIS_TUSER : STD_LOGIC_VECTOR ( 23 downto 0 );
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXIS_TVALID : STD_LOGIC;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  attribute CONN_BUS_INFO : string;
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_ARADDR : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE ARADDR";
+  attribute DONT_TOUCH : boolean;
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_ARADDR : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_ARPROT : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE ARPROT";
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_ARPROT : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_ARREADY : STD_LOGIC;
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_ARREADY : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE ARREADY";
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_ARREADY : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_ARVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_ARVALID : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE ARVALID";
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_ARVALID : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_AWADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_AWADDR : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE AWADDR";
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_AWADDR : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_AWPROT : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE AWPROT";
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_AWPROT : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_AWREADY : STD_LOGIC;
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_AWREADY : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE AWREADY";
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_AWREADY : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_AWVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_AWVALID : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE AWVALID";
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_AWVALID : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_BREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_BREADY : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE BREADY";
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_BREADY : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_BRESP : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE BRESP";
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_BRESP : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_BVALID : STD_LOGIC;
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_BVALID : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE BVALID";
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_BVALID : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_RDATA : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE RDATA";
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_RDATA : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_RREADY : STD_LOGIC_VECTOR ( 0 to 0 );
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_RREADY : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE RREADY";
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_RREADY : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_RRESP : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE RRESP";
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_RRESP : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_RVALID : STD_LOGIC;
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_RVALID : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE RVALID";
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_RVALID : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_WDATA : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE WDATA";
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_WDATA : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_WREADY : STD_LOGIC;
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_WREADY : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE WREADY";
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_WREADY : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_WSTRB : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE WSTRB";
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_WSTRB : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_M_AXI_WVALID : STD_LOGIC_VECTOR ( 0 to 0 );
+  attribute CONN_BUS_INFO of CEM_AXI_LITE_FRONTEND_1_M_AXI_WVALID : signal is "CEM_AXI_LITE_FRONTEND_1_M_AXI xilinx.com:interface:aximm:1.0 AXI4LITE WVALID";
+  attribute DONT_TOUCH of CEM_AXI_LITE_FRONTEND_1_M_AXI_WVALID : signal is std.standard.true;
+  signal CEM_AXI_LITE_FRONTEND_1_dbg_state : STD_LOGIC_VECTOR ( 2 downto 0 );
   signal CLK_IN1_D_0_1_CLK_N : STD_LOGIC;
   signal CLK_IN1_D_0_1_CLK_P : STD_LOGIC;
   signal FAN_dout : STD_LOGIC_VECTOR ( 0 to 0 );
   signal MAC_UNIT_phy_rst_n_0 : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal S00_AXI_1_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal S00_AXI_1_ARBURST : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal S00_AXI_1_ARCACHE : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal S00_AXI_1_ARID : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal S00_AXI_1_ARLEN : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal S00_AXI_1_ARLOCK : STD_LOGIC;
+  signal S00_AXI_1_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal S00_AXI_1_ARQOS : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal S00_AXI_1_ARREADY : STD_LOGIC;
+  signal S00_AXI_1_ARSIZE : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal S00_AXI_1_ARVALID : STD_LOGIC;
+  signal S00_AXI_1_AWADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal S00_AXI_1_AWBURST : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal S00_AXI_1_AWCACHE : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal S00_AXI_1_AWID : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal S00_AXI_1_AWLEN : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal S00_AXI_1_AWLOCK : STD_LOGIC;
+  signal S00_AXI_1_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal S00_AXI_1_AWQOS : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal S00_AXI_1_AWREADY : STD_LOGIC;
+  signal S00_AXI_1_AWSIZE : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal S00_AXI_1_AWVALID : STD_LOGIC;
+  signal S00_AXI_1_BID : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal S00_AXI_1_BREADY : STD_LOGIC;
+  signal S00_AXI_1_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal S00_AXI_1_BVALID : STD_LOGIC;
+  signal S00_AXI_1_RDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal S00_AXI_1_RID : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal S00_AXI_1_RLAST : STD_LOGIC;
+  signal S00_AXI_1_RREADY : STD_LOGIC;
+  signal S00_AXI_1_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal S00_AXI_1_RVALID : STD_LOGIC;
+  signal S00_AXI_1_WDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal S00_AXI_1_WLAST : STD_LOGIC;
+  signal S00_AXI_1_WREADY : STD_LOGIC;
+  signal S00_AXI_1_WSTRB : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal S00_AXI_1_WVALID : STD_LOGIC;
   signal S01_AXIS_ARESETN_1 : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal axi_bram_ctrl_0_BRAM_PORTA_ADDR : STD_LOGIC_VECTOR ( 11 downto 0 );
+  signal axi_bram_ctrl_0_BRAM_PORTA_CLK : STD_LOGIC;
+  signal axi_bram_ctrl_0_BRAM_PORTA_DIN : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal axi_bram_ctrl_0_BRAM_PORTA_DOUT : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal axi_bram_ctrl_0_BRAM_PORTA_EN : STD_LOGIC;
+  signal axi_bram_ctrl_0_BRAM_PORTA_RST : STD_LOGIC;
+  signal axi_bram_ctrl_0_BRAM_PORTA_WE : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal axi_bram_ctrl_1_BRAM_PORTA_ADDR : STD_LOGIC_VECTOR ( 11 downto 0 );
+  signal axi_bram_ctrl_1_BRAM_PORTA_CLK : STD_LOGIC;
+  signal axi_bram_ctrl_1_BRAM_PORTA_DIN : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal axi_bram_ctrl_1_BRAM_PORTA_DOUT : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal axi_bram_ctrl_1_BRAM_PORTA_EN : STD_LOGIC;
+  signal axi_bram_ctrl_1_BRAM_PORTA_RST : STD_LOGIC;
+  signal axi_bram_ctrl_1_BRAM_PORTA_WE : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal axi_dma_0_M_AXIS_MM2S_TDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal axi_dma_0_M_AXIS_MM2S_TKEEP : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal axi_dma_0_M_AXIS_MM2S_TLAST : STD_LOGIC;
@@ -4807,30 +6971,87 @@ architecture STRUCTURE of Clean_Imp is
   signal axi_ethernet_0_rgmii_TXC : STD_LOGIC;
   signal axi_ethernet_0_rgmii_TX_CTL : STD_LOGIC;
   signal axi_interconnect_0_M00_AXI_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_ARADDR : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE ARADDR";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_ARADDR : signal is std.standard.true;
+  signal axi_interconnect_0_M00_AXI_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_ARPROT : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE ARPROT";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_ARPROT : signal is std.standard.true;
   signal axi_interconnect_0_M00_AXI_ARREADY : STD_LOGIC;
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_ARREADY : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE ARREADY";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_ARREADY : signal is std.standard.true;
   signal axi_interconnect_0_M00_AXI_ARVALID : STD_LOGIC;
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_ARVALID : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE ARVALID";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_ARVALID : signal is std.standard.true;
   signal axi_interconnect_0_M00_AXI_AWADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_AWADDR : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE AWADDR";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_AWADDR : signal is std.standard.true;
+  signal axi_interconnect_0_M00_AXI_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_AWPROT : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE AWPROT";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_AWPROT : signal is std.standard.true;
   signal axi_interconnect_0_M00_AXI_AWREADY : STD_LOGIC;
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_AWREADY : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE AWREADY";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_AWREADY : signal is std.standard.true;
   signal axi_interconnect_0_M00_AXI_AWVALID : STD_LOGIC;
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_AWVALID : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE AWVALID";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_AWVALID : signal is std.standard.true;
   signal axi_interconnect_0_M00_AXI_BREADY : STD_LOGIC;
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_BREADY : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE BREADY";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_BREADY : signal is std.standard.true;
   signal axi_interconnect_0_M00_AXI_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_BRESP : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE BRESP";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_BRESP : signal is std.standard.true;
   signal axi_interconnect_0_M00_AXI_BVALID : STD_LOGIC;
-  signal axi_interconnect_0_M00_AXI_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_BVALID : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE BVALID";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_BVALID : signal is std.standard.true;
+  signal axi_interconnect_0_M00_AXI_RDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_RDATA : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE RDATA";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_RDATA : signal is std.standard.true;
   signal axi_interconnect_0_M00_AXI_RREADY : STD_LOGIC;
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_RREADY : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE RREADY";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_RREADY : signal is std.standard.true;
   signal axi_interconnect_0_M00_AXI_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_RRESP : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE RRESP";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_RRESP : signal is std.standard.true;
   signal axi_interconnect_0_M00_AXI_RVALID : STD_LOGIC;
-  signal axi_interconnect_0_M00_AXI_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_RVALID : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE RVALID";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_RVALID : signal is std.standard.true;
+  signal axi_interconnect_0_M00_AXI_WDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_WDATA : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE WDATA";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_WDATA : signal is std.standard.true;
   signal axi_interconnect_0_M00_AXI_WREADY : STD_LOGIC;
-  signal axi_interconnect_0_M00_AXI_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_WREADY : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE WREADY";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_WREADY : signal is std.standard.true;
+  signal axi_interconnect_0_M00_AXI_WSTRB : STD_LOGIC_VECTOR ( 7 downto 0 );
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_WSTRB : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE WSTRB";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_WSTRB : signal is std.standard.true;
   signal axi_interconnect_0_M00_AXI_WVALID : STD_LOGIC;
+  attribute CONN_BUS_INFO of axi_interconnect_0_M00_AXI_WVALID : signal is "axi_interconnect_0_M00_AXI xilinx.com:interface:aximm:1.0 AXI4LITE WVALID";
+  attribute DONT_TOUCH of axi_interconnect_0_M00_AXI_WVALID : signal is std.standard.true;
+  signal axi_interconnect_0_M01_AXI_ARADDR : STD_LOGIC_VECTOR ( 11 downto 0 );
+  signal axi_interconnect_0_M01_AXI_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal axi_interconnect_0_M01_AXI_ARREADY : STD_LOGIC;
+  signal axi_interconnect_0_M01_AXI_ARVALID : STD_LOGIC;
+  signal axi_interconnect_0_M01_AXI_AWADDR : STD_LOGIC_VECTOR ( 11 downto 0 );
+  signal axi_interconnect_0_M01_AXI_AWPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal axi_interconnect_0_M01_AXI_AWREADY : STD_LOGIC;
+  signal axi_interconnect_0_M01_AXI_AWVALID : STD_LOGIC;
+  signal axi_interconnect_0_M01_AXI_BREADY : STD_LOGIC;
+  signal axi_interconnect_0_M01_AXI_BRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal axi_interconnect_0_M01_AXI_BVALID : STD_LOGIC;
+  signal axi_interconnect_0_M01_AXI_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal axi_interconnect_0_M01_AXI_RREADY : STD_LOGIC;
+  signal axi_interconnect_0_M01_AXI_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal axi_interconnect_0_M01_AXI_RVALID : STD_LOGIC;
+  signal axi_interconnect_0_M01_AXI_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal axi_interconnect_0_M01_AXI_WREADY : STD_LOGIC;
+  signal axi_interconnect_0_M01_AXI_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal axi_interconnect_0_M01_AXI_WVALID : STD_LOGIC;
   signal clk_wiz_0_Clock_100 : STD_LOGIC;
   signal clk_wiz_0_Clock_125 : STD_LOGIC;
   signal clk_wiz_0_Clock_200 : STD_LOGIC;
   signal ext_reset_in_1 : STD_LOGIC;
   signal fifo_generator_0_M_AXIS_TDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
-  attribute CONN_BUS_INFO : string;
   attribute CONN_BUS_INFO of fifo_generator_0_M_AXIS_TDATA : signal is "fifo_generator_0_M_AXIS xilinx.com:interface:axis:1.0 None TDATA";
-  attribute DONT_TOUCH : boolean;
   attribute DONT_TOUCH of fifo_generator_0_M_AXIS_TDATA : signal is std.standard.true;
   signal fifo_generator_0_M_AXIS_TKEEP : STD_LOGIC_VECTOR ( 7 downto 0 );
   attribute CONN_BUS_INFO of fifo_generator_0_M_AXIS_TKEEP : signal is "fifo_generator_0_M_AXIS xilinx.com:interface:axis:1.0 None TKEEP";
@@ -4847,6 +7068,18 @@ architecture STRUCTURE of Clean_Imp is
   signal fifo_generator_0_M_AXIS_TVALID : STD_LOGIC;
   attribute CONN_BUS_INFO of fifo_generator_0_M_AXIS_TVALID : signal is "fifo_generator_0_M_AXIS xilinx.com:interface:axis:1.0 None TVALID";
   attribute DONT_TOUCH of fifo_generator_0_M_AXIS_TVALID : signal is std.standard.true;
+  signal fifo_generator_1_M_AXIS_TDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
+  attribute CONN_BUS_INFO of fifo_generator_1_M_AXIS_TDATA : signal is "fifo_generator_1_M_AXIS xilinx.com:interface:axis:1.0 None TDATA";
+  attribute DONT_TOUCH of fifo_generator_1_M_AXIS_TDATA : signal is std.standard.true;
+  signal fifo_generator_1_M_AXIS_TLAST : STD_LOGIC;
+  attribute CONN_BUS_INFO of fifo_generator_1_M_AXIS_TLAST : signal is "fifo_generator_1_M_AXIS xilinx.com:interface:axis:1.0 None TLAST";
+  attribute DONT_TOUCH of fifo_generator_1_M_AXIS_TLAST : signal is std.standard.true;
+  signal fifo_generator_1_M_AXIS_TUSER : STD_LOGIC_VECTOR ( 23 downto 0 );
+  attribute CONN_BUS_INFO of fifo_generator_1_M_AXIS_TUSER : signal is "fifo_generator_1_M_AXIS xilinx.com:interface:axis:1.0 None TUSER";
+  attribute DONT_TOUCH of fifo_generator_1_M_AXIS_TUSER : signal is std.standard.true;
+  signal fifo_generator_1_M_AXIS_TVALID : STD_LOGIC;
+  attribute CONN_BUS_INFO of fifo_generator_1_M_AXIS_TVALID : signal is "fifo_generator_1_M_AXIS xilinx.com:interface:axis:1.0 None TVALID";
+  attribute DONT_TOUCH of fifo_generator_1_M_AXIS_TVALID : signal is std.standard.true;
   signal led_blink_1s_0_led : STD_LOGIC;
   signal my_stack_block_m_axis_TDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal my_stack_block_m_axis_TKEEP : STD_LOGIC_VECTOR ( 7 downto 0 );
@@ -4901,6 +7134,7 @@ architecture STRUCTURE of Clean_Imp is
   signal vio_0_probe_out0 : STD_LOGIC_VECTOR ( 0 to 0 );
   signal vio_1_probe_out0 : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal vio_1_probe_out1 : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal vio_1_probe_out2 : STD_LOGIC_VECTOR ( 0 to 0 );
   signal xlconcat_0_dout : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARADDR : STD_LOGIC_VECTOR ( 39 downto 0 );
   attribute CONN_BUS_INFO of zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARADDR : signal is "zynq_ultra_ps_e_0_M_AXI_HPM0_LPD xilinx.com:interface:aximm:1.0 AXI4 ARADDR";
@@ -4986,7 +7220,7 @@ architecture STRUCTURE of Clean_Imp is
   signal zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BVALID : STD_LOGIC;
   attribute CONN_BUS_INFO of zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BVALID : signal is "zynq_ultra_ps_e_0_M_AXI_HPM0_LPD xilinx.com:interface:aximm:1.0 AXI4 BVALID";
   attribute DONT_TOUCH of zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BVALID : signal is std.standard.true;
-  signal zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   attribute CONN_BUS_INFO of zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RDATA : signal is "zynq_ultra_ps_e_0_M_AXI_HPM0_LPD xilinx.com:interface:aximm:1.0 AXI4 RDATA";
   attribute DONT_TOUCH of zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RDATA : signal is std.standard.true;
   signal zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RID : STD_LOGIC_VECTOR ( 15 downto 0 );
@@ -5004,7 +7238,7 @@ architecture STRUCTURE of Clean_Imp is
   signal zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RVALID : STD_LOGIC;
   attribute CONN_BUS_INFO of zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RVALID : signal is "zynq_ultra_ps_e_0_M_AXI_HPM0_LPD xilinx.com:interface:aximm:1.0 AXI4 RVALID";
   attribute DONT_TOUCH of zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RVALID : signal is std.standard.true;
-  signal zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WDATA : STD_LOGIC_VECTOR ( 63 downto 0 );
   attribute CONN_BUS_INFO of zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WDATA : signal is "zynq_ultra_ps_e_0_M_AXI_HPM0_LPD xilinx.com:interface:aximm:1.0 AXI4 WDATA";
   attribute DONT_TOUCH of zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WDATA : signal is std.standard.true;
   signal zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WLAST : STD_LOGIC;
@@ -5013,7 +7247,7 @@ architecture STRUCTURE of Clean_Imp is
   signal zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WREADY : STD_LOGIC;
   attribute CONN_BUS_INFO of zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WREADY : signal is "zynq_ultra_ps_e_0_M_AXI_HPM0_LPD xilinx.com:interface:aximm:1.0 AXI4 WREADY";
   attribute DONT_TOUCH of zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WREADY : signal is std.standard.true;
-  signal zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WSTRB : STD_LOGIC_VECTOR ( 7 downto 0 );
   attribute CONN_BUS_INFO of zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WSTRB : signal is "zynq_ultra_ps_e_0_M_AXI_HPM0_LPD xilinx.com:interface:aximm:1.0 AXI4 WSTRB";
   attribute DONT_TOUCH of zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WSTRB : signal is std.standard.true;
   signal zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WVALID : STD_LOGIC;
@@ -5044,6 +7278,8 @@ architecture STRUCTURE of Clean_Imp is
   signal NLW_axi_dma_0_s_axi_lite_bresp_UNCONNECTED : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal NLW_axi_dma_0_s_axi_lite_rdata_UNCONNECTED : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal NLW_axi_dma_0_s_axi_lite_rresp_UNCONNECTED : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal NLW_blk_mem_gen_0_rsta_busy_UNCONNECTED : STD_LOGIC;
+  signal NLW_blk_mem_gen_0_rstb_busy_UNCONNECTED : STD_LOGIC;
   signal NLW_my_stack_block_S00_AXI_arready_UNCONNECTED : STD_LOGIC;
   signal NLW_my_stack_block_S00_AXI_awready_UNCONNECTED : STD_LOGIC;
   signal NLW_my_stack_block_S00_AXI_bresp_UNCONNECTED : STD_LOGIC;
@@ -5053,6 +7289,8 @@ architecture STRUCTURE of Clean_Imp is
   signal NLW_my_stack_block_S00_AXI_rvalid_UNCONNECTED : STD_LOGIC;
   signal NLW_my_stack_block_S00_AXI_wready_UNCONNECTED : STD_LOGIC;
   signal NLW_zynq_ultra_ps_e_0_pl_clk0_UNCONNECTED : STD_LOGIC;
+  signal NLW_zynq_ultra_ps_e_0_maxigp1_aruser_UNCONNECTED : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal NLW_zynq_ultra_ps_e_0_maxigp1_awuser_UNCONNECTED : STD_LOGIC_VECTOR ( 15 downto 0 );
   signal NLW_zynq_ultra_ps_e_0_saxigp0_bid_UNCONNECTED : STD_LOGIC_VECTOR ( 5 downto 0 );
   signal NLW_zynq_ultra_ps_e_0_saxigp0_rid_UNCONNECTED : STD_LOGIC_VECTOR ( 5 downto 0 );
   attribute X_INTERFACE_INFO : string;
@@ -5089,32 +7327,43 @@ begin
   rgmii_0_td(3 downto 0) <= axi_ethernet_0_rgmii_TD(3 downto 0);
   rgmii_0_tx_ctl <= axi_ethernet_0_rgmii_TX_CTL;
   rgmii_0_txc <= axi_ethernet_0_rgmii_TXC;
-AXI_LITE_CEM_0: component Clean_Imp_AXI_LITE_CEM_0_0
+CEM_AXI_LITE_FRONTEND_1: component Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0
      port map (
-      S_AXI_ACLK => clk_wiz_0_Clock_100,
-      S_AXI_ARADDR(14 downto 0) => axi_interconnect_0_M00_AXI_ARADDR(14 downto 0),
-      S_AXI_ARESETN => S01_AXIS_ARESETN_1(0),
+      M_AXIS_TDATA(63 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXIS_TDATA(63 downto 0),
+      M_AXIS_TLAST => CEM_AXI_LITE_FRONTEND_1_M_AXIS_TLAST,
+      M_AXIS_TREADY => CEM_AXI_LITE_FRONTEND_1_M_AXIS_TREADY,
+      M_AXIS_TUSER(23 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXIS_TUSER(23 downto 0),
+      M_AXIS_TVALID => CEM_AXI_LITE_FRONTEND_1_M_AXIS_TVALID,
+      M_AXI_AWADDR(15 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI1_AWADDR(15 downto 0),
+      M_AXI_AWREADY => CEM_AXI_LITE_FRONTEND_1_M_AXI1_AWREADY(0),
+      M_AXI_AWVALID => CEM_AXI_LITE_FRONTEND_1_M_AXI1_AWVALID,
+      M_AXI_BREADY => CEM_AXI_LITE_FRONTEND_1_M_AXI1_BREADY,
+      M_AXI_BRESP(1 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI1_BRESP(1 downto 0),
+      M_AXI_BVALID => CEM_AXI_LITE_FRONTEND_1_M_AXI1_BVALID(0),
+      M_AXI_WDATA(31 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI1_WDATA(31 downto 0),
+      M_AXI_WREADY => CEM_AXI_LITE_FRONTEND_1_M_AXI1_WREADY(0),
+      M_AXI_WSTRB(3 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI1_WSTRB(3 downto 0),
+      M_AXI_WVALID => CEM_AXI_LITE_FRONTEND_1_M_AXI1_WVALID,
+      S_AXI_ARADDR(24 downto 0) => axi_interconnect_0_M00_AXI_ARADDR(24 downto 0),
       S_AXI_ARREADY => axi_interconnect_0_M00_AXI_ARREADY,
       S_AXI_ARVALID => axi_interconnect_0_M00_AXI_ARVALID,
-      S_AXI_AWADDR(14 downto 0) => axi_interconnect_0_M00_AXI_AWADDR(14 downto 0),
+      S_AXI_AWADDR(24 downto 0) => axi_interconnect_0_M00_AXI_AWADDR(24 downto 0),
       S_AXI_AWREADY => axi_interconnect_0_M00_AXI_AWREADY,
       S_AXI_AWVALID => axi_interconnect_0_M00_AXI_AWVALID,
       S_AXI_BREADY => axi_interconnect_0_M00_AXI_BREADY,
       S_AXI_BRESP(1 downto 0) => axi_interconnect_0_M00_AXI_BRESP(1 downto 0),
       S_AXI_BVALID => axi_interconnect_0_M00_AXI_BVALID,
-      S_AXI_RDATA(31 downto 0) => axi_interconnect_0_M00_AXI_RDATA(31 downto 0),
+      S_AXI_RDATA(63 downto 0) => axi_interconnect_0_M00_AXI_RDATA(63 downto 0),
       S_AXI_RREADY => axi_interconnect_0_M00_AXI_RREADY,
       S_AXI_RRESP(1 downto 0) => axi_interconnect_0_M00_AXI_RRESP(1 downto 0),
       S_AXI_RVALID => axi_interconnect_0_M00_AXI_RVALID,
-      S_AXI_WDATA(31 downto 0) => axi_interconnect_0_M00_AXI_WDATA(31 downto 0),
+      S_AXI_WDATA(63 downto 0) => axi_interconnect_0_M00_AXI_WDATA(63 downto 0),
       S_AXI_WREADY => axi_interconnect_0_M00_AXI_WREADY,
-      S_AXI_WSTRB(3 downto 0) => axi_interconnect_0_M00_AXI_WSTRB(3 downto 0),
+      S_AXI_WSTRB(7 downto 0) => axi_interconnect_0_M00_AXI_WSTRB(7 downto 0),
       S_AXI_WVALID => axi_interconnect_0_M00_AXI_WVALID,
-      cempta_regs_flat(1023 downto 0) => AXI_LITE_CEM_0_cempta_regs_flat(1023 downto 0),
-      socket0_regs_flat(127 downto 0) => AXI_LITE_CEM_0_socket0_regs_flat(127 downto 0),
-      socket1_regs_flat(127 downto 0) => AXI_LITE_CEM_0_socket1_regs_flat(127 downto 0),
-      socket2_regs_flat(127 downto 0) => AXI_LITE_CEM_0_socket2_regs_flat(127 downto 0),
-      socket3_regs_flat(127 downto 0) => AXI_LITE_CEM_0_socket3_regs_flat(127 downto 0)
+      clk => clk_wiz_0_Clock_100,
+      dbg_state(2 downto 0) => CEM_AXI_LITE_FRONTEND_1_dbg_state(2 downto 0),
+      rstn => S01_AXIS_ARESETN_1(0)
     );
 Clock_reset: entity work.Clock_reset_imp_1A8QQSU
      port map (
@@ -5182,6 +7431,68 @@ MAC_UNIT: entity work.MAC_UNIT_imp_KHH9T5
       s_axi_wready => NLW_MAC_UNIT_s_axi_wready_UNCONNECTED,
       s_axi_wstrb => '1',
       s_axi_wvalid => '0'
+    );
+axi_bram_ctrl_0: component Clean_Imp_axi_bram_ctrl_0_0
+     port map (
+      bram_addr_a(11 downto 0) => axi_bram_ctrl_0_BRAM_PORTA_ADDR(11 downto 0),
+      bram_clk_a => axi_bram_ctrl_0_BRAM_PORTA_CLK,
+      bram_en_a => axi_bram_ctrl_0_BRAM_PORTA_EN,
+      bram_rddata_a(31 downto 0) => axi_bram_ctrl_0_BRAM_PORTA_DOUT(31 downto 0),
+      bram_rst_a => axi_bram_ctrl_0_BRAM_PORTA_RST,
+      bram_we_a(3 downto 0) => axi_bram_ctrl_0_BRAM_PORTA_WE(3 downto 0),
+      bram_wrdata_a(31 downto 0) => axi_bram_ctrl_0_BRAM_PORTA_DIN(31 downto 0),
+      s_axi_aclk => clk_wiz_0_Clock_100,
+      s_axi_araddr(11 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_ARADDR(11 downto 0),
+      s_axi_aresetn => S01_AXIS_ARESETN_1(0),
+      s_axi_arprot(2 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_ARPROT(2 downto 0),
+      s_axi_arready => CEM_AXI_LITE_FRONTEND_1_M_AXI_ARREADY,
+      s_axi_arvalid => CEM_AXI_LITE_FRONTEND_1_M_AXI_ARVALID(0),
+      s_axi_awaddr(11 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_AWADDR(11 downto 0),
+      s_axi_awprot(2 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_AWPROT(2 downto 0),
+      s_axi_awready => CEM_AXI_LITE_FRONTEND_1_M_AXI_AWREADY,
+      s_axi_awvalid => CEM_AXI_LITE_FRONTEND_1_M_AXI_AWVALID(0),
+      s_axi_bready => CEM_AXI_LITE_FRONTEND_1_M_AXI_BREADY(0),
+      s_axi_bresp(1 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_BRESP(1 downto 0),
+      s_axi_bvalid => CEM_AXI_LITE_FRONTEND_1_M_AXI_BVALID,
+      s_axi_rdata(31 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_RDATA(31 downto 0),
+      s_axi_rready => CEM_AXI_LITE_FRONTEND_1_M_AXI_RREADY(0),
+      s_axi_rresp(1 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_RRESP(1 downto 0),
+      s_axi_rvalid => CEM_AXI_LITE_FRONTEND_1_M_AXI_RVALID,
+      s_axi_wdata(31 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_WDATA(31 downto 0),
+      s_axi_wready => CEM_AXI_LITE_FRONTEND_1_M_AXI_WREADY,
+      s_axi_wstrb(3 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_WSTRB(3 downto 0),
+      s_axi_wvalid => CEM_AXI_LITE_FRONTEND_1_M_AXI_WVALID(0)
+    );
+axi_bram_ctrl_1: component Clean_Imp_axi_bram_ctrl_0_1
+     port map (
+      bram_addr_a(11 downto 0) => axi_bram_ctrl_1_BRAM_PORTA_ADDR(11 downto 0),
+      bram_clk_a => axi_bram_ctrl_1_BRAM_PORTA_CLK,
+      bram_en_a => axi_bram_ctrl_1_BRAM_PORTA_EN,
+      bram_rddata_a(31 downto 0) => axi_bram_ctrl_1_BRAM_PORTA_DOUT(31 downto 0),
+      bram_rst_a => axi_bram_ctrl_1_BRAM_PORTA_RST,
+      bram_we_a(3 downto 0) => axi_bram_ctrl_1_BRAM_PORTA_WE(3 downto 0),
+      bram_wrdata_a(31 downto 0) => axi_bram_ctrl_1_BRAM_PORTA_DIN(31 downto 0),
+      s_axi_aclk => clk_wiz_0_Clock_100,
+      s_axi_araddr(11 downto 0) => axi_interconnect_0_M01_AXI_ARADDR(11 downto 0),
+      s_axi_aresetn => S01_AXIS_ARESETN_1(0),
+      s_axi_arprot(2 downto 0) => axi_interconnect_0_M01_AXI_ARPROT(2 downto 0),
+      s_axi_arready => axi_interconnect_0_M01_AXI_ARREADY,
+      s_axi_arvalid => axi_interconnect_0_M01_AXI_ARVALID,
+      s_axi_awaddr(11 downto 0) => axi_interconnect_0_M01_AXI_AWADDR(11 downto 0),
+      s_axi_awprot(2 downto 0) => axi_interconnect_0_M01_AXI_AWPROT(2 downto 0),
+      s_axi_awready => axi_interconnect_0_M01_AXI_AWREADY,
+      s_axi_awvalid => axi_interconnect_0_M01_AXI_AWVALID,
+      s_axi_bready => axi_interconnect_0_M01_AXI_BREADY,
+      s_axi_bresp(1 downto 0) => axi_interconnect_0_M01_AXI_BRESP(1 downto 0),
+      s_axi_bvalid => axi_interconnect_0_M01_AXI_BVALID,
+      s_axi_rdata(31 downto 0) => axi_interconnect_0_M01_AXI_RDATA(31 downto 0),
+      s_axi_rready => axi_interconnect_0_M01_AXI_RREADY,
+      s_axi_rresp(1 downto 0) => axi_interconnect_0_M01_AXI_RRESP(1 downto 0),
+      s_axi_rvalid => axi_interconnect_0_M01_AXI_RVALID,
+      s_axi_wdata(31 downto 0) => axi_interconnect_0_M01_AXI_WDATA(31 downto 0),
+      s_axi_wready => axi_interconnect_0_M01_AXI_WREADY,
+      s_axi_wstrb(3 downto 0) => axi_interconnect_0_M01_AXI_WSTRB(3 downto 0),
+      s_axi_wvalid => axi_interconnect_0_M01_AXI_WVALID
     );
 axi_dma_0: component Clean_Imp_axi_dma_0_0
      port map (
@@ -5256,22 +7567,45 @@ axi_interconnect_0: entity work.Clean_Imp_axi_interconnect_0_0
       M00_ACLK => clk_wiz_0_Clock_100,
       M00_ARESETN => S01_AXIS_ARESETN_1(0),
       M00_AXI_araddr(39 downto 0) => axi_interconnect_0_M00_AXI_ARADDR(39 downto 0),
+      M00_AXI_arprot(2 downto 0) => axi_interconnect_0_M00_AXI_ARPROT(2 downto 0),
       M00_AXI_arready => axi_interconnect_0_M00_AXI_ARREADY,
       M00_AXI_arvalid => axi_interconnect_0_M00_AXI_ARVALID,
       M00_AXI_awaddr(39 downto 0) => axi_interconnect_0_M00_AXI_AWADDR(39 downto 0),
+      M00_AXI_awprot(2 downto 0) => axi_interconnect_0_M00_AXI_AWPROT(2 downto 0),
       M00_AXI_awready => axi_interconnect_0_M00_AXI_AWREADY,
       M00_AXI_awvalid => axi_interconnect_0_M00_AXI_AWVALID,
       M00_AXI_bready => axi_interconnect_0_M00_AXI_BREADY,
       M00_AXI_bresp(1 downto 0) => axi_interconnect_0_M00_AXI_BRESP(1 downto 0),
       M00_AXI_bvalid => axi_interconnect_0_M00_AXI_BVALID,
-      M00_AXI_rdata(31 downto 0) => axi_interconnect_0_M00_AXI_RDATA(31 downto 0),
+      M00_AXI_rdata(63 downto 0) => axi_interconnect_0_M00_AXI_RDATA(63 downto 0),
       M00_AXI_rready => axi_interconnect_0_M00_AXI_RREADY,
       M00_AXI_rresp(1 downto 0) => axi_interconnect_0_M00_AXI_RRESP(1 downto 0),
       M00_AXI_rvalid => axi_interconnect_0_M00_AXI_RVALID,
-      M00_AXI_wdata(31 downto 0) => axi_interconnect_0_M00_AXI_WDATA(31 downto 0),
+      M00_AXI_wdata(63 downto 0) => axi_interconnect_0_M00_AXI_WDATA(63 downto 0),
       M00_AXI_wready => axi_interconnect_0_M00_AXI_WREADY,
-      M00_AXI_wstrb(3 downto 0) => axi_interconnect_0_M00_AXI_WSTRB(3 downto 0),
+      M00_AXI_wstrb(7 downto 0) => axi_interconnect_0_M00_AXI_WSTRB(7 downto 0),
       M00_AXI_wvalid => axi_interconnect_0_M00_AXI_WVALID,
+      M01_ACLK => clk_wiz_0_Clock_100,
+      M01_ARESETN => S01_AXIS_ARESETN_1(0),
+      M01_AXI_araddr(11 downto 0) => axi_interconnect_0_M01_AXI_ARADDR(11 downto 0),
+      M01_AXI_arprot(2 downto 0) => axi_interconnect_0_M01_AXI_ARPROT(2 downto 0),
+      M01_AXI_arready => axi_interconnect_0_M01_AXI_ARREADY,
+      M01_AXI_arvalid => axi_interconnect_0_M01_AXI_ARVALID,
+      M01_AXI_awaddr(11 downto 0) => axi_interconnect_0_M01_AXI_AWADDR(11 downto 0),
+      M01_AXI_awprot(2 downto 0) => axi_interconnect_0_M01_AXI_AWPROT(2 downto 0),
+      M01_AXI_awready => axi_interconnect_0_M01_AXI_AWREADY,
+      M01_AXI_awvalid => axi_interconnect_0_M01_AXI_AWVALID,
+      M01_AXI_bready => axi_interconnect_0_M01_AXI_BREADY,
+      M01_AXI_bresp(1 downto 0) => axi_interconnect_0_M01_AXI_BRESP(1 downto 0),
+      M01_AXI_bvalid => axi_interconnect_0_M01_AXI_BVALID,
+      M01_AXI_rdata(31 downto 0) => axi_interconnect_0_M01_AXI_RDATA(31 downto 0),
+      M01_AXI_rready => axi_interconnect_0_M01_AXI_RREADY,
+      M01_AXI_rresp(1 downto 0) => axi_interconnect_0_M01_AXI_RRESP(1 downto 0),
+      M01_AXI_rvalid => axi_interconnect_0_M01_AXI_RVALID,
+      M01_AXI_wdata(31 downto 0) => axi_interconnect_0_M01_AXI_WDATA(31 downto 0),
+      M01_AXI_wready => axi_interconnect_0_M01_AXI_WREADY,
+      M01_AXI_wstrb(3 downto 0) => axi_interconnect_0_M01_AXI_WSTRB(3 downto 0),
+      M01_AXI_wvalid => axi_interconnect_0_M01_AXI_WVALID,
       S00_ACLK => clk_wiz_0_Clock_100,
       S00_ARESETN => S01_AXIS_ARESETN_1(0),
       S00_AXI_araddr(39 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARADDR(39 downto 0),
@@ -5302,17 +7636,115 @@ axi_interconnect_0: entity work.Clean_Imp_axi_interconnect_0_0
       S00_AXI_bready => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BREADY,
       S00_AXI_bresp(1 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BRESP(1 downto 0),
       S00_AXI_bvalid => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BVALID,
-      S00_AXI_rdata(31 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RDATA(31 downto 0),
+      S00_AXI_rdata(63 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RDATA(63 downto 0),
       S00_AXI_rid(15 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RID(15 downto 0),
       S00_AXI_rlast => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RLAST,
       S00_AXI_rready => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RREADY,
       S00_AXI_rresp(1 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RRESP(1 downto 0),
       S00_AXI_rvalid => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RVALID,
-      S00_AXI_wdata(31 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WDATA(31 downto 0),
+      S00_AXI_wdata(63 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WDATA(63 downto 0),
       S00_AXI_wlast => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WLAST,
       S00_AXI_wready => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WREADY,
-      S00_AXI_wstrb(3 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WSTRB(3 downto 0),
+      S00_AXI_wstrb(7 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WSTRB(7 downto 0),
       S00_AXI_wvalid => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WVALID
+    );
+axi_interconnect_1: entity work.Clean_Imp_axi_interconnect_1_0
+     port map (
+      ACLK => clk_wiz_0_Clock_100,
+      ARESETN => S01_AXIS_ARESETN_1(0),
+      M00_ACLK => clk_wiz_0_Clock_100,
+      M00_ARESETN => S01_AXIS_ARESETN_1(0),
+      M00_AXI_araddr(39 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_ARADDR(39 downto 0),
+      M00_AXI_arprot(2 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_ARPROT(2 downto 0),
+      M00_AXI_arready(0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_ARREADY,
+      M00_AXI_arvalid(0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_ARVALID(0),
+      M00_AXI_awaddr(39 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_AWADDR(39 downto 0),
+      M00_AXI_awprot(2 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_AWPROT(2 downto 0),
+      M00_AXI_awready(0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_AWREADY,
+      M00_AXI_awvalid(0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_AWVALID(0),
+      M00_AXI_bready(0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_BREADY(0),
+      M00_AXI_bresp(1 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_BRESP(1 downto 0),
+      M00_AXI_bvalid(0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_BVALID,
+      M00_AXI_rdata(31 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_RDATA(31 downto 0),
+      M00_AXI_rready(0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_RREADY(0),
+      M00_AXI_rresp(1 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_RRESP(1 downto 0),
+      M00_AXI_rvalid(0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_RVALID,
+      M00_AXI_wdata(31 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_WDATA(31 downto 0),
+      M00_AXI_wready(0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_WREADY,
+      M00_AXI_wstrb(3 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_WSTRB(3 downto 0),
+      M00_AXI_wvalid(0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_WVALID(0),
+      S00_ACLK => clk_wiz_0_Clock_100,
+      S00_ARESETN => S01_AXIS_ARESETN_1(0),
+      S00_AXI_araddr(39 downto 0) => S00_AXI_1_ARADDR(39 downto 0),
+      S00_AXI_arburst(1 downto 0) => S00_AXI_1_ARBURST(1 downto 0),
+      S00_AXI_arcache(3 downto 0) => S00_AXI_1_ARCACHE(3 downto 0),
+      S00_AXI_arid(15 downto 0) => S00_AXI_1_ARID(15 downto 0),
+      S00_AXI_arlen(7 downto 0) => S00_AXI_1_ARLEN(7 downto 0),
+      S00_AXI_arlock(0) => S00_AXI_1_ARLOCK,
+      S00_AXI_arprot(2 downto 0) => S00_AXI_1_ARPROT(2 downto 0),
+      S00_AXI_arqos(3 downto 0) => S00_AXI_1_ARQOS(3 downto 0),
+      S00_AXI_arready => S00_AXI_1_ARREADY,
+      S00_AXI_arsize(2 downto 0) => S00_AXI_1_ARSIZE(2 downto 0),
+      S00_AXI_arvalid => S00_AXI_1_ARVALID,
+      S00_AXI_awaddr(39 downto 0) => S00_AXI_1_AWADDR(39 downto 0),
+      S00_AXI_awburst(1 downto 0) => S00_AXI_1_AWBURST(1 downto 0),
+      S00_AXI_awcache(3 downto 0) => S00_AXI_1_AWCACHE(3 downto 0),
+      S00_AXI_awid(15 downto 0) => S00_AXI_1_AWID(15 downto 0),
+      S00_AXI_awlen(7 downto 0) => S00_AXI_1_AWLEN(7 downto 0),
+      S00_AXI_awlock(0) => S00_AXI_1_AWLOCK,
+      S00_AXI_awprot(2 downto 0) => S00_AXI_1_AWPROT(2 downto 0),
+      S00_AXI_awqos(3 downto 0) => S00_AXI_1_AWQOS(3 downto 0),
+      S00_AXI_awready => S00_AXI_1_AWREADY,
+      S00_AXI_awsize(2 downto 0) => S00_AXI_1_AWSIZE(2 downto 0),
+      S00_AXI_awvalid => S00_AXI_1_AWVALID,
+      S00_AXI_bid(15 downto 0) => S00_AXI_1_BID(15 downto 0),
+      S00_AXI_bready => S00_AXI_1_BREADY,
+      S00_AXI_bresp(1 downto 0) => S00_AXI_1_BRESP(1 downto 0),
+      S00_AXI_bvalid => S00_AXI_1_BVALID,
+      S00_AXI_rdata(63 downto 0) => S00_AXI_1_RDATA(63 downto 0),
+      S00_AXI_rid(15 downto 0) => S00_AXI_1_RID(15 downto 0),
+      S00_AXI_rlast => S00_AXI_1_RLAST,
+      S00_AXI_rready => S00_AXI_1_RREADY,
+      S00_AXI_rresp(1 downto 0) => S00_AXI_1_RRESP(1 downto 0),
+      S00_AXI_rvalid => S00_AXI_1_RVALID,
+      S00_AXI_wdata(63 downto 0) => S00_AXI_1_WDATA(63 downto 0),
+      S00_AXI_wlast => S00_AXI_1_WLAST,
+      S00_AXI_wready => S00_AXI_1_WREADY,
+      S00_AXI_wstrb(7 downto 0) => S00_AXI_1_WSTRB(7 downto 0),
+      S00_AXI_wvalid => S00_AXI_1_WVALID,
+      S01_ACLK => clk_wiz_0_Clock_100,
+      S01_ARESETN => S01_AXIS_ARESETN_1(0),
+      S01_AXI_awaddr(15 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI1_AWADDR(15 downto 0),
+      S01_AXI_awready(0) => CEM_AXI_LITE_FRONTEND_1_M_AXI1_AWREADY(0),
+      S01_AXI_awvalid(0) => CEM_AXI_LITE_FRONTEND_1_M_AXI1_AWVALID,
+      S01_AXI_bready(0) => CEM_AXI_LITE_FRONTEND_1_M_AXI1_BREADY,
+      S01_AXI_bresp(1 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI1_BRESP(1 downto 0),
+      S01_AXI_bvalid(0) => CEM_AXI_LITE_FRONTEND_1_M_AXI1_BVALID(0),
+      S01_AXI_wdata(31 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI1_WDATA(31 downto 0),
+      S01_AXI_wready(0) => CEM_AXI_LITE_FRONTEND_1_M_AXI1_WREADY(0),
+      S01_AXI_wstrb(3 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI1_WSTRB(3 downto 0),
+      S01_AXI_wvalid(0) => CEM_AXI_LITE_FRONTEND_1_M_AXI1_WVALID
+    );
+blk_mem_gen_0: component Clean_Imp_blk_mem_gen_0_0
+     port map (
+      addra(31 downto 12) => B"00000000000000000000",
+      addra(11 downto 0) => axi_bram_ctrl_0_BRAM_PORTA_ADDR(11 downto 0),
+      addrb(31 downto 12) => B"00000000000000000000",
+      addrb(11 downto 0) => axi_bram_ctrl_1_BRAM_PORTA_ADDR(11 downto 0),
+      clka => axi_bram_ctrl_0_BRAM_PORTA_CLK,
+      clkb => axi_bram_ctrl_1_BRAM_PORTA_CLK,
+      dina(31 downto 0) => axi_bram_ctrl_0_BRAM_PORTA_DIN(31 downto 0),
+      dinb(31 downto 0) => axi_bram_ctrl_1_BRAM_PORTA_DIN(31 downto 0),
+      douta(31 downto 0) => axi_bram_ctrl_0_BRAM_PORTA_DOUT(31 downto 0),
+      doutb(31 downto 0) => axi_bram_ctrl_1_BRAM_PORTA_DOUT(31 downto 0),
+      ena => axi_bram_ctrl_0_BRAM_PORTA_EN,
+      enb => axi_bram_ctrl_1_BRAM_PORTA_EN,
+      rsta => axi_bram_ctrl_0_BRAM_PORTA_RST,
+      rsta_busy => NLW_blk_mem_gen_0_rsta_busy_UNCONNECTED,
+      rstb => axi_bram_ctrl_1_BRAM_PORTA_RST,
+      rstb_busy => NLW_blk_mem_gen_0_rstb_busy_UNCONNECTED,
+      wea(3 downto 0) => axi_bram_ctrl_0_BRAM_PORTA_WE(3 downto 0),
+      web(3 downto 0) => axi_bram_ctrl_1_BRAM_PORTA_WE(3 downto 0)
     );
 fifo_generator_0: component Clean_Imp_fifo_generator_0_1
      port map (
@@ -5332,6 +7764,21 @@ fifo_generator_0: component Clean_Imp_fifo_generator_0_1
       s_axis_tstrb(7 downto 0) => B"11111111",
       s_axis_tuser(3 downto 0) => B"0000",
       s_axis_tvalid => axi_dma_0_M_AXIS_MM2S_TVALID
+    );
+fifo_generator_1: component Clean_Imp_fifo_generator_1_0
+     port map (
+      m_axis_tdata(63 downto 0) => fifo_generator_1_M_AXIS_TDATA(63 downto 0),
+      m_axis_tlast => fifo_generator_1_M_AXIS_TLAST,
+      m_axis_tready => vio_1_probe_out2(0),
+      m_axis_tuser(23 downto 0) => fifo_generator_1_M_AXIS_TUSER(23 downto 0),
+      m_axis_tvalid => fifo_generator_1_M_AXIS_TVALID,
+      s_aclk => clk_wiz_0_Clock_100,
+      s_aresetn => S01_AXIS_ARESETN_1(0),
+      s_axis_tdata(63 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXIS_TDATA(63 downto 0),
+      s_axis_tlast => CEM_AXI_LITE_FRONTEND_1_M_AXIS_TLAST,
+      s_axis_tready => CEM_AXI_LITE_FRONTEND_1_M_AXIS_TREADY,
+      s_axis_tuser(23 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXIS_TUSER(23 downto 0),
+      s_axis_tvalid => CEM_AXI_LITE_FRONTEND_1_M_AXIS_TVALID
     );
 my_stack_block: entity work.my_stack_block_imp_11JA6O8
      port map (
@@ -5445,12 +7892,52 @@ smartconnect_0: component Clean_Imp_smartconnect_0_0
     );
 system_ila_0: component Clean_Imp_system_ila_0_3
      port map (
+      SLOT_0_AXIS_tdata(63 downto 0) => fifo_generator_1_M_AXIS_TDATA(63 downto 0),
+      SLOT_0_AXIS_tlast => fifo_generator_1_M_AXIS_TLAST,
+      SLOT_0_AXIS_tready => '1',
+      SLOT_0_AXIS_tuser(23 downto 0) => fifo_generator_1_M_AXIS_TUSER(23 downto 0),
+      SLOT_0_AXIS_tvalid => fifo_generator_1_M_AXIS_TVALID,
+      SLOT_1_AXI_araddr(24 downto 0) => axi_interconnect_0_M00_AXI_ARADDR(24 downto 0),
+      SLOT_1_AXI_arprot(2 downto 0) => axi_interconnect_0_M00_AXI_ARPROT(2 downto 0),
+      SLOT_1_AXI_arready => axi_interconnect_0_M00_AXI_ARREADY,
+      SLOT_1_AXI_arvalid => axi_interconnect_0_M00_AXI_ARVALID,
+      SLOT_1_AXI_awaddr(24 downto 0) => axi_interconnect_0_M00_AXI_AWADDR(24 downto 0),
+      SLOT_1_AXI_awprot(2 downto 0) => axi_interconnect_0_M00_AXI_AWPROT(2 downto 0),
+      SLOT_1_AXI_awready => axi_interconnect_0_M00_AXI_AWREADY,
+      SLOT_1_AXI_awvalid => axi_interconnect_0_M00_AXI_AWVALID,
+      SLOT_1_AXI_bready => axi_interconnect_0_M00_AXI_BREADY,
+      SLOT_1_AXI_bresp(1 downto 0) => axi_interconnect_0_M00_AXI_BRESP(1 downto 0),
+      SLOT_1_AXI_bvalid => axi_interconnect_0_M00_AXI_BVALID,
+      SLOT_1_AXI_rdata(63 downto 0) => axi_interconnect_0_M00_AXI_RDATA(63 downto 0),
+      SLOT_1_AXI_rready => axi_interconnect_0_M00_AXI_RREADY,
+      SLOT_1_AXI_rresp(1 downto 0) => axi_interconnect_0_M00_AXI_RRESP(1 downto 0),
+      SLOT_1_AXI_rvalid => axi_interconnect_0_M00_AXI_RVALID,
+      SLOT_1_AXI_wdata(63 downto 0) => axi_interconnect_0_M00_AXI_WDATA(63 downto 0),
+      SLOT_1_AXI_wready => axi_interconnect_0_M00_AXI_WREADY,
+      SLOT_1_AXI_wstrb(7 downto 0) => axi_interconnect_0_M00_AXI_WSTRB(7 downto 0),
+      SLOT_1_AXI_wvalid => axi_interconnect_0_M00_AXI_WVALID,
+      SLOT_2_AXI_araddr(11 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_ARADDR(11 downto 0),
+      SLOT_2_AXI_arprot(2 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_ARPROT(2 downto 0),
+      SLOT_2_AXI_arready => CEM_AXI_LITE_FRONTEND_1_M_AXI_ARREADY,
+      SLOT_2_AXI_arvalid => CEM_AXI_LITE_FRONTEND_1_M_AXI_ARVALID(0),
+      SLOT_2_AXI_awaddr(11 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_AWADDR(11 downto 0),
+      SLOT_2_AXI_awprot(2 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_AWPROT(2 downto 0),
+      SLOT_2_AXI_awready => CEM_AXI_LITE_FRONTEND_1_M_AXI_AWREADY,
+      SLOT_2_AXI_awvalid => CEM_AXI_LITE_FRONTEND_1_M_AXI_AWVALID(0),
+      SLOT_2_AXI_bready => CEM_AXI_LITE_FRONTEND_1_M_AXI_BREADY(0),
+      SLOT_2_AXI_bresp(1 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_BRESP(1 downto 0),
+      SLOT_2_AXI_bvalid => CEM_AXI_LITE_FRONTEND_1_M_AXI_BVALID,
+      SLOT_2_AXI_rdata(31 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_RDATA(31 downto 0),
+      SLOT_2_AXI_rready => CEM_AXI_LITE_FRONTEND_1_M_AXI_RREADY(0),
+      SLOT_2_AXI_rresp(1 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_RRESP(1 downto 0),
+      SLOT_2_AXI_rvalid => CEM_AXI_LITE_FRONTEND_1_M_AXI_RVALID,
+      SLOT_2_AXI_wdata(31 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_WDATA(31 downto 0),
+      SLOT_2_AXI_wready => CEM_AXI_LITE_FRONTEND_1_M_AXI_WREADY,
+      SLOT_2_AXI_wstrb(3 downto 0) => CEM_AXI_LITE_FRONTEND_1_M_AXI_WSTRB(3 downto 0),
+      SLOT_2_AXI_wvalid => CEM_AXI_LITE_FRONTEND_1_M_AXI_WVALID(0),
       clk => clk_wiz_0_Clock_100,
-      probe0(1023 downto 0) => AXI_LITE_CEM_0_cempta_regs_flat(1023 downto 0),
-      probe1(127 downto 0) => AXI_LITE_CEM_0_socket0_regs_flat(127 downto 0),
-      probe2(127 downto 0) => AXI_LITE_CEM_0_socket1_regs_flat(127 downto 0),
-      probe3(127 downto 0) => AXI_LITE_CEM_0_socket2_regs_flat(127 downto 0),
-      probe4(127 downto 0) => AXI_LITE_CEM_0_socket3_regs_flat(127 downto 0)
+      probe0(2 downto 0) => CEM_AXI_LITE_FRONTEND_1_dbg_state(2 downto 0),
+      resetn => S01_AXIS_ARESETN_1(0)
     );
 system_ila_1: component Clean_Imp_system_ila_1_1
      port map (
@@ -5494,16 +7981,16 @@ system_ila_2: component Clean_Imp_system_ila_2_0
       SLOT_0_AXI_bready => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BREADY,
       SLOT_0_AXI_bresp(1 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BRESP(1 downto 0),
       SLOT_0_AXI_bvalid => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BVALID,
-      SLOT_0_AXI_rdata(31 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RDATA(31 downto 0),
+      SLOT_0_AXI_rdata(63 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RDATA(63 downto 0),
       SLOT_0_AXI_rid(15 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RID(15 downto 0),
       SLOT_0_AXI_rlast => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RLAST,
       SLOT_0_AXI_rready => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RREADY,
       SLOT_0_AXI_rresp(1 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RRESP(1 downto 0),
       SLOT_0_AXI_rvalid => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RVALID,
-      SLOT_0_AXI_wdata(31 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WDATA(31 downto 0),
+      SLOT_0_AXI_wdata(63 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WDATA(63 downto 0),
       SLOT_0_AXI_wlast => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WLAST,
       SLOT_0_AXI_wready => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WREADY,
-      SLOT_0_AXI_wstrb(3 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WSTRB(3 downto 0),
+      SLOT_0_AXI_wstrb(7 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WSTRB(7 downto 0),
       SLOT_0_AXI_wvalid => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WVALID,
       clk => clk_wiz_0_Clock_100,
       resetn => S01_AXIS_ARESETN_1(0)
@@ -5515,6 +8002,11 @@ vio_0: component Clean_Imp_vio_0_2
       probe_out1(3 downto 0) => vio_1_probe_out0(3 downto 0),
       probe_out2(2 downto 0) => vio_1_probe_out1(2 downto 0)
     );
+vio_1: component Clean_Imp_vio_1_0
+     port map (
+      clk => clk_wiz_0_Clock_100,
+      probe_out0(0) => vio_1_probe_out2(0)
+    );
 xlconcat_0: component Clean_Imp_xlconcat_0_0
      port map (
       In0(0) => '0',
@@ -5523,6 +8015,45 @@ xlconcat_0: component Clean_Imp_xlconcat_0_0
     );
 zynq_ultra_ps_e_0: component Clean_Imp_zynq_ultra_ps_e_0_0
      port map (
+      maxigp1_araddr(39 downto 0) => S00_AXI_1_ARADDR(39 downto 0),
+      maxigp1_arburst(1 downto 0) => S00_AXI_1_ARBURST(1 downto 0),
+      maxigp1_arcache(3 downto 0) => S00_AXI_1_ARCACHE(3 downto 0),
+      maxigp1_arid(15 downto 0) => S00_AXI_1_ARID(15 downto 0),
+      maxigp1_arlen(7 downto 0) => S00_AXI_1_ARLEN(7 downto 0),
+      maxigp1_arlock => S00_AXI_1_ARLOCK,
+      maxigp1_arprot(2 downto 0) => S00_AXI_1_ARPROT(2 downto 0),
+      maxigp1_arqos(3 downto 0) => S00_AXI_1_ARQOS(3 downto 0),
+      maxigp1_arready => S00_AXI_1_ARREADY,
+      maxigp1_arsize(2 downto 0) => S00_AXI_1_ARSIZE(2 downto 0),
+      maxigp1_aruser(15 downto 0) => NLW_zynq_ultra_ps_e_0_maxigp1_aruser_UNCONNECTED(15 downto 0),
+      maxigp1_arvalid => S00_AXI_1_ARVALID,
+      maxigp1_awaddr(39 downto 0) => S00_AXI_1_AWADDR(39 downto 0),
+      maxigp1_awburst(1 downto 0) => S00_AXI_1_AWBURST(1 downto 0),
+      maxigp1_awcache(3 downto 0) => S00_AXI_1_AWCACHE(3 downto 0),
+      maxigp1_awid(15 downto 0) => S00_AXI_1_AWID(15 downto 0),
+      maxigp1_awlen(7 downto 0) => S00_AXI_1_AWLEN(7 downto 0),
+      maxigp1_awlock => S00_AXI_1_AWLOCK,
+      maxigp1_awprot(2 downto 0) => S00_AXI_1_AWPROT(2 downto 0),
+      maxigp1_awqos(3 downto 0) => S00_AXI_1_AWQOS(3 downto 0),
+      maxigp1_awready => S00_AXI_1_AWREADY,
+      maxigp1_awsize(2 downto 0) => S00_AXI_1_AWSIZE(2 downto 0),
+      maxigp1_awuser(15 downto 0) => NLW_zynq_ultra_ps_e_0_maxigp1_awuser_UNCONNECTED(15 downto 0),
+      maxigp1_awvalid => S00_AXI_1_AWVALID,
+      maxigp1_bid(15 downto 0) => S00_AXI_1_BID(15 downto 0),
+      maxigp1_bready => S00_AXI_1_BREADY,
+      maxigp1_bresp(1 downto 0) => S00_AXI_1_BRESP(1 downto 0),
+      maxigp1_bvalid => S00_AXI_1_BVALID,
+      maxigp1_rdata(63 downto 0) => S00_AXI_1_RDATA(63 downto 0),
+      maxigp1_rid(15 downto 0) => S00_AXI_1_RID(15 downto 0),
+      maxigp1_rlast => S00_AXI_1_RLAST,
+      maxigp1_rready => S00_AXI_1_RREADY,
+      maxigp1_rresp(1 downto 0) => S00_AXI_1_RRESP(1 downto 0),
+      maxigp1_rvalid => S00_AXI_1_RVALID,
+      maxigp1_wdata(63 downto 0) => S00_AXI_1_WDATA(63 downto 0),
+      maxigp1_wlast => S00_AXI_1_WLAST,
+      maxigp1_wready => S00_AXI_1_WREADY,
+      maxigp1_wstrb(7 downto 0) => S00_AXI_1_WSTRB(7 downto 0),
+      maxigp1_wvalid => S00_AXI_1_WVALID,
       maxigp2_araddr(39 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARADDR(39 downto 0),
       maxigp2_arburst(1 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARBURST(1 downto 0),
       maxigp2_arcache(3 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_ARCACHE(3 downto 0),
@@ -5551,18 +8082,19 @@ zynq_ultra_ps_e_0: component Clean_Imp_zynq_ultra_ps_e_0_0
       maxigp2_bready => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BREADY,
       maxigp2_bresp(1 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BRESP(1 downto 0),
       maxigp2_bvalid => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_BVALID,
-      maxigp2_rdata(31 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RDATA(31 downto 0),
+      maxigp2_rdata(63 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RDATA(63 downto 0),
       maxigp2_rid(15 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RID(15 downto 0),
       maxigp2_rlast => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RLAST,
       maxigp2_rready => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RREADY,
       maxigp2_rresp(1 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RRESP(1 downto 0),
       maxigp2_rvalid => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_RVALID,
-      maxigp2_wdata(31 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WDATA(31 downto 0),
+      maxigp2_wdata(63 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WDATA(63 downto 0),
       maxigp2_wlast => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WLAST,
       maxigp2_wready => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WREADY,
-      maxigp2_wstrb(3 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WSTRB(3 downto 0),
+      maxigp2_wstrb(7 downto 0) => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WSTRB(7 downto 0),
       maxigp2_wvalid => zynq_ultra_ps_e_0_M_AXI_HPM0_LPD_WVALID,
       maxihpm0_lpd_aclk => clk_wiz_0_Clock_100,
+      maxihpm1_fpd_aclk => clk_wiz_0_Clock_100,
       pl_clk0 => NLW_zynq_ultra_ps_e_0_pl_clk0_UNCONNECTED,
       pl_ps_irq0(1 downto 0) => xlconcat_0_dout(1 downto 0),
       pl_resetn0 => ext_reset_in_1,

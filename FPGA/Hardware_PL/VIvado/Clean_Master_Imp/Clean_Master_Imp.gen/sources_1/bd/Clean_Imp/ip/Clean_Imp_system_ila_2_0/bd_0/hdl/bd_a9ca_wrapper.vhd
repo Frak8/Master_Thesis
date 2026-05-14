@@ -39,16 +39,16 @@ entity bd_a9ca_wrapper is
     SLOT_0_AXI_bready : in STD_LOGIC;
     SLOT_0_AXI_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     SLOT_0_AXI_bvalid : in STD_LOGIC;
-    SLOT_0_AXI_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    SLOT_0_AXI_rdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     SLOT_0_AXI_rid : in STD_LOGIC_VECTOR ( 15 downto 0 );
     SLOT_0_AXI_rlast : in STD_LOGIC;
     SLOT_0_AXI_rready : in STD_LOGIC;
     SLOT_0_AXI_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     SLOT_0_AXI_rvalid : in STD_LOGIC;
-    SLOT_0_AXI_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    SLOT_0_AXI_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     SLOT_0_AXI_wlast : in STD_LOGIC;
     SLOT_0_AXI_wready : in STD_LOGIC;
-    SLOT_0_AXI_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    SLOT_0_AXI_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
     SLOT_0_AXI_wvalid : in STD_LOGIC;
     clk : in STD_LOGIC;
     resetn : in STD_LOGIC
@@ -88,16 +88,16 @@ architecture STRUCTURE of bd_a9ca_wrapper is
     SLOT_0_AXI_bready : in STD_LOGIC;
     SLOT_0_AXI_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     SLOT_0_AXI_bvalid : in STD_LOGIC;
-    SLOT_0_AXI_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    SLOT_0_AXI_rdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     SLOT_0_AXI_rid : in STD_LOGIC_VECTOR ( 15 downto 0 );
     SLOT_0_AXI_rlast : in STD_LOGIC;
     SLOT_0_AXI_rready : in STD_LOGIC;
     SLOT_0_AXI_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     SLOT_0_AXI_rvalid : in STD_LOGIC;
-    SLOT_0_AXI_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    SLOT_0_AXI_wdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     SLOT_0_AXI_wlast : in STD_LOGIC;
     SLOT_0_AXI_wready : in STD_LOGIC;
-    SLOT_0_AXI_wstrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    SLOT_0_AXI_wstrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
     SLOT_0_AXI_wvalid : in STD_LOGIC
   );
   end component bd_a9ca;
@@ -132,16 +132,16 @@ bd_a9ca_i: component bd_a9ca
       SLOT_0_AXI_bready => SLOT_0_AXI_bready,
       SLOT_0_AXI_bresp(1 downto 0) => SLOT_0_AXI_bresp(1 downto 0),
       SLOT_0_AXI_bvalid => SLOT_0_AXI_bvalid,
-      SLOT_0_AXI_rdata(31 downto 0) => SLOT_0_AXI_rdata(31 downto 0),
+      SLOT_0_AXI_rdata(63 downto 0) => SLOT_0_AXI_rdata(63 downto 0),
       SLOT_0_AXI_rid(15 downto 0) => SLOT_0_AXI_rid(15 downto 0),
       SLOT_0_AXI_rlast => SLOT_0_AXI_rlast,
       SLOT_0_AXI_rready => SLOT_0_AXI_rready,
       SLOT_0_AXI_rresp(1 downto 0) => SLOT_0_AXI_rresp(1 downto 0),
       SLOT_0_AXI_rvalid => SLOT_0_AXI_rvalid,
-      SLOT_0_AXI_wdata(31 downto 0) => SLOT_0_AXI_wdata(31 downto 0),
+      SLOT_0_AXI_wdata(63 downto 0) => SLOT_0_AXI_wdata(63 downto 0),
       SLOT_0_AXI_wlast => SLOT_0_AXI_wlast,
       SLOT_0_AXI_wready => SLOT_0_AXI_wready,
-      SLOT_0_AXI_wstrb(3 downto 0) => SLOT_0_AXI_wstrb(3 downto 0),
+      SLOT_0_AXI_wstrb(7 downto 0) => SLOT_0_AXI_wstrb(7 downto 0),
       SLOT_0_AXI_wvalid => SLOT_0_AXI_wvalid,
       clk => clk,
       resetn => resetn

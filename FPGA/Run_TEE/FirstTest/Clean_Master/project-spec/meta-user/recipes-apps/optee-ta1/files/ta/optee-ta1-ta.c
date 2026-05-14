@@ -2,7 +2,10 @@
 #include <tee_internal_api_extensions.h>
 
 #include <optee-ta1-ta.h>
+#include "cemprint.h"
 #include <cemlib.h>
+
+#define TEST_SOCKET_COUNT 4
 
 TEE_Result TA_CreateEntryPoint(void)
 {
@@ -37,10 +40,10 @@ void TA_CloseSessionEntryPoint(void *sess_ctx __unused)
 static TEE_Result start_transaction(uint32_t param_types,
 				    TEE_Param params[4] __unused)
 {
-	int fd = -1;
-	int fd2 = -1;
-	int fd3 = -1;
-	int fd4 = -1;
+	TEE_Result res = TEE_SUCCESS;
+	int fd[TEST_SOCKET_COUNT] = { -1, -1, -1, -1 };
+	void *tx0[TEST_SOCKET_COUNT] = { NULL };
+	uint32_t i = 0;
 
 	if (param_types != TEE_PARAM_TYPES(TEE_PARAM_TYPE_NONE,
 					   TEE_PARAM_TYPE_NONE,
@@ -48,44 +51,68 @@ static TEE_Result start_transaction(uint32_t param_types,
 					   TEE_PARAM_TYPE_NONE))
 		return TEE_ERROR_BAD_PARAMETERS;
 
-	IMSG("TA0: start transaction");
+	IMSG("TA1: start transaction");
 
-	fd = cem_socket(CEM_AF_INET, CEM_SOCK_STREAM, 0);
-	if (fd < 0) {
-		EMSG("TA1: cem_socket failed");
-		return TEE_ERROR_GENERIC;
+	for (i = 0; i < TEST_SOCKET_COUNT; i++) {
+		fd[i] = cem_socket(CEM_AF_INET, CEM_SOCK_STREAM, 0);
+		if (fd[i] < 0) {
+			EMSG("TA1: cem_socket failed i=%u", i);
+			res = TEE_ERROR_GENERIC;
+			goto out;
+		}
+
+		IMSG("TA1: cem_socket success i=%u fd=%d", i, fd[i]);
+
+		res = cem_register_buffers(fd[i]);
+		if (res != TEE_SUCCESS) {
+			EMSG("TA1: cem_register_buffers failed i=%u res=0x%x",
+			     i, res);
+			goto out;
+		}
+
+		IMSG("TA1: cem_register_buffers success i=%u fd=%d",
+		     i, fd[i]);
+
+		tx0[i] = cem_get_tx_buf(fd[i], 0);
+		if (!tx0[i]) {
+			EMSG("TA1: cem_get_tx_buf failed i=%u fd=%d",
+			     i, fd[i]);
+			res = TEE_ERROR_BAD_STATE;
+			goto out;
+		}
+
+		IMSG("TA1: tx0[%u]=%p", i, tx0[i]);
 	}
 
-	IMSG("TA0: cem_socket1 success");
+	CEM_DEBUG_WAIT_POINT("after 4 sockets registered");
 
-	fd2 = cem_socket(CEM_AF_INET, CEM_SOCK_STREAM, 0);
-	if (fd2 < 0) {
-		EMSG("TA1: cem_socket failed");
-		return TEE_ERROR_GENERIC;
+	for (i = 0; i < TEST_SOCKET_COUNT; i++) {
+		TEE_MemFill(tx0[i], 0x41 + i, 64);
+
+		IMSG("TA1: before cem_send socket_index=%u fd=%d", i, fd[i]);
+
+		res = cem_send(fd[i], 0, 0, 64);
+		if (res != TEE_SUCCESS) {
+			EMSG("TA1: cem_send failed i=%u res=0x%x", i, res);
+			goto out;
+		}
+
+		IMSG("TA1: after cem_send socket_index=%u fd=%d res=0x%x",
+		     i, fd[i], res);
 	}
 
-	IMSG("TA0: cem_socket2 success");	
+	CEM_DEBUG_WAIT_POINT("after 4 sends before close");
 
-		fd3 = cem_socket(CEM_AF_INET, CEM_SOCK_STREAM, 0);
-	if (fd3 < 0) {
-		EMSG("TA1: cem_socket failed");
-		return TEE_ERROR_GENERIC;
+out:
+	for (i = 0; i < TEST_SOCKET_COUNT; i++) {
+		if (fd[i] >= 0) {
+			cem_close(fd[i]);
+			fd[i] = -1;
+		}
 	}
 
-	IMSG("TA0: cem_socket3 success");	
-
-		fd4 = cem_socket(CEM_AF_INET, CEM_SOCK_STREAM, 0);
-	if (fd4 < 0) {
-		EMSG("TA1: cem_socket failed");
-		return TEE_ERROR_GENERIC;
-	}
-	IMSG("TA0: cem_socket4 success");	
-	cem_close(fd);
-	cem_close(fd2);
-	cem_close(fd3);
-	cem_close(fd4);
-	IMSG("TA1: transaction setup completed");
-	return TEE_SUCCESS;
+	IMSG("TA1: transaction completed res=0x%x", res);
+	return res;
 }
 
 TEE_Result TA_InvokeCommandEntryPoint(void *sess_ctx __unused,

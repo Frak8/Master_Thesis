@@ -66,7 +66,7 @@ Clean_Imp_auto_pc_0_sc::Clean_Imp_auto_pc_0_sc(const sc_core::sc_module_name& nm
     model_param_props.addLong("C_IGNORE_ID", "0");
     model_param_props.addLong("C_AXI_ID_WIDTH", "16");
     model_param_props.addLong("C_AXI_ADDR_WIDTH", "40");
-    model_param_props.addLong("C_AXI_DATA_WIDTH", "32");
+    model_param_props.addLong("C_AXI_DATA_WIDTH", "64");
     model_param_props.addLong("C_AXI_SUPPORTS_WRITE", "1");
     model_param_props.addLong("C_AXI_SUPPORTS_READ", "1");
     model_param_props.addLong("C_AXI_SUPPORTS_USER_SIGNALS", "0");

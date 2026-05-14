@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-| Date             : Sun May 10 22:57:04 2026
+| Date             : Thu May 14 20:50:39 2026
 | Host             : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 | Command          : report_power -file Clean_Imp_wrapper_power_routed.rpt -pb Clean_Imp_wrapper_power_summary_routed.pb -rpx Clean_Imp_wrapper_power_routed.rpx
 | Design           : Clean_Imp_wrapper
@@ -30,10 +30,10 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 3.587        |
+| Total On-Chip Power (W)  | 3.575        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 3.238        |
+| Dynamic (W)              | 3.227        |
 | Device Static (W)        | 0.348        |
 | Effective TJA (C/W)      | 2.4          |
 | Max Ambient (C)          | 91.6         |
@@ -52,24 +52,24 @@ Table of Contents
 +--------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
-| Clocks                   |     0.093 |       11 |       --- |             --- |
-| CLB Logic                |     0.071 |    73944 |       --- |             --- |
-|   LUT as Logic           |     0.039 |    18371 |     70560 |           26.04 |
-|   LUT as Distributed RAM |     0.016 |      850 |     28800 |            2.95 |
-|   LUT as Shift Register  |     0.008 |     3099 |     28800 |           10.76 |
-|   Register               |     0.006 |    39111 |    141120 |           27.71 |
-|   CARRY8                 |     0.001 |      459 |      8820 |            5.20 |
-|   Others                 |     0.000 |     2719 |       --- |             --- |
-|   F7/F8 Muxes            |     0.000 |      813 |     70560 |            1.15 |
-| Signals                  |     0.065 |    53854 |       --- |             --- |
-| Block RAM                |     0.058 |       78 |       216 |           36.11 |
+| Clocks                   |     0.095 |       11 |       --- |             --- |
+| CLB Logic                |     0.077 |    71366 |       --- |             --- |
+|   LUT as Logic           |     0.041 |    19170 |     70560 |           27.17 |
+|   LUT as Distributed RAM |     0.018 |      886 |     28800 |            3.08 |
+|   LUT as Shift Register  |     0.010 |     2301 |     28800 |            7.99 |
+|   Register               |     0.007 |    37487 |    141120 |           26.56 |
+|   CARRY8                 |     0.001 |      443 |      8820 |            5.02 |
+|   Others                 |     0.000 |     2869 |       --- |             --- |
+|   F7/F8 Muxes            |     0.000 |      411 |     70560 |            0.58 |
+| Signals                  |     0.064 |    52557 |       --- |             --- |
+| Block RAM                |     0.038 |       51 |       216 |           23.61 |
 | MMCM                     |     0.114 |        0 |       --- |             --- |
 | I/O                      |     0.016 |       19 |       252 |            7.54 |
-| PS8                      |     2.821 |        1 |       --- |             --- |
+| PS8                      |     2.823 |        1 |       --- |             --- |
 | Static Power             |     0.348 |          |           |                 |
 |   PS Static              |     0.105 |          |           |                 |
-|   PL Static              |     0.244 |          |           |                 |
-| Total                    |     3.587 |          |           |                 |
+|   PL Static              |     0.243 |          |           |                 |
+| Total                    |     3.575 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -79,9 +79,9 @@ Table of Contents
 +-----------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source          | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint          |       0.850 |     0.392 |       0.331 |      0.061 |       NA    | Unspecified | NA         |
+| Vccint          |       0.850 |     0.379 |       0.318 |      0.061 |       NA    | Unspecified | NA         |
 | Vccint_io       |       0.850 |     0.036 |       0.008 |      0.028 |       NA    | Unspecified | NA         |
-| Vccbram         |       0.850 |     0.009 |       0.008 |      0.001 |       NA    | Unspecified | NA         |
+| Vccbram         |       0.850 |     0.006 |       0.005 |      0.001 |       NA    | Unspecified | NA         |
 | Vccaux          |       1.800 |     0.110 |       0.063 |      0.047 |       NA    | Unspecified | NA         |
 | Vccaux_io       |       1.800 |     0.029 |       0.003 |      0.025 |       NA    | Unspecified | NA         |
 | Vcco33          |       3.300 |     0.007 |       0.000 |      0.007 |       NA    | Unspecified | NA         |
@@ -92,7 +92,7 @@ Table of Contents
 | Vcco12          |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco10          |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccadc          |       1.800 |     0.008 |       0.000 |      0.008 |       NA    | Unspecified | NA         |
-| VCC_PSINTFP     |       0.850 |     1.099 |       1.059 |      0.040 |       NA    | Unspecified | NA         |
+| VCC_PSINTFP     |       0.850 |     1.101 |       1.062 |      0.040 |       NA    | Unspecified | NA         |
 | VCC_PSINTLP     |       0.850 |     0.256 |       0.248 |      0.008 |       NA    | Unspecified | NA         |
 | VPS_MGTRAVCC    |       0.850 |     0.119 |       0.118 |      0.001 |       NA    | Unspecified | NA         |
 | VCC_PSINTFP_DDR |       0.850 |     0.821 |       0.816 |      0.005 |       NA    | Unspecified | NA         |
@@ -168,40 +168,40 @@ Table of Contents
 +-----------------------------+-----------+
 | Name                        | Power (W) |
 +-----------------------------+-----------+
-| Clean_Imp_wrapper           |     3.238 |
-|   Clean_Imp_i               |     3.235 |
-|     AXI_LITE_CEM_0          |     0.013 |
-|       U0                    |     0.013 |
+| Clean_Imp_wrapper           |     3.227 |
+|   Clean_Imp_i               |     3.223 |
 |     Clock_reset             |     0.117 |
 |       clk_wiz_0             |     0.117 |
-|     MAC_UNIT                |     0.057 |
-|       axi_ethernet_0        |     0.049 |
+|     MAC_UNIT                |     0.059 |
+|       axi_ethernet_0        |     0.052 |
 |       axis_interconnect_0   |     0.002 |
 |       axis_register_slice_0 |     0.001 |
 |       fifo_generator_0      |     0.002 |
 |     axi_dma_0               |     0.005 |
 |       U0                    |     0.005 |
 |     axi_interconnect_0      |     0.005 |
+|       s00_couplers          |     0.004 |
+|     axi_interconnect_1      |     0.006 |
 |       s00_couplers          |     0.005 |
 |     fifo_generator_0        |     0.002 |
 |       U0                    |     0.002 |
-|     my_stack_block          |     0.115 |
-|       ARP                   |     0.014 |
-|       ICMP                  |     0.021 |
-|       IP_Handler            |     0.048 |
-|       IP_Merge              |     0.003 |
-|       Mac_Encode            |     0.020 |
+|     my_stack_block          |     0.125 |
+|       ARP                   |     0.013 |
+|       ICMP                  |     0.026 |
+|       IP_Handler            |     0.046 |
+|       IP_Merge              |     0.004 |
+|       Mac_Encode            |     0.026 |
 |       UDP                   |     0.009 |
 |     smartconnect_0          |     0.014 |
 |       inst                  |     0.014 |
-|     system_ila_0            |     0.054 |
-|       U0                    |     0.054 |
+|     system_ila_0            |     0.027 |
+|       U0                    |     0.027 |
 |     system_ila_1            |     0.007 |
 |       U0                    |     0.007 |
-|     system_ila_2            |     0.023 |
-|       U0                    |     0.023 |
-|     zynq_ultra_ps_e_0       |     2.823 |
-|       U0                    |     2.823 |
+|     system_ila_2            |     0.026 |
+|       U0                    |     0.026 |
+|     zynq_ultra_ps_e_0       |     2.826 |
+|       U0                    |     2.826 |
 |   dbg_hub                   |     0.002 |
 |     inst                    |     0.002 |
 |       BSCANID.u_xsdbm_id    |     0.002 |

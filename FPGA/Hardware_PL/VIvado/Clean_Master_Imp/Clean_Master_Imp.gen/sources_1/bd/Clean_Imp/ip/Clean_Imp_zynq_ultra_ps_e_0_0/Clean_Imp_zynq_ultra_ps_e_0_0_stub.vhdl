@@ -2,7 +2,7 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Wed May  6 13:31:22 2026
+-- Date        : Thu May 14 18:20:30 2026
 -- Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 -- Command     : write_vhdl -force -mode synth_stub
 --               /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_zynq_ultra_ps_e_0_0/Clean_Imp_zynq_ultra_ps_e_0_0_stub.vhdl
@@ -15,6 +15,46 @@ use IEEE.STD_LOGIC_1164.ALL;
 
 entity Clean_Imp_zynq_ultra_ps_e_0_0 is
   Port ( 
+    maxihpm1_fpd_aclk : in STD_LOGIC;
+    maxigp1_awid : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    maxigp1_awaddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    maxigp1_awlen : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    maxigp1_awsize : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    maxigp1_awburst : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    maxigp1_awlock : out STD_LOGIC;
+    maxigp1_awcache : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    maxigp1_awprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    maxigp1_awvalid : out STD_LOGIC;
+    maxigp1_awuser : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    maxigp1_awready : in STD_LOGIC;
+    maxigp1_wdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    maxigp1_wstrb : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    maxigp1_wlast : out STD_LOGIC;
+    maxigp1_wvalid : out STD_LOGIC;
+    maxigp1_wready : in STD_LOGIC;
+    maxigp1_bid : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    maxigp1_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    maxigp1_bvalid : in STD_LOGIC;
+    maxigp1_bready : out STD_LOGIC;
+    maxigp1_arid : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    maxigp1_araddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    maxigp1_arlen : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    maxigp1_arsize : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    maxigp1_arburst : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    maxigp1_arlock : out STD_LOGIC;
+    maxigp1_arcache : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    maxigp1_arprot : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    maxigp1_arvalid : out STD_LOGIC;
+    maxigp1_aruser : out STD_LOGIC_VECTOR ( 15 downto 0 );
+    maxigp1_arready : in STD_LOGIC;
+    maxigp1_rid : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    maxigp1_rdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
+    maxigp1_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    maxigp1_rlast : in STD_LOGIC;
+    maxigp1_rvalid : in STD_LOGIC;
+    maxigp1_rready : out STD_LOGIC;
+    maxigp1_awqos : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    maxigp1_arqos : out STD_LOGIC_VECTOR ( 3 downto 0 );
     maxihpm0_lpd_aclk : in STD_LOGIC;
     maxigp2_awid : out STD_LOGIC_VECTOR ( 15 downto 0 );
     maxigp2_awaddr : out STD_LOGIC_VECTOR ( 39 downto 0 );
@@ -27,8 +67,8 @@ entity Clean_Imp_zynq_ultra_ps_e_0_0 is
     maxigp2_awvalid : out STD_LOGIC;
     maxigp2_awuser : out STD_LOGIC_VECTOR ( 15 downto 0 );
     maxigp2_awready : in STD_LOGIC;
-    maxigp2_wdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
-    maxigp2_wstrb : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    maxigp2_wdata : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    maxigp2_wstrb : out STD_LOGIC_VECTOR ( 7 downto 0 );
     maxigp2_wlast : out STD_LOGIC;
     maxigp2_wvalid : out STD_LOGIC;
     maxigp2_wready : in STD_LOGIC;
@@ -48,7 +88,7 @@ entity Clean_Imp_zynq_ultra_ps_e_0_0 is
     maxigp2_aruser : out STD_LOGIC_VECTOR ( 15 downto 0 );
     maxigp2_arready : in STD_LOGIC;
     maxigp2_rid : in STD_LOGIC_VECTOR ( 15 downto 0 );
-    maxigp2_rdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    maxigp2_rdata : in STD_LOGIC_VECTOR ( 63 downto 0 );
     maxigp2_rresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     maxigp2_rlast : in STD_LOGIC;
     maxigp2_rvalid : in STD_LOGIC;
@@ -106,7 +146,7 @@ architecture stub of Clean_Imp_zynq_ultra_ps_e_0_0 is
 attribute syn_black_box : boolean;
 attribute black_box_pad_pin : string;
 attribute syn_black_box of stub : architecture is true;
-attribute black_box_pad_pin of stub : architecture is "maxihpm0_lpd_aclk,maxigp2_awid[15:0],maxigp2_awaddr[39:0],maxigp2_awlen[7:0],maxigp2_awsize[2:0],maxigp2_awburst[1:0],maxigp2_awlock,maxigp2_awcache[3:0],maxigp2_awprot[2:0],maxigp2_awvalid,maxigp2_awuser[15:0],maxigp2_awready,maxigp2_wdata[31:0],maxigp2_wstrb[3:0],maxigp2_wlast,maxigp2_wvalid,maxigp2_wready,maxigp2_bid[15:0],maxigp2_bresp[1:0],maxigp2_bvalid,maxigp2_bready,maxigp2_arid[15:0],maxigp2_araddr[39:0],maxigp2_arlen[7:0],maxigp2_arsize[2:0],maxigp2_arburst[1:0],maxigp2_arlock,maxigp2_arcache[3:0],maxigp2_arprot[2:0],maxigp2_arvalid,maxigp2_aruser[15:0],maxigp2_arready,maxigp2_rid[15:0],maxigp2_rdata[31:0],maxigp2_rresp[1:0],maxigp2_rlast,maxigp2_rvalid,maxigp2_rready,maxigp2_awqos[3:0],maxigp2_arqos[3:0],saxihpc0_fpd_aclk,saxigp0_aruser,saxigp0_awuser,saxigp0_awid[5:0],saxigp0_awaddr[48:0],saxigp0_awlen[7:0],saxigp0_awsize[2:0],saxigp0_awburst[1:0],saxigp0_awlock,saxigp0_awcache[3:0],saxigp0_awprot[2:0],saxigp0_awvalid,saxigp0_awready,saxigp0_wdata[63:0],saxigp0_wstrb[7:0],saxigp0_wlast,saxigp0_wvalid,saxigp0_wready,saxigp0_bid[5:0],saxigp0_bresp[1:0],saxigp0_bvalid,saxigp0_bready,saxigp0_arid[5:0],saxigp0_araddr[48:0],saxigp0_arlen[7:0],saxigp0_arsize[2:0],saxigp0_arburst[1:0],saxigp0_arlock,saxigp0_arcache[3:0],saxigp0_arprot[2:0],saxigp0_arvalid,saxigp0_arready,saxigp0_rid[5:0],saxigp0_rdata[63:0],saxigp0_rresp[1:0],saxigp0_rlast,saxigp0_rvalid,saxigp0_rready,saxigp0_awqos[3:0],saxigp0_arqos[3:0],pl_ps_irq0[1:0],pl_resetn0,pl_clk0";
+attribute black_box_pad_pin of stub : architecture is "maxihpm1_fpd_aclk,maxigp1_awid[15:0],maxigp1_awaddr[39:0],maxigp1_awlen[7:0],maxigp1_awsize[2:0],maxigp1_awburst[1:0],maxigp1_awlock,maxigp1_awcache[3:0],maxigp1_awprot[2:0],maxigp1_awvalid,maxigp1_awuser[15:0],maxigp1_awready,maxigp1_wdata[63:0],maxigp1_wstrb[7:0],maxigp1_wlast,maxigp1_wvalid,maxigp1_wready,maxigp1_bid[15:0],maxigp1_bresp[1:0],maxigp1_bvalid,maxigp1_bready,maxigp1_arid[15:0],maxigp1_araddr[39:0],maxigp1_arlen[7:0],maxigp1_arsize[2:0],maxigp1_arburst[1:0],maxigp1_arlock,maxigp1_arcache[3:0],maxigp1_arprot[2:0],maxigp1_arvalid,maxigp1_aruser[15:0],maxigp1_arready,maxigp1_rid[15:0],maxigp1_rdata[63:0],maxigp1_rresp[1:0],maxigp1_rlast,maxigp1_rvalid,maxigp1_rready,maxigp1_awqos[3:0],maxigp1_arqos[3:0],maxihpm0_lpd_aclk,maxigp2_awid[15:0],maxigp2_awaddr[39:0],maxigp2_awlen[7:0],maxigp2_awsize[2:0],maxigp2_awburst[1:0],maxigp2_awlock,maxigp2_awcache[3:0],maxigp2_awprot[2:0],maxigp2_awvalid,maxigp2_awuser[15:0],maxigp2_awready,maxigp2_wdata[63:0],maxigp2_wstrb[7:0],maxigp2_wlast,maxigp2_wvalid,maxigp2_wready,maxigp2_bid[15:0],maxigp2_bresp[1:0],maxigp2_bvalid,maxigp2_bready,maxigp2_arid[15:0],maxigp2_araddr[39:0],maxigp2_arlen[7:0],maxigp2_arsize[2:0],maxigp2_arburst[1:0],maxigp2_arlock,maxigp2_arcache[3:0],maxigp2_arprot[2:0],maxigp2_arvalid,maxigp2_aruser[15:0],maxigp2_arready,maxigp2_rid[15:0],maxigp2_rdata[63:0],maxigp2_rresp[1:0],maxigp2_rlast,maxigp2_rvalid,maxigp2_rready,maxigp2_awqos[3:0],maxigp2_arqos[3:0],saxihpc0_fpd_aclk,saxigp0_aruser,saxigp0_awuser,saxigp0_awid[5:0],saxigp0_awaddr[48:0],saxigp0_awlen[7:0],saxigp0_awsize[2:0],saxigp0_awburst[1:0],saxigp0_awlock,saxigp0_awcache[3:0],saxigp0_awprot[2:0],saxigp0_awvalid,saxigp0_awready,saxigp0_wdata[63:0],saxigp0_wstrb[7:0],saxigp0_wlast,saxigp0_wvalid,saxigp0_wready,saxigp0_bid[5:0],saxigp0_bresp[1:0],saxigp0_bvalid,saxigp0_bready,saxigp0_arid[5:0],saxigp0_araddr[48:0],saxigp0_arlen[7:0],saxigp0_arsize[2:0],saxigp0_arburst[1:0],saxigp0_arlock,saxigp0_arcache[3:0],saxigp0_arprot[2:0],saxigp0_arvalid,saxigp0_arready,saxigp0_rid[5:0],saxigp0_rdata[63:0],saxigp0_rresp[1:0],saxigp0_rlast,saxigp0_rvalid,saxigp0_rready,saxigp0_awqos[3:0],saxigp0_arqos[3:0],pl_ps_irq0[1:0],pl_resetn0,pl_clk0";
 attribute x_core_info : string;
 attribute x_core_info of stub : architecture is "zynq_ultra_ps_e_v3_5_3_zynq_ultra_ps_e,Vivado 2024.1";
 begin

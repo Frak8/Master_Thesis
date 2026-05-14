@@ -2,10 +2,10 @@
 // Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-// Date        : Sun May 10 22:48:42 2026
+// Date        : Wed May 13 23:45:29 2026
 // Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
-// Command     : write_verilog -force -mode synth_stub
-//               /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_system_ila_2_0/Clean_Imp_system_ila_2_0_stub.v
+// Command     : write_verilog -force -mode synth_stub -rename_top Clean_Imp_system_ila_2_0 -prefix
+//               Clean_Imp_system_ila_2_0_ Clean_Imp_system_ila_2_0_stub.v
 // Design      : Clean_Imp_system_ila_2_0
 // Purpose     : Stub declaration of top-level module interface
 // Device      : xczu3eg-sfvc784-1-i
@@ -25,7 +25,7 @@ module Clean_Imp_system_ila_2_0(clk, SLOT_0_AXI_awid, SLOT_0_AXI_awaddr,
   SLOT_0_AXI_arcache, SLOT_0_AXI_arprot, SLOT_0_AXI_arqos, SLOT_0_AXI_aruser, 
   SLOT_0_AXI_arvalid, SLOT_0_AXI_arready, SLOT_0_AXI_rid, SLOT_0_AXI_rdata, 
   SLOT_0_AXI_rresp, SLOT_0_AXI_rlast, SLOT_0_AXI_rvalid, SLOT_0_AXI_rready, resetn)
-/* synthesis syn_black_box black_box_pad_pin="SLOT_0_AXI_awid[15:0],SLOT_0_AXI_awaddr[39:0],SLOT_0_AXI_awlen[7:0],SLOT_0_AXI_awsize[2:0],SLOT_0_AXI_awburst[1:0],SLOT_0_AXI_awlock[0:0],SLOT_0_AXI_awcache[3:0],SLOT_0_AXI_awprot[2:0],SLOT_0_AXI_awqos[3:0],SLOT_0_AXI_awuser[15:0],SLOT_0_AXI_awvalid,SLOT_0_AXI_awready,SLOT_0_AXI_wdata[31:0],SLOT_0_AXI_wstrb[3:0],SLOT_0_AXI_wlast,SLOT_0_AXI_wvalid,SLOT_0_AXI_wready,SLOT_0_AXI_bid[15:0],SLOT_0_AXI_bresp[1:0],SLOT_0_AXI_bvalid,SLOT_0_AXI_bready,SLOT_0_AXI_arid[15:0],SLOT_0_AXI_araddr[39:0],SLOT_0_AXI_arlen[7:0],SLOT_0_AXI_arsize[2:0],SLOT_0_AXI_arburst[1:0],SLOT_0_AXI_arlock[0:0],SLOT_0_AXI_arcache[3:0],SLOT_0_AXI_arprot[2:0],SLOT_0_AXI_arqos[3:0],SLOT_0_AXI_aruser[15:0],SLOT_0_AXI_arvalid,SLOT_0_AXI_arready,SLOT_0_AXI_rid[15:0],SLOT_0_AXI_rdata[31:0],SLOT_0_AXI_rresp[1:0],SLOT_0_AXI_rlast,SLOT_0_AXI_rvalid,SLOT_0_AXI_rready,resetn" */
+/* synthesis syn_black_box black_box_pad_pin="SLOT_0_AXI_awid[15:0],SLOT_0_AXI_awaddr[39:0],SLOT_0_AXI_awlen[7:0],SLOT_0_AXI_awsize[2:0],SLOT_0_AXI_awburst[1:0],SLOT_0_AXI_awlock[0:0],SLOT_0_AXI_awcache[3:0],SLOT_0_AXI_awprot[2:0],SLOT_0_AXI_awqos[3:0],SLOT_0_AXI_awuser[15:0],SLOT_0_AXI_awvalid,SLOT_0_AXI_awready,SLOT_0_AXI_wdata[63:0],SLOT_0_AXI_wstrb[7:0],SLOT_0_AXI_wlast,SLOT_0_AXI_wvalid,SLOT_0_AXI_wready,SLOT_0_AXI_bid[15:0],SLOT_0_AXI_bresp[1:0],SLOT_0_AXI_bvalid,SLOT_0_AXI_bready,SLOT_0_AXI_arid[15:0],SLOT_0_AXI_araddr[39:0],SLOT_0_AXI_arlen[7:0],SLOT_0_AXI_arsize[2:0],SLOT_0_AXI_arburst[1:0],SLOT_0_AXI_arlock[0:0],SLOT_0_AXI_arcache[3:0],SLOT_0_AXI_arprot[2:0],SLOT_0_AXI_arqos[3:0],SLOT_0_AXI_aruser[15:0],SLOT_0_AXI_arvalid,SLOT_0_AXI_arready,SLOT_0_AXI_rid[15:0],SLOT_0_AXI_rdata[63:0],SLOT_0_AXI_rresp[1:0],SLOT_0_AXI_rlast,SLOT_0_AXI_rvalid,SLOT_0_AXI_rready,resetn" */
 /* synthesis syn_force_seq_prim="clk" */;
   input clk /* synthesis syn_isclock = 1 */;
   input [15:0]SLOT_0_AXI_awid;
@@ -40,8 +40,8 @@ module Clean_Imp_system_ila_2_0(clk, SLOT_0_AXI_awid, SLOT_0_AXI_awaddr,
   input [15:0]SLOT_0_AXI_awuser;
   input SLOT_0_AXI_awvalid;
   input SLOT_0_AXI_awready;
-  input [31:0]SLOT_0_AXI_wdata;
-  input [3:0]SLOT_0_AXI_wstrb;
+  input [63:0]SLOT_0_AXI_wdata;
+  input [7:0]SLOT_0_AXI_wstrb;
   input SLOT_0_AXI_wlast;
   input SLOT_0_AXI_wvalid;
   input SLOT_0_AXI_wready;
@@ -62,7 +62,7 @@ module Clean_Imp_system_ila_2_0(clk, SLOT_0_AXI_awid, SLOT_0_AXI_awaddr,
   input SLOT_0_AXI_arvalid;
   input SLOT_0_AXI_arready;
   input [15:0]SLOT_0_AXI_rid;
-  input [31:0]SLOT_0_AXI_rdata;
+  input [63:0]SLOT_0_AXI_rdata;
   input [1:0]SLOT_0_AXI_rresp;
   input SLOT_0_AXI_rlast;
   input SLOT_0_AXI_rvalid;

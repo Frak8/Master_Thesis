@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xCC0F4676DD750B67",
+      "boundary_crc": "0xDF8794A367A2813D",
       "design_src": "SBD",
       "device": "xczu3eg-sfvc784-1-i",
       "name": "bd_a9ca",
@@ -47,7 +47,7 @@
             "value_src": "default"
           },
           "DATA_WIDTH": {
-            "value": "32",
+            "value": "64",
             "value_src": "default"
           },
           "FREQ_HZ": {
@@ -348,7 +348,7 @@
             "value": "0"
           },
           "C_PROBE26_WIDTH": {
-            "value": "32"
+            "value": "64"
           },
           "C_PROBE27_TYPE": {
             "value": "0"
@@ -366,7 +366,7 @@
             "value": "0"
           },
           "C_PROBE29_WIDTH": {
-            "value": "32"
+            "value": "64"
           },
           "C_PROBE2_TYPE": {
             "value": "0"
@@ -378,7 +378,7 @@
             "value": "0"
           },
           "C_PROBE30_WIDTH": {
-            "value": "4"
+            "value": "8"
           },
           "C_PROBE31_TYPE": {
             "value": "0"
@@ -507,7 +507,7 @@
             "value": "1"
           },
           "C_SLOT_0_AXI_DATA_WIDTH": {
-            "value": "32"
+            "value": "64"
           },
           "C_SLOT_0_AXI_ID_WIDTH": {
             "value": "16"

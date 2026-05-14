@@ -129,23 +129,47 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_s
 # IP: bd/Clean_Imp/ip/Clean_Imp_vio_0_2/Clean_Imp_vio_0_2.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_vio_0_2 || ORIG_REF_NAME==Clean_Imp_vio_0_2} -quiet] -quiet
 
-# IP: bd/Clean_Imp/ip/Clean_Imp_AXI_LITE_CEM_0_0/Clean_Imp_AXI_LITE_CEM_0_0.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_AXI_LITE_CEM_0_0 || ORIG_REF_NAME==Clean_Imp_AXI_LITE_CEM_0_0} -quiet] -quiet
-
 # IP: bd/Clean_Imp/ip/Clean_Imp_system_ila_0_3/Clean_Imp_system_ila_0_3.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_system_ila_0_3 || ORIG_REF_NAME==Clean_Imp_system_ila_0_3} -quiet] -quiet
 
 # IP: bd/Clean_Imp/ip/Clean_Imp_system_ila_2_0/Clean_Imp_system_ila_2_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_system_ila_2_0 || ORIG_REF_NAME==Clean_Imp_system_ila_2_0} -quiet] -quiet
 
-# IP: bd/Clean_Imp/ip/Clean_Imp_s_arb_req_suppress_concat_122/Clean_Imp_s_arb_req_suppress_concat_122.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_s_arb_req_suppress_concat_122 || ORIG_REF_NAME==Clean_Imp_s_arb_req_suppress_concat_122} -quiet] -quiet
+# IP: bd/Clean_Imp/ip/Clean_Imp_vio_1_0/Clean_Imp_vio_1_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_vio_1_0 || ORIG_REF_NAME==Clean_Imp_vio_1_0} -quiet] -quiet
 
-# IP: bd/Clean_Imp/ip/Clean_Imp_s00_regslice_122/Clean_Imp_s00_regslice_122.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_s00_regslice_122 || ORIG_REF_NAME==Clean_Imp_s00_regslice_122} -quiet] -quiet
+# IP: bd/Clean_Imp/ip/Clean_Imp_blk_mem_gen_0_0/Clean_Imp_blk_mem_gen_0_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_blk_mem_gen_0_0 || ORIG_REF_NAME==Clean_Imp_blk_mem_gen_0_0} -quiet] -quiet
 
-# IP: bd/Clean_Imp/ip/Clean_Imp_s01_regslice_122/Clean_Imp_s01_regslice_122.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_s01_regslice_122 || ORIG_REF_NAME==Clean_Imp_s01_regslice_122} -quiet] -quiet
+# IP: bd/Clean_Imp/ip/Clean_Imp_axi_bram_ctrl_0_0/Clean_Imp_axi_bram_ctrl_0_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_axi_bram_ctrl_0_0 || ORIG_REF_NAME==Clean_Imp_axi_bram_ctrl_0_0} -quiet] -quiet
+
+# IP: bd/Clean_Imp/ip/Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0/Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0 || ORIG_REF_NAME==Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0} -quiet] -quiet
+
+# IP: bd/Clean_Imp/ip/Clean_Imp_fifo_generator_1_0/Clean_Imp_fifo_generator_1_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_fifo_generator_1_0 || ORIG_REF_NAME==Clean_Imp_fifo_generator_1_0} -quiet] -quiet
+
+# IP: bd/Clean_Imp/ip/Clean_Imp_xbar_7/Clean_Imp_xbar_7.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_xbar_7 || ORIG_REF_NAME==Clean_Imp_xbar_7} -quiet] -quiet
+
+# IP: bd/Clean_Imp/ip/Clean_Imp_xbar_6/Clean_Imp_xbar_6.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_xbar_6 || ORIG_REF_NAME==Clean_Imp_xbar_6} -quiet] -quiet
+
+# IP: bd/Clean_Imp/ip/Clean_Imp_axi_interconnect_1_0/Clean_Imp_axi_interconnect_1_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_axi_interconnect_1_0 || ORIG_REF_NAME==Clean_Imp_axi_interconnect_1_0} -quiet] -quiet
+
+# IP: bd/Clean_Imp/ip/Clean_Imp_axi_bram_ctrl_0_1/Clean_Imp_axi_bram_ctrl_0_1.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_axi_bram_ctrl_0_1 || ORIG_REF_NAME==Clean_Imp_axi_bram_ctrl_0_1} -quiet] -quiet
+
+# IP: bd/Clean_Imp/ip/Clean_Imp_s_arb_req_suppress_concat_30/Clean_Imp_s_arb_req_suppress_concat_30.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_s_arb_req_suppress_concat_30 || ORIG_REF_NAME==Clean_Imp_s_arb_req_suppress_concat_30} -quiet] -quiet
+
+# IP: bd/Clean_Imp/ip/Clean_Imp_s00_regslice_30/Clean_Imp_s00_regslice_30.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_s00_regslice_30 || ORIG_REF_NAME==Clean_Imp_s00_regslice_30} -quiet] -quiet
+
+# IP: bd/Clean_Imp/ip/Clean_Imp_s01_regslice_30/Clean_Imp_s01_regslice_30.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_s01_regslice_30 || ORIG_REF_NAME==Clean_Imp_s01_regslice_30} -quiet] -quiet
 
 # IP: bd/Clean_Imp/ip/Clean_Imp_auto_ss_slidr_0/Clean_Imp_auto_ss_slidr_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_auto_ss_slidr_0 || ORIG_REF_NAME==Clean_Imp_auto_ss_slidr_0} -quiet] -quiet
@@ -153,16 +177,25 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_a
 # IP: bd/Clean_Imp/ip/Clean_Imp_auto_pc_0/Clean_Imp_auto_pc_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_auto_pc_0 || ORIG_REF_NAME==Clean_Imp_auto_pc_0} -quiet] -quiet
 
-# IP: bd/Clean_Imp/ip/Clean_Imp_s_arb_req_suppress_concat_123/Clean_Imp_s_arb_req_suppress_concat_123.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_s_arb_req_suppress_concat_123 || ORIG_REF_NAME==Clean_Imp_s_arb_req_suppress_concat_123} -quiet] -quiet
+# IP: bd/Clean_Imp/ip/Clean_Imp_auto_ds_0/Clean_Imp_auto_ds_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_auto_ds_0 || ORIG_REF_NAME==Clean_Imp_auto_ds_0} -quiet] -quiet
 
-# IP: bd/Clean_Imp/ip/Clean_Imp_s00_regslice_123/Clean_Imp_s00_regslice_123.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_s00_regslice_123 || ORIG_REF_NAME==Clean_Imp_s00_regslice_123} -quiet] -quiet
+# IP: bd/Clean_Imp/ip/Clean_Imp_s_arb_req_suppress_concat_31/Clean_Imp_s_arb_req_suppress_concat_31.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_s_arb_req_suppress_concat_31 || ORIG_REF_NAME==Clean_Imp_s_arb_req_suppress_concat_31} -quiet] -quiet
 
-# IP: bd/Clean_Imp/ip/Clean_Imp_s01_regslice_123/Clean_Imp_s01_regslice_123.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_s01_regslice_123 || ORIG_REF_NAME==Clean_Imp_s01_regslice_123} -quiet] -quiet
+# IP: bd/Clean_Imp/ip/Clean_Imp_s00_regslice_31/Clean_Imp_s00_regslice_31.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_s00_regslice_31 || ORIG_REF_NAME==Clean_Imp_s00_regslice_31} -quiet] -quiet
+
+# IP: bd/Clean_Imp/ip/Clean_Imp_s01_regslice_31/Clean_Imp_s01_regslice_31.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_s01_regslice_31 || ORIG_REF_NAME==Clean_Imp_s01_regslice_31} -quiet] -quiet
 
 # IP: bd/Clean_Imp/ip/Clean_Imp_m00_regslice_0/Clean_Imp_m00_regslice_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_m00_regslice_0 || ORIG_REF_NAME==Clean_Imp_m00_regslice_0} -quiet] -quiet
+
+# IP: bd/Clean_Imp/ip/Clean_Imp_auto_ds_1/Clean_Imp_auto_ds_1.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_auto_ds_1 || ORIG_REF_NAME==Clean_Imp_auto_ds_1} -quiet] -quiet
+
+# IP: bd/Clean_Imp/ip/Clean_Imp_auto_pc_1/Clean_Imp_auto_pc_1.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Clean_Imp_auto_pc_1 || ORIG_REF_NAME==Clean_Imp_auto_pc_1} -quiet] -quiet
 
 # XDC: /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/Clean_Imp_ooc.xdc

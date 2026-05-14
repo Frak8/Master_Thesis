@@ -80,8 +80,8 @@ module Clean_Imp_auto_pc_0 (
   input bit [3 : 0] s_axi_awqos,
   input bit_as_bool s_axi_awvalid,
   output bit_as_bool s_axi_awready,
-  input bit [31 : 0] s_axi_wdata,
-  input bit [3 : 0] s_axi_wstrb,
+  input bit [63 : 0] s_axi_wdata,
+  input bit [7 : 0] s_axi_wstrb,
   input bit_as_bool s_axi_wlast,
   input bit_as_bool s_axi_wvalid,
   output bit_as_bool s_axi_wready,
@@ -102,7 +102,7 @@ module Clean_Imp_auto_pc_0 (
   input bit_as_bool s_axi_arvalid,
   output bit_as_bool s_axi_arready,
   output bit [15 : 0] s_axi_rid,
-  output bit [31 : 0] s_axi_rdata,
+  output bit [63 : 0] s_axi_rdata,
   output bit [1 : 0] s_axi_rresp,
   output bit_as_bool s_axi_rlast,
   output bit_as_bool s_axi_rvalid,
@@ -111,8 +111,8 @@ module Clean_Imp_auto_pc_0 (
   output bit [2 : 0] m_axi_awprot,
   output bit_as_bool m_axi_awvalid,
   input bit_as_bool m_axi_awready,
-  output bit [31 : 0] m_axi_wdata,
-  output bit [3 : 0] m_axi_wstrb,
+  output bit [63 : 0] m_axi_wdata,
+  output bit [7 : 0] m_axi_wstrb,
   output bit_as_bool m_axi_wvalid,
   input bit_as_bool m_axi_wready,
   input bit [1 : 0] m_axi_bresp,
@@ -122,7 +122,7 @@ module Clean_Imp_auto_pc_0 (
   output bit [2 : 0] m_axi_arprot,
   output bit_as_bool m_axi_arvalid,
   input bit_as_bool m_axi_arready,
-  input bit [31 : 0] m_axi_rdata,
+  input bit [63 : 0] m_axi_rdata,
   input bit [1 : 0] m_axi_rresp,
   input bit_as_bool m_axi_rvalid,
   output bit_as_bool m_axi_rready
@@ -149,8 +149,8 @@ module Clean_Imp_auto_pc_0 (aclk,aresetn,s_axi_awid,s_axi_awaddr,s_axi_awlen,s_a
   input bit [3 : 0] s_axi_awqos;
   input bit s_axi_awvalid;
   output wire s_axi_awready;
-  input bit [31 : 0] s_axi_wdata;
-  input bit [3 : 0] s_axi_wstrb;
+  input bit [63 : 0] s_axi_wdata;
+  input bit [7 : 0] s_axi_wstrb;
   input bit s_axi_wlast;
   input bit s_axi_wvalid;
   output wire s_axi_wready;
@@ -171,7 +171,7 @@ module Clean_Imp_auto_pc_0 (aclk,aresetn,s_axi_awid,s_axi_awaddr,s_axi_awlen,s_a
   input bit s_axi_arvalid;
   output wire s_axi_arready;
   output wire [15 : 0] s_axi_rid;
-  output wire [31 : 0] s_axi_rdata;
+  output wire [63 : 0] s_axi_rdata;
   output wire [1 : 0] s_axi_rresp;
   output wire s_axi_rlast;
   output wire s_axi_rvalid;
@@ -180,8 +180,8 @@ module Clean_Imp_auto_pc_0 (aclk,aresetn,s_axi_awid,s_axi_awaddr,s_axi_awlen,s_a
   output wire [2 : 0] m_axi_awprot;
   output wire m_axi_awvalid;
   input bit m_axi_awready;
-  output wire [31 : 0] m_axi_wdata;
-  output wire [3 : 0] m_axi_wstrb;
+  output wire [63 : 0] m_axi_wdata;
+  output wire [7 : 0] m_axi_wstrb;
   output wire m_axi_wvalid;
   input bit m_axi_wready;
   input bit [1 : 0] m_axi_bresp;
@@ -191,7 +191,7 @@ module Clean_Imp_auto_pc_0 (aclk,aresetn,s_axi_awid,s_axi_awaddr,s_axi_awlen,s_a
   output wire [2 : 0] m_axi_arprot;
   output wire m_axi_arvalid;
   input bit m_axi_arready;
-  input bit [31 : 0] m_axi_rdata;
+  input bit [63 : 0] m_axi_rdata;
   input bit [1 : 0] m_axi_rresp;
   input bit m_axi_rvalid;
   output wire m_axi_rready;

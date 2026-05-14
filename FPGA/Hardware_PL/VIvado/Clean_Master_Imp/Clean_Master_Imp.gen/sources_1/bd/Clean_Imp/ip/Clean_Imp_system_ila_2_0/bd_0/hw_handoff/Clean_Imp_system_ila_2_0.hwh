@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Sun May 10 22:45:53 2026" VIVADOVERSION="2024.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Thu May 14 20:36:40 2026" VIVADOVERSION="2024.1">
 
   <SYSTEMINFO ARCH="zynquplus" DEVICE="xczu3eg" NAME="bd_a9ca" PACKAGE="sfvc784" SPEEDGRADE="-1"/>
 
@@ -144,7 +144,7 @@
         <CONNECTION INSTANCE="g_inst" PORT="slot_0_axi_bvalid"/>
       </CONNECTIONS>
     </PORT>
-    <PORT DIR="I" LEFT="31" NAME="SLOT_0_AXI_rdata" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_slot_0_axi_rdata">
+    <PORT DIR="I" LEFT="63" NAME="SLOT_0_AXI_rdata" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_slot_0_axi_rdata">
       <CONNECTIONS>
         <CONNECTION INSTANCE="g_inst" PORT="slot_0_axi_rdata"/>
       </CONNECTIONS>
@@ -174,7 +174,7 @@
         <CONNECTION INSTANCE="g_inst" PORT="slot_0_axi_rvalid"/>
       </CONNECTIONS>
     </PORT>
-    <PORT DIR="I" LEFT="31" NAME="SLOT_0_AXI_wdata" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_slot_0_axi_wdata">
+    <PORT DIR="I" LEFT="63" NAME="SLOT_0_AXI_wdata" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_slot_0_axi_wdata">
       <CONNECTIONS>
         <CONNECTION INSTANCE="g_inst" PORT="slot_0_axi_wdata"/>
       </CONNECTIONS>
@@ -189,7 +189,7 @@
         <CONNECTION INSTANCE="g_inst" PORT="slot_0_axi_wready"/>
       </CONNECTIONS>
     </PORT>
-    <PORT DIR="I" LEFT="3" NAME="SLOT_0_AXI_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_slot_0_axi_wstrb">
+    <PORT DIR="I" LEFT="7" NAME="SLOT_0_AXI_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_slot_0_axi_wstrb">
       <CONNECTIONS>
         <CONNECTION INSTANCE="g_inst" PORT="slot_0_axi_wstrb"/>
       </CONNECTIONS>
@@ -213,13 +213,13 @@
   </EXTERNALPORTS>
 
   <EXTERNALINTERFACES>
-    <BUSINTERFACE BUSNAME="g_inst_slot_0_axi" DATAWIDTH="32" NAME="SLOT_0_AXI" TYPE="TARGET">
+    <BUSINTERFACE BUSNAME="g_inst_slot_0_axi" DATAWIDTH="64" NAME="SLOT_0_AXI" TYPE="TARGET">
       <PARAMETER NAME="ADDR_WIDTH" VALUE="40"/>
       <PARAMETER NAME="ARUSER_WIDTH" VALUE="16"/>
       <PARAMETER NAME="AWUSER_WIDTH" VALUE="16"/>
       <PARAMETER NAME="BUSER_WIDTH" VALUE="0"/>
       <PARAMETER NAME="CLK_DOMAIN" VALUE="Clean_Imp_clk_wiz_0_0_Clock_125"/>
-      <PARAMETER NAME="DATA_WIDTH" VALUE="32"/>
+      <PARAMETER NAME="DATA_WIDTH" VALUE="64"/>
       <PARAMETER NAME="FREQ_HZ" VALUE="100000000"/>
       <PARAMETER NAME="HAS_BRESP" VALUE="1"/>
       <PARAMETER NAME="HAS_BURST" VALUE="1"/>
@@ -1056,7 +1056,7 @@
         <PARAMETER NAME="C_SLOT_0_AXI_BUSER_WIDTH" VALUE="0"/>
         <PARAMETER NAME="C_SLOT_0_AXI_B_SEL" VALUE="1"/>
         <PARAMETER NAME="C_SLOT_0_AXI_CH_SEL" VALUE="ALL"/>
-        <PARAMETER NAME="C_SLOT_0_AXI_DATA_WIDTH" VALUE="32"/>
+        <PARAMETER NAME="C_SLOT_0_AXI_DATA_WIDTH" VALUE="64"/>
         <PARAMETER NAME="C_SLOT_0_AXI_ID_WIDTH" VALUE="16"/>
         <PARAMETER NAME="C_SLOT_0_AXI_PROTOCOL" VALUE="AXI4"/>
         <PARAMETER NAME="C_SLOT_0_AXI_RUSER_WIDTH" VALUE="0"/>
@@ -1810,7 +1810,7 @@
             <CONNECTION INSTANCE="ila_lib" PORT="probe25"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="31" NAME="m_slot_0_axi_rdata" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_m_slot_0_axi_rdata">
+        <PORT DIR="O" LEFT="63" NAME="m_slot_0_axi_rdata" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_m_slot_0_axi_rdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ila_lib" PORT="probe26"/>
           </CONNECTIONS>
@@ -1840,7 +1840,7 @@
             <CONNECTION INSTANCE="slot_0_r" PORT="In0"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="31" NAME="m_slot_0_axi_wdata" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_m_slot_0_axi_wdata">
+        <PORT DIR="O" LEFT="63" NAME="m_slot_0_axi_wdata" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_m_slot_0_axi_wdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ila_lib" PORT="probe29"/>
           </CONNECTIONS>
@@ -1855,7 +1855,7 @@
             <CONNECTION INSTANCE="slot_0_w" PORT="In1"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="O" LEFT="3" NAME="m_slot_0_axi_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_m_slot_0_axi_wstrb">
+        <PORT DIR="O" LEFT="7" NAME="m_slot_0_axi_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_m_slot_0_axi_wstrb">
           <CONNECTIONS>
             <CONNECTION INSTANCE="ila_lib" PORT="probe30"/>
           </CONNECTIONS>
@@ -2005,7 +2005,7 @@
             <CONNECTION INSTANCE="bd_a9ca_imp" PORT="SLOT_0_AXI_bvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="slot_0_axi_rdata" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_slot_0_axi_rdata">
+        <PORT DIR="I" LEFT="63" NAME="slot_0_axi_rdata" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_slot_0_axi_rdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="bd_a9ca_imp" PORT="SLOT_0_AXI_rdata"/>
           </CONNECTIONS>
@@ -2035,7 +2035,7 @@
             <CONNECTION INSTANCE="bd_a9ca_imp" PORT="SLOT_0_AXI_rvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="slot_0_axi_wdata" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_slot_0_axi_wdata">
+        <PORT DIR="I" LEFT="63" NAME="slot_0_axi_wdata" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_slot_0_axi_wdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="bd_a9ca_imp" PORT="SLOT_0_AXI_wdata"/>
           </CONNECTIONS>
@@ -2050,7 +2050,7 @@
             <CONNECTION INSTANCE="bd_a9ca_imp" PORT="SLOT_0_AXI_wready"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="3" NAME="slot_0_axi_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_slot_0_axi_wstrb">
+        <PORT DIR="I" LEFT="7" NAME="slot_0_axi_wstrb" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_slot_0_axi_wstrb">
           <CONNECTIONS>
             <CONNECTION INSTANCE="bd_a9ca_imp" PORT="SLOT_0_AXI_wstrb"/>
           </CONNECTIONS>
@@ -2062,13 +2062,13 @@
         </PORT>
       </PORTS>
       <BUSINTERFACES>
-        <BUSINTERFACE BUSNAME="g_inst_slot_0_axi" DATAWIDTH="32" NAME="slot_0_axi" TYPE="MONITOR" VLNV="xilinx.com:interface:aximm:1.0">
+        <BUSINTERFACE BUSNAME="g_inst_slot_0_axi" DATAWIDTH="64" NAME="slot_0_axi" TYPE="MONITOR" VLNV="xilinx.com:interface:aximm:1.0">
           <PARAMETER NAME="ADDR_WIDTH" VALUE="40"/>
           <PARAMETER NAME="ARUSER_WIDTH" VALUE="16"/>
           <PARAMETER NAME="AWUSER_WIDTH" VALUE="16"/>
           <PARAMETER NAME="BUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="CLK_DOMAIN" VALUE="Clean_Imp_clk_wiz_0_0_Clock_125"/>
-          <PARAMETER NAME="DATA_WIDTH" VALUE="32"/>
+          <PARAMETER NAME="DATA_WIDTH" VALUE="64"/>
           <PARAMETER NAME="FREQ_HZ" VALUE="100000000"/>
           <PARAMETER NAME="HAS_BRESP" VALUE="1"/>
           <PARAMETER NAME="HAS_BURST" VALUE="1"/>
@@ -2136,13 +2136,13 @@
             <PORTMAP LOGICAL="WVALID" PHYSICAL="slot_0_axi_wvalid"/>
           </PORTMAPS>
         </BUSINTERFACE>
-        <BUSINTERFACE BUSNAME="__NOC__" DATAWIDTH="32" NAME="m_slot_0_axi" TYPE="INITIATOR" VLNV="xilinx.com:interface:aximm:1.0">
+        <BUSINTERFACE BUSNAME="__NOC__" DATAWIDTH="64" NAME="m_slot_0_axi" TYPE="INITIATOR" VLNV="xilinx.com:interface:aximm:1.0">
           <PARAMETER NAME="ADDR_WIDTH" VALUE="40"/>
           <PARAMETER NAME="ARUSER_WIDTH" VALUE="16"/>
           <PARAMETER NAME="AWUSER_WIDTH" VALUE="16"/>
           <PARAMETER NAME="BUSER_WIDTH" VALUE="0"/>
           <PARAMETER NAME="CLK_DOMAIN" VALUE="Clean_Imp_clk_wiz_0_0_Clock_125"/>
-          <PARAMETER NAME="DATA_WIDTH" VALUE="32"/>
+          <PARAMETER NAME="DATA_WIDTH" VALUE="64"/>
           <PARAMETER NAME="FREQ_HZ" VALUE="100000000"/>
           <PARAMETER NAME="HAS_BRESP" VALUE="1"/>
           <PARAMETER NAME="HAS_BURST" VALUE="1"/>
@@ -2884,7 +2884,7 @@
         <PARAMETER NAME="C_PROBE269_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_PROBE26_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE26_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_PROBE26_WIDTH" VALUE="32"/>
+        <PARAMETER NAME="C_PROBE26_WIDTH" VALUE="64"/>
         <PARAMETER NAME="C_PROBE270_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE270_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_PROBE270_WIDTH" VALUE="1"/>
@@ -2983,7 +2983,7 @@
         <PARAMETER NAME="C_PROBE299_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_PROBE29_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE29_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_PROBE29_WIDTH" VALUE="32"/>
+        <PARAMETER NAME="C_PROBE29_WIDTH" VALUE="64"/>
         <PARAMETER NAME="C_PROBE2_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE2_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_PROBE2_WIDTH" VALUE="2"/>
@@ -3019,7 +3019,7 @@
         <PARAMETER NAME="C_PROBE309_WIDTH" VALUE="1"/>
         <PARAMETER NAME="C_PROBE30_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE30_TYPE" VALUE="0"/>
-        <PARAMETER NAME="C_PROBE30_WIDTH" VALUE="4"/>
+        <PARAMETER NAME="C_PROBE30_WIDTH" VALUE="8"/>
         <PARAMETER NAME="C_PROBE310_MU_CNT" VALUE="1"/>
         <PARAMETER NAME="C_PROBE310_TYPE" VALUE="0"/>
         <PARAMETER NAME="C_PROBE310_WIDTH" VALUE="1"/>
@@ -5487,7 +5487,7 @@
             <CONNECTION INSTANCE="g_inst" PORT="m_slot_0_axi_r_cnt"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="probe26" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_m_slot_0_axi_rdata">
+        <PORT DIR="I" LEFT="63" NAME="probe26" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_m_slot_0_axi_rdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="g_inst" PORT="m_slot_0_axi_rdata"/>
           </CONNECTIONS>
@@ -5502,12 +5502,12 @@
             <CONNECTION INSTANCE="g_inst" PORT="m_slot_0_axi_rresp"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="probe29" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_m_slot_0_axi_wdata">
+        <PORT DIR="I" LEFT="63" NAME="probe29" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_m_slot_0_axi_wdata">
           <CONNECTIONS>
             <CONNECTION INSTANCE="g_inst" PORT="m_slot_0_axi_wdata"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="3" NAME="probe30" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_m_slot_0_axi_wstrb">
+        <PORT DIR="I" LEFT="7" NAME="probe30" RIGHT="0" SIGIS="undef" SIGNAME="g_inst_m_slot_0_axi_wstrb">
           <CONNECTIONS>
             <CONNECTION INSTANCE="g_inst" PORT="m_slot_0_axi_wstrb"/>
           </CONNECTIONS>

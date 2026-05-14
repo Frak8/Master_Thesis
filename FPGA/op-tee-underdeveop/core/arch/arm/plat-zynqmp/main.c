@@ -61,9 +61,12 @@ register_phys_mem_pgdir(MEM_AREA_IO_SEC,
 register_phys_mem_pgdir(MEM_AREA_IO_SEC,
 			ROUNDDOWN(GIC_BASE + GICD_OFFSET, CORE_MMU_PGDIR_SIZE),
 			CORE_MMU_PGDIR_SIZE);
+// register_phys_mem_pgdir(MEM_AREA_IO_SEC,
+// 			ROUNDDOWN(0x80000000, CORE_MMU_PGDIR_SIZE),
+// 			CORE_MMU_PGDIR_SIZE);
 register_phys_mem_pgdir(MEM_AREA_IO_SEC,
-			ROUNDDOWN(0x80000000, CORE_MMU_PGDIR_SIZE),
-			CORE_MMU_PGDIR_SIZE);
+			0x80000000,
+			0x02000000);
 					
 			
 #if defined(CFG_ZYNQMP_CSU)

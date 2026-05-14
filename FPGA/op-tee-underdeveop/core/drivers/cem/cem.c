@@ -1,14 +1,18 @@
 /* SPDX-License-Identifier: BSD-2-Clause */
 
 #include <drivers/cem.h>
+
 #include <io.h>
 #include <mm/core_memprot.h>
 #include <trace.h>
-#include <cemprint.h>
+#include <stdint.h>
+#include <inttypes.h>
+
+#include <cem/cemprint.h>
 
 static vaddr_t cem_base_va;
 
-static bool cem_offset_valid(uint32_t offset)
+static bool cem_offset_valid32(uint32_t offset)
 {
 	if (offset >= CEM_SIZE)
 		return false;
@@ -19,39 +23,43 @@ static bool cem_offset_valid(uint32_t offset)
 	return true;
 }
 
+static bool cem_offset_valid64(uint32_t offset)
+{
+	if (offset >= CEM_SIZE)
+		return false;
+
+	if ((offset + 8) > CEM_SIZE)
+		return false;
+
+	if (offset & 0x7)
+		return false;
+
+	return true;
+}
+
 static bool cem_socket_valid(uint32_t socket_id)
 {
 	return socket_id < CEM_MAX_SOCKETS;
 }
 
-static bool cem_global_reg_valid(uint32_t reg_index)
-{
-	return reg_index < CEM_CEMPTA_REG_COUNT;
-}
-
-static bool cem_socket_reg_valid(uint32_t reg_index)
-{
-	return reg_index < CEM_SOCKET_REG_COUNT;
-}
-
 static const char *cem_region_name(uint32_t offset)
 {
-	if (offset < 0x1000)
-		return "CEMPTA";
+	if (offset < CEM_PA_REF_TABLE_SIZE)
+		return "PA_REF";
 
-	if (offset >= 0x1000 && offset < 0x2000)
-		return "SOCKET0";
-
-	if (offset >= 0x2000 && offset < 0x3000)
-		return "SOCKET1";
-
-	if (offset >= 0x3000 && offset < 0x4000)
-		return "SOCKET2";
-
-	if (offset >= 0x4000 && offset < 0x5000)
-		return "SOCKET3";
+	if (offset >= CEM_SOCKET_BASE &&
+	    offset < CEM_SOCKET_BASE + CEM_MAX_SOCKETS * CEM_PAGE_SIZE)
+		return "SOCKET";
 
 	return "RESERVED";
+}
+
+paddr_t cem_socket_pa(uint32_t socket_id)
+{
+	if (!cem_socket_valid(socket_id))
+		return 0;
+
+	return CEM_BASE_PA + CEM_SOCKET_PAGE(socket_id);
 }
 
 TEE_Result cem_init(void)
@@ -61,13 +69,14 @@ TEE_Result cem_init(void)
 
 	CEM_LOG("CEM: init start");
 	CEM_LOG("CEM: physical base = 0x%x, size = 0x%x",
-	     CEM_BASE_PA, CEM_SIZE);
+		CEM_BASE_PA, CEM_SIZE);
 
 	cem_base_va = core_mmu_get_va(CEM_BASE_PA, MEM_AREA_IO_SEC,
 				      CEM_SIZE);
 	if (!cem_base_va) {
 		EMSG("CEM: MMIO region is not mapped in OP-TEE");
-		EMSG("CEM: check platform register_phys_mem_pgdir()");
+		EMSG("CEM: check register_phys_mem_pgdir(MEM_AREA_IO_SEC, 0x%x, 0x%x)",
+		     CEM_BASE_PA, CEM_SIZE);
 		return TEE_ERROR_GENERIC;
 	}
 
@@ -76,12 +85,12 @@ TEE_Result cem_init(void)
 	return TEE_SUCCESS;
 }
 
-TEE_Result cem_write_reg(uint32_t offset, uint32_t value)
+TEE_Result cem_write_reg32(uint32_t offset, uint32_t value)
 {
 	TEE_Result res = TEE_SUCCESS;
 
-	if (!cem_offset_valid(offset)) {
-		EMSG("CEM: invalid write offset 0x%x", offset);
+	if (!cem_offset_valid32(offset)) {
+		EMSG("CEM: invalid write32 offset=0x%x", offset);
 		return TEE_ERROR_BAD_PARAMETERS;
 	}
 
@@ -89,23 +98,23 @@ TEE_Result cem_write_reg(uint32_t offset, uint32_t value)
 	if (res)
 		return res;
 
-	CEM_LOG("CEM: WRITE %-8s offset=0x%04x value=0x%08x",
-	     cem_region_name(offset), offset, value);
+	CEM_LOG("CEM: WRITE32 %-8s offset=0x%08x value=0x%08x",
+		cem_region_name(offset), offset, value);
 
 	io_write32(cem_base_va + offset, value);
 
 	return TEE_SUCCESS;
 }
 
-TEE_Result cem_read_reg(uint32_t offset, uint32_t *value)
+TEE_Result cem_read_reg32(uint32_t offset, uint32_t *value)
 {
 	TEE_Result res = TEE_SUCCESS;
 
 	if (!value)
 		return TEE_ERROR_BAD_PARAMETERS;
 
-	if (!cem_offset_valid(offset)) {
-		EMSG("CEM: invalid read offset 0x%x", offset);
+	if (!cem_offset_valid32(offset)) {
+		EMSG("CEM: invalid read32 offset=0x%x", offset);
 		return TEE_ERROR_BAD_PARAMETERS;
 	}
 
@@ -115,197 +124,123 @@ TEE_Result cem_read_reg(uint32_t offset, uint32_t *value)
 
 	*value = io_read32(cem_base_va + offset);
 
-	CEM_LOG("CEM: READ  %-8s offset=0x%04x value=0x%08x",
-	     cem_region_name(offset), offset, *value);
+	CEM_LOG("CEM: READ32  %-8s offset=0x%08x value=0x%08x",
+		cem_region_name(offset), offset, *value);
 
 	return TEE_SUCCESS;
 }
 
-TEE_Result cem_write_global(uint32_t reg_index, uint32_t value)
-{
-	if (!cem_global_reg_valid(reg_index))
-		return TEE_ERROR_BAD_PARAMETERS;
-
-	return cem_write_reg(CEM_CEMPTA_REG(reg_index), value);
-}
-
-TEE_Result cem_read_global(uint32_t reg_index, uint32_t *value)
-{
-	if (!cem_global_reg_valid(reg_index))
-		return TEE_ERROR_BAD_PARAMETERS;
-
-	return cem_read_reg(CEM_CEMPTA_REG(reg_index), value);
-}
-
-TEE_Result cem_write_socket(uint32_t socket_id, uint32_t reg_index,
-			    uint32_t value)
-{
-	if (!cem_socket_valid(socket_id))
-		return TEE_ERROR_BAD_PARAMETERS;
-
-	if (!cem_socket_reg_valid(reg_index))
-		return TEE_ERROR_BAD_PARAMETERS;
-
-	return cem_write_reg(CEM_SOCKET_REG(socket_id, reg_index), value);
-}
-
-TEE_Result cem_read_socket(uint32_t socket_id, uint32_t reg_index,
-			   uint32_t *value)
-{
-	if (!cem_socket_valid(socket_id))
-		return TEE_ERROR_BAD_PARAMETERS;
-
-	if (!cem_socket_reg_valid(reg_index))
-		return TEE_ERROR_BAD_PARAMETERS;
-
-	return cem_read_reg(CEM_SOCKET_REG(socket_id, reg_index), value);
-}
-
-TEE_Result cem_set_cap_page_pa(uint64_t cap_pa)
+TEE_Result cem_write_reg64(uint32_t offset, uint64_t value)
 {
 	TEE_Result res = TEE_SUCCESS;
 
-	CEM_LOG("CEM: set capability page PA=0x%lx", (unsigned long)cap_pa);
+	if (!cem_offset_valid64(offset)) {
+		EMSG("CEM: invalid write64 offset=0x%x", offset);
+		return TEE_ERROR_BAD_PARAMETERS;
+	}
 
-	res = cem_write_global(0, (uint32_t)cap_pa);
+	res = cem_init();
 	if (res)
 		return res;
 
-	res = cem_write_global(1, (uint32_t)(cap_pa >> 32));
+	CEM_LOG("CEM: WRITE64 %-8s offset=0x%08x value=0x%016" PRIx64,
+		cem_region_name(offset), offset, value);
+
+	io_write32(cem_base_va + offset, (uint32_t)(value & 0xffffffff));
+	io_write32(cem_base_va + offset + 4, (uint32_t)(value >> 32));
+
+	return TEE_SUCCESS;
+}
+
+TEE_Result cem_read_reg64(uint32_t offset, uint64_t *value)
+{
+	TEE_Result res = TEE_SUCCESS;
+	uint32_t lo = 0;
+	uint32_t hi = 0;
+
+	if (!value)
+		return TEE_ERROR_BAD_PARAMETERS;
+
+	if (!cem_offset_valid64(offset)) {
+		EMSG("CEM: invalid read64 offset=0x%x", offset);
+		return TEE_ERROR_BAD_PARAMETERS;
+	}
+
+	res = cem_init();
+	if (res)
+		return res;
+
+	lo = io_read32(cem_base_va + offset);
+	hi = io_read32(cem_base_va + offset + 4);
+
+	*value = ((uint64_t)hi << 32) | lo;
+
+	CEM_LOG("CEM: READ64  %-8s offset=0x%08x value=0x%016" PRIx64,
+		cem_region_name(offset), offset, *value);
+
+	return TEE_SUCCESS;
+}
+
+TEE_Result cem_write_pa_ref_entry(uint32_t socket_id,
+				  uint32_t pa_ref_socket,
+				  uint8_t socket_status)
+{
+	TEE_Result res = TEE_SUCCESS;
+	uint32_t off = 0;
+	uint32_t word1 = 0;
+
+	if (!cem_socket_valid(socket_id))
+		return TEE_ERROR_BAD_PARAMETERS;
+
+	off = CEM_PA_REF_ENTRY(socket_id);
+
+	/*
+	 * PA-ref entry = 64 bits / 8 bytes:
+	 *
+	 * offset + 0:
+	 *   [31:0]  = pa_ref_socket
+	 *
+	 * offset + 4:
+	 *   [15:0]  = socket_id
+	 *   [23:16] = socket_status
+	 *   [31:24] = reserved
+	 */
+	word1 = (socket_id & 0xffff) |
+		(((uint32_t)socket_status & 0xff) << 16);
+
+	CEM_LOG("CEM: PA_REF write socket=%u off=0x%08x pa_ref=0x%08x status=0x%02x",
+		socket_id, off, pa_ref_socket, socket_status);
+
+	res = cem_write_reg32(off, pa_ref_socket);
+	if (res)
+		return res;
+
+	res = cem_write_reg32(off + 4, word1);
 	if (res)
 		return res;
 
 	return TEE_SUCCESS;
 }
 
-TEE_Result cem_enable_socket(uint32_t socket_id)
+TEE_Result cem_clear_pa_ref_entry(uint32_t socket_id)
 {
 	TEE_Result res = TEE_SUCCESS;
-	uint32_t mask = 0;
+	uint32_t off = 0;
 
 	if (!cem_socket_valid(socket_id))
 		return TEE_ERROR_BAD_PARAMETERS;
 
-	res = cem_read_global(2, &mask);
+	off = CEM_PA_REF_ENTRY(socket_id);
+
+	CEM_LOG("CEM: PA_REF clear socket=%u off=0x%08x", socket_id, off);
+
+	res = cem_write_reg32(off, 0);
 	if (res)
 		return res;
 
-	mask |= BIT(socket_id);
-
-	CEM_LOG("CEM: enable socket=%u mask=0x%08x", socket_id, mask);
-
-	return cem_write_global(2, mask);
-}
-
-TEE_Result cem_disable_socket(uint32_t socket_id)
-{
-	TEE_Result res = TEE_SUCCESS;
-	uint32_t mask = 0;
-
-	if (!cem_socket_valid(socket_id))
-		return TEE_ERROR_BAD_PARAMETERS;
-
-	res = cem_read_global(2, &mask);
+	res = cem_write_reg32(off + 4, 0);
 	if (res)
 		return res;
-
-	mask &= ~BIT(socket_id);
-
-	CEM_LOG("CEM: disable socket=%u mask=0x%08x", socket_id, mask);
-
-	return cem_write_global(2, mask);
-}
-
-TEE_Result cem_clear_socket_regs(uint32_t socket_id)
-{
-	TEE_Result res = TEE_SUCCESS;
-	uint32_t i = 0;
-
-	if (!cem_socket_valid(socket_id))
-		return TEE_ERROR_BAD_PARAMETERS;
-
-	CEM_LOG("CEM: clear socket registers socket=%u", socket_id);
-
-	for (i = 0; i < CEM_SOCKET_REG_COUNT; i++) {
-		res = cem_write_socket(socket_id, i, 0);
-		if (res)
-			return res;
-	}
-
-	return TEE_SUCCESS;
-}
-
-TEE_Result cem_dump_global(void)
-{
-	TEE_Result res = TEE_SUCCESS;
-	uint32_t i = 0;
-	uint32_t value = 0;
-
-	CEM_LOG("CEM: dump global/CEMPTA registers");
-
-	for (i = 0; i < CEM_CEMPTA_REG_COUNT; i++) {
-		res = cem_read_global(i, &value);
-		if (res)
-			return res;
-	}
-
-	return TEE_SUCCESS;
-}
-
-TEE_Result cem_dump_socket(uint32_t socket_id)
-{
-	TEE_Result res = TEE_SUCCESS;
-	uint32_t i = 0;
-	uint32_t value = 0;
-
-	if (!cem_socket_valid(socket_id))
-		return TEE_ERROR_BAD_PARAMETERS;
-
-	CEM_LOG("CEM: dump socket=%u registers", socket_id);
-
-	for (i = 0; i < CEM_SOCKET_REG_COUNT; i++) {
-		res = cem_read_socket(socket_id, i, &value);
-		if (res)
-			return res;
-	}
-
-	return TEE_SUCCESS;
-}
-
-TEE_Result cem_self_test(void)
-{
-	TEE_Result res = TEE_SUCCESS;
-	uint32_t value = 0;
-
-	CEM_LOG("CEM: self-test start");
-
-	res = cem_write_global(0, 0x11111111);
-	if (res)
-		return res;
-
-	res = cem_read_global(0, &value);
-	if (res)
-		return res;
-
-	if (value != 0x11111111) {
-		EMSG("CEM: global self-test failed got=0x%08x", value);
-		return TEE_ERROR_GENERIC;
-	}
-
-	res = cem_write_socket(0, 0, 0x22222222);
-	if (res)
-		return res;
-
-	res = cem_read_socket(0, 0, &value);
-	if (res)
-		return res;
-
-	if (value != 0x22222222) {
-		EMSG("CEM: socket self-test failed got=0x%08x", value);
-		return TEE_ERROR_GENERIC;
-	}
-
-	CEM_LOG("CEM: self-test passed");
 
 	return TEE_SUCCESS;
 }

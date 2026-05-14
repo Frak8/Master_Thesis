@@ -5,7 +5,6 @@
 #include <stddef.h>
 #include <tee_internal_api.h>
 
-
 #define CEM_AF_INET       2
 #define CEM_SOCK_STREAM   1
 
@@ -17,27 +16,25 @@
 
 #define CEM_TX_SIZE       (CEM_RING_COUNT * CEM_PAGE_SIZE)
 #define CEM_RX_SIZE       (CEM_RING_COUNT * CEM_PAGE_SIZE)
-#define CEM_DESC_SIZE     CEM_PAGE_SIZE
+
+#define CEM_DIR_TX        1
+#define CEM_DIR_RX        2
 
 int cem_socket(int domain, int type, int protocol);
+TEE_Result cem_register_buffers(int fd);
 
 void *cem_get_tx_base(int fd, size_t *size);
 void *cem_get_rx_base(int fd, size_t *size);
-void *cem_get_desc_base(int fd, size_t *size);
 
 void *cem_get_tx_buf(int fd, uint32_t idx);
 void *cem_get_rx_buf(int fd, uint32_t idx);
 
-TEE_Result cem_reg_write(int fd, uint32_t reg, uint32_t value);
-TEE_Result cem_reg_read(int fd, uint32_t reg, uint32_t *value);
-
-TEE_Result cem_write_128(int fd,
-			 uint32_t w0,
-			 uint32_t w1,
-			 uint32_t w2,
-			 uint32_t w3);
+TEE_Result cem_reg_write64(int fd, uint32_t word_id, uint64_t value);
+TEE_Result cem_reg_read64(int fd, uint32_t word_id, uint64_t *value);
 
 TEE_Result cem_send(int fd, uint32_t buf_id, uint32_t offset, uint32_t length);
+TEE_Result cem_recv(int fd, uint32_t buf_id, uint32_t offset, uint32_t length);
+TEE_Result cem_poll(int fd, uint32_t *status);
 
 void cem_close(int fd);
 
