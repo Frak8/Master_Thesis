@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="impl_1" LaunchPart="xczu3eg-sfvc784-1-i" LaunchTime="1778791014">
+<GenRun Id="impl_1" LaunchPart="xczu3eg-sfvc784-1-i" LaunchTime="1779461664">
   <File Type="POSTROUTE-PHYSOPT-RQS-RPT" Name="postroute_physopt_report_qor_suggestions_0.rpt"/>
   <File Type="ROUTE-RQS-RPT" Name="route_report_qor_suggestions_0.rpt"/>
   <File Type="POSTROUTE-PHYSOPT-RQS" Name="Clean_Imp_wrapper_postroute_physopted.rqs"/>
@@ -114,6 +114,20 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
+    <File Path="$PSRCDIR/sources_1/new/build_info.vh">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+        <Attr Name="IsVisible" Val="1"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/version_hardware.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
     <File Path="$PSRCDIR/sources_1/bd/Clean_Imp/Clean_Imp.bd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
@@ -190,7 +204,9 @@
     </Config>
   </FileSet>
   <Strategy Version="1" Minor="2">
-    <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2024"/>
+    <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2024">
+      <Desc>Default settings for Implementation.</Desc>
+    </StratHandle>
     <Step Id="init_design"/>
     <Step Id="opt_design"/>
     <Step Id="power_opt_design"/>
@@ -201,20 +217,20 @@
       <Option Id="Directive">8</Option>
     </Step>
     <Step Id="post_route_phys_opt_design" EnableStepBool="1"/>
-    <Step Id="write_bitstream"/>
+    <Step Id="write_bitstream" PostStepTclHook="$PPRDIR/clean_final_export.tcl"/>
   </Strategy>
-  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_xbar_6"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_axi_bram_ctrl_0_1"/>
-  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_xbar_7"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_fifo_generator_1_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_axi_bram_ctrl_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_blk_mem_gen_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_clk_wiz_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_zynq_ultra_ps_e_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_bitstream_info_axi_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_vio_0_2"/>
-  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_axi_stream_sender_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_clk_wiz_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_axi_bram_ctrl_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_zynq_ultra_ps_e_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_fifo_generator_0_1"/>
+  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_axi_stream_sender_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_led_blink_1s_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_AXI_LITE_STACK_0_1"/>
 </GenRun>

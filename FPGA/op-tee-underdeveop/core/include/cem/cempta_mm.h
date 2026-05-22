@@ -22,4 +22,7 @@ TEE_Result cempta_register_socket_caps(uint32_t socket_id,
 
 TEE_Result cempta_close_socket_caps(uint32_t socket_id);
 
+TEE_Result cempta_set_mem_status(uint32_t socket_id, uint8_t status);
+TEE_Result cempta_set_net_status(uint32_t socket_id, uint8_t status);
+
 #endif /* CEMPTA_MM_H */

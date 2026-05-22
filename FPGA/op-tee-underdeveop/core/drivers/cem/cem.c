@@ -54,6 +54,12 @@ static const char *cem_region_name(uint32_t offset)
 	return "RESERVED";
 }
 
+static uint32_t cem_pa_ref_meta(uint32_t socket_id, uint8_t status)
+{
+	return (socket_id & 0xffff) |
+	       (((uint32_t)status & 0xff) << 16);
+}
+
 paddr_t cem_socket_pa(uint32_t socket_id)
 {
 	if (!cem_socket_valid(socket_id))
@@ -61,6 +67,25 @@ paddr_t cem_socket_pa(uint32_t socket_id)
 
 	return CEM_BASE_PA + CEM_SOCKET_PAGE(socket_id);
 }
+
+struct cem_cempta_cmd {
+	uint16_t socket_id;
+	uint8_t  cmd_type;
+	uint8_t  cap_type;
+
+	uint8_t  status;
+	uint8_t  reserved0[3];
+
+	uint32_t mem_cap_pa;
+	uint32_t net_cap_pa;
+
+	uint32_t flags;
+
+	uint8_t  reserved[12];
+} __packed;
+
+_Static_assert(sizeof(struct cem_cempta_cmd) == 32,
+	       "cem_cempta_cmd must be 32 bytes");
 
 TEE_Result cem_init(void)
 {
@@ -146,7 +171,7 @@ TEE_Result cem_write_reg64(uint32_t offset, uint64_t value)
 	CEM_LOG("CEM: WRITE64 %-8s offset=0x%08x value=0x%016" PRIx64,
 		cem_region_name(offset), offset, value);
 
-	io_write32(cem_base_va + offset, (uint32_t)(value & 0xffffffff));
+	io_write32(cem_base_va + offset, (uint32_t)value);
 	io_write32(cem_base_va + offset + 4, (uint32_t)(value >> 32));
 
 	return TEE_SUCCESS;
@@ -182,44 +207,116 @@ TEE_Result cem_read_reg64(uint32_t offset, uint64_t *value)
 }
 
 TEE_Result cem_write_pa_ref_entry(uint32_t socket_id,
-				  uint32_t pa_ref_socket,
-				  uint8_t socket_status)
+				  uint32_t mem_cap_pa,
+				  uint8_t mem_status,
+				  uint32_t net_cap_pa,
+				  uint8_t net_status)
 {
 	TEE_Result res = TEE_SUCCESS;
 	uint32_t off = 0;
-	uint32_t word1 = 0;
+	uint32_t mem_meta = 0;
+	uint32_t net_meta = 0;
 
 	if (!cem_socket_valid(socket_id))
 		return TEE_ERROR_BAD_PARAMETERS;
 
 	off = CEM_PA_REF_ENTRY(socket_id);
 
-	/*
-	 * PA-ref entry = 64 bits / 8 bytes:
-	 *
-	 * offset + 0:
-	 *   [31:0]  = pa_ref_socket
-	 *
-	 * offset + 4:
-	 *   [15:0]  = socket_id
-	 *   [23:16] = socket_status
-	 *   [31:24] = reserved
-	 */
-	word1 = (socket_id & 0xffff) |
-		(((uint32_t)socket_status & 0xff) << 16);
+	mem_meta = cem_pa_ref_meta(socket_id, mem_status);
+	net_meta = cem_pa_ref_meta(socket_id, net_status);
 
-	CEM_LOG("CEM: PA_REF write socket=%u off=0x%08x pa_ref=0x%08x status=0x%02x",
-		socket_id, off, pa_ref_socket, socket_status);
+	CEM_LOG("CEM: PA_REF write socket=%u off=0x%08x mem_pa=0x%08x mem_st=0x%02x net_pa=0x%08x net_st=0x%02x",
+		socket_id, off, mem_cap_pa, mem_status, net_cap_pa, net_status);
 
-	res = cem_write_reg32(off, pa_ref_socket);
+	res = cem_write_reg32(off + 0x0, mem_cap_pa);
 	if (res)
 		return res;
 
-	res = cem_write_reg32(off + 4, word1);
+	res = cem_write_reg32(off + 0x4, mem_meta);
+	if (res)
+		return res;
+
+	res = cem_write_reg32(off + 0x8, net_cap_pa);
+	if (res)
+		return res;
+
+	res = cem_write_reg32(off + 0xc, net_meta);
 	if (res)
 		return res;
 
 	return TEE_SUCCESS;
+}
+
+TEE_Result cem_send_cempta_cmd(uint32_t socket_id,
+			       uint8_t cmd_type,
+			       uint8_t cap_type,
+			       uint8_t status,
+			       uint32_t mem_cap_pa,
+			       uint32_t net_cap_pa)
+{
+	struct cem_cempta_cmd cmd = { };
+	uint32_t *dw = NULL;
+	TEE_Result res = TEE_SUCCESS;
+
+	if (!cem_socket_valid(socket_id))
+		return TEE_ERROR_BAD_PARAMETERS;
+
+	cmd.socket_id = socket_id;
+	cmd.cmd_type = cmd_type;
+	cmd.cap_type = cap_type;
+	cmd.status = status;
+	cmd.mem_cap_pa = mem_cap_pa;
+	cmd.net_cap_pa = net_cap_pa;
+	cmd.flags = 0;
+
+	dw = (uint32_t *)&cmd;
+
+	CEM_LOG("CEM: CEMPTA_CMD socket=%u cmd=%u cap=%u status=%u mem_pa=0x%08x net_pa=0x%08x",
+		socket_id, cmd_type, cap_type, status, mem_cap_pa, net_cap_pa);
+
+	for (uint32_t i = 0; i < 8; i++) {
+		res = cem_write_reg32(CEM_SEC_CMD_BASE + i * 4, dw[i]);
+		if (res)
+			return res;
+	}
+
+	return TEE_SUCCESS;
+}
+
+TEE_Result cem_update_pa_ref_mem_status(uint32_t socket_id,
+					uint8_t mem_status)
+{
+	uint32_t off = 0;
+	uint32_t mem_meta = 0;
+
+	if (!cem_socket_valid(socket_id))
+		return TEE_ERROR_BAD_PARAMETERS;
+
+	off = CEM_PA_REF_ENTRY(socket_id);
+	mem_meta = cem_pa_ref_meta(socket_id, mem_status);
+
+	CEM_LOG("CEM: PA_REF update MEM status socket=%u status=0x%02x",
+		socket_id, mem_status);
+
+	return cem_write_reg32(off + 0x4, mem_meta);
+}
+
+TEE_Result cem_update_pa_ref_net_status(uint32_t socket_id,
+					uint8_t net_status)
+{
+	uint32_t off = 0;
+	uint32_t net_meta = 0;
+
+	if (!cem_socket_valid(socket_id))
+		return TEE_ERROR_BAD_PARAMETERS;
+
+	off = CEM_PA_REF_ENTRY(socket_id);
+	net_meta = cem_pa_ref_meta(socket_id, net_status);
+
+	CEM_LOG("CEM: PA_REF update NET status socket=%u status=0x%02x",
+		socket_id, net_status);
+
+	return cem_write_reg32(off + 0xc, net_meta);
 }
 
 TEE_Result cem_clear_pa_ref_entry(uint32_t socket_id)
@@ -234,11 +331,19 @@ TEE_Result cem_clear_pa_ref_entry(uint32_t socket_id)
 
 	CEM_LOG("CEM: PA_REF clear socket=%u off=0x%08x", socket_id, off);
 
-	res = cem_write_reg32(off, 0);
+	res = cem_write_reg32(off + 0x0, 0);
 	if (res)
 		return res;
 
-	res = cem_write_reg32(off + 4, 0);
+	res = cem_write_reg32(off + 0x4, 0);
+	if (res)
+		return res;
+
+	res = cem_write_reg32(off + 0x8, 0);
+	if (res)
+		return res;
+
+	res = cem_write_reg32(off + 0xc, 0);
 	if (res)
 		return res;
 

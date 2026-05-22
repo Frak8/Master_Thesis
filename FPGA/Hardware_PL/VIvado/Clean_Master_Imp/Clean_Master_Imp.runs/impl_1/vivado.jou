@@ -3,8 +3,8 @@
 # SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
 # IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
 # SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-# Start of session at: Thu May 14 20:39:45 2026
-# Process ID: 2191226
+# Start of session at: Fri May 22 15:06:13 2026
+# Process ID: 3551082
 # Current directory: /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/impl_1
 # Command line: vivado -log Clean_Imp_wrapper.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source Clean_Imp_wrapper.tcl -notrace
 # Log file: /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.runs/impl_1/Clean_Imp_wrapper.vdi
@@ -19,6 +19,6 @@
 # Host memory       :66227 MB
 # Swap memory       :8589 MB
 # Total Virtual     :74817 MB
-# Available Virtual :67436 MB
+# Available Virtual :67091 MB
 #-----------------------------------------------------------
 source Clean_Imp_wrapper.tcl -notrace

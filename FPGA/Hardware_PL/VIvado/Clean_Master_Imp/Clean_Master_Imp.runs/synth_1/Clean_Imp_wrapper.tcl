@@ -56,10 +56,7 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "synth_1" START { ROLLUP_AUTO }
-set_param bd.open.in_stealth_mode 5
-set_param tcl.collectionResultDisplayLimit 0
-set_param chipscope.maxJobs 8
-set_param xicom.use_bs_reader 1
+set_param bd.open.in_stealth_mode 6
 set_msg_config -id {HDL-1065} -limit 10000
 set_msg_config  -id {[BD 41-1306]}  -suppress 
 set_msg_config  -id {[BD 41-1271]}  -suppress 
@@ -108,6 +105,7 @@ set_property used_in_implementation false [get_files -all /home/user/Project/Mas
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_dma_0_0/Clean_Imp_axi_dma_0_0.xdc]
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_dma_0_0/Clean_Imp_axi_dma_0_0_clocks.xdc]
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_dma_0_0/Clean_Imp_axi_dma_0_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_xbar_7/Clean_Imp_xbar_7_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axis_register_slice_0_1/Clean_Imp_axis_register_slice_0_1_clocks.xdc]
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axis_register_slice_0_1/Clean_Imp_axis_register_slice_0_1_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_mac_ip_encode_0_0/constraints/mac_ip_encode_ooc.xdc]
@@ -190,27 +188,29 @@ set_property used_in_implementation false [get_files -all /home/user/Project/Mas
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_bram_ctrl_0_0/Clean_Imp_axi_bram_ctrl_0_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_fifo_generator_1_0/Clean_Imp_fifo_generator_1_0.xdc]
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_fifo_generator_1_0/Clean_Imp_fifo_generator_1_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_xbar_7/Clean_Imp_xbar_7_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_xbar_6/Clean_Imp_xbar_6_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_axi_bram_ctrl_0_1/Clean_Imp_axi_bram_ctrl_0_1_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_s00_regslice_30/Clean_Imp_s00_regslice_30_clocks.xdc]
-set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_s00_regslice_30/Clean_Imp_s00_regslice_30_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_s01_regslice_30/Clean_Imp_s01_regslice_30_clocks.xdc]
-set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_s01_regslice_30/Clean_Imp_s01_regslice_30_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_s00_regslice_32/Clean_Imp_s00_regslice_32_clocks.xdc]
+set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_s00_regslice_32/Clean_Imp_s00_regslice_32_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_s01_regslice_32/Clean_Imp_s01_regslice_32_clocks.xdc]
+set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_s01_regslice_32/Clean_Imp_s01_regslice_32_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_auto_ss_slidr_0/Clean_Imp_auto_ss_slidr_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_auto_pc_0/Clean_Imp_auto_pc_0_ooc.xdc]
 set_property used_in_synthesis false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_auto_ds_0/Clean_Imp_auto_ds_0_clocks.xdc]
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_auto_ds_0/Clean_Imp_auto_ds_0_clocks.xdc]
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_auto_ds_0/Clean_Imp_auto_ds_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_s00_regslice_31/Clean_Imp_s00_regslice_31_clocks.xdc]
-set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_s00_regslice_31/Clean_Imp_s00_regslice_31_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_s01_regslice_31/Clean_Imp_s01_regslice_31_clocks.xdc]
-set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_s01_regslice_31/Clean_Imp_s01_regslice_31_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_m00_regslice_0/Clean_Imp_m00_regslice_0_clocks.xdc]
-set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_m00_regslice_0/Clean_Imp_m00_regslice_0_ooc.xdc]
 set_property used_in_synthesis false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_auto_ds_1/Clean_Imp_auto_ds_1_clocks.xdc]
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_auto_ds_1/Clean_Imp_auto_ds_1_clocks.xdc]
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_auto_ds_1/Clean_Imp_auto_ds_1_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_s00_regslice_33/Clean_Imp_s00_regslice_33_clocks.xdc]
+set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_s00_regslice_33/Clean_Imp_s00_regslice_33_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_s01_regslice_33/Clean_Imp_s01_regslice_33_clocks.xdc]
+set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_s01_regslice_33/Clean_Imp_s01_regslice_33_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_m00_regslice_0/Clean_Imp_m00_regslice_0_clocks.xdc]
+set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_m00_regslice_0/Clean_Imp_m00_regslice_0_ooc.xdc]
+set_property used_in_synthesis false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_auto_ds_2_1/Clean_Imp_auto_ds_2_clocks.xdc]
+set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_auto_ds_2_1/Clean_Imp_auto_ds_2_clocks.xdc]
+set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_auto_ds_2_1/Clean_Imp_auto_ds_2_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_auto_pc_1/Clean_Imp_auto_pc_1_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/Clean_Imp_ooc.xdc]
 

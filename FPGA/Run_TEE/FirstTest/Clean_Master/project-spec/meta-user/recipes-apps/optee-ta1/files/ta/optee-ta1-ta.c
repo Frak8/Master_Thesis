@@ -5,7 +5,7 @@
 #include "cemprint.h"
 #include <cemlib.h>
 
-#define TEST_SOCKET_COUNT 4
+#define TEST_SOCKET_COUNT 16
 
 TEE_Result TA_CreateEntryPoint(void)
 {
@@ -41,7 +41,7 @@ static TEE_Result start_transaction(uint32_t param_types,
 				    TEE_Param params[4] __unused)
 {
 	TEE_Result res = TEE_SUCCESS;
-	int fd[TEST_SOCKET_COUNT] = { -1, -1, -1, -1 };
+	int fd[TEST_SOCKET_COUNT] = { -1 };
 	void *tx0[TEST_SOCKET_COUNT] = { NULL };
 	uint32_t i = 0;
 
@@ -54,6 +54,8 @@ static TEE_Result start_transaction(uint32_t param_types,
 	IMSG("TA1: start transaction");
 
 	for (i = 0; i < TEST_SOCKET_COUNT; i++) {
+		struct cem_cap_net_req net = { };
+
 		fd[i] = cem_socket(CEM_AF_INET, CEM_SOCK_STREAM, 0);
 		if (fd[i] < 0) {
 			EMSG("TA1: cem_socket failed i=%u", i);
@@ -73,6 +75,24 @@ static TEE_Result start_transaction(uint32_t param_types,
 		IMSG("TA1: cem_register_buffers success i=%u fd=%d",
 		     i, fd[i]);
 
+		net.tid_req = 0;
+		net.mac_req = 0x001122334455ULL;
+		net.dest_ip_req = 0x0A000002;
+		net.source_ip_req = 0x0A000001;
+		net.dest_port_req = 5001;
+		net.source_port_req = 5000;
+		net.protocol_req = 17;
+		net.netmask_req = 24;
+
+		res = cem_set_net_cap(fd[i], &net);
+		if (res != TEE_SUCCESS) {
+			EMSG("TA1: cem_set_net_cap failed i=%u res=0x%x",
+			     i, res);
+			goto out;
+		}
+
+		IMSG("TA1: cem_set_net_cap success i=%u fd=%d", i, fd[i]);
+
 		tx0[i] = cem_get_tx_buf(fd[i], 0);
 		if (!tx0[i]) {
 			EMSG("TA1: cem_get_tx_buf failed i=%u fd=%d",
@@ -84,7 +104,7 @@ static TEE_Result start_transaction(uint32_t param_types,
 		IMSG("TA1: tx0[%u]=%p", i, tx0[i]);
 	}
 
-	CEM_DEBUG_WAIT_POINT("after 4 sockets registered");
+	CEM_DEBUG_WAIT_POINT("after 1 socket registered");
 
 	for (i = 0; i < TEST_SOCKET_COUNT; i++) {
 		TEE_MemFill(tx0[i], 0x41 + i, 64);
@@ -101,7 +121,7 @@ static TEE_Result start_transaction(uint32_t param_types,
 		     i, fd[i], res);
 	}
 
-	CEM_DEBUG_WAIT_POINT("after 4 sends before close");
+	CEM_DEBUG_WAIT_POINT("after 1 send before close");
 
 out:
 	for (i = 0; i < TEST_SOCKET_COUNT; i++) {

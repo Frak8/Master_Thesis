@@ -263,6 +263,24 @@
             },
             "V7": {
                 "VT": "AC",
+                "BA": "0x0082001000",
+                "HA": "0x0082001FFF",
+                "BP": "C_BASEADDR",
+                "HP": "C_HIGHADDR",
+                "MA": "Data",
+                "MX": "/zynq_ultra_ps_e_0",
+                "MI": "M_AXI_HPM0_LPD",
+                "MS": "SEG_bitstream_info_axi_0_reg0",
+                "MV": "xilinx.com:ip:zynq_ultra_ps_e:3.5",
+                "SX": "/bitstream_info_axi_0",
+                "SI": "S_AXI",
+                "SS": "reg0",
+                "SV": "xilinx.com:module_ref:bitstream_info_axi:1.0",
+                "TM": "both",
+                "TU": "register"
+            },
+            "V8": {
+                "VT": "AC",
                 "BA": "0x00000000C0000000",
                 "HA": "0x00000000DFFFFFFF",
                 "BP": "C_BASEADDR",
@@ -280,7 +298,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V8": {
+            "V9": {
                 "VT": "AC",
                 "BA": "0x00000000E0000000",
                 "HA": "0x00000000EFFFFFFF",
@@ -299,7 +317,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V9": {
+            "V10": {
                 "VT": "AC",
                 "BA": "0x0000000800000000",
                 "HA": "0x0000000FFFFFFFFF",
@@ -318,7 +336,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V10": {
+            "V11": {
                 "VT": "ACE",
                 "BA": "0x00B0000000",
                 "HA": "0x00B0000FFF",
@@ -336,7 +354,7 @@
                 "TM": "both",
                 "TU": "memory"
             },
-            "V11": {
+            "V12": {
                 "VT": "ACE",
                 "BA": "0x00000000FF000000",
                 "HA": "0x00000000FFFFFFFF",
@@ -407,6 +425,11 @@
             },
             {
                 "src": "V11",
+                "trg": "V2",
+                "EH": "2"
+            },
+            {
+                "src": "V12",
                 "trg": "V2",
                 "EH": "2"
             }

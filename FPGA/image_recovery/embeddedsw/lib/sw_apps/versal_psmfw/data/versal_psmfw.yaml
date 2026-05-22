@@ -1,0 +1,32 @@
+# Copyright (c) 2021 Xilinx, Inc.  All rights reserved.
+# Copyright (C) 2022 - 2024 Advanced Micro Devices, Inc.  All rights reserved.
+# SPDX-License-Identifier: MIT
+%YAML 1.2
+---
+title: versal PSM Firmware
+
+maintainers:
+  - Appana Durga Kedareswara Rao <appanad.durga.rao@xilinx.com>
+  - Madhav Bhatt <madhav.bhatt@amd.com>
+type: apps
+
+description: Processing System Management Unit Firmware for versal.
+
+depends_libs:
+    xiltimer: {}
+
+depends:
+    ipipsu:
+        - reg
+        - xlnx,ipi-bitmask
+        - interrupts
+
+supported_processors:
+  - psv_psm
+  - psx_psm
+  - psxl_psm
+  - psm
+
+supported_os:
+  - standalone
+...

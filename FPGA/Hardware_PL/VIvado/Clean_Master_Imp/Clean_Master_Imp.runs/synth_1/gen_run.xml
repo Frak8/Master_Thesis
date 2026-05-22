@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xczu3eg-sfvc784-1-i" LaunchTime="1778791013" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/Clean_Imp_wrapper.dcp">
+<GenRun Id="synth_1" LaunchPart="xczu3eg-sfvc784-1-i" LaunchTime="1779461660" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/Clean_Imp_wrapper.dcp">
   <File Type="VDS-TIMING-PB" Name="Clean_Imp_wrapper_timing_summary_synth.pb"/>
   <File Type="VDS-TIMINGSUMMARY" Name="Clean_Imp_wrapper_timing_summary_synth.rpt"/>
   <File Type="RDS-DCP" Name="Clean_Imp_wrapper.dcp"/>
@@ -33,6 +33,20 @@
       </FileInfo>
     </File>
     <File Path="$PSRCDIR/sources_1/new/CEM_Front_End.v">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/build_info.vh">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+        <Attr Name="IsVisible" Val="1"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/version_hardware.v">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
@@ -118,18 +132,18 @@
     <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2024"/>
     <Step Id="synth_design"/>
   </Strategy>
-  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_xbar_6"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_axi_bram_ctrl_0_1"/>
-  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_xbar_7"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_fifo_generator_1_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_axi_bram_ctrl_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_blk_mem_gen_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_clk_wiz_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_zynq_ultra_ps_e_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_bitstream_info_axi_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_vio_0_2"/>
-  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_axi_stream_sender_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_clk_wiz_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_axi_bram_ctrl_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_zynq_ultra_ps_e_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_fifo_generator_0_1"/>
+  <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_axi_stream_sender_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_led_blink_1s_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="Clean_Imp_AXI_LITE_STACK_0_1"/>
 </GenRun>

@@ -5,9 +5,10 @@ VIVADO_ENV    := $(HOME)/Install_Xilinx/2024.1/Vivado/2024.1/settings64.sh
 BIT_FILE := Clean_master_hardawre/Clean_Master_Imp.runs/impl_1/Clean_Imp_wrapper.bit
 SYSTEM_BIT := images/linux/system.bit
 
-BOARD_IP   ?= 10.17.130.152
+BOARD_IP   ?= 10.17.130.212
 BOARD_USER ?= petalinux
 BOARD_PASS ?= 1234
+BOARD_SSH_PORT ?= 2222
 
 CTRL_IP   ?= 10.17.130.212
 CTRL_USER ?= amir
@@ -52,11 +53,12 @@ help:
 	@echo "Current settings:"
 	@echo "  BOARD_IP   = $(BOARD_IP)"
 	@echo "  BOARD_USER = $(BOARD_USER)"
+	@echo "  BOARD_SSH_PORT = $(BOARD_SSH_PORT)"
 	@echo "  CTRL_IP    = $(CTRL_IP)"
 	@echo "  CTRL_USER  = $(CTRL_USER)"
 	@echo ""
 	@echo "To change IP temporarily:"
-	@echo "  make install BOARD_IP=10.17.130.xxx"
+	@echo "  make install BOARD_IP=10.17.130.xxx BOARD_SSH_PORT=2222"
 	@echo "  make on CTRL_IP=10.17.130.xxx"
 	@echo ""
 	@echo "  make bit"
@@ -112,25 +114,25 @@ install-ta1:
 	@source $(PETALINUX_ENV) && \
 	source $(VIVADO_ENV) && \
 	echo "Removing old TA1 RPM files from board..." && \
-	ssh $(BOARD_USER)@$(BOARD_IP) "rm -f /home/petalinux/optee-ta1-1.0-*" && \
+	ssh -p $(BOARD_SSH_PORT) $(BOARD_USER)@$(BOARD_IP) "rm -f /home/petalinux/optee-ta1-1.0-*" && \
 	echo "Copying TA1 RPM to $(BOARD_USER)@$(BOARD_IP)..." && \
-	scp $(TA1_RPM) $(BOARD_USER)@$(BOARD_IP):/home/$(BOARD_USER)/ && \
+	scp -P $(BOARD_SSH_PORT) $(TA1_RPM) $(BOARD_USER)@$(BOARD_IP):/home/$(BOARD_USER)/ && \
 	echo "Running install-ta1.sh on board..." && \
-	ssh $(BOARD_USER)@$(BOARD_IP) "cd /home/$(BOARD_USER) && echo '$(BOARD_PASS)' | sudo -S ./install-ta1.sh"
+	ssh -p $(BOARD_SSH_PORT) $(BOARD_USER)@$(BOARD_IP) "cd /home/$(BOARD_USER) && echo '$(BOARD_PASS)' | sudo -S ./install-ta1.sh"
 
 copy-boot:
 	@source $(PETALINUX_ENV) && \
 	source $(VIVADO_ENV) && \
 	echo "Copying BOOT.BIN to board home..." && \
-	scp $(BOOT_BIN) $(BOARD_USER)@$(BOARD_IP):/home/$(BOARD_USER)/BOOT.BIN && \
+	scp -P $(BOARD_SSH_PORT) $(BOOT_BIN) $(BOARD_USER)@$(BOARD_IP):/home/$(BOARD_USER)/BOOT.BIN && \
 	echo "Replacing BOOT.BIN on SD boot partition..." && \
-	ssh $(BOARD_USER)@$(BOARD_IP) "echo '$(BOARD_PASS)' | sudo -S rm -f /run/media/BOOT-mmcblk1p1/BOOT.BIN && echo '$(BOARD_PASS)' | sudo -S cp /home/$(BOARD_USER)/BOOT.BIN /run/media/BOOT-mmcblk1p1/BOOT.BIN && sync"
+	ssh -p $(BOARD_SSH_PORT) $(BOARD_USER)@$(BOARD_IP) "echo '$(BOARD_PASS)' | sudo -S rm -f /run/media/BOOT-mmcblk1p1/BOOT.BIN && echo '$(BOARD_PASS)' | sudo -S cp /home/$(BOARD_USER)/BOOT.BIN /run/media/BOOT-mmcblk1p1/BOOT.BIN && sync"
 
 hash-boot:
 	@echo "Local BOOT.BIN hash:" && \
 	sha256sum $(BOOT_BIN) && \
 	echo "Board BOOT.BIN hash:" && \
-	ssh $(BOARD_USER)@$(BOARD_IP) "echo '$(BOARD_PASS)' | sudo -S sha256sum /run/media/BOOT-mmcblk1p1/BOOT.BIN"
+	ssh -p $(BOARD_SSH_PORT) $(BOARD_USER)@$(BOARD_IP) "echo '$(BOARD_PASS)' | sudo -S sha256sum /run/media/BOOT-mmcblk1p1/BOOT.BIN"
 
 on:
 	@echo "Turning board ON via controller $(CTRL_USER)@$(CTRL_IP)..." && \
@@ -143,8 +145,8 @@ bit:
 	@source $(PETALINUX_ENV) && \
 	source $(VIVADO_ENV) && \
 	echo "Removing old bitstream files from board..." && \
-	ssh $(BOARD_USER)@$(BOARD_IP) "rm -f /home/$(BOARD_USER)/Clean_Imp_wrapper.bit /home/$(BOARD_USER)/*.bit" && \
+	ssh -p $(BOARD_SSH_PORT) $(BOARD_USER)@$(BOARD_IP) "rm -f /home/$(BOARD_USER)/Clean_Imp_wrapper.bit /home/$(BOARD_USER)/*.bit" && \
 	echo "Copying bitstream to $(BOARD_USER)@$(BOARD_IP)..." && \
-	scp $(BIT_FILE) $(BOARD_USER)@$(BOARD_IP):/home/$(BOARD_USER)/Clean_Imp_wrapper.bit && \
+	scp -P $(BOARD_SSH_PORT) $(BIT_FILE) $(BOARD_USER)@$(BOARD_IP):/home/$(BOARD_USER)/Clean_Imp_wrapper.bit && \
 	echo "Programming FPGA with fpgautil..." && \
-	ssh $(BOARD_USER)@$(BOARD_IP) "cd /home/$(BOARD_USER) && echo '$(BOARD_PASS)' | sudo -S fpgautil -b Clean_Imp_wrapper.bit"	
+	ssh -p $(BOARD_SSH_PORT) $(BOARD_USER)@$(BOARD_IP) "cd /home/$(BOARD_USER) && echo '$(BOARD_PASS)' | sudo -S fpgautil -b Clean_Imp_wrapper.bit"	

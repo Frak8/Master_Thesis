@@ -51,8 +51,28 @@ module CEM_AXI_LITE_FRONTEND #(
     output reg [2:0]         dbg_state
 );
 
-    localparam [ADDR_W-1:0] PA_REF_SIZE = 25'h0008000;
+    localparam [ADDR_W-1:0] PA_REF_SIZE = 25'h0010000;
     localparam [ADDR_W-1:0] SOCKET_BASE = 25'h0010000;
+
+    // cempta command: secure command region inside PA_REF address area.
+    // CEMPTA writes here directly from secure world.
+    // It must NOT be forwarded to PA_REF BRAM.
+    localparam [ADDR_W-1:0] SEC_CMD_BASE = 25'h0008000;
+    localparam [ADDR_W-1:0] SEC_CMD_END  = 25'h0009000;
+
+    localparam [11:0] DESC_BASE = 12'h000;
+    localparam [11:0] NET_BASE  = 12'h100;
+
+    localparam [3:0] CEM_CMD_DESC    = 4'h1;
+    localparam [3:0] CEM_CMD_CAP_MEM = 4'h2;
+    localparam [3:0] CEM_CMD_CAP_NET = 4'h3;
+
+    // cempta command: secure CEMPTA command appears on stream as cmd=4.
+    localparam [3:0] CEM_CMD_CEMPTA  = 4'h4;
+
+    localparam [1:0] CEM_CAP_NONE = 2'd0;
+    localparam [1:0] CEM_CAP_MEM  = 2'd1;
+    localparam [1:0] CEM_CAP_NET  = 2'd2;
 
     localparam [1:0] AXI_OKAY   = 2'b00;
     localparam [1:0] AXI_SLVERR = 2'b10;
@@ -71,9 +91,11 @@ module CEM_AXI_LITE_FRONTEND #(
     reg w_have;
 
     reg [31:0] desc_low32;
-    reg [11:0] desc_socket_id_hold;
-    reg [3:0]  desc_id_hold;
-    reg [1:0]  word_id_hold;
+    reg [11:0] hold_socket_id;
+    reg [2:0]  hold_word_id;
+    reg [2:0]  hold_desc_id;
+    reg [3:0]  hold_cmd_type;
+    reg [1:0]  hold_cap_type;
 
     wire aw_fire = S_AXI_AWVALID && S_AXI_AWREADY;
     wire w_fire  = S_AXI_WVALID  && S_AXI_WREADY;
@@ -87,16 +109,17 @@ module CEM_AXI_LITE_FRONTEND #(
         !S_AXI_BVALID &&
         !M_AXIS_TVALID;
 
-    wire wr_is_pa_ref = awaddr_hold < PA_REF_SIZE;
+    // cempta command: detect secure command writes before PA_REF decode.
+    wire wr_is_sec_cmd =
+        (awaddr_hold >= SEC_CMD_BASE) && (awaddr_hold < SEC_CMD_END);
+
+    // cempta command: exclude SEC_CMD region from PA_REF BRAM forwarding.
+    wire wr_is_pa_ref = (awaddr_hold < PA_REF_SIZE) && !wr_is_sec_cmd;
+
     wire wr_is_socket = awaddr_hold >= SOCKET_BASE;
 
     /*
-     * Robust 32-bit lane decode on 64-bit AXI-Lite.
-     *
-     * Supported cases:
-     *   AWADDR = 0x0, WSTRB = 8'h0f  -> low 32-bit
-     *   AWADDR = 0x0, WSTRB = 8'hf0  -> high 32-bit, effective addr + 4
-     *   AWADDR = 0x4, WSTRB = 8'h0f  -> low lane, effective addr 0x4
+     * WSTRB-safe 32-bit extraction.
      */
     wire is_low32  = |wstrb_hold[3:0];
     wire is_high32 = |wstrb_hold[7:4];
@@ -117,9 +140,68 @@ module CEM_AXI_LITE_FRONTEND #(
     wire [11:0] socket_id = socket_addr[23:12];
     wire [11:0] page_off  = socket_addr[11:0];
 
-    wire [3:0] desc_id = page_off[8:5];
-    wire [1:0] word_id = page_off[4:3];
-    wire       half_id = page_off[2];
+    wire is_desc_region = (page_off >= DESC_BASE) && (page_off < 12'h100);
+    wire is_net_region  = (page_off >= NET_BASE)  && (page_off < 12'h140);
+
+    wire [11:0] desc_rel = page_off - DESC_BASE;
+    wire [11:0] net_rel  = page_off - NET_BASE;
+
+    wire [2:0] desc_id = desc_rel[7:5];
+    wire [2:0] desc_word_id = {1'b0, desc_rel[4:3]};
+    wire desc_half_id = desc_rel[2];
+
+    wire [2:0] net_word_id = net_rel[5:3];
+    wire net_half_id = net_rel[2];
+
+    // cempta command: decode secure command offset.
+    // CEMPTA command is 32 bytes = 4 stream beats.
+    wire [11:0] sec_cmd_off = eff_addr - SEC_CMD_BASE;
+    wire [2:0]  sec_word_id = {1'b0, sec_cmd_off[4:3]};
+    wire        sec_half_id = sec_cmd_off[2];
+
+    // cempta command: command type mux now includes secure CEMPTA command.
+    wire [3:0] cmd_type =
+        wr_is_sec_cmd ? CEM_CMD_CEMPTA :
+        is_desc_region ? CEM_CMD_DESC :
+        is_net_region  ? CEM_CMD_CAP_NET :
+                         CEM_CMD_CEMPTA;
+
+    // cempta command: cap_type for CEMPTA command is encoded as NONE.
+    // Actual cap_type/status are inside TDATA payload.
+    wire [1:0] cap_type =
+        wr_is_sec_cmd ? CEM_CAP_NONE :
+        is_desc_region ? CEM_CAP_NONE :
+        is_net_region  ? CEM_CAP_NET :
+                         CEM_CAP_NONE;
+
+    // cempta command: secure command has word_id 0..3.
+    wire [2:0] word_id =
+        wr_is_sec_cmd ? sec_word_id :
+        is_desc_region ? desc_word_id :
+        is_net_region  ? net_word_id :
+                         3'd0;
+
+    wire [2:0] desc_sel =
+        is_desc_region ? desc_id : 3'd0;
+
+    // cempta command: secure command uses its own half_id.
+    wire half_id =
+        wr_is_sec_cmd ? sec_half_id :
+        is_desc_region ? desc_half_id :
+        is_net_region  ? net_half_id :
+                         1'b0;
+
+    // cempta command: TLAST on word 3 for CEMPTA command.
+    wire stream_last =
+        wr_is_sec_cmd ? (sec_word_id == 3'd3) :
+        is_desc_region ? (desc_word_id == 3'd3) :
+        is_net_region  ? (net_word_id  == 3'd7) :
+                         1'b1;
+
+    // cempta command: stream socket_id for secure command is 0 in TUSER.
+    // The real socket_id is in TDATA payload beat0.
+    wire [11:0] stream_socket_id =
+        wr_is_sec_cmd ? 12'd0 : socket_id;
 
     always @(posedge clk) begin
         if (!rstn) begin
@@ -152,9 +234,11 @@ module CEM_AXI_LITE_FRONTEND #(
             w_have      <= 1'b0;
 
             desc_low32 <= 32'd0;
-            desc_socket_id_hold <= 12'd0;
-            desc_id_hold <= 4'd0;
-            word_id_hold <= 2'd0;
+            hold_socket_id <= 12'd0;
+            hold_word_id <= 3'd0;
+            hold_desc_id <= 3'd0;
+            hold_cmd_type <= 4'd0;
+            hold_cap_type <= 2'd0;
 
             state <= ST_IDLE;
             dbg_state <= ST_IDLE;
@@ -206,6 +290,10 @@ module CEM_AXI_LITE_FRONTEND #(
                         S_AXI_BVALID <= 1'b1;
 
                     end else if (wr_is_pa_ref) begin
+                        /*
+                         * PA_REF BRAM path.
+                         * cempta command region is excluded from this path.
+                         */
                         M_AXI_AWADDR  <= bram_addr32;
                         M_AXI_AWVALID <= 1'b1;
 
@@ -214,35 +302,48 @@ module CEM_AXI_LITE_FRONTEND #(
                         M_AXI_WVALID  <= 1'b1;
 
                         M_AXI_BREADY  <= 1'b1;
-
                         state <= ST_BRAM_REQ;
 
-                    end else if (wr_is_socket) begin
+                    end else if ((wr_is_socket && (is_desc_region || is_net_region)) ||
+                                 wr_is_sec_cmd) begin
                         /*
-                         * Socket descriptor write.
-                         * Software sends 8 x 32-bit writes.
-                         * Hardware combines two 32-bit writes into one 64-bit stream beat.
+                         * Stream path:
+                         * - DESC from TA socket MMIO offset 0x000
+                         * - CAP_NET from TA socket MMIO offset 0x100
+                         * - cempta command from secure CEMPTA region 0x08000
                          */
                         if (wstrb_hold == 8'hff) begin
                             M_AXIS_TDATA  <= wdata_hold;
-                            M_AXIS_TUSER  <= {6'b000000, word_id, desc_id, socket_id};
+                            M_AXIS_TUSER  <= {cmd_type, cap_type, word_id,
+                                               desc_sel, stream_socket_id};
                             M_AXIS_TVALID <= 1'b1;
-                            M_AXIS_TLAST  <= (word_id == 2'd3);
+                            M_AXIS_TLAST  <= stream_last;
 
                         end else if (half_id == 1'b0) begin
                             desc_low32 <= wdata32;
-                            desc_socket_id_hold <= socket_id;
-                            desc_id_hold <= desc_id;
-                            word_id_hold <= word_id;
+                            hold_socket_id <= stream_socket_id;
+                            hold_word_id <= word_id;
+                            hold_desc_id <= desc_sel;
+                            hold_cmd_type <= cmd_type;
+                            hold_cap_type <= cap_type;
 
                         end else begin
                             M_AXIS_TDATA  <= {wdata32, desc_low32};
-                            M_AXIS_TUSER  <= {6'b000000,
-                                              word_id_hold,
-                                              desc_id_hold,
-                                              desc_socket_id_hold};
+                            M_AXIS_TUSER  <= {hold_cmd_type,
+                                              hold_cap_type,
+                                              hold_word_id,
+                                              hold_desc_id,
+                                              hold_socket_id};
                             M_AXIS_TVALID <= 1'b1;
-                            M_AXIS_TLAST  <= (word_id_hold == 2'd3);
+
+                            if (hold_cmd_type == CEM_CMD_DESC)
+                                M_AXIS_TLAST <= (hold_word_id == 3'd3);
+                            else if (hold_cmd_type == CEM_CMD_CAP_NET)
+                                M_AXIS_TLAST <= (hold_word_id == 3'd7);
+                            else if (hold_cmd_type == CEM_CMD_CEMPTA)
+                                M_AXIS_TLAST <= (hold_word_id == 3'd3);
+                            else
+                                M_AXIS_TLAST <= 1'b1;
                         end
 
                         S_AXI_BRESP  <= AXI_OKAY;
@@ -263,9 +364,8 @@ module CEM_AXI_LITE_FRONTEND #(
                     M_AXI_WVALID <= 1'b0;
 
                 if ((!M_AXI_AWVALID || M_AXI_AWREADY) &&
-                    (!M_AXI_WVALID  || M_AXI_WREADY)) begin
+                    (!M_AXI_WVALID  || M_AXI_WREADY))
                     state <= ST_BRAM_RESP;
-                end
             end
 
             ST_BRAM_RESP: begin
@@ -273,10 +373,8 @@ module CEM_AXI_LITE_FRONTEND #(
 
                 if (M_AXI_BVALID) begin
                     M_AXI_BREADY <= 1'b0;
-
                     S_AXI_BRESP  <= M_AXI_BRESP;
                     S_AXI_BVALID <= 1'b1;
-
                     state <= ST_IDLE;
                 end
             end
