@@ -16,6 +16,8 @@
 
 #include <drivers/cem.h>
 #include <cem/cempta_mm.h>
+#define CEM_DEBUG 1
+#define CEM_MODULE_NAME "CEMPTA"
 #include <cem/cemprint.h>
 
 #define PTA_NAME "cmpta.pta"
@@ -248,13 +250,13 @@ static TEE_Result cempta_init_cap_tables_internal(void)
 
 	cap_tables_ready = true;
 
-	CEM_LOG("CMPTA: mem_ref_table VA=0x%" PRIxVA
+	CEM_LOG(" mem_ref_table VA=0x%" PRIxVA
 		" PA=0x%" PRIxPA
 		" size=0x%x",
 		(vaddr_t)mem_ref_table, mem_ref_table_pa,
 		(uint32_t)sizeof(mem_ref_table));
 
-	CEM_LOG("CMPTA: net_ref_table VA=0x%" PRIxVA
+	CEM_LOG(" net_ref_table VA=0x%" PRIxVA
 		" PA=0x%" PRIxPA
 		" size=0x%x",
 		(vaddr_t)net_ref_table, net_ref_table_pa,
@@ -282,7 +284,7 @@ static TEE_Result cempta_init_cem_hw_once(void)
 
 	cem_hw_ready = true;
 
-	CEM_LOG("CMPTA: CEM initialized");
+	CEM_LOG(" CEM initialized");
 
 	return TEE_SUCCESS;
 }
@@ -334,7 +336,7 @@ static TEE_Result cempta_map_socket_mmio(uint32_t socket_id,
 
 	*socket_mmio_va = va;
 
-	CEM_LOG("CMPTA: socket=%u MMIO PA=0x%" PRIxPA
+	CEM_LOG(" socket=%u MMIO PA=0x%" PRIxPA
 		" mapped to TA VA=0x%" PRIxVA,
 		socket_id, socket_pa, va);
 
@@ -395,7 +397,7 @@ static TEE_Result cempta_install_group_if_needed(uint32_t socket_id)
 
 	group_installed[group_id] = true;
 
-	CEM_LOG("CMPTA: installed group=%u socket=%u mem_group_pa=0x%" PRIxPA
+	CEM_LOG(" installed group=%u socket=%u mem_group_pa=0x%" PRIxPA
 		" net_group_pa=0x%" PRIxPA,
 		group_id, socket_id, mem_group_pa, net_group_pa);
 
@@ -453,7 +455,7 @@ TEE_Result cempta_register_socket_caps(uint32_t socket_id,
 		mem->direction_pa_rx_ref = CEM_DIR_RX;
 		mem->status_mem_ref = CEM_STATUS_VALID;
 
-		CEM_LOG("CMPTA: mem_ref S%u[%u] group=%u local=%u VA=0x%" PRIxVA
+		CEM_LOG(" mem_ref S%u[%u] group=%u local=%u VA=0x%" PRIxVA
 			" SOCKET_MEM_PA=0x%" PRIxPA
 			" tx_pa=0x%08x rx_pa=0x%08x len=%u",
 			socket_id, i, group_id, local_id, (vaddr_t)mem,
@@ -478,7 +480,7 @@ TEE_Result cempta_register_socket_caps(uint32_t socket_id,
 	net->netmask_ref = CEM_STATIC_NETMASK;
 	net->status_net_ref = CEM_STATUS_VALID;
 
-	CEM_LOG("CMPTA: net_ref S%u group=%u local=%u VA=0x%" PRIxVA
+	CEM_LOG(" net_ref S%u group=%u local=%u VA=0x%" PRIxVA
 		" SOCKET_NET_PA=0x%" PRIxPA
 		" dip=0x%x sip=0x%x dport=%u sport=%u proto=%u",
 		socket_id, group_id, local_id, (vaddr_t)net,
@@ -498,7 +500,7 @@ TEE_Result cempta_register_socket_caps(uint32_t socket_id,
 	if (res != TEE_SUCCESS)
 		return res;
 
-	CEM_LOG("CMPTA: granted socket=%u group=%u local=%u mmio_va=0x%" PRIxVA
+	CEM_LOG(" granted socket=%u group=%u local=%u mmio_va=0x%" PRIxVA
 		" group_mem_pa=0x%" PRIxPA
 		" group_net_pa=0x%" PRIxPA,
 		socket_id, group_id, local_id, *socket_mmio_va,
@@ -559,7 +561,7 @@ TEE_Result cempta_close_socket_caps(uint32_t socket_id)
 
 	memset(&socket_mmio[socket_id], 0, sizeof(socket_mmio[socket_id]));
 
-	CEM_LOG("CMPTA: revoked socket=%u group=%u local=%u and cleared mem/net refs",
+	CEM_LOG(" revoked socket=%u group=%u local=%u and cleared mem/net refs",
 		socket_id, group_id, local_id);
 
 	return TEE_SUCCESS;
@@ -589,7 +591,7 @@ static TEE_Result cmpta_dump_cap_page(uint32_t types,
 	if (!cap_tables_ready)
 		return TEE_ERROR_BAD_STATE;
 
-	CEM_LOG("CMPTA: dump mem_ref PA=0x%" PRIxPA
+	CEM_LOG(" dump mem_ref PA=0x%" PRIxPA
 		" net_ref PA=0x%" PRIxPA,
 		mem_ref_table_pa, net_ref_table_pa);
 
@@ -598,7 +600,7 @@ static TEE_Result cmpta_dump_cap_page(uint32_t types,
 		uint32_t group_id = get_group_id(s);
 		uint32_t local_id = get_local_id(s);
 
-		CEM_LOG("CMPTA: NET S%u group=%u local=%u valid=%u sock=%u dip=0x%x sip=0x%x dport=%u sport=%u",
+		CEM_LOG(" NET S%u group=%u local=%u valid=%u sock=%u dip=0x%x sip=0x%x dport=%u sport=%u",
 			s, group_id, local_id, net->status_net_ref,
 			net->socket_id_ref, net->dest_ip_ref,
 			net->source_ip_ref, net->dest_port_ref,
@@ -607,7 +609,7 @@ static TEE_Result cmpta_dump_cap_page(uint32_t types,
 		for (uint32_t i = 0; i < CEM_RING_COUNT; i++) {
 			struct cem_mem_ref *mem = get_mem_ref(s, i);
 
-			CEM_LOG("CMPTA: MEM S%u[%u] valid=%u sock=%u tx_pa=0x%08x rx_pa=0x%08x len=%u",
+			CEM_LOG(" MEM S%u[%u] valid=%u sock=%u tx_pa=0x%08x rx_pa=0x%08x len=%u",
 				s, i, mem->status_mem_ref,
 				mem->socket_id_ref, mem->pa_tx,
 				mem->pa_rx, mem->length_buf_ref);

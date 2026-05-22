@@ -10,7 +10,10 @@
 #include <inttypes.h>
 
 #include <cem/cempta_mm.h>
+#define CEM_DEBUG 1
+#define CEM_MODULE_NAME "MMPTA"
 #include <cem/cemprint.h>
+
 
 #define MMPTA_CMD_REGISTER_SOCKET 1
 #define MMPTA_CMD_CLOSE_SOCKET    2
@@ -100,7 +103,7 @@ static TEE_Result get_region_pages_pa(struct user_ta_ctx *utc,
 			return res;
 		}
 
-		CEM_LOG("MMPTA: socket=%u %s[%zu] va=%p pa=0x%lx",
+		CEM_LOG(" socket=%u %s[%zu] va=%p pa=0x%lx",
 			socket_id, name, i,
 			(void *)((vaddr_t)buf + i * MMPTA_PAGE_SIZE),
 			(unsigned long)pa_array[i]);
@@ -161,7 +164,7 @@ static TEE_Result register_socket(uint32_t param_types,
 	s->rx.va = params[1].memref.buffer;
 	s->rx.size = params[1].memref.size;
 
-	CEM_LOG("MMPTA: register socket=%u owner=0x%lx",
+	CEM_LOG(" register socket=%u owner=0x%lx",
 		s->socket_id, (unsigned long)owner_ta);
 
 	res = get_region_pages_pa(utc, s->tx.va, s->tx.size,
@@ -197,7 +200,7 @@ static TEE_Result register_socket(uint32_t param_types,
 	params[3].value.a = s->socket_id;
 	params[3].value.b = (uint32_t)socket_mmio_va;
 
-	CEM_LOG("MMPTA: socket registered socket_id=%u mmio_va=0x%" PRIxVA,
+	CEM_LOG(" socket registered socket_id=%u mmio_va=0x%" PRIxVA,
 		s->socket_id, socket_mmio_va);
 
 	return TEE_SUCCESS;
@@ -241,7 +244,7 @@ static TEE_Result close_socket(uint32_t param_types,
 	if (res != TEE_SUCCESS)
 		return res;
 
-	CEM_LOG("MMPTA: close socket_id=%u", sid);
+	CEM_LOG(" close socket_id=%u", sid);
 
 	memset(&sockets[sid], 0, sizeof(sockets[sid]));
 

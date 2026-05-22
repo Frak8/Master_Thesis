@@ -4,9 +4,15 @@
 #include <trace.h>
 #include <stdint.h>
 
-#ifndef CMPTA_DEBUG
-#define CMPTA_DEBUG 1
+#ifndef CEM_DEBUG
+#define CEM_DEBUG 1
 #endif
+
+#ifndef CEM_MODULE_NAME
+#define CEM_MODULE_NAME "TA"
+#endif
+
+
 
 #ifndef CEM_DEBUG_WAIT_ENABLE
 #define CEM_DEBUG_WAIT_ENABLE 1
@@ -16,20 +22,23 @@
 #define CEM_DEBUG_WAIT_COUNT 500000000U
 #endif
 
-#if CMPTA_DEBUG
-#define CEM_LOG(...) IMSG(__VA_ARGS__)
+#if CEM_DEBUG
+#define CEM_LOG(fmt, ...) \
+	IMSG("[%s:%s] " fmt, CEM_MODULE_NAME, __func__, ##__VA_ARGS__)
 #else
 #define CEM_LOG(...) do { } while (0)
 #endif
 
 #if CEM_DEBUG_WAIT_ENABLE
-#define CEM_DEBUG_WAIT_POINT(name) do {                      \
-	volatile uint32_t __cem_wait = CEM_DEBUG_WAIT_COUNT; \
-	IMSG("CEM DEBUG STOP: %s", name);                    \
-	while (__cem_wait--) {                                \
-		asm volatile("nop");                         \
-	}                                                     \
-	IMSG("CEM DEBUG CONTINUE: %s", name);                \
+#define CEM_DEBUG_WAIT_POINT(name) do {                         \
+	volatile uint32_t __cem_wait = CEM_DEBUG_WAIT_COUNT;     \
+	IMSG("[%s:%s] DEBUG STOP: %s",                          \
+	     CEM_MODULE_NAME, __func__, name);                   \
+	while (__cem_wait--) {                                   \
+		asm volatile("nop");                            \
+	}                                                        \
+	IMSG("[%s:%s] DEBUG CONTINUE: %s",                      \
+	     CEM_MODULE_NAME, __func__, name);                   \
 } while (0)
 #else
 #define CEM_DEBUG_WAIT_POINT(name) do { } while (0)

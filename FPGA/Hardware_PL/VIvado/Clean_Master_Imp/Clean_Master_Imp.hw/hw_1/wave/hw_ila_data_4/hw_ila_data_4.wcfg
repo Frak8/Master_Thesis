@@ -10,12 +10,12 @@
    </db_ref_list>
    <zoom_setting>
       <ZoomStartTime time="0"></ZoomStartTime>
-      <ZoomEndTime time="7"></ZoomEndTime>
+      <ZoomEndTime time="16"></ZoomEndTime>
       <Cursor1Time time="0"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="157"></NameColumnWidth>
-      <ValueColumnWidth column_width="121"></ValueColumnWidth>
+      <ValueColumnWidth column_width="109"></ValueColumnWidth>
    </column_width_setting>
    <WVObjectSize size="1" />
    <wvobject type="group" fp_name="group14">
@@ -68,7 +68,7 @@
             <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
          </wvobject>
          <wvobject type="array" fp_name="Clean_Imp_i/system_ila_2/U0/net_slot_0_axi_arlen">
-            <obj_property name="DisplayName">label</obj_property>
+            <obj_property name="DisplayName">FullPathName</obj_property>
             <obj_property name="ElementShortName">Clean_Imp_i/system_ila_2/U0/net_slot_0_axi_arlen[7:0]</obj_property>
             <obj_property name="ObjectShortName">net_slot_0_axi_arlen[7:0]</obj_property>
             <obj_property name="label">slot_0 : zynq_ultra_ps_e_0_M_AXI_HPM0_LPD : ARLEN</obj_property>
@@ -142,7 +142,7 @@
             <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
          </wvobject>
          <wvobject type="logic" fp_name="Clean_Imp_i/system_ila_2/U0/net_slot_0_axi_rready">
-            <obj_property name="DisplayName">label</obj_property>
+            <obj_property name="DisplayName">FullPathName</obj_property>
             <obj_property name="ElementShortName">Clean_Imp_i/system_ila_2/U0/net_slot_0_axi_rready</obj_property>
             <obj_property name="ObjectShortName">net_slot_0_axi_rready</obj_property>
             <obj_property name="label">slot_0 : zynq_ultra_ps_e_0_M_AXI_HPM0_LPD : RREADY</obj_property>
@@ -150,7 +150,7 @@
             <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
          </wvobject>
          <wvobject type="logic" fp_name="Clean_Imp_i/system_ila_2/U0/net_slot_0_axi_rlast">
-            <obj_property name="DisplayName">label</obj_property>
+            <obj_property name="DisplayName">FullPathName</obj_property>
             <obj_property name="ElementShortName">Clean_Imp_i/system_ila_2/U0/net_slot_0_axi_rlast</obj_property>
             <obj_property name="ObjectShortName">net_slot_0_axi_rlast</obj_property>
             <obj_property name="label">slot_0 : zynq_ultra_ps_e_0_M_AXI_HPM0_LPD : RLAST</obj_property>
@@ -158,7 +158,7 @@
             <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
          </wvobject>
          <wvobject type="array" fp_name="Clean_Imp_i/system_ila_2/U0/net_slot_0_axi_rid">
-            <obj_property name="DisplayName">label</obj_property>
+            <obj_property name="DisplayName">FullPathName</obj_property>
             <obj_property name="ElementShortName">Clean_Imp_i/system_ila_2/U0/net_slot_0_axi_rid[15:0]</obj_property>
             <obj_property name="ObjectShortName">net_slot_0_axi_rid[15:0]</obj_property>
             <obj_property name="label">slot_0 : zynq_ultra_ps_e_0_M_AXI_HPM0_LPD : RID</obj_property>
@@ -176,7 +176,7 @@
             <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
          </wvobject>
          <wvobject type="array" fp_name="Clean_Imp_i/system_ila_2/U0/net_slot_0_axi_rresp">
-            <obj_property name="DisplayName">label</obj_property>
+            <obj_property name="DisplayName">FullPathName</obj_property>
             <obj_property name="ElementShortName">Clean_Imp_i/system_ila_2/U0/net_slot_0_axi_rresp[1:0]</obj_property>
             <obj_property name="ObjectShortName">net_slot_0_axi_rresp[1:0]</obj_property>
             <obj_property name="label">slot_0 : zynq_ultra_ps_e_0_M_AXI_HPM0_LPD : RRESP</obj_property>

@@ -7,6 +7,9 @@
 #include <stddef.h>
 
 #include "cemlib.h"
+#define CEM_DEBUG 1
+#define CEM_MODULE_NAME "CEMLIB"
+#define CEM_DEBUG_WAIT_ENABLE 1
 #include "cemprint.h"
 
 #define MMPTA_CMD_REGISTER_SOCKET 1
@@ -68,7 +71,7 @@ static TEE_Result cem_write32(int fd,
 
 	c->mmio32[off >> 2] = value;
 
-	CEM_LOG("cemlib: fd=%d mmio32 off=0x%03x value=0x%08x",
+	CEM_LOG(" fd=%d mmio32 off=0x%03x value=0x%08x",
 		fd, off, value);
 
 	return TEE_SUCCESS;
@@ -86,11 +89,11 @@ static TEE_Result cem_alloc_socket_memory(struct cem_dev *c,
 	if (!c->tx_base || !c->rx_base)
 		return TEE_ERROR_OUT_OF_MEMORY;
 
-	CEM_LOG("cemlib: fd=%d TX base=%p size=0x%x",
+	CEM_LOG(" fd=%d TX base=%p size=0x%x",
 		fd, c->tx_base,
 		(uint32_t)c->tx_size);
 
-	CEM_LOG("cemlib: fd=%d RX base=%p size=0x%x",
+	CEM_LOG(" fd=%d RX base=%p size=0x%x",
 		fd, c->rx_base,
 		(uint32_t)c->rx_size);
 
@@ -148,7 +151,7 @@ static TEE_Result cem_register_socket_with_mmpta(
 
 	c->registered = true;
 
-	CEM_LOG("cemlib: fd=%d registered socket_id=%u mmio=%p",
+	CEM_LOG(" fd=%d registered socket_id=%u mmio=%p",
 		fd,
 		c->socket_id,
 		(void *)c->mmio32);
@@ -184,7 +187,7 @@ int cem_socket(int domain,
 
 	c->opened = true;
 
-	CEM_LOG("cemlib: socket opened fd=%d", fd);
+	CEM_LOG(" socket opened fd=%d", fd);
 
 	return fd;
 }
@@ -267,7 +270,7 @@ TEE_Result cem_set_net_cap(
 	if (res)
 		return res;
 
-	CEM_LOG("cemlib: set_net_cap fd=%d socket=%u",
+	CEM_LOG(" set_net_cap fd=%d socket=%u",
 		fd,
 		cem[fd].socket_id);
 
@@ -391,7 +394,7 @@ TEE_Result cem_send(
 
 	d.hash = 0;
 
-	CEM_LOG("cemlib: send fd=%d socket=%u "
+	CEM_LOG(" send fd=%d socket=%u "
 		"buf=%u off=%u len=%u va=%p",
 		fd,
 		cem[fd].socket_id,
@@ -499,7 +502,7 @@ void cem_close(int fd)
 		tee_unmap(c->rx_base,
 			  c->rx_size);
 
-	CEM_LOG("cemlib: socket closed fd=%d socket_id=%u",
+	CEM_LOG(" socket closed fd=%d socket_id=%u",
 		fd,
 		c->socket_id);
 

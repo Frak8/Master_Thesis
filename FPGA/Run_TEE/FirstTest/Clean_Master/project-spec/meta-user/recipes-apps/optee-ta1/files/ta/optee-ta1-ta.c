@@ -2,20 +2,23 @@
 #include <tee_internal_api_extensions.h>
 
 #include <optee-ta1-ta.h>
+#define CEM_DEBUG 1
+#define CEM_MODULE_NAME "TA1"
+#define CEM_DEBUG_WAIT_ENABLE 1
 #include "cemprint.h"
 #include <cemlib.h>
 
-#define TEST_SOCKET_COUNT 16
+#define TEST_SOCKET_COUNT 1
 
 TEE_Result TA_CreateEntryPoint(void)
 {
-	IMSG("TA1: create");
+	CEM_LOG(" create");
 	return TEE_SUCCESS;
 }
 
 void TA_DestroyEntryPoint(void)
 {
-	IMSG("TA1: destroy");
+	CEM_LOG(" destroy");
 }
 
 TEE_Result TA_OpenSessionEntryPoint(uint32_t param_types,
@@ -28,13 +31,13 @@ TEE_Result TA_OpenSessionEntryPoint(uint32_t param_types,
 					   TEE_PARAM_TYPE_NONE))
 		return TEE_ERROR_BAD_PARAMETERS;
 
-	IMSG("TA1: open session");
+	CEM_LOG(" open session");
 	return TEE_SUCCESS;
 }
 
 void TA_CloseSessionEntryPoint(void *sess_ctx __unused)
 {
-	IMSG("TA1: close session");
+	CEM_LOG(" close session");
 }
 
 static TEE_Result start_transaction(uint32_t param_types,
@@ -51,7 +54,7 @@ static TEE_Result start_transaction(uint32_t param_types,
 					   TEE_PARAM_TYPE_NONE))
 		return TEE_ERROR_BAD_PARAMETERS;
 
-	IMSG("TA1: start transaction");
+	CEM_LOG(" start transaction");
 
 	for (i = 0; i < TEST_SOCKET_COUNT; i++) {
 		struct cem_cap_net_req net = { };
@@ -63,7 +66,7 @@ static TEE_Result start_transaction(uint32_t param_types,
 			goto out;
 		}
 
-		IMSG("TA1: cem_socket success i=%u fd=%d", i, fd[i]);
+		CEM_LOG(" cem_socket success i=%u fd=%d", i, fd[i]);
 
 		res = cem_register_buffers(fd[i]);
 		if (res != TEE_SUCCESS) {
@@ -72,7 +75,7 @@ static TEE_Result start_transaction(uint32_t param_types,
 			goto out;
 		}
 
-		IMSG("TA1: cem_register_buffers success i=%u fd=%d",
+		CEM_LOG(" cem_register_buffers success i=%u fd=%d",
 		     i, fd[i]);
 
 		net.tid_req = 0;
@@ -91,7 +94,7 @@ static TEE_Result start_transaction(uint32_t param_types,
 			goto out;
 		}
 
-		IMSG("TA1: cem_set_net_cap success i=%u fd=%d", i, fd[i]);
+		CEM_LOG(" cem_set_net_cap success i=%u fd=%d", i, fd[i]);
 
 		tx0[i] = cem_get_tx_buf(fd[i], 0);
 		if (!tx0[i]) {
@@ -101,7 +104,7 @@ static TEE_Result start_transaction(uint32_t param_types,
 			goto out;
 		}
 
-		IMSG("TA1: tx0[%u]=%p", i, tx0[i]);
+		CEM_LOG(" tx0[%u]=%p", i, tx0[i]);
 	}
 
 	CEM_DEBUG_WAIT_POINT("after 1 socket registered");
@@ -109,7 +112,7 @@ static TEE_Result start_transaction(uint32_t param_types,
 	for (i = 0; i < TEST_SOCKET_COUNT; i++) {
 		TEE_MemFill(tx0[i], 0x41 + i, 64);
 
-		IMSG("TA1: before cem_send socket_index=%u fd=%d", i, fd[i]);
+		CEM_LOG(" before cem_send socket_index=%u fd=%d", i, fd[i]);
 
 		res = cem_send(fd[i], 0, 0, 64);
 		if (res != TEE_SUCCESS) {
@@ -117,7 +120,7 @@ static TEE_Result start_transaction(uint32_t param_types,
 			goto out;
 		}
 
-		IMSG("TA1: after cem_send socket_index=%u fd=%d res=0x%x",
+		CEM_LOG(" after cem_send socket_index=%u fd=%d res=0x%x",
 		     i, fd[i], res);
 	}
 
@@ -131,7 +134,7 @@ out:
 		}
 	}
 
-	IMSG("TA1: transaction completed res=0x%x", res);
+	CEM_LOG(" transaction completed res=0x%x", res);
 	return res;
 }
 

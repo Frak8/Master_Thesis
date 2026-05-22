@@ -7,6 +7,8 @@
 #include <trace.h>
 #include <stdint.h>
 #include <inttypes.h>
+#define CEM_DEBUG 1
+#define CEM_MODULE_NAME "CEMDRV"
 
 #include <cem/cemprint.h>
 
@@ -92,8 +94,8 @@ TEE_Result cem_init(void)
 	if (cem_base_va)
 		return TEE_SUCCESS;
 
-	CEM_LOG("CEM: init start");
-	CEM_LOG("CEM: physical base = 0x%x, size = 0x%x",
+	CEM_LOG(" init start");
+	CEM_LOG(" physical base = 0x%x, size = 0x%x",
 		CEM_BASE_PA, CEM_SIZE);
 
 	cem_base_va = core_mmu_get_va(CEM_BASE_PA, MEM_AREA_IO_SEC,
@@ -105,7 +107,7 @@ TEE_Result cem_init(void)
 		return TEE_ERROR_GENERIC;
 	}
 
-	CEM_LOG("CEM: mapped successfully, VA = 0x%" PRIxVA, cem_base_va);
+	CEM_LOG(" mapped successfully, VA = 0x%" PRIxVA, cem_base_va);
 
 	return TEE_SUCCESS;
 }
@@ -123,7 +125,7 @@ TEE_Result cem_write_reg32(uint32_t offset, uint32_t value)
 	if (res)
 		return res;
 
-	CEM_LOG("CEM: WRITE32 %-8s offset=0x%08x value=0x%08x",
+	CEM_LOG(" WRITE32 %-8s offset=0x%08x value=0x%08x",
 		cem_region_name(offset), offset, value);
 
 	io_write32(cem_base_va + offset, value);
@@ -149,7 +151,7 @@ TEE_Result cem_read_reg32(uint32_t offset, uint32_t *value)
 
 	*value = io_read32(cem_base_va + offset);
 
-	CEM_LOG("CEM: READ32  %-8s offset=0x%08x value=0x%08x",
+	CEM_LOG(" READ32  %-8s offset=0x%08x value=0x%08x",
 		cem_region_name(offset), offset, *value);
 
 	return TEE_SUCCESS;
@@ -168,7 +170,7 @@ TEE_Result cem_write_reg64(uint32_t offset, uint64_t value)
 	if (res)
 		return res;
 
-	CEM_LOG("CEM: WRITE64 %-8s offset=0x%08x value=0x%016" PRIx64,
+	CEM_LOG(" WRITE64 %-8s offset=0x%08x value=0x%016" PRIx64,
 		cem_region_name(offset), offset, value);
 
 	io_write32(cem_base_va + offset, (uint32_t)value);
@@ -200,7 +202,7 @@ TEE_Result cem_read_reg64(uint32_t offset, uint64_t *value)
 
 	*value = ((uint64_t)hi << 32) | lo;
 
-	CEM_LOG("CEM: READ64  %-8s offset=0x%08x value=0x%016" PRIx64,
+	CEM_LOG(" READ64  %-8s offset=0x%08x value=0x%016" PRIx64,
 		cem_region_name(offset), offset, *value);
 
 	return TEE_SUCCESS;
@@ -225,7 +227,7 @@ TEE_Result cem_write_pa_ref_entry(uint32_t socket_id,
 	mem_meta = cem_pa_ref_meta(socket_id, mem_status);
 	net_meta = cem_pa_ref_meta(socket_id, net_status);
 
-	CEM_LOG("CEM: PA_REF write socket=%u off=0x%08x mem_pa=0x%08x mem_st=0x%02x net_pa=0x%08x net_st=0x%02x",
+	CEM_LOG(" PA_REF write socket=%u off=0x%08x mem_pa=0x%08x mem_st=0x%02x net_pa=0x%08x net_st=0x%02x",
 		socket_id, off, mem_cap_pa, mem_status, net_cap_pa, net_status);
 
 	res = cem_write_reg32(off + 0x0, mem_cap_pa);
@@ -271,7 +273,7 @@ TEE_Result cem_send_cempta_cmd(uint32_t socket_id,
 
 	dw = (uint32_t *)&cmd;
 
-	CEM_LOG("CEM: CEMPTA_CMD socket=%u cmd=%u cap=%u status=%u mem_pa=0x%08x net_pa=0x%08x",
+	CEM_LOG(" CEMPTA_CMD socket=%u cmd=%u cap=%u status=%u mem_pa=0x%08x net_pa=0x%08x",
 		socket_id, cmd_type, cap_type, status, mem_cap_pa, net_cap_pa);
 
 	for (uint32_t i = 0; i < 8; i++) {
@@ -295,7 +297,7 @@ TEE_Result cem_update_pa_ref_mem_status(uint32_t socket_id,
 	off = CEM_PA_REF_ENTRY(socket_id);
 	mem_meta = cem_pa_ref_meta(socket_id, mem_status);
 
-	CEM_LOG("CEM: PA_REF update MEM status socket=%u status=0x%02x",
+	CEM_LOG(" PA_REF update MEM status socket=%u status=0x%02x",
 		socket_id, mem_status);
 
 	return cem_write_reg32(off + 0x4, mem_meta);
@@ -313,7 +315,7 @@ TEE_Result cem_update_pa_ref_net_status(uint32_t socket_id,
 	off = CEM_PA_REF_ENTRY(socket_id);
 	net_meta = cem_pa_ref_meta(socket_id, net_status);
 
-	CEM_LOG("CEM: PA_REF update NET status socket=%u status=0x%02x",
+	CEM_LOG(" PA_REF update NET status socket=%u status=0x%02x",
 		socket_id, net_status);
 
 	return cem_write_reg32(off + 0xc, net_meta);
@@ -329,7 +331,7 @@ TEE_Result cem_clear_pa_ref_entry(uint32_t socket_id)
 
 	off = CEM_PA_REF_ENTRY(socket_id);
 
-	CEM_LOG("CEM: PA_REF clear socket=%u off=0x%08x", socket_id, off);
+	CEM_LOG(" PA_REF clear socket=%u off=0x%08x", socket_id, off);
 
 	res = cem_write_reg32(off + 0x0, 0);
 	if (res)
