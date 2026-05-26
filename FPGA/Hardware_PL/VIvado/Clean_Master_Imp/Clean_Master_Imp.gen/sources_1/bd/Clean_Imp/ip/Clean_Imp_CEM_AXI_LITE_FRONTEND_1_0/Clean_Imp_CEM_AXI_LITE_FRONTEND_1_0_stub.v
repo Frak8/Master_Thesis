@@ -2,7 +2,7 @@
 // Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-// Date        : Fri May 22 14:55:04 2026
+// Date        : Sat May 23 19:10:25 2026
 // Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 // Command     : write_verilog -force -mode synth_stub
 //               /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0/Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_stub.v
@@ -20,9 +20,9 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0(clk, rstn, S_AXI_AWADDR, S_AXI_AWVALI
   S_AXI_BVALID, S_AXI_BREADY, S_AXI_ARADDR, S_AXI_ARVALID, S_AXI_ARREADY, S_AXI_RDATA, 
   S_AXI_RRESP, S_AXI_RVALID, S_AXI_RREADY, M_AXI_AWADDR, M_AXI_AWVALID, M_AXI_AWREADY, 
   M_AXI_WDATA, M_AXI_WSTRB, M_AXI_WVALID, M_AXI_WREADY, M_AXI_BRESP, M_AXI_BVALID, 
-  M_AXI_BREADY, M_AXIS_TDATA, M_AXIS_TUSER, M_AXIS_TVALID, M_AXIS_TREADY, M_AXIS_TLAST, 
-  dbg_state)
-/* synthesis syn_black_box black_box_pad_pin="rstn,S_AXI_AWADDR[24:0],S_AXI_AWVALID,S_AXI_AWREADY,S_AXI_WDATA[63:0],S_AXI_WSTRB[7:0],S_AXI_WVALID,S_AXI_WREADY,S_AXI_BRESP[1:0],S_AXI_BVALID,S_AXI_BREADY,S_AXI_ARADDR[24:0],S_AXI_ARVALID,S_AXI_ARREADY,S_AXI_RDATA[63:0],S_AXI_RRESP[1:0],S_AXI_RVALID,S_AXI_RREADY,M_AXI_AWADDR[15:0],M_AXI_AWVALID,M_AXI_AWREADY,M_AXI_WDATA[31:0],M_AXI_WSTRB[3:0],M_AXI_WVALID,M_AXI_WREADY,M_AXI_BRESP[1:0],M_AXI_BVALID,M_AXI_BREADY,M_AXIS_TDATA[63:0],M_AXIS_TUSER[23:0],M_AXIS_TVALID,M_AXIS_TREADY,M_AXIS_TLAST,dbg_state[2:0]" */
+  M_AXI_BREADY, M_AXIS_TDATA, M_AXIS_TUSER, M_AXIS_TDEST, M_AXIS_TVALID, M_AXIS_TREADY, 
+  M_AXIS_TLAST, dbg_state)
+/* synthesis syn_black_box black_box_pad_pin="rstn,S_AXI_AWADDR[24:0],S_AXI_AWVALID,S_AXI_AWREADY,S_AXI_WDATA[63:0],S_AXI_WSTRB[7:0],S_AXI_WVALID,S_AXI_WREADY,S_AXI_BRESP[1:0],S_AXI_BVALID,S_AXI_BREADY,S_AXI_ARADDR[24:0],S_AXI_ARVALID,S_AXI_ARREADY,S_AXI_RDATA[63:0],S_AXI_RRESP[1:0],S_AXI_RVALID,S_AXI_RREADY,M_AXI_AWADDR[15:0],M_AXI_AWVALID,M_AXI_AWREADY,M_AXI_WDATA[31:0],M_AXI_WSTRB[3:0],M_AXI_WVALID,M_AXI_WREADY,M_AXI_BRESP[1:0],M_AXI_BVALID,M_AXI_BREADY,M_AXIS_TDATA[63:0],M_AXIS_TUSER[23:0],M_AXIS_TDEST[0:0],M_AXIS_TVALID,M_AXIS_TREADY,M_AXIS_TLAST,dbg_state[2:0]" */
 /* synthesis syn_force_seq_prim="clk" */;
   input clk /* synthesis syn_isclock = 1 */;
   input rstn;
@@ -55,6 +55,7 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0(clk, rstn, S_AXI_AWADDR, S_AXI_AWVALI
   output M_AXI_BREADY;
   output [63:0]M_AXIS_TDATA;
   output [23:0]M_AXIS_TUSER;
+  output [0:0]M_AXIS_TDEST;
   output M_AXIS_TVALID;
   input M_AXIS_TREADY;
   output M_AXIS_TLAST;

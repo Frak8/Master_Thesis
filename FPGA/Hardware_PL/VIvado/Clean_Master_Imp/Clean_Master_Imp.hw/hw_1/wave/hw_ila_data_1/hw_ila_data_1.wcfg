@@ -10,12 +10,156 @@
    </db_ref_list>
    <zoom_setting>
       <ZoomStartTime time="0"></ZoomStartTime>
-      <ZoomEndTime time="15"></ZoomEndTime>
+      <ZoomEndTime time="10"></ZoomEndTime>
       <Cursor1Time time="0"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="215"></NameColumnWidth>
-      <ValueColumnWidth column_width="66"></ValueColumnWidth>
+      <NameColumnWidth column_width="336"></NameColumnWidth>
+      <ValueColumnWidth column_width="92"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="0" />
+   <WVObjectSize size="16" />
+   <wvobject type="array" fp_name="Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe0_1">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe0_1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">probe0_1[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">probe_out0</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe1_1">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe1_1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">probe1_1[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">gateway_ip</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe2_1">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe2_1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">probe2_1[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">subnet_mask</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe3_1">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe3_1[47:0]</obj_property>
+      <obj_property name="ObjectShortName">probe3_1[47:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">probe_out1</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe4_1">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe4_1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">probe4_1[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">AXI_LITE_STACK_0_dest_ip</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe5_1">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe5_1[15:0]</obj_property>
+      <obj_property name="ObjectShortName">probe5_1[15:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">listen_port</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe6_1">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe6_1[15:0]</obj_property>
+      <obj_property name="ObjectShortName">probe6_1[15:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">AXI_LITE_STACK_0_dest_port</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe7_1">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe7_1[127:0]</obj_property>
+      <obj_property name="ObjectShortName">probe7_1[127:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">local_ip_128</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe0_1">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe0_1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">probe0_1[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">probe_out0</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe1_1">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe1_1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">probe1_1[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">gateway_ip</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe2_1">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe2_1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">probe2_1[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">subnet_mask</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe3_1">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe3_1[47:0]</obj_property>
+      <obj_property name="ObjectShortName">probe3_1[47:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">probe_out1</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe4_1">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe4_1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">probe4_1[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">AXI_LITE_STACK_0_dest_ip</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe5_1">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe5_1[15:0]</obj_property>
+      <obj_property name="ObjectShortName">probe5_1[15:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">listen_port</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe6_1">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe6_1[15:0]</obj_property>
+      <obj_property name="ObjectShortName">probe6_1[15:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">AXI_LITE_STACK_0_dest_port</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe7_1">
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="ElementShortName">Clean_Imp_i/my_stack_block/IP_Handler/AXI_lite_Native/U0/probe7_1[127:0]</obj_property>
+      <obj_property name="ObjectShortName">probe7_1[127:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="label">local_ip_128</obj_property>
+      <obj_property name="LABELRADIX">true</obj_property>
+      <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
 </wave_config>

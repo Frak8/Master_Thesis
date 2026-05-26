@@ -2,7 +2,7 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Fri May 22 14:55:04 2026
+-- Date        : Sat May 23 19:10:25 2026
 -- Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 -- Command     : write_vhdl -force -mode synth_stub
 --               /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0/Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_stub.vhdl
@@ -46,6 +46,7 @@ entity Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0 is
     M_AXI_BREADY : out STD_LOGIC;
     M_AXIS_TDATA : out STD_LOGIC_VECTOR ( 63 downto 0 );
     M_AXIS_TUSER : out STD_LOGIC_VECTOR ( 23 downto 0 );
+    M_AXIS_TDEST : out STD_LOGIC_VECTOR ( 0 to 0 );
     M_AXIS_TVALID : out STD_LOGIC;
     M_AXIS_TREADY : in STD_LOGIC;
     M_AXIS_TLAST : out STD_LOGIC;
@@ -58,7 +59,7 @@ architecture stub of Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0 is
 attribute syn_black_box : boolean;
 attribute black_box_pad_pin : string;
 attribute syn_black_box of stub : architecture is true;
-attribute black_box_pad_pin of stub : architecture is "clk,rstn,S_AXI_AWADDR[24:0],S_AXI_AWVALID,S_AXI_AWREADY,S_AXI_WDATA[63:0],S_AXI_WSTRB[7:0],S_AXI_WVALID,S_AXI_WREADY,S_AXI_BRESP[1:0],S_AXI_BVALID,S_AXI_BREADY,S_AXI_ARADDR[24:0],S_AXI_ARVALID,S_AXI_ARREADY,S_AXI_RDATA[63:0],S_AXI_RRESP[1:0],S_AXI_RVALID,S_AXI_RREADY,M_AXI_AWADDR[15:0],M_AXI_AWVALID,M_AXI_AWREADY,M_AXI_WDATA[31:0],M_AXI_WSTRB[3:0],M_AXI_WVALID,M_AXI_WREADY,M_AXI_BRESP[1:0],M_AXI_BVALID,M_AXI_BREADY,M_AXIS_TDATA[63:0],M_AXIS_TUSER[23:0],M_AXIS_TVALID,M_AXIS_TREADY,M_AXIS_TLAST,dbg_state[2:0]";
+attribute black_box_pad_pin of stub : architecture is "clk,rstn,S_AXI_AWADDR[24:0],S_AXI_AWVALID,S_AXI_AWREADY,S_AXI_WDATA[63:0],S_AXI_WSTRB[7:0],S_AXI_WVALID,S_AXI_WREADY,S_AXI_BRESP[1:0],S_AXI_BVALID,S_AXI_BREADY,S_AXI_ARADDR[24:0],S_AXI_ARVALID,S_AXI_ARREADY,S_AXI_RDATA[63:0],S_AXI_RRESP[1:0],S_AXI_RVALID,S_AXI_RREADY,M_AXI_AWADDR[15:0],M_AXI_AWVALID,M_AXI_AWREADY,M_AXI_WDATA[31:0],M_AXI_WSTRB[3:0],M_AXI_WVALID,M_AXI_WREADY,M_AXI_BRESP[1:0],M_AXI_BVALID,M_AXI_BREADY,M_AXIS_TDATA[63:0],M_AXIS_TUSER[23:0],M_AXIS_TDEST[0:0],M_AXIS_TVALID,M_AXIS_TREADY,M_AXIS_TLAST,dbg_state[2:0]";
 attribute x_core_info : string;
 attribute x_core_info of stub : architecture is "CEM_AXI_LITE_FRONTEND,Vivado 2024.1";
 begin

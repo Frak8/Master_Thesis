@@ -1,0 +1,44 @@
+#-----------------------------------------------------------
+# Vivado v2024.1 (64-bit)
+# SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
+# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+# Start of session at: Tue May 12 20:30:40 2026
+# Process ID: 1313464
+# Current directory: /home/user/Project/Master_Thesis
+# Command line: vivado
+# Log file: /home/user/Project/Master_Thesis/vivado.log
+# Journal file: /home/user/Project/Master_Thesis/vivado.jou
+# Running On        :xilinx-vm-2
+# Platform          :Ubuntu
+# Operating System  :Ubuntu 22.04.4 LTS
+# Processor Detail  :QEMU Virtual CPU version 2.5+
+# CPU Frequency     :2694.936 MHz
+# CPU Physical cores:32
+# CPU Logical cores :32
+# Host memory       :66227 MB
+# Swap memory       :8589 MB
+# Total Virtual     :74817 MB
+# Available Virtual :71573 MB
+#-----------------------------------------------------------
+start_gui
+open_project /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.xpr
+open_bd_design {/home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.srcs/sources_1/bd/Clean_Imp/Clean_Imp.bd}
+update_compile_order -fileset sources_1
+startgroup
+set_property CONFIG.PSU__MAXIGP2__DATA_WIDTH {128} [get_bd_cells zynq_ultra_ps_e_0]
+endgroup
+close [ open /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.srcs/sources_1/new/CEM_Front_End.v w ]
+add_files /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.srcs/sources_1/new/CEM_Front_End.v
+update_compile_order -fileset sources_1
+delete_bd_objs [get_bd_intf_nets axi_interconnect_0_M00_AXI] [get_bd_nets AXI_LITE_CEM_0_socket1_regs_flat] [get_bd_nets AXI_LITE_CEM_0_cempta_regs_flat] [get_bd_nets AXI_LITE_CEM_0_socket0_regs_flat] [get_bd_nets AXI_LITE_CEM_0_socket2_regs_flat] [get_bd_nets AXI_LITE_CEM_0_socket3_regs_flat] [get_bd_cells AXI_LITE_CEM_0]
+update_compile_order -fileset sources_1
+create_bd_cell -type module -reference CEM_AXI_LITE_DESC_FRONTEND CEM_AXI_LITE_DESC_FR_0
+set_property location {3 1713 3059} [get_bd_cells CEM_AXI_LITE_DESC_FR_0]
+set_property location {3.5 2008 3664} [get_bd_cells CEM_AXI_LITE_DESC_FR_0]
+connect_bd_intf_net [get_bd_intf_pins CEM_AXI_LITE_DESC_FR_0/S_AXI] -boundary_type upper [get_bd_intf_pins axi_interconnect_0/M00_AXI]
+connect_bd_net [get_bd_pins CEM_AXI_LITE_DESC_FR_0/rstn] [get_bd_pins Clock_reset/peripheral_aresetn]
+connect_bd_net [get_bd_pins CEM_AXI_LITE_DESC_FR_0/clk] [get_bd_pins Clock_reset/Clock_100]
+assign_bd_address -target_address_space /zynq_ultra_ps_e_0/Data [get_bd_addr_segs CEM_AXI_LITE_DESC_FR_0/S_AXI/reg0] -force
+validate_bd_design
+validate_bd_design

@@ -374,13 +374,13 @@ static TEE_Result cempta_install_group_if_needed(uint32_t socket_id)
 	 * mem_ref_pa = mem_group_pa + local_id * 0x200
 	 * net_ref_pa = net_group_pa + local_id * 0x40
 	 */
-	res = cem_write_pa_ref_entry(group_id,
-				     (uint32_t)mem_group_pa,
-				     CEM_STATUS_VALID,
-				     (uint32_t)net_group_pa,
-				     CEM_STATUS_VALID);
-	if (res != TEE_SUCCESS)
-		return res;
+	// res = cem_write_pa_ref_entry(group_id,
+	// 			     (uint32_t)mem_group_pa,
+	// 			     CEM_STATUS_VALID,
+	// 			     (uint32_t)net_group_pa,
+	// 			     CEM_STATUS_VALID);
+	// if (res != TEE_SUCCESS)
+	// 	return res;
 
 	/*
 	 * Send group base to hardware through secure CEMPTA MMIO command.
@@ -455,12 +455,15 @@ TEE_Result cempta_register_socket_caps(uint32_t socket_id,
 		mem->direction_pa_rx_ref = CEM_DIR_RX;
 		mem->status_mem_ref = CEM_STATUS_VALID;
 
-		CEM_LOG(" mem_ref S%u[%u] group=%u local=%u VA=0x%" PRIxVA
-			" SOCKET_MEM_PA=0x%" PRIxPA
-			" tx_pa=0x%08x rx_pa=0x%08x len=%u",
-			socket_id, i, group_id, local_id, (vaddr_t)mem,
-			get_socket_mem_ref_pa(socket_id),
-			mem->pa_tx, mem->pa_rx, mem->length_buf_ref);
+	
+	CEM_LOG("mem_ref S%u[%u] tx_pa=0x%08x rx_pa=0x%08x len=%u tx_buf=%u rx_buf=%u status=0x%x",
+	socket_id, i,
+	mem->pa_tx,
+	mem->pa_rx,
+	mem->length_buf_ref,
+	mem->buffer_number_ref_tx,
+	mem->buffer_number_ref_rx,
+	mem->status_mem_ref);
 	}
 
 	net = get_net_ref(socket_id);
@@ -480,14 +483,18 @@ TEE_Result cempta_register_socket_caps(uint32_t socket_id,
 	net->netmask_ref = CEM_STATIC_NETMASK;
 	net->status_net_ref = CEM_STATUS_VALID;
 
-	CEM_LOG(" net_ref S%u group=%u local=%u VA=0x%" PRIxVA
-		" SOCKET_NET_PA=0x%" PRIxPA
-		" dip=0x%x sip=0x%x dport=%u sport=%u proto=%u",
-		socket_id, group_id, local_id, (vaddr_t)net,
-		get_socket_net_ref_pa(socket_id),
-		net->dest_ip_ref, net->source_ip_ref,
-		net->dest_port_ref, net->source_port_ref,
-		net->protocol_ref);
+	CEM_LOG("net_ref S%u tid=0x%x mac=0x%llx dip=0x%x sip=0x%x "
+	"dport=%u sport=%u proto=%u netmask=0x%x status=0x%x",
+	socket_id,
+	net->tid_ref,
+	(unsigned long long)net->mac_ref,
+	net->dest_ip_ref,
+	net->source_ip_ref,
+	net->dest_port_ref,
+	net->source_port_ref,
+	net->protocol_ref,
+	net->netmask_ref,
+	net->status_net_ref);
 
 	res = cempta_install_group_if_needed(socket_id);
 	if (res != TEE_SUCCESS) {

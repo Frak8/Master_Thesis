@@ -2,7 +2,7 @@
 // Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-// Date        : Fri May 22 14:55:03 2026
+// Date        : Tue May 26 12:26:28 2026
 // Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 // Command     : write_verilog -force -mode funcsim
 //               /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_bitstream_info_axi_0_0_1/Clean_Imp_bitstream_info_axi_0_0_sim_netlist.v
@@ -65,7 +65,7 @@ module Clean_Imp_bitstream_info_axi_0_0
   wire S_AXI_ARVALID;
   wire S_AXI_AWVALID;
   wire S_AXI_BVALID;
-  wire [26:8]\^S_AXI_RDATA ;
+  wire [26:1]\^S_AXI_RDATA ;
   wire S_AXI_RREADY;
   wire S_AXI_RVALID;
   wire S_AXI_WVALID;
@@ -84,26 +84,27 @@ module Clean_Imp_bitstream_info_axi_0_0
   assign S_AXI_RDATA[23] = \<const0> ;
   assign S_AXI_RDATA[22] = \^S_AXI_RDATA [26];
   assign S_AXI_RDATA[21] = \^S_AXI_RDATA [21];
-  assign S_AXI_RDATA[20] = \^S_AXI_RDATA [14];
+  assign S_AXI_RDATA[20] = \^S_AXI_RDATA [6];
   assign S_AXI_RDATA[19] = \<const0> ;
-  assign S_AXI_RDATA[18] = \^S_AXI_RDATA [17];
-  assign S_AXI_RDATA[17:16] = \^S_AXI_RDATA [17:16];
+  assign S_AXI_RDATA[18] = \^S_AXI_RDATA [1];
+  assign S_AXI_RDATA[17] = \^S_AXI_RDATA [21];
+  assign S_AXI_RDATA[16] = \^S_AXI_RDATA [16];
   assign S_AXI_RDATA[15] = \<const0> ;
-  assign S_AXI_RDATA[14] = \^S_AXI_RDATA [14];
-  assign S_AXI_RDATA[13] = \<const0> ;
+  assign S_AXI_RDATA[14] = \^S_AXI_RDATA [26];
+  assign S_AXI_RDATA[13] = \^S_AXI_RDATA [13];
   assign S_AXI_RDATA[12] = \<const0> ;
   assign S_AXI_RDATA[11] = \<const0> ;
   assign S_AXI_RDATA[10] = \^S_AXI_RDATA [10];
-  assign S_AXI_RDATA[9] = \^S_AXI_RDATA [14];
+  assign S_AXI_RDATA[9] = \^S_AXI_RDATA [26];
   assign S_AXI_RDATA[8] = \^S_AXI_RDATA [8];
   assign S_AXI_RDATA[7] = \<const0> ;
-  assign S_AXI_RDATA[6] = \^S_AXI_RDATA [26];
-  assign S_AXI_RDATA[5] = \^S_AXI_RDATA [17];
+  assign S_AXI_RDATA[6] = \^S_AXI_RDATA [6];
+  assign S_AXI_RDATA[5] = \^S_AXI_RDATA [21];
   assign S_AXI_RDATA[4] = \<const0> ;
   assign S_AXI_RDATA[3] = \<const0> ;
-  assign S_AXI_RDATA[2] = \<const0> ;
-  assign S_AXI_RDATA[1] = \^S_AXI_RDATA [21];
-  assign S_AXI_RDATA[0] = \^S_AXI_RDATA [14];
+  assign S_AXI_RDATA[2] = \^S_AXI_RDATA [21];
+  assign S_AXI_RDATA[1] = \^S_AXI_RDATA [1];
+  assign S_AXI_RDATA[0] = \^S_AXI_RDATA [6];
   assign S_AXI_RRESP[1] = \<const0> ;
   assign S_AXI_RRESP[0] = \<const0> ;
   assign S_AXI_WREADY = \<const1> ;
@@ -121,7 +122,7 @@ module Clean_Imp_bitstream_info_axi_0_0
         .S_AXI_ARESETN(S_AXI_ARESETN),
         .S_AXI_ARREADY(S_AXI_ARREADY),
         .S_AXI_ARVALID(S_AXI_ARVALID),
-        .S_AXI_RDATA({\^S_AXI_RDATA [26],\^S_AXI_RDATA [21],\^S_AXI_RDATA [14],\^S_AXI_RDATA [17:16],\^S_AXI_RDATA [10],\^S_AXI_RDATA [8]}),
+        .S_AXI_RDATA({\^S_AXI_RDATA [26],\^S_AXI_RDATA [21],\^S_AXI_RDATA [6],\^S_AXI_RDATA [1],\^S_AXI_RDATA [16],\^S_AXI_RDATA [13],\^S_AXI_RDATA [10],\^S_AXI_RDATA [8]}),
         .S_AXI_RREADY(S_AXI_RREADY),
         .S_AXI_RVALID_reg_0(S_AXI_RVALID));
   VCC VCC
@@ -140,7 +141,7 @@ module Clean_Imp_bitstream_info_axi_0_0_bitstream_info_axi
     S_AXI_RREADY);
   output S_AXI_RVALID_reg_0;
   output S_AXI_ARREADY;
-  output [6:0]S_AXI_RDATA;
+  output [7:0]S_AXI_RDATA;
   input S_AXI_ACLK;
   input S_AXI_ARVALID;
   input S_AXI_ARESETN;
@@ -154,8 +155,9 @@ module Clean_Imp_bitstream_info_axi_0_0_bitstream_info_axi
   wire S_AXI_ARREADY0;
   wire S_AXI_ARREADY_i_1_n_0;
   wire S_AXI_ARVALID;
-  wire [6:0]S_AXI_RDATA;
+  wire [7:0]S_AXI_RDATA;
   wire \S_AXI_RDATA[10]_i_1_n_0 ;
+  wire \S_AXI_RDATA[13]_i_1_n_0 ;
   wire \S_AXI_RDATA[16]_i_1_n_0 ;
   wire \S_AXI_RDATA[20]_i_1_n_0 ;
   wire \S_AXI_RDATA[29]_i_1_n_0 ;
@@ -180,13 +182,20 @@ module Clean_Imp_bitstream_info_axi_0_0_bitstream_info_axi
         .D(S_AXI_ARREADY_i_1_n_0),
         .Q(S_AXI_ARREADY),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair1" *) 
+  (* SOFT_HLUTNM = "soft_lutpair2" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \S_AXI_RDATA[10]_i_1 
        (.I0(S_AXI_ARADDR[1]),
         .I1(S_AXI_ARADDR[0]),
         .O(\S_AXI_RDATA[10]_i_1_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair1" *) 
+  LUT2 #(
+    .INIT(4'h8)) 
+    \S_AXI_RDATA[13]_i_1 
+       (.I0(S_AXI_ARADDR[0]),
+        .I1(S_AXI_ARADDR[1]),
+        .O(\S_AXI_RDATA[13]_i_1_n_0 ));
   (* SOFT_HLUTNM = "soft_lutpair2" *) 
   LUT2 #(
     .INIT(4'h2)) 
@@ -201,7 +210,7 @@ module Clean_Imp_bitstream_info_axi_0_0_bitstream_info_axi
        (.I0(S_AXI_ARADDR[0]),
         .I1(S_AXI_ARADDR[1]),
         .O(\S_AXI_RDATA[20]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  (* SOFT_HLUTNM = "soft_lutpair3" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \S_AXI_RDATA[29]_i_1 
@@ -226,7 +235,6 @@ module Clean_Imp_bitstream_info_axi_0_0_bitstream_info_axi
        (.I0(S_AXI_ARADDR[1]),
         .I1(S_AXI_ARADDR[0]),
         .O(\S_AXI_RDATA[30]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair3" *) 
   LUT1 #(
     .INIT(2'h1)) 
     \S_AXI_RDATA[8]_i_1 
@@ -238,35 +246,41 @@ module Clean_Imp_bitstream_info_axi_0_0_bitstream_info_axi
         .D(\S_AXI_RDATA[10]_i_1_n_0 ),
         .Q(S_AXI_RDATA[1]),
         .R(p_0_in));
+  FDRE \S_AXI_RDATA_reg[13] 
+       (.C(S_AXI_ACLK),
+        .CE(S_AXI_ARREADY0),
+        .D(\S_AXI_RDATA[13]_i_1_n_0 ),
+        .Q(S_AXI_RDATA[2]),
+        .R(p_0_in));
   FDRE \S_AXI_RDATA_reg[16] 
        (.C(S_AXI_ACLK),
         .CE(S_AXI_ARREADY0),
         .D(\S_AXI_RDATA[16]_i_1_n_0 ),
-        .Q(S_AXI_RDATA[2]),
+        .Q(S_AXI_RDATA[3]),
         .R(p_0_in));
   FDRE \S_AXI_RDATA_reg[18] 
        (.C(S_AXI_ACLK),
         .CE(S_AXI_ARREADY0),
         .D(S_AXI_ARADDR[1]),
-        .Q(S_AXI_RDATA[3]),
+        .Q(S_AXI_RDATA[4]),
         .R(p_0_in));
   FDRE \S_AXI_RDATA_reg[20] 
        (.C(S_AXI_ACLK),
         .CE(S_AXI_ARREADY0),
         .D(\S_AXI_RDATA[20]_i_1_n_0 ),
-        .Q(S_AXI_RDATA[4]),
+        .Q(S_AXI_RDATA[5]),
         .R(p_0_in));
   FDRE \S_AXI_RDATA_reg[29] 
        (.C(S_AXI_ACLK),
         .CE(S_AXI_ARREADY0),
         .D(\S_AXI_RDATA[29]_i_1_n_0 ),
-        .Q(S_AXI_RDATA[5]),
+        .Q(S_AXI_RDATA[6]),
         .R(p_0_in));
   FDRE \S_AXI_RDATA_reg[30] 
        (.C(S_AXI_ACLK),
         .CE(S_AXI_ARREADY0),
         .D(\S_AXI_RDATA[30]_i_3_n_0 ),
-        .Q(S_AXI_RDATA[6]),
+        .Q(S_AXI_RDATA[7]),
         .R(p_0_in));
   FDRE \S_AXI_RDATA_reg[8] 
        (.C(S_AXI_ACLK),

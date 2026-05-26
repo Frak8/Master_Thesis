@@ -57,7 +57,6 @@ if {$::dispatch::connected} {
 
 OPTRACE "Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_synth_1" START { ROLLUP_AUTO }
 set_param bd.open.in_stealth_mode 6
-set_msg_config -id {HDL-1065} -limit 10000
 set_msg_config  -id {[BD 41-1306]}  -suppress 
 set_msg_config  -id {[BD 41-1271]}  -suppress 
 set_param project.vivado.isBlockSynthRun true

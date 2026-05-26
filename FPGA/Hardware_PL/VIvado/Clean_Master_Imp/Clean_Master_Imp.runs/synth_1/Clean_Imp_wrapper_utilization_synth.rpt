@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-| Date         : Fri May 22 14:56:07 2026
+| Date         : Tue May 26 13:47:58 2026
 | Host         : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 | Command      : report_utilization -file Clean_Imp_wrapper_utilization_synth.rpt -pb Clean_Imp_wrapper_utilization_synth.pb
 | Design       : Clean_Imp_wrapper
@@ -172,13 +172,13 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | Clean_Imp_udp_top_0_0                |    1 |
 | Clean_Imp_system_ila_2_0             |    1 |
 | Clean_Imp_system_ila_1_1             |    1 |
-| Clean_Imp_system_ila_0_3             |    1 |
+| Clean_Imp_system_ila_0_4             |    1 |
 | Clean_Imp_system_ila_0_0             |    1 |
 | Clean_Imp_smartconnect_0_0           |    1 |
-| Clean_Imp_s01_regslice_33            |    1 |
-| Clean_Imp_s01_regslice_32            |    1 |
-| Clean_Imp_s00_regslice_33            |    1 |
-| Clean_Imp_s00_regslice_32            |    1 |
+| Clean_Imp_s01_regslice_49            |    1 |
+| Clean_Imp_s01_regslice_48            |    1 |
+| Clean_Imp_s00_regslice_49            |    1 |
+| Clean_Imp_s00_regslice_48            |    1 |
 | Clean_Imp_proc_sys_reset_100_0       |    1 |
 | Clean_Imp_proc_sys_reset_0_0         |    1 |
 | Clean_Imp_mac_ip_encode_0_0          |    1 |
@@ -187,12 +187,15 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | Clean_Imp_ipv4_top_0_0               |    1 |
 | Clean_Imp_ip_handler_0_0             |    1 |
 | Clean_Imp_icmp_server_0_0            |    1 |
-| Clean_Imp_fifo_generator_1_0         |    1 |
 | Clean_Imp_fifo_generator_0_1         |    1 |
 | Clean_Imp_fifo_generator_0_0         |    1 |
+| Clean_Imp_fifo_cem_ta_0              |    1 |
+| Clean_Imp_fifo_cem_frontend_0        |    1 |
 | Clean_Imp_clk_wiz_0_0                |    1 |
+| Clean_Imp_cem_command_inter_0_0      |    1 |
 | Clean_Imp_blk_mem_gen_0_0            |    1 |
 | Clean_Imp_bitstream_info_axi_0_0     |    1 |
+| Clean_Imp_axis_switch_0_1            |    1 |
 | Clean_Imp_axis_register_slice_udp_0  |    1 |
 | Clean_Imp_axis_register_slice_tcp_0  |    1 |
 | Clean_Imp_axis_register_slice_icmp_0 |    1 |
@@ -200,6 +203,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | Clean_Imp_axis_register_slice_3_0    |    1 |
 | Clean_Imp_axis_register_slice_1_1    |    1 |
 | Clean_Imp_axis_register_slice_1_0    |    1 |
+| Clean_Imp_axis_register_slice_0_2    |    1 |
 | Clean_Imp_axis_register_slice_0_1    |    1 |
 | Clean_Imp_axis_register_slice_0_0    |    1 |
 | Clean_Imp_axis_dwidth_converter_1_0  |    1 |

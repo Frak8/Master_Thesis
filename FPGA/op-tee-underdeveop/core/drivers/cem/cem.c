@@ -71,19 +71,14 @@ paddr_t cem_socket_pa(uint32_t socket_id)
 }
 
 struct cem_cempta_cmd {
-	uint16_t socket_id;
-	uint8_t  cmd_type;
-	uint8_t  cap_type;
-
-	uint8_t  status;
-	uint8_t  reserved0[3];
-
+	uint32_t socket_id;
+	uint32_t cmd_type;
+	uint32_t cap_type;
+	uint32_t status;
 	uint32_t mem_cap_pa;
 	uint32_t net_cap_pa;
-
 	uint32_t flags;
-
-	uint8_t  reserved[12];
+	uint32_t reserved;
 } __packed;
 
 _Static_assert(sizeof(struct cem_cempta_cmd) == 32,

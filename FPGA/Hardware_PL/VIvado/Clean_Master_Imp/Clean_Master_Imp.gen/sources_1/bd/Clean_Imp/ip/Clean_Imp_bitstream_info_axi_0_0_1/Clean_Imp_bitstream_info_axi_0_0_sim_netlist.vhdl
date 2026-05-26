@@ -2,7 +2,7 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Fri May 22 14:55:03 2026
+-- Date        : Tue May 26 12:26:28 2026
 -- Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 -- Command     : write_vhdl -force -mode funcsim
 --               /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_bitstream_info_axi_0_0_1/Clean_Imp_bitstream_info_axi_0_0_sim_netlist.vhdl
@@ -19,7 +19,7 @@ entity Clean_Imp_bitstream_info_axi_0_0_bitstream_info_axi is
   port (
     S_AXI_RVALID_reg_0 : out STD_LOGIC;
     S_AXI_ARREADY : out STD_LOGIC;
-    S_AXI_RDATA : out STD_LOGIC_VECTOR ( 6 downto 0 );
+    S_AXI_RDATA : out STD_LOGIC_VECTOR ( 7 downto 0 );
     S_AXI_ACLK : in STD_LOGIC;
     S_AXI_ARVALID : in STD_LOGIC;
     S_AXI_ARESETN : in STD_LOGIC;
@@ -34,6 +34,7 @@ architecture STRUCTURE of Clean_Imp_bitstream_info_axi_0_0_bitstream_info_axi is
   signal S_AXI_ARREADY0 : STD_LOGIC;
   signal S_AXI_ARREADY_i_1_n_0 : STD_LOGIC;
   signal \S_AXI_RDATA[10]_i_1_n_0\ : STD_LOGIC;
+  signal \S_AXI_RDATA[13]_i_1_n_0\ : STD_LOGIC;
   signal \S_AXI_RDATA[16]_i_1_n_0\ : STD_LOGIC;
   signal \S_AXI_RDATA[20]_i_1_n_0\ : STD_LOGIC;
   signal \S_AXI_RDATA[29]_i_1_n_0\ : STD_LOGIC;
@@ -44,12 +45,12 @@ architecture STRUCTURE of Clean_Imp_bitstream_info_axi_0_0_bitstream_info_axi is
   signal p_0_in : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
   attribute SOFT_HLUTNM of S_AXI_ARREADY_i_1 : label is "soft_lutpair0";
-  attribute SOFT_HLUTNM of \S_AXI_RDATA[10]_i_1\ : label is "soft_lutpair1";
+  attribute SOFT_HLUTNM of \S_AXI_RDATA[10]_i_1\ : label is "soft_lutpair2";
+  attribute SOFT_HLUTNM of \S_AXI_RDATA[13]_i_1\ : label is "soft_lutpair1";
   attribute SOFT_HLUTNM of \S_AXI_RDATA[16]_i_1\ : label is "soft_lutpair2";
   attribute SOFT_HLUTNM of \S_AXI_RDATA[20]_i_1\ : label is "soft_lutpair1";
-  attribute SOFT_HLUTNM of \S_AXI_RDATA[29]_i_1\ : label is "soft_lutpair2";
+  attribute SOFT_HLUTNM of \S_AXI_RDATA[29]_i_1\ : label is "soft_lutpair3";
   attribute SOFT_HLUTNM of \S_AXI_RDATA[30]_i_3\ : label is "soft_lutpair3";
-  attribute SOFT_HLUTNM of \S_AXI_RDATA[8]_i_1\ : label is "soft_lutpair3";
   attribute SOFT_HLUTNM of S_AXI_RVALID_i_1 : label is "soft_lutpair0";
 begin
   S_AXI_RVALID_reg_0 <= \^s_axi_rvalid_reg_0\;
@@ -79,6 +80,15 @@ S_AXI_ARREADY_reg: unisim.vcomponents.FDRE
       I0 => S_AXI_ARADDR(1),
       I1 => S_AXI_ARADDR(0),
       O => \S_AXI_RDATA[10]_i_1_n_0\
+    );
+\S_AXI_RDATA[13]_i_1\: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"8"
+    )
+        port map (
+      I0 => S_AXI_ARADDR(0),
+      I1 => S_AXI_ARADDR(1),
+      O => \S_AXI_RDATA[13]_i_1_n_0\
     );
 \S_AXI_RDATA[16]_i_1\: unisim.vcomponents.LUT2
     generic map(
@@ -149,12 +159,20 @@ S_AXI_ARREADY_reg: unisim.vcomponents.FDRE
       Q => S_AXI_RDATA(1),
       R => p_0_in
     );
+\S_AXI_RDATA_reg[13]\: unisim.vcomponents.FDRE
+     port map (
+      C => S_AXI_ACLK,
+      CE => S_AXI_ARREADY0,
+      D => \S_AXI_RDATA[13]_i_1_n_0\,
+      Q => S_AXI_RDATA(2),
+      R => p_0_in
+    );
 \S_AXI_RDATA_reg[16]\: unisim.vcomponents.FDRE
      port map (
       C => S_AXI_ACLK,
       CE => S_AXI_ARREADY0,
       D => \S_AXI_RDATA[16]_i_1_n_0\,
-      Q => S_AXI_RDATA(2),
+      Q => S_AXI_RDATA(3),
       R => p_0_in
     );
 \S_AXI_RDATA_reg[18]\: unisim.vcomponents.FDRE
@@ -162,7 +180,7 @@ S_AXI_ARREADY_reg: unisim.vcomponents.FDRE
       C => S_AXI_ACLK,
       CE => S_AXI_ARREADY0,
       D => S_AXI_ARADDR(1),
-      Q => S_AXI_RDATA(3),
+      Q => S_AXI_RDATA(4),
       R => p_0_in
     );
 \S_AXI_RDATA_reg[20]\: unisim.vcomponents.FDRE
@@ -170,7 +188,7 @@ S_AXI_ARREADY_reg: unisim.vcomponents.FDRE
       C => S_AXI_ACLK,
       CE => S_AXI_ARREADY0,
       D => \S_AXI_RDATA[20]_i_1_n_0\,
-      Q => S_AXI_RDATA(4),
+      Q => S_AXI_RDATA(5),
       R => p_0_in
     );
 \S_AXI_RDATA_reg[29]\: unisim.vcomponents.FDRE
@@ -178,7 +196,7 @@ S_AXI_ARREADY_reg: unisim.vcomponents.FDRE
       C => S_AXI_ACLK,
       CE => S_AXI_ARREADY0,
       D => \S_AXI_RDATA[29]_i_1_n_0\,
-      Q => S_AXI_RDATA(5),
+      Q => S_AXI_RDATA(6),
       R => p_0_in
     );
 \S_AXI_RDATA_reg[30]\: unisim.vcomponents.FDRE
@@ -186,7 +204,7 @@ S_AXI_ARREADY_reg: unisim.vcomponents.FDRE
       C => S_AXI_ACLK,
       CE => S_AXI_ARREADY0,
       D => \S_AXI_RDATA[30]_i_3_n_0\,
-      Q => S_AXI_RDATA(6),
+      Q => S_AXI_RDATA(7),
       R => p_0_in
     );
 \S_AXI_RDATA_reg[8]\: unisim.vcomponents.FDRE
@@ -258,7 +276,7 @@ end Clean_Imp_bitstream_info_axi_0_0;
 architecture STRUCTURE of Clean_Imp_bitstream_info_axi_0_0 is
   signal \<const0>\ : STD_LOGIC;
   signal \<const1>\ : STD_LOGIC;
-  signal \^s_axi_rdata\ : STD_LOGIC_VECTOR ( 26 downto 8 );
+  signal \^s_axi_rdata\ : STD_LOGIC_VECTOR ( 26 downto 1 );
   attribute x_interface_info : string;
   attribute x_interface_info of S_AXI_ACLK : signal is "xilinx.com:signal:clock:1.0 S_AXI_ACLK CLK";
   attribute x_interface_parameter : string;
@@ -298,26 +316,27 @@ begin
   S_AXI_RDATA(23) <= \<const0>\;
   S_AXI_RDATA(22) <= \^s_axi_rdata\(26);
   S_AXI_RDATA(21) <= \^s_axi_rdata\(21);
-  S_AXI_RDATA(20) <= \^s_axi_rdata\(14);
+  S_AXI_RDATA(20) <= \^s_axi_rdata\(6);
   S_AXI_RDATA(19) <= \<const0>\;
-  S_AXI_RDATA(18) <= \^s_axi_rdata\(17);
-  S_AXI_RDATA(17 downto 16) <= \^s_axi_rdata\(17 downto 16);
+  S_AXI_RDATA(18) <= \^s_axi_rdata\(1);
+  S_AXI_RDATA(17) <= \^s_axi_rdata\(21);
+  S_AXI_RDATA(16) <= \^s_axi_rdata\(16);
   S_AXI_RDATA(15) <= \<const0>\;
-  S_AXI_RDATA(14) <= \^s_axi_rdata\(14);
-  S_AXI_RDATA(13) <= \<const0>\;
+  S_AXI_RDATA(14) <= \^s_axi_rdata\(26);
+  S_AXI_RDATA(13) <= \^s_axi_rdata\(13);
   S_AXI_RDATA(12) <= \<const0>\;
   S_AXI_RDATA(11) <= \<const0>\;
   S_AXI_RDATA(10) <= \^s_axi_rdata\(10);
-  S_AXI_RDATA(9) <= \^s_axi_rdata\(14);
+  S_AXI_RDATA(9) <= \^s_axi_rdata\(26);
   S_AXI_RDATA(8) <= \^s_axi_rdata\(8);
   S_AXI_RDATA(7) <= \<const0>\;
-  S_AXI_RDATA(6) <= \^s_axi_rdata\(26);
-  S_AXI_RDATA(5) <= \^s_axi_rdata\(17);
+  S_AXI_RDATA(6) <= \^s_axi_rdata\(6);
+  S_AXI_RDATA(5) <= \^s_axi_rdata\(21);
   S_AXI_RDATA(4) <= \<const0>\;
   S_AXI_RDATA(3) <= \<const0>\;
-  S_AXI_RDATA(2) <= \<const0>\;
-  S_AXI_RDATA(1) <= \^s_axi_rdata\(21);
-  S_AXI_RDATA(0) <= \^s_axi_rdata\(14);
+  S_AXI_RDATA(2) <= \^s_axi_rdata\(21);
+  S_AXI_RDATA(1) <= \^s_axi_rdata\(1);
+  S_AXI_RDATA(0) <= \^s_axi_rdata\(6);
   S_AXI_RRESP(1) <= \<const0>\;
   S_AXI_RRESP(0) <= \<const0>\;
   S_AXI_WREADY <= \<const1>\;
@@ -341,10 +360,12 @@ U0: entity work.Clean_Imp_bitstream_info_axi_0_0_bitstream_info_axi
       S_AXI_ARESETN => S_AXI_ARESETN,
       S_AXI_ARREADY => S_AXI_ARREADY,
       S_AXI_ARVALID => S_AXI_ARVALID,
-      S_AXI_RDATA(6) => \^s_axi_rdata\(26),
-      S_AXI_RDATA(5) => \^s_axi_rdata\(21),
-      S_AXI_RDATA(4) => \^s_axi_rdata\(14),
-      S_AXI_RDATA(3 downto 2) => \^s_axi_rdata\(17 downto 16),
+      S_AXI_RDATA(7) => \^s_axi_rdata\(26),
+      S_AXI_RDATA(6) => \^s_axi_rdata\(21),
+      S_AXI_RDATA(5) => \^s_axi_rdata\(6),
+      S_AXI_RDATA(4) => \^s_axi_rdata\(1),
+      S_AXI_RDATA(3) => \^s_axi_rdata\(16),
+      S_AXI_RDATA(2) => \^s_axi_rdata\(13),
       S_AXI_RDATA(1) => \^s_axi_rdata\(10),
       S_AXI_RDATA(0) => \^s_axi_rdata\(8),
       S_AXI_RREADY => S_AXI_RREADY,

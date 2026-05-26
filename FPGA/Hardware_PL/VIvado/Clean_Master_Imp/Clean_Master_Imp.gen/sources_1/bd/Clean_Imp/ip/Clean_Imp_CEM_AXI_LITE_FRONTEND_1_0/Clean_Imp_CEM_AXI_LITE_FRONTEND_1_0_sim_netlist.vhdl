@@ -2,7 +2,7 @@
 -- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
--- Date        : Fri May 22 14:55:04 2026
+-- Date        : Sat May 23 19:10:26 2026
 -- Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 -- Command     : write_vhdl -force -mode funcsim
 --               /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0/Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_sim_netlist.vhdl
@@ -34,6 +34,7 @@ entity Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND is
     M_AXI_WVALID : out STD_LOGIC;
     S_AXI_RVALID : out STD_LOGIC;
     M_AXI_BREADY : out STD_LOGIC;
+    M_AXIS_TDEST : out STD_LOGIC_VECTOR ( 0 to 0 );
     clk : in STD_LOGIC;
     S_AXI_AWADDR : in STD_LOGIC_VECTOR ( 24 downto 0 );
     S_AXI_WSTRB : in STD_LOGIC_VECTOR ( 7 downto 0 );
@@ -67,12 +68,14 @@ architecture STRUCTURE of Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONT
   signal \M_AXIS_TDATA[63]_i_7_n_0\ : STD_LOGIC;
   signal \M_AXIS_TDATA[63]_i_8_n_0\ : STD_LOGIC;
   signal M_AXIS_TDATA_2 : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal \^m_axis_tdest\ : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal \M_AXIS_TDEST[0]_i_1_n_0\ : STD_LOGIC;
+  signal \M_AXIS_TDEST[0]_i_2_n_0\ : STD_LOGIC;
   signal M_AXIS_TLAST_i_1_n_0 : STD_LOGIC;
   signal M_AXIS_TLAST_i_2_n_0 : STD_LOGIC;
   signal M_AXIS_TLAST_i_3_n_0 : STD_LOGIC;
   signal M_AXIS_TLAST_i_4_n_0 : STD_LOGIC;
   signal \M_AXIS_TUSER[14]_i_2_n_0\ : STD_LOGIC;
-  signal \M_AXIS_TUSER[16]_i_2_n_0\ : STD_LOGIC;
   signal \M_AXIS_TUSER[21]_i_2_n_0\ : STD_LOGIC;
   signal M_AXIS_TUSER_0 : STD_LOGIC_VECTOR ( 22 downto 0 );
   signal \^m_axis_tvalid\ : STD_LOGIC;
@@ -148,6 +151,8 @@ architecture STRUCTURE of Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONT
   signal hold_desc_id : STD_LOGIC_VECTOR ( 2 downto 0 );
   signal hold_socket_id : STD_LOGIC_VECTOR ( 11 downto 0 );
   signal hold_word_id : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal \hold_word_id[2]_i_2_n_0\ : STD_LOGIC;
+  signal \hold_word_id[2]_i_3_n_0\ : STD_LOGIC;
   signal net_half_id : STD_LOGIC;
   signal p_0_in : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal p_1_in : STD_LOGIC;
@@ -188,7 +193,7 @@ architecture STRUCTURE of Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONT
   signal w_have_reg_n_0 : STD_LOGIC;
   signal wdata32 : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal wdata_hold : STD_LOGIC_VECTOR ( 63 downto 0 );
-  signal word_id : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal word_id : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal wstrb32 : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal \wstrb_hold_reg_n_0_[0]\ : STD_LOGIC;
   signal \wstrb_hold_reg_n_0_[1]\ : STD_LOGIC;
@@ -235,61 +240,64 @@ architecture STRUCTURE of Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONT
   attribute SOFT_HLUTNM of \M_AXIS_TDATA[7]_i_1\ : label is "soft_lutpair25";
   attribute SOFT_HLUTNM of \M_AXIS_TDATA[8]_i_1\ : label is "soft_lutpair26";
   attribute SOFT_HLUTNM of \M_AXIS_TDATA[9]_i_1\ : label is "soft_lutpair26";
-  attribute SOFT_HLUTNM of M_AXIS_TLAST_i_4 : label is "soft_lutpair0";
-  attribute SOFT_HLUTNM of \M_AXIS_TUSER[0]_i_1\ : label is "soft_lutpair8";
-  attribute SOFT_HLUTNM of \M_AXIS_TUSER[10]_i_1\ : label is "soft_lutpair18";
-  attribute SOFT_HLUTNM of \M_AXIS_TUSER[11]_i_1\ : label is "soft_lutpair19";
-  attribute SOFT_HLUTNM of \M_AXIS_TUSER[14]_i_2\ : label is "soft_lutpair5";
-  attribute SOFT_HLUTNM of \M_AXIS_TUSER[15]_i_1\ : label is "soft_lutpair20";
-  attribute SOFT_HLUTNM of \M_AXIS_TUSER[16]_i_1\ : label is "soft_lutpair21";
+  attribute SOFT_HLUTNM of \M_AXIS_TDEST[0]_i_2\ : label is "soft_lutpair38";
+  attribute SOFT_HLUTNM of M_AXIS_TLAST_i_4 : label is "soft_lutpair38";
+  attribute SOFT_HLUTNM of \M_AXIS_TUSER[0]_i_1\ : label is "soft_lutpair10";
+  attribute SOFT_HLUTNM of \M_AXIS_TUSER[10]_i_1\ : label is "soft_lutpair20";
+  attribute SOFT_HLUTNM of \M_AXIS_TUSER[11]_i_1\ : label is "soft_lutpair21";
+  attribute SOFT_HLUTNM of \M_AXIS_TUSER[14]_i_2\ : label is "soft_lutpair7";
+  attribute SOFT_HLUTNM of \M_AXIS_TUSER[15]_i_1\ : label is "soft_lutpair3";
+  attribute SOFT_HLUTNM of \M_AXIS_TUSER[16]_i_1\ : label is "soft_lutpair2";
   attribute SOFT_HLUTNM of \M_AXIS_TUSER[17]_i_1\ : label is "soft_lutpair1";
-  attribute SOFT_HLUTNM of \M_AXIS_TUSER[1]_i_1\ : label is "soft_lutpair9";
-  attribute SOFT_HLUTNM of \M_AXIS_TUSER[20]_i_1\ : label is "soft_lutpair7";
-  attribute SOFT_HLUTNM of \M_AXIS_TUSER[21]_i_1\ : label is "soft_lutpair6";
-  attribute SOFT_HLUTNM of \M_AXIS_TUSER[22]_i_1\ : label is "soft_lutpair7";
-  attribute SOFT_HLUTNM of \M_AXIS_TUSER[2]_i_1\ : label is "soft_lutpair10";
-  attribute SOFT_HLUTNM of \M_AXIS_TUSER[3]_i_1\ : label is "soft_lutpair11";
-  attribute SOFT_HLUTNM of \M_AXIS_TUSER[4]_i_1\ : label is "soft_lutpair12";
-  attribute SOFT_HLUTNM of \M_AXIS_TUSER[5]_i_1\ : label is "soft_lutpair13";
-  attribute SOFT_HLUTNM of \M_AXIS_TUSER[6]_i_1\ : label is "soft_lutpair14";
-  attribute SOFT_HLUTNM of \M_AXIS_TUSER[7]_i_1\ : label is "soft_lutpair15";
-  attribute SOFT_HLUTNM of \M_AXIS_TUSER[8]_i_1\ : label is "soft_lutpair16";
-  attribute SOFT_HLUTNM of \M_AXIS_TUSER[9]_i_1\ : label is "soft_lutpair17";
+  attribute SOFT_HLUTNM of \M_AXIS_TUSER[1]_i_1\ : label is "soft_lutpair11";
+  attribute SOFT_HLUTNM of \M_AXIS_TUSER[20]_i_1\ : label is "soft_lutpair9";
+  attribute SOFT_HLUTNM of \M_AXIS_TUSER[21]_i_1\ : label is "soft_lutpair8";
+  attribute SOFT_HLUTNM of \M_AXIS_TUSER[22]_i_1\ : label is "soft_lutpair9";
+  attribute SOFT_HLUTNM of \M_AXIS_TUSER[2]_i_1\ : label is "soft_lutpair12";
+  attribute SOFT_HLUTNM of \M_AXIS_TUSER[3]_i_1\ : label is "soft_lutpair13";
+  attribute SOFT_HLUTNM of \M_AXIS_TUSER[4]_i_1\ : label is "soft_lutpair14";
+  attribute SOFT_HLUTNM of \M_AXIS_TUSER[5]_i_1\ : label is "soft_lutpair15";
+  attribute SOFT_HLUTNM of \M_AXIS_TUSER[6]_i_1\ : label is "soft_lutpair16";
+  attribute SOFT_HLUTNM of \M_AXIS_TUSER[7]_i_1\ : label is "soft_lutpair17";
+  attribute SOFT_HLUTNM of \M_AXIS_TUSER[8]_i_1\ : label is "soft_lutpair18";
+  attribute SOFT_HLUTNM of \M_AXIS_TUSER[9]_i_1\ : label is "soft_lutpair19";
   attribute ADDER_THRESHOLD : integer;
   attribute ADDER_THRESHOLD of \M_AXI_AWADDR_reg[15]_i_2\ : label is 35;
   attribute ADDER_THRESHOLD of \M_AXI_AWADDR_reg[8]_i_1\ : label is 35;
-  attribute SOFT_HLUTNM of M_AXI_BREADY_i_2 : label is "soft_lutpair38";
-  attribute SOFT_HLUTNM of \M_AXI_WSTRB[0]_i_1\ : label is "soft_lutpair3";
-  attribute SOFT_HLUTNM of S_AXI_AWREADY_i_2 : label is "soft_lutpair2";
-  attribute SOFT_HLUTNM of \S_AXI_BRESP[1]_i_2\ : label is "soft_lutpair4";
-  attribute SOFT_HLUTNM of \S_AXI_BRESP[1]_i_3\ : label is "soft_lutpair2";
+  attribute SOFT_HLUTNM of M_AXI_BREADY_i_2 : label is "soft_lutpair39";
+  attribute SOFT_HLUTNM of \M_AXI_WSTRB[0]_i_1\ : label is "soft_lutpair5";
+  attribute SOFT_HLUTNM of S_AXI_AWREADY_i_2 : label is "soft_lutpair4";
+  attribute SOFT_HLUTNM of \S_AXI_BRESP[1]_i_2\ : label is "soft_lutpair6";
+  attribute SOFT_HLUTNM of \S_AXI_BRESP[1]_i_3\ : label is "soft_lutpair4";
   attribute SOFT_HLUTNM of \S_AXI_BRESP[1]_i_5\ : label is "soft_lutpair0";
-  attribute SOFT_HLUTNM of \S_AXI_BRESP[1]_i_7\ : label is "soft_lutpair3";
-  attribute SOFT_HLUTNM of S_AXI_BVALID_i_2 : label is "soft_lutpair38";
-  attribute SOFT_HLUTNM of S_AXI_BVALID_i_3 : label is "soft_lutpair4";
-  attribute SOFT_HLUTNM of \hold_cmd_type[0]_i_1\ : label is "soft_lutpair39";
-  attribute SOFT_HLUTNM of \hold_cmd_type[1]_i_1\ : label is "soft_lutpair6";
-  attribute SOFT_HLUTNM of \hold_cmd_type[2]_i_1\ : label is "soft_lutpair39";
-  attribute SOFT_HLUTNM of \hold_desc_id[0]_i_1\ : label is "soft_lutpair5";
-  attribute SOFT_HLUTNM of \hold_socket_id[0]_i_1\ : label is "soft_lutpair8";
-  attribute SOFT_HLUTNM of \hold_socket_id[10]_i_1\ : label is "soft_lutpair18";
-  attribute SOFT_HLUTNM of \hold_socket_id[11]_i_1\ : label is "soft_lutpair19";
-  attribute SOFT_HLUTNM of \hold_socket_id[1]_i_1\ : label is "soft_lutpair9";
-  attribute SOFT_HLUTNM of \hold_socket_id[2]_i_1\ : label is "soft_lutpair10";
-  attribute SOFT_HLUTNM of \hold_socket_id[3]_i_1\ : label is "soft_lutpair11";
-  attribute SOFT_HLUTNM of \hold_socket_id[4]_i_1\ : label is "soft_lutpair12";
-  attribute SOFT_HLUTNM of \hold_socket_id[5]_i_1\ : label is "soft_lutpair13";
-  attribute SOFT_HLUTNM of \hold_socket_id[6]_i_1\ : label is "soft_lutpair14";
-  attribute SOFT_HLUTNM of \hold_socket_id[7]_i_1\ : label is "soft_lutpair15";
-  attribute SOFT_HLUTNM of \hold_socket_id[8]_i_1\ : label is "soft_lutpair16";
-  attribute SOFT_HLUTNM of \hold_socket_id[9]_i_1\ : label is "soft_lutpair17";
-  attribute SOFT_HLUTNM of \hold_word_id[0]_i_1\ : label is "soft_lutpair20";
-  attribute SOFT_HLUTNM of \hold_word_id[1]_i_1\ : label is "soft_lutpair21";
+  attribute SOFT_HLUTNM of \S_AXI_BRESP[1]_i_7\ : label is "soft_lutpair5";
+  attribute SOFT_HLUTNM of S_AXI_BVALID_i_2 : label is "soft_lutpair39";
+  attribute SOFT_HLUTNM of S_AXI_BVALID_i_3 : label is "soft_lutpair6";
+  attribute SOFT_HLUTNM of \hold_cmd_type[0]_i_1\ : label is "soft_lutpair40";
+  attribute SOFT_HLUTNM of \hold_cmd_type[1]_i_1\ : label is "soft_lutpair8";
+  attribute SOFT_HLUTNM of \hold_cmd_type[2]_i_1\ : label is "soft_lutpair40";
+  attribute SOFT_HLUTNM of \hold_desc_id[0]_i_1\ : label is "soft_lutpair7";
+  attribute SOFT_HLUTNM of \hold_socket_id[0]_i_1\ : label is "soft_lutpair10";
+  attribute SOFT_HLUTNM of \hold_socket_id[10]_i_1\ : label is "soft_lutpair20";
+  attribute SOFT_HLUTNM of \hold_socket_id[11]_i_1\ : label is "soft_lutpair21";
+  attribute SOFT_HLUTNM of \hold_socket_id[1]_i_1\ : label is "soft_lutpair11";
+  attribute SOFT_HLUTNM of \hold_socket_id[2]_i_1\ : label is "soft_lutpair12";
+  attribute SOFT_HLUTNM of \hold_socket_id[3]_i_1\ : label is "soft_lutpair13";
+  attribute SOFT_HLUTNM of \hold_socket_id[4]_i_1\ : label is "soft_lutpair14";
+  attribute SOFT_HLUTNM of \hold_socket_id[5]_i_1\ : label is "soft_lutpair15";
+  attribute SOFT_HLUTNM of \hold_socket_id[6]_i_1\ : label is "soft_lutpair16";
+  attribute SOFT_HLUTNM of \hold_socket_id[7]_i_1\ : label is "soft_lutpair17";
+  attribute SOFT_HLUTNM of \hold_socket_id[8]_i_1\ : label is "soft_lutpair18";
+  attribute SOFT_HLUTNM of \hold_socket_id[9]_i_1\ : label is "soft_lutpair19";
+  attribute SOFT_HLUTNM of \hold_word_id[0]_i_1\ : label is "soft_lutpair3";
+  attribute SOFT_HLUTNM of \hold_word_id[1]_i_1\ : label is "soft_lutpair2";
   attribute SOFT_HLUTNM of \hold_word_id[2]_i_2\ : label is "soft_lutpair1";
+  attribute SOFT_HLUTNM of \hold_word_id[2]_i_3\ : label is "soft_lutpair0";
   attribute ADDER_THRESHOLD of socket_addr_carry : label is 35;
   attribute ADDER_THRESHOLD of \socket_addr_carry__0\ : label is 35;
   attribute ADDER_THRESHOLD of socket_addr_carry_i_1 : label is 35;
 begin
+  M_AXIS_TDEST(0) <= \^m_axis_tdest\(0);
   M_AXIS_TVALID <= \^m_axis_tvalid\;
   M_AXI_AWVALID <= \^m_axi_awvalid\;
   M_AXI_BREADY <= \^m_axi_bready\;
@@ -361,9 +369,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(0),
+      I0 => wdata_hold(0),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(0),
+      I2 => desc_low32(0),
       O => M_AXIS_TDATA_2(0)
     );
 \M_AXIS_TDATA[10]_i_1\: unisim.vcomponents.LUT3
@@ -371,9 +379,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(10),
+      I0 => wdata_hold(10),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(10),
+      I2 => desc_low32(10),
       O => M_AXIS_TDATA_2(10)
     );
 \M_AXIS_TDATA[11]_i_1\: unisim.vcomponents.LUT3
@@ -381,9 +389,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(11),
+      I0 => wdata_hold(11),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(11),
+      I2 => desc_low32(11),
       O => M_AXIS_TDATA_2(11)
     );
 \M_AXIS_TDATA[12]_i_1\: unisim.vcomponents.LUT3
@@ -391,9 +399,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(12),
+      I0 => wdata_hold(12),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(12),
+      I2 => desc_low32(12),
       O => M_AXIS_TDATA_2(12)
     );
 \M_AXIS_TDATA[13]_i_1\: unisim.vcomponents.LUT3
@@ -401,9 +409,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(13),
+      I0 => wdata_hold(13),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(13),
+      I2 => desc_low32(13),
       O => M_AXIS_TDATA_2(13)
     );
 \M_AXIS_TDATA[14]_i_1\: unisim.vcomponents.LUT3
@@ -411,9 +419,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(14),
+      I0 => wdata_hold(14),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(14),
+      I2 => desc_low32(14),
       O => M_AXIS_TDATA_2(14)
     );
 \M_AXIS_TDATA[15]_i_1\: unisim.vcomponents.LUT3
@@ -421,9 +429,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(15),
+      I0 => wdata_hold(15),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(15),
+      I2 => desc_low32(15),
       O => M_AXIS_TDATA_2(15)
     );
 \M_AXIS_TDATA[16]_i_1\: unisim.vcomponents.LUT3
@@ -431,9 +439,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(16),
+      I0 => wdata_hold(16),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(16),
+      I2 => desc_low32(16),
       O => M_AXIS_TDATA_2(16)
     );
 \M_AXIS_TDATA[17]_i_1\: unisim.vcomponents.LUT3
@@ -441,9 +449,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(17),
+      I0 => wdata_hold(17),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(17),
+      I2 => desc_low32(17),
       O => M_AXIS_TDATA_2(17)
     );
 \M_AXIS_TDATA[18]_i_1\: unisim.vcomponents.LUT3
@@ -451,9 +459,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(18),
+      I0 => wdata_hold(18),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(18),
+      I2 => desc_low32(18),
       O => M_AXIS_TDATA_2(18)
     );
 \M_AXIS_TDATA[19]_i_1\: unisim.vcomponents.LUT3
@@ -461,9 +469,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(19),
+      I0 => wdata_hold(19),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(19),
+      I2 => desc_low32(19),
       O => M_AXIS_TDATA_2(19)
     );
 \M_AXIS_TDATA[1]_i_1\: unisim.vcomponents.LUT3
@@ -471,9 +479,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(1),
+      I0 => wdata_hold(1),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(1),
+      I2 => desc_low32(1),
       O => M_AXIS_TDATA_2(1)
     );
 \M_AXIS_TDATA[20]_i_1\: unisim.vcomponents.LUT3
@@ -481,9 +489,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(20),
+      I0 => wdata_hold(20),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(20),
+      I2 => desc_low32(20),
       O => M_AXIS_TDATA_2(20)
     );
 \M_AXIS_TDATA[21]_i_1\: unisim.vcomponents.LUT3
@@ -491,9 +499,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(21),
+      I0 => wdata_hold(21),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(21),
+      I2 => desc_low32(21),
       O => M_AXIS_TDATA_2(21)
     );
 \M_AXIS_TDATA[22]_i_1\: unisim.vcomponents.LUT3
@@ -501,9 +509,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(22),
+      I0 => wdata_hold(22),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(22),
+      I2 => desc_low32(22),
       O => M_AXIS_TDATA_2(22)
     );
 \M_AXIS_TDATA[23]_i_1\: unisim.vcomponents.LUT3
@@ -511,9 +519,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(23),
+      I0 => wdata_hold(23),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(23),
+      I2 => desc_low32(23),
       O => M_AXIS_TDATA_2(23)
     );
 \M_AXIS_TDATA[24]_i_1\: unisim.vcomponents.LUT3
@@ -521,9 +529,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(24),
+      I0 => wdata_hold(24),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(24),
+      I2 => desc_low32(24),
       O => M_AXIS_TDATA_2(24)
     );
 \M_AXIS_TDATA[25]_i_1\: unisim.vcomponents.LUT3
@@ -531,9 +539,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(25),
+      I0 => wdata_hold(25),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(25),
+      I2 => desc_low32(25),
       O => M_AXIS_TDATA_2(25)
     );
 \M_AXIS_TDATA[26]_i_1\: unisim.vcomponents.LUT3
@@ -541,9 +549,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(26),
+      I0 => wdata_hold(26),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(26),
+      I2 => desc_low32(26),
       O => M_AXIS_TDATA_2(26)
     );
 \M_AXIS_TDATA[27]_i_1\: unisim.vcomponents.LUT3
@@ -551,9 +559,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(27),
+      I0 => wdata_hold(27),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(27),
+      I2 => desc_low32(27),
       O => M_AXIS_TDATA_2(27)
     );
 \M_AXIS_TDATA[28]_i_1\: unisim.vcomponents.LUT3
@@ -561,9 +569,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(28),
+      I0 => wdata_hold(28),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(28),
+      I2 => desc_low32(28),
       O => M_AXIS_TDATA_2(28)
     );
 \M_AXIS_TDATA[29]_i_1\: unisim.vcomponents.LUT3
@@ -571,9 +579,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(29),
+      I0 => wdata_hold(29),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(29),
+      I2 => desc_low32(29),
       O => M_AXIS_TDATA_2(29)
     );
 \M_AXIS_TDATA[2]_i_1\: unisim.vcomponents.LUT3
@@ -581,9 +589,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(2),
+      I0 => wdata_hold(2),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(2),
+      I2 => desc_low32(2),
       O => M_AXIS_TDATA_2(2)
     );
 \M_AXIS_TDATA[30]_i_1\: unisim.vcomponents.LUT3
@@ -591,9 +599,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(30),
+      I0 => wdata_hold(30),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(30),
+      I2 => desc_low32(30),
       O => M_AXIS_TDATA_2(30)
     );
 \M_AXIS_TDATA[31]_i_1\: unisim.vcomponents.LUT3
@@ -601,9 +609,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(31),
+      I0 => wdata_hold(31),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(31),
+      I2 => desc_low32(31),
       O => M_AXIS_TDATA_2(31)
     );
 \M_AXIS_TDATA[3]_i_1\: unisim.vcomponents.LUT3
@@ -611,9 +619,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(3),
+      I0 => wdata_hold(3),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(3),
+      I2 => desc_low32(3),
       O => M_AXIS_TDATA_2(3)
     );
 \M_AXIS_TDATA[4]_i_1\: unisim.vcomponents.LUT3
@@ -621,9 +629,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(4),
+      I0 => wdata_hold(4),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(4),
+      I2 => desc_low32(4),
       O => M_AXIS_TDATA_2(4)
     );
 \M_AXIS_TDATA[5]_i_1\: unisim.vcomponents.LUT3
@@ -631,14 +639,14 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(5),
+      I0 => wdata_hold(5),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(5),
+      I2 => desc_low32(5),
       O => M_AXIS_TDATA_2(5)
     );
 \M_AXIS_TDATA[63]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00000000B000B0B0"
+      INIT => X"00000000E000E0E0"
     )
         port map (
       I0 => net_half_id,
@@ -649,14 +657,16 @@ begin
       I5 => \S_AXI_BRESP[1]_i_3_n_0\,
       O => \M_AXIS_TDATA[63]_i_1_n_0\
     );
-\M_AXIS_TDATA[63]_i_2\: unisim.vcomponents.LUT3
+\M_AXIS_TDATA[63]_i_2\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"7F"
+      INIT => X"00008000"
     )
         port map (
-      I0 => p_0_in(2),
+      I0 => p_0_in(1),
       I1 => p_0_in(3),
-      I2 => \M_AXIS_TDATA[63]_i_6_n_0\,
+      I2 => \wstrb_hold_reg_n_0_[2]\,
+      I3 => \wstrb_hold_reg_n_0_[3]\,
+      I4 => \M_AXIS_TDATA[63]_i_6_n_0\,
       O => \M_AXIS_TDATA[63]_i_2_n_0\
     );
 \M_AXIS_TDATA[63]_i_3\: unisim.vcomponents.LUT6
@@ -697,17 +707,15 @@ begin
       I5 => desc_id(1),
       O => \M_AXIS_TDATA[63]_i_5_n_0\
     );
-\M_AXIS_TDATA[63]_i_6\: unisim.vcomponents.LUT6
+\M_AXIS_TDATA[63]_i_6\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"8000000000000000"
+      INIT => X"7FFF"
     )
         port map (
-      I0 => \wstrb_hold_reg_n_0_[0]\,
-      I1 => p_0_in(1),
-      I2 => \wstrb_hold_reg_n_0_[3]\,
-      I3 => p_0_in(0),
-      I4 => \wstrb_hold_reg_n_0_[1]\,
-      I5 => \wstrb_hold_reg_n_0_[2]\,
+      I0 => p_0_in(0),
+      I1 => \wstrb_hold_reg_n_0_[0]\,
+      I2 => p_0_in(2),
+      I3 => \wstrb_hold_reg_n_0_[1]\,
       O => \M_AXIS_TDATA[63]_i_6_n_0\
     );
 \M_AXIS_TDATA[63]_i_7\: unisim.vcomponents.LUT6
@@ -739,9 +747,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(6),
+      I0 => wdata_hold(6),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(6),
+      I2 => desc_low32(6),
       O => M_AXIS_TDATA_2(6)
     );
 \M_AXIS_TDATA[7]_i_1\: unisim.vcomponents.LUT3
@@ -749,9 +757,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(7),
+      I0 => wdata_hold(7),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(7),
+      I2 => desc_low32(7),
       O => M_AXIS_TDATA_2(7)
     );
 \M_AXIS_TDATA[8]_i_1\: unisim.vcomponents.LUT3
@@ -759,9 +767,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(8),
+      I0 => wdata_hold(8),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(8),
+      I2 => desc_low32(8),
       O => M_AXIS_TDATA_2(8)
     );
 \M_AXIS_TDATA[9]_i_1\: unisim.vcomponents.LUT3
@@ -769,9 +777,9 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => desc_low32(9),
+      I0 => wdata_hold(9),
       I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => wdata_hold(9),
+      I2 => desc_low32(9),
       O => M_AXIS_TDATA_2(9)
     );
 \M_AXIS_TDATA_reg[0]\: unisim.vcomponents.FDRE
@@ -1286,54 +1294,80 @@ begin
       Q => M_AXIS_TDATA(9),
       R => S_AXI_AWREADY_i_1_n_0
     );
-M_AXIS_TLAST_i_1: unisim.vcomponents.LUT6
+\M_AXIS_TDEST[0]_i_1\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"000000000022FF0F"
-    )
-        port map (
-      I0 => net_half_id,
-      I1 => M_AXIS_TLAST_i_2_n_0,
-      I2 => M_AXIS_TLAST_i_3_n_0,
-      I3 => \M_AXIS_TUSER[16]_i_2_n_0\,
-      I4 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I5 => M_AXIS_TLAST_i_4_n_0,
-      O => M_AXIS_TLAST_i_1_n_0
-    );
-M_AXIS_TLAST_i_2: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"007F000000BFBF00"
-    )
-        port map (
-      I0 => hold_word_id(2),
-      I1 => hold_word_id(0),
-      I2 => hold_word_id(1),
-      I3 => hold_cmd_type(2),
-      I4 => hold_cmd_type(0),
-      I5 => hold_cmd_type(1),
-      O => M_AXIS_TLAST_i_2_n_0
-    );
-M_AXIS_TLAST_i_3: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"04FFFFFF"
+      INIT => X"B8FFB800"
     )
         port map (
       I0 => \M_AXIS_TDATA[63]_i_4_n_0\,
-      I1 => \M_AXIS_TUSER[14]_i_2_n_0\,
-      I2 => desc_id(0),
-      I3 => desc_word_id(1),
-      I4 => desc_word_id(0),
-      O => M_AXIS_TLAST_i_3_n_0
+      I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I2 => \M_AXIS_TDEST[0]_i_2_n_0\,
+      I3 => \M_AXIS_TDATA[63]_i_1_n_0\,
+      I4 => \^m_axis_tdest\(0),
+      O => \M_AXIS_TDEST[0]_i_1_n_0\
     );
-M_AXIS_TLAST_i_4: unisim.vcomponents.LUT5
+\M_AXIS_TDEST[0]_i_2\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"FFFFAEFF"
+      INIT => X"04"
     )
         port map (
-      I0 => \S_AXI_BRESP[1]_i_3_n_0\,
-      I1 => \M_AXIS_TDATA[63]_i_5_n_0\,
+      I0 => hold_cmd_type(1),
+      I1 => hold_cmd_type(2),
+      I2 => hold_cmd_type(0),
+      O => \M_AXIS_TDEST[0]_i_2_n_0\
+    );
+\M_AXIS_TDEST_reg[0]\: unisim.vcomponents.FDRE
+     port map (
+      C => clk,
+      CE => '1',
+      D => \M_AXIS_TDEST[0]_i_1_n_0\,
+      Q => \^m_axis_tdest\(0),
+      R => S_AXI_AWREADY_i_1_n_0
+    );
+M_AXIS_TLAST_i_1: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"2222222220222222"
+    )
+        port map (
+      I0 => \M_AXIS_TDATA[63]_i_1_n_0\,
+      I1 => M_AXIS_TLAST_i_2_n_0,
       I2 => \M_AXIS_TDATA[63]_i_4_n_0\,
-      I3 => \S_AXI_BRESP[1]_i_8_n_0\,
-      I4 => \S_AXI_BRESP[1]_i_6_n_0\,
+      I3 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I4 => \M_AXIS_TUSER[14]_i_2_n_0\,
+      I5 => desc_id(0),
+      O => M_AXIS_TLAST_i_1_n_0
+    );
+M_AXIS_TLAST_i_2: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"0FFF4444"
+    )
+        port map (
+      I0 => M_AXIS_TLAST_i_3_n_0,
+      I1 => M_AXIS_TLAST_i_4_n_0,
+      I2 => desc_word_id(0),
+      I3 => desc_word_id(1),
+      I4 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      O => M_AXIS_TLAST_i_2_n_0
+    );
+M_AXIS_TLAST_i_3: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"8008"
+    )
+        port map (
+      I0 => hold_word_id(1),
+      I1 => hold_word_id(0),
+      I2 => hold_cmd_type(1),
+      I3 => hold_word_id(2),
+      O => M_AXIS_TLAST_i_3_n_0
+    );
+M_AXIS_TLAST_i_4: unisim.vcomponents.LUT3
+    generic map(
+      INIT => X"34"
+    )
+        port map (
+      I0 => hold_cmd_type(1),
+      I1 => hold_cmd_type(2),
+      I2 => hold_cmd_type(0),
       O => M_AXIS_TLAST_i_4_n_0
     );
 M_AXIS_TLAST_reg: unisim.vcomponents.FDRE
@@ -1346,68 +1380,68 @@ M_AXIS_TLAST_reg: unisim.vcomponents.FDRE
     );
 \M_AXIS_TUSER[0]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"88B8"
+      INIT => X"2F20"
     )
         port map (
-      I0 => hold_socket_id(0),
-      I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => \M_AXI_AWADDR_reg[15]_i_2_n_12\,
-      I3 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I0 => \M_AXI_AWADDR_reg[15]_i_2_n_12\,
+      I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I3 => hold_socket_id(0),
       O => M_AXIS_TUSER_0(0)
     );
 \M_AXIS_TUSER[10]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"88B8"
+      INIT => X"2F20"
     )
         port map (
-      I0 => hold_socket_id(10),
-      I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => socket_addr(22),
-      I3 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I0 => socket_addr(22),
+      I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I3 => hold_socket_id(10),
       O => M_AXIS_TUSER_0(10)
     );
 \M_AXIS_TUSER[11]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"88B8"
+      INIT => X"2F20"
     )
         port map (
-      I0 => hold_socket_id(11),
-      I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => socket_addr(23),
-      I3 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I0 => socket_addr(23),
+      I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I3 => hold_socket_id(11),
       O => M_AXIS_TUSER_0(11)
     );
 \M_AXIS_TUSER[12]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"88B8"
+      INIT => X"2F20"
     )
         port map (
-      I0 => hold_desc_id(0),
-      I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => desc_id(0),
-      I3 => \M_AXIS_TUSER[14]_i_2_n_0\,
+      I0 => desc_id(0),
+      I1 => \M_AXIS_TUSER[14]_i_2_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I3 => hold_desc_id(0),
       O => M_AXIS_TUSER_0(12)
     );
 \M_AXIS_TUSER[13]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"88B8"
+      INIT => X"2F20"
     )
         port map (
-      I0 => hold_desc_id(1),
-      I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => desc_id(1),
-      I3 => \M_AXIS_TUSER[14]_i_2_n_0\,
+      I0 => desc_id(1),
+      I1 => \M_AXIS_TUSER[14]_i_2_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I3 => hold_desc_id(1),
       O => M_AXIS_TUSER_0(13)
     );
 \M_AXIS_TUSER[14]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"88B8"
+      INIT => X"2F20"
     )
         port map (
-      I0 => hold_desc_id(2),
-      I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => desc_id(2),
-      I3 => \M_AXIS_TUSER[14]_i_2_n_0\,
+      I0 => desc_id(2),
+      I1 => \M_AXIS_TUSER[14]_i_2_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I3 => hold_desc_id(2),
       O => M_AXIS_TUSER_0(14)
     );
 \M_AXIS_TUSER[14]_i_2\: unisim.vcomponents.LUT4
@@ -1421,80 +1455,73 @@ M_AXIS_TLAST_reg: unisim.vcomponents.FDRE
       I3 => \M_AXI_AWADDR_reg[15]_i_2_n_15\,
       O => \M_AXIS_TUSER[14]_i_2_n_0\
     );
-\M_AXIS_TUSER[15]_i_1\: unisim.vcomponents.LUT4
+\M_AXIS_TUSER[15]_i_1\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"88B8"
-    )
-        port map (
-      I0 => hold_word_id(0),
-      I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => desc_word_id(0),
-      I3 => \M_AXIS_TUSER[16]_i_2_n_0\,
-      O => M_AXIS_TUSER_0(15)
-    );
-\M_AXIS_TUSER[16]_i_1\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"88B8"
-    )
-        port map (
-      I0 => hold_word_id(1),
-      I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => desc_word_id(1),
-      I3 => \M_AXIS_TUSER[16]_i_2_n_0\,
-      O => M_AXIS_TUSER_0(16)
-    );
-\M_AXIS_TUSER[16]_i_2\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"2"
+      INIT => X"D0FFD000"
     )
         port map (
       I0 => \M_AXIS_TDATA[63]_i_5_n_0\,
       I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
-      O => \M_AXIS_TUSER[16]_i_2_n_0\
+      I2 => desc_word_id(0),
+      I3 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I4 => hold_word_id(0),
+      O => M_AXIS_TUSER_0(15)
+    );
+\M_AXIS_TUSER[16]_i_1\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"D0FFD000"
+    )
+        port map (
+      I0 => \M_AXIS_TDATA[63]_i_5_n_0\,
+      I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I2 => desc_word_id(1),
+      I3 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I4 => hold_word_id(1),
+      O => M_AXIS_TUSER_0(16)
     );
 \M_AXIS_TUSER[17]_i_1\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F022F000"
+      INIT => X"20FF2000"
     )
         port map (
       I0 => \M_AXIS_TUSER[21]_i_2_n_0\,
       I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
-      I2 => hold_word_id(2),
+      I2 => desc_id(0),
       I3 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I4 => desc_id(0),
+      I4 => hold_word_id(2),
       O => M_AXIS_TUSER_0(17)
     );
 \M_AXIS_TUSER[1]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"88B8"
+      INIT => X"2F20"
     )
         port map (
-      I0 => hold_socket_id(1),
-      I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => \M_AXI_AWADDR_reg[15]_i_2_n_11\,
-      I3 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I0 => \M_AXI_AWADDR_reg[15]_i_2_n_11\,
+      I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I3 => hold_socket_id(1),
       O => M_AXIS_TUSER_0(1)
     );
 \M_AXIS_TUSER[20]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"F011"
+      INIT => X"1F10"
     )
         port map (
       I0 => \M_AXIS_TDATA[63]_i_5_n_0\,
       I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
-      I2 => hold_cmd_type(0),
-      I3 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I3 => hold_cmd_type(0),
       O => M_AXIS_TUSER_0(20)
     );
 \M_AXIS_TUSER[21]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"F022"
+      INIT => X"2F20"
     )
         port map (
       I0 => \M_AXIS_TUSER[21]_i_2_n_0\,
       I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
-      I2 => hold_cmd_type(1),
-      I3 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I3 => hold_cmd_type(1),
       O => M_AXIS_TUSER_0(21)
     );
 \M_AXIS_TUSER[21]_i_2\: unisim.vcomponents.LUT6
@@ -1512,101 +1539,101 @@ M_AXIS_TLAST_reg: unisim.vcomponents.FDRE
     );
 \M_AXIS_TUSER[22]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"F0EE"
+      INIT => X"EFE0"
     )
         port map (
       I0 => \M_AXIS_TDATA[63]_i_5_n_0\,
       I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
-      I2 => hold_cmd_type(2),
-      I3 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I3 => hold_cmd_type(2),
       O => M_AXIS_TUSER_0(22)
     );
 \M_AXIS_TUSER[2]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"88B8"
+      INIT => X"2F20"
     )
         port map (
-      I0 => hold_socket_id(2),
-      I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => \M_AXI_AWADDR_reg[15]_i_2_n_10\,
-      I3 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I0 => \M_AXI_AWADDR_reg[15]_i_2_n_10\,
+      I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I3 => hold_socket_id(2),
       O => M_AXIS_TUSER_0(2)
     );
 \M_AXIS_TUSER[3]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"88B8"
+      INIT => X"2F20"
     )
         port map (
-      I0 => hold_socket_id(3),
-      I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => socket_addr(15),
-      I3 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I0 => socket_addr(15),
+      I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I3 => hold_socket_id(3),
       O => M_AXIS_TUSER_0(3)
     );
 \M_AXIS_TUSER[4]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"88B8"
+      INIT => X"2F20"
     )
         port map (
-      I0 => hold_socket_id(4),
-      I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => socket_addr(16),
-      I3 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I0 => socket_addr(16),
+      I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I3 => hold_socket_id(4),
       O => M_AXIS_TUSER_0(4)
     );
 \M_AXIS_TUSER[5]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"88B8"
+      INIT => X"2F20"
     )
         port map (
-      I0 => hold_socket_id(5),
-      I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => socket_addr(17),
-      I3 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I0 => socket_addr(17),
+      I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I3 => hold_socket_id(5),
       O => M_AXIS_TUSER_0(5)
     );
 \M_AXIS_TUSER[6]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"88B8"
+      INIT => X"2F20"
     )
         port map (
-      I0 => hold_socket_id(6),
-      I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => socket_addr(18),
-      I3 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I0 => socket_addr(18),
+      I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I3 => hold_socket_id(6),
       O => M_AXIS_TUSER_0(6)
     );
 \M_AXIS_TUSER[7]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"88B8"
+      INIT => X"2F20"
     )
         port map (
-      I0 => hold_socket_id(7),
-      I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => socket_addr(19),
-      I3 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I0 => socket_addr(19),
+      I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I3 => hold_socket_id(7),
       O => M_AXIS_TUSER_0(7)
     );
 \M_AXIS_TUSER[8]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"88B8"
+      INIT => X"2F20"
     )
         port map (
-      I0 => hold_socket_id(8),
-      I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => socket_addr(20),
-      I3 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I0 => socket_addr(20),
+      I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I3 => hold_socket_id(8),
       O => M_AXIS_TUSER_0(8)
     );
 \M_AXIS_TUSER[9]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"88B8"
+      INIT => X"2F20"
     )
         port map (
-      I0 => hold_socket_id(9),
-      I1 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I2 => socket_addr(21),
-      I3 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I0 => socket_addr(21),
+      I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I3 => hold_socket_id(9),
       O => M_AXIS_TUSER_0(9)
     );
 \M_AXIS_TUSER_reg[0]\: unisim.vcomponents.FDRE
@@ -3881,33 +3908,36 @@ aw_have_reg: unisim.vcomponents.FDRE
       Q => hold_socket_id(9),
       R => S_AXI_AWREADY_i_1_n_0
     );
-\hold_word_id[0]_i_1\: unisim.vcomponents.LUT2
+\hold_word_id[0]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"2"
+      INIT => X"D0"
     )
         port map (
-      I0 => desc_word_id(0),
-      I1 => \M_AXIS_TUSER[16]_i_2_n_0\,
+      I0 => \M_AXIS_TDATA[63]_i_5_n_0\,
+      I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I2 => desc_word_id(0),
       O => word_id(0)
     );
-\hold_word_id[1]_i_1\: unisim.vcomponents.LUT2
+\hold_word_id[1]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"2"
+      INIT => X"D0"
     )
         port map (
-      I0 => desc_word_id(1),
-      I1 => \M_AXIS_TUSER[16]_i_2_n_0\,
+      I0 => \M_AXIS_TDATA[63]_i_5_n_0\,
+      I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I2 => desc_word_id(1),
       O => word_id(1)
     );
-\hold_word_id[2]_i_1\: unisim.vcomponents.LUT4
+\hold_word_id[2]_i_1\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"00D0"
+      INIT => X"0000002F"
     )
         port map (
-      I0 => net_half_id,
-      I1 => \M_AXIS_TUSER[16]_i_2_n_0\,
-      I2 => \M_AXIS_TDATA[63]_i_2_n_0\,
-      I3 => M_AXIS_TLAST_i_4_n_0,
+      I0 => \M_AXIS_TDATA[63]_i_5_n_0\,
+      I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I2 => net_half_id,
+      I3 => \M_AXIS_TDATA[63]_i_2_n_0\,
+      I4 => \hold_word_id[2]_i_3_n_0\,
       O => desc_low32_1
     );
 \hold_word_id[2]_i_2\: unisim.vcomponents.LUT3
@@ -3918,7 +3948,19 @@ aw_have_reg: unisim.vcomponents.FDRE
       I0 => \M_AXIS_TUSER[21]_i_2_n_0\,
       I1 => \M_AXIS_TDATA[63]_i_4_n_0\,
       I2 => desc_id(0),
-      O => word_id(2)
+      O => \hold_word_id[2]_i_2_n_0\
+    );
+\hold_word_id[2]_i_3\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"FFFFAEFF"
+    )
+        port map (
+      I0 => \S_AXI_BRESP[1]_i_3_n_0\,
+      I1 => \M_AXIS_TDATA[63]_i_5_n_0\,
+      I2 => \M_AXIS_TDATA[63]_i_4_n_0\,
+      I3 => \S_AXI_BRESP[1]_i_8_n_0\,
+      I4 => \S_AXI_BRESP[1]_i_6_n_0\,
+      O => \hold_word_id[2]_i_3_n_0\
     );
 \hold_word_id_reg[0]\: unisim.vcomponents.FDRE
      port map (
@@ -3940,7 +3982,7 @@ aw_have_reg: unisim.vcomponents.FDRE
      port map (
       C => clk,
       CE => desc_low32_1,
-      D => word_id(2),
+      D => \hold_word_id[2]_i_2_n_0\,
       Q => hold_word_id(2),
       R => S_AXI_AWREADY_i_1_n_0
     );
@@ -4716,6 +4758,7 @@ entity Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0 is
     M_AXI_BREADY : out STD_LOGIC;
     M_AXIS_TDATA : out STD_LOGIC_VECTOR ( 63 downto 0 );
     M_AXIS_TUSER : out STD_LOGIC_VECTOR ( 23 downto 0 );
+    M_AXIS_TDEST : out STD_LOGIC_VECTOR ( 0 to 0 );
     M_AXIS_TVALID : out STD_LOGIC;
     M_AXIS_TREADY : in STD_LOGIC;
     M_AXIS_TLAST : out STD_LOGIC;
@@ -4763,7 +4806,8 @@ architecture STRUCTURE of Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0 is
   attribute x_interface_info of rstn : signal is "xilinx.com:signal:reset:1.0 rstn RST";
   attribute x_interface_parameter of rstn : signal is "XIL_INTERFACENAME rstn, POLARITY ACTIVE_LOW, INSERT_VIP 0";
   attribute x_interface_info of M_AXIS_TDATA : signal is "xilinx.com:interface:axis:1.0 M_AXIS TDATA";
-  attribute x_interface_parameter of M_AXIS_TDATA : signal is "XIL_INTERFACENAME M_AXIS, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 24, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, LAYERED_METADATA undef, INSERT_VIP 0";
+  attribute x_interface_parameter of M_AXIS_TDATA : signal is "XIL_INTERFACENAME M_AXIS, TDATA_NUM_BYTES 8, TDEST_WIDTH 1, TID_WIDTH 0, TUSER_WIDTH 24, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, LAYERED_METADATA undef, INSERT_VIP 0";
+  attribute x_interface_info of M_AXIS_TDEST : signal is "xilinx.com:interface:axis:1.0 M_AXIS TDEST";
   attribute x_interface_info of M_AXIS_TUSER : signal is "xilinx.com:interface:axis:1.0 M_AXIS TUSER";
   attribute x_interface_info of M_AXI_AWADDR : signal is "xilinx.com:interface:aximm:1.0 M_AXI AWADDR";
   attribute x_interface_parameter of M_AXI_AWADDR : signal is "XIL_INTERFACENAME M_AXI, DATA_WIDTH 32, PROTOCOL AXI4LITE, FREQ_HZ 100000000, ID_WIDTH 0, ADDR_WIDTH 16, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE WRITE_ONLY, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 0, HAS_CACHE 0, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 0, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 1, NUM_WRITE_OUTSTANDING 1, MAX_BURST_LENGTH 1, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0";
@@ -4860,6 +4904,7 @@ GND: unisim.vcomponents.GND
 U0: entity work.Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
      port map (
       M_AXIS_TDATA(63 downto 0) => M_AXIS_TDATA(63 downto 0),
+      M_AXIS_TDEST(0) => M_AXIS_TDEST(0),
       M_AXIS_TLAST => M_AXIS_TLAST,
       M_AXIS_TREADY => M_AXIS_TREADY,
       M_AXIS_TUSER(20) => \^m_axis_tuser\(22),

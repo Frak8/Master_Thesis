@@ -1,0 +1,71 @@
+$date
+        2026-May-23 22:00:08
+$end
+$version
+        Vivado v2024.1 (64-bit)
+$end
+$timescale
+        1ps
+$end
+$scope module dut $end
+$var reg 8 " Clean_Imp_i/system_ila_0/U0/probe0_1 [7:0] $end
+$var reg 8 * Clean_Imp_i/system_ila_0/U0/probe1_1 [7:0] $end
+$var reg 8 2 Clean_Imp_i/system_ila_0/U0/probe2_1 [7:0] $end
+$var reg 4 : Clean_Imp_i/system_ila_0/U0/probe3_1 [3:0] $end
+$var reg 12 > Clean_Imp_i/system_ila_0/U0/probe4_1 [11:0] $end
+$var reg 32 J Clean_Imp_i/system_ila_0/U0/probe5_1 [31:0] $end
+$var reg 32 j Clean_Imp_i/system_ila_0/U0/probe6_1 [31:0] $end
+$var reg 1 ," Clean_Imp_i/system_ila_0/U0/probe7_1 $end
+$var reg 1 -" Clean_Imp_i/system_ila_0/U0/probe8_1 $end
+$var reg 64 ." Clean_Imp_i/system_ila_0/U0/net_slot_0_axis_tdata [63:0] $end
+$var reg 1 n" Clean_Imp_i/system_ila_0/U0/net_slot_0_axis_tdest $end
+$var reg 24 o" Clean_Imp_i/system_ila_0/U0/net_slot_0_axis_tuser [23:0] $end
+$var reg 1 )# Clean_Imp_i/system_ila_0/U0/net_slot_0_axis_tvalid $end
+$var reg 1 *# Clean_Imp_i/system_ila_0/U0/net_slot_0_axis_tready $end
+$var reg 1 +# Clean_Imp_i/system_ila_0/U0/net_slot_0_axis_tlast $end
+$var reg 3 ,# Interface__i2_s0___fifo_cem_cempta_command_M_AXIS_ [2:0] $end
+$var reg 3 /# T_Channel__i2_s0___fifo_cem_cempta_command_M_AXIS_ [2:0] $end
+$var reg 1 2# _TRIGGER $end
+$var reg 1 3# _WINDOW $end
+$var reg 1 4# _GAP $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+b0 "
+b0 *
+b0 2
+b0 :
+b0 >
+b1100000000001101000000000000000 J
+b0 j
+0,"
+0-"
+b0 ."
+1n"
+b10000010000000000000000 o"
+0)#
+1*#
+0+#
+b0 ,#
+b0 /#
+02#
+13#
+04#
+$end
+#511
+b10000011000000000000000 o"
+1)#
+1+#
+b1 ,#
+b10 /#
+#512
+1,"
+0)#
+0*#
+b0 ,#
+b0 /#
+12#
+#513
+0,"
+1*#

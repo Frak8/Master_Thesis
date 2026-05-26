@@ -2,7 +2,7 @@
 // Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2024.1 (lin64) Build 5076996 Wed May 22 18:36:09 MDT 2024
-// Date        : Fri May 22 14:55:04 2026
+// Date        : Sat May 23 19:10:25 2026
 // Host        : xilinx-vm-2 running 64-bit Ubuntu 22.04.4 LTS
 // Command     : write_verilog -force -mode funcsim
 //               /home/user/Project/Master_Thesis/FPGA/Hardware_PL/VIvado/Clean_Master_Imp/Clean_Master_Imp.gen/sources_1/bd/Clean_Imp/ip/Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0/Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_sim_netlist.v
@@ -48,6 +48,7 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0
     M_AXI_BREADY,
     M_AXIS_TDATA,
     M_AXIS_TUSER,
+    M_AXIS_TDEST,
     M_AXIS_TVALID,
     M_AXIS_TREADY,
     M_AXIS_TLAST,
@@ -81,8 +82,9 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 M_AXI BRESP" *) input [1:0]M_AXI_BRESP;
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 M_AXI BVALID" *) input M_AXI_BVALID;
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 M_AXI BREADY" *) output M_AXI_BREADY;
-  (* x_interface_info = "xilinx.com:interface:axis:1.0 M_AXIS TDATA" *) (* x_interface_parameter = "XIL_INTERFACENAME M_AXIS, TDATA_NUM_BYTES 8, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 24, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, LAYERED_METADATA undef, INSERT_VIP 0" *) output [63:0]M_AXIS_TDATA;
+  (* x_interface_info = "xilinx.com:interface:axis:1.0 M_AXIS TDATA" *) (* x_interface_parameter = "XIL_INTERFACENAME M_AXIS, TDATA_NUM_BYTES 8, TDEST_WIDTH 1, TID_WIDTH 0, TUSER_WIDTH 24, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 0, HAS_TLAST 1, FREQ_HZ 100000000, PHASE 0.0, CLK_DOMAIN Clean_Imp_clk_wiz_0_0_Clock_125, LAYERED_METADATA undef, INSERT_VIP 0" *) output [63:0]M_AXIS_TDATA;
   (* x_interface_info = "xilinx.com:interface:axis:1.0 M_AXIS TUSER" *) output [23:0]M_AXIS_TUSER;
+  (* x_interface_info = "xilinx.com:interface:axis:1.0 M_AXIS TDEST" *) output [0:0]M_AXIS_TDEST;
   (* x_interface_info = "xilinx.com:interface:axis:1.0 M_AXIS TVALID" *) output M_AXIS_TVALID;
   (* x_interface_info = "xilinx.com:interface:axis:1.0 M_AXIS TREADY" *) input M_AXIS_TREADY;
   (* x_interface_info = "xilinx.com:interface:axis:1.0 M_AXIS TLAST" *) output M_AXIS_TLAST;
@@ -90,6 +92,7 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0
 
   wire \<const0> ;
   wire [63:0]M_AXIS_TDATA;
+  wire [0:0]M_AXIS_TDEST;
   wire M_AXIS_TLAST;
   wire M_AXIS_TREADY;
   wire [22:0]\^M_AXIS_TUSER ;
@@ -200,6 +203,7 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0
        (.G(\<const0> ));
   Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND U0
        (.M_AXIS_TDATA(M_AXIS_TDATA),
+        .M_AXIS_TDEST(M_AXIS_TDEST),
         .M_AXIS_TLAST(M_AXIS_TLAST),
         .M_AXIS_TREADY(M_AXIS_TREADY),
         .M_AXIS_TUSER({\^M_AXIS_TUSER [22],\^M_AXIS_TUSER [19],\^M_AXIS_TUSER [20],\^M_AXIS_TUSER [17:0]}),
@@ -252,6 +256,7 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
     M_AXI_WVALID,
     S_AXI_RVALID,
     M_AXI_BREADY,
+    M_AXIS_TDEST,
     clk,
     S_AXI_AWADDR,
     S_AXI_WSTRB,
@@ -284,6 +289,7 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
   output M_AXI_WVALID;
   output S_AXI_RVALID;
   output M_AXI_BREADY;
+  output [0:0]M_AXIS_TDEST;
   input clk;
   input [24:0]S_AXI_AWADDR;
   input [7:0]S_AXI_WSTRB;
@@ -313,6 +319,9 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
   wire \M_AXIS_TDATA[63]_i_7_n_0 ;
   wire \M_AXIS_TDATA[63]_i_8_n_0 ;
   wire [31:0]M_AXIS_TDATA_2;
+  wire [0:0]M_AXIS_TDEST;
+  wire \M_AXIS_TDEST[0]_i_1_n_0 ;
+  wire \M_AXIS_TDEST[0]_i_2_n_0 ;
   wire M_AXIS_TLAST;
   wire M_AXIS_TLAST_i_1_n_0;
   wire M_AXIS_TLAST_i_2_n_0;
@@ -321,7 +330,6 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
   wire M_AXIS_TREADY;
   wire [20:0]M_AXIS_TUSER;
   wire \M_AXIS_TUSER[14]_i_2_n_0 ;
-  wire \M_AXIS_TUSER[16]_i_2_n_0 ;
   wire \M_AXIS_TUSER[21]_i_2_n_0 ;
   wire [22:0]M_AXIS_TUSER_0;
   wire M_AXIS_TVALID;
@@ -415,6 +423,8 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
   wire [2:0]hold_desc_id;
   wire [11:0]hold_socket_id;
   wire [2:0]hold_word_id;
+  wire \hold_word_id[2]_i_2_n_0 ;
+  wire \hold_word_id[2]_i_3_n_0 ;
   wire net_half_id;
   wire [3:0]p_0_in;
   wire p_1_in;
@@ -456,7 +466,7 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
   wire w_have_reg_n_0;
   wire [31:0]wdata32;
   wire [63:0]wdata_hold;
-  wire [2:0]word_id;
+  wire [1:0]word_id;
   wire [3:0]wstrb32;
   wire \wstrb_hold_reg_n_0_[0] ;
   wire \wstrb_hold_reg_n_0_[1] ;
@@ -516,228 +526,228 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[0]_i_1 
-       (.I0(desc_low32[0]),
+       (.I0(wdata_hold[0]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[0]),
+        .I2(desc_low32[0]),
         .O(M_AXIS_TDATA_2[0]));
   (* SOFT_HLUTNM = "soft_lutpair27" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[10]_i_1 
-       (.I0(desc_low32[10]),
+       (.I0(wdata_hold[10]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[10]),
+        .I2(desc_low32[10]),
         .O(M_AXIS_TDATA_2[10]));
   (* SOFT_HLUTNM = "soft_lutpair27" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[11]_i_1 
-       (.I0(desc_low32[11]),
+       (.I0(wdata_hold[11]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[11]),
+        .I2(desc_low32[11]),
         .O(M_AXIS_TDATA_2[11]));
   (* SOFT_HLUTNM = "soft_lutpair28" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[12]_i_1 
-       (.I0(desc_low32[12]),
+       (.I0(wdata_hold[12]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[12]),
+        .I2(desc_low32[12]),
         .O(M_AXIS_TDATA_2[12]));
   (* SOFT_HLUTNM = "soft_lutpair28" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[13]_i_1 
-       (.I0(desc_low32[13]),
+       (.I0(wdata_hold[13]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[13]),
+        .I2(desc_low32[13]),
         .O(M_AXIS_TDATA_2[13]));
   (* SOFT_HLUTNM = "soft_lutpair29" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[14]_i_1 
-       (.I0(desc_low32[14]),
+       (.I0(wdata_hold[14]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[14]),
+        .I2(desc_low32[14]),
         .O(M_AXIS_TDATA_2[14]));
   (* SOFT_HLUTNM = "soft_lutpair29" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[15]_i_1 
-       (.I0(desc_low32[15]),
+       (.I0(wdata_hold[15]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[15]),
+        .I2(desc_low32[15]),
         .O(M_AXIS_TDATA_2[15]));
   (* SOFT_HLUTNM = "soft_lutpair30" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[16]_i_1 
-       (.I0(desc_low32[16]),
+       (.I0(wdata_hold[16]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[16]),
+        .I2(desc_low32[16]),
         .O(M_AXIS_TDATA_2[16]));
   (* SOFT_HLUTNM = "soft_lutpair30" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[17]_i_1 
-       (.I0(desc_low32[17]),
+       (.I0(wdata_hold[17]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[17]),
+        .I2(desc_low32[17]),
         .O(M_AXIS_TDATA_2[17]));
   (* SOFT_HLUTNM = "soft_lutpair31" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[18]_i_1 
-       (.I0(desc_low32[18]),
+       (.I0(wdata_hold[18]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[18]),
+        .I2(desc_low32[18]),
         .O(M_AXIS_TDATA_2[18]));
   (* SOFT_HLUTNM = "soft_lutpair31" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[19]_i_1 
-       (.I0(desc_low32[19]),
+       (.I0(wdata_hold[19]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[19]),
+        .I2(desc_low32[19]),
         .O(M_AXIS_TDATA_2[19]));
   (* SOFT_HLUTNM = "soft_lutpair22" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[1]_i_1 
-       (.I0(desc_low32[1]),
+       (.I0(wdata_hold[1]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[1]),
+        .I2(desc_low32[1]),
         .O(M_AXIS_TDATA_2[1]));
   (* SOFT_HLUTNM = "soft_lutpair32" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[20]_i_1 
-       (.I0(desc_low32[20]),
+       (.I0(wdata_hold[20]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[20]),
+        .I2(desc_low32[20]),
         .O(M_AXIS_TDATA_2[20]));
   (* SOFT_HLUTNM = "soft_lutpair32" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[21]_i_1 
-       (.I0(desc_low32[21]),
+       (.I0(wdata_hold[21]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[21]),
+        .I2(desc_low32[21]),
         .O(M_AXIS_TDATA_2[21]));
   (* SOFT_HLUTNM = "soft_lutpair33" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[22]_i_1 
-       (.I0(desc_low32[22]),
+       (.I0(wdata_hold[22]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[22]),
+        .I2(desc_low32[22]),
         .O(M_AXIS_TDATA_2[22]));
   (* SOFT_HLUTNM = "soft_lutpair33" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[23]_i_1 
-       (.I0(desc_low32[23]),
+       (.I0(wdata_hold[23]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[23]),
+        .I2(desc_low32[23]),
         .O(M_AXIS_TDATA_2[23]));
   (* SOFT_HLUTNM = "soft_lutpair34" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[24]_i_1 
-       (.I0(desc_low32[24]),
+       (.I0(wdata_hold[24]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[24]),
+        .I2(desc_low32[24]),
         .O(M_AXIS_TDATA_2[24]));
   (* SOFT_HLUTNM = "soft_lutpair34" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[25]_i_1 
-       (.I0(desc_low32[25]),
+       (.I0(wdata_hold[25]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[25]),
+        .I2(desc_low32[25]),
         .O(M_AXIS_TDATA_2[25]));
   (* SOFT_HLUTNM = "soft_lutpair35" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[26]_i_1 
-       (.I0(desc_low32[26]),
+       (.I0(wdata_hold[26]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[26]),
+        .I2(desc_low32[26]),
         .O(M_AXIS_TDATA_2[26]));
   (* SOFT_HLUTNM = "soft_lutpair35" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[27]_i_1 
-       (.I0(desc_low32[27]),
+       (.I0(wdata_hold[27]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[27]),
+        .I2(desc_low32[27]),
         .O(M_AXIS_TDATA_2[27]));
   (* SOFT_HLUTNM = "soft_lutpair36" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[28]_i_1 
-       (.I0(desc_low32[28]),
+       (.I0(wdata_hold[28]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[28]),
+        .I2(desc_low32[28]),
         .O(M_AXIS_TDATA_2[28]));
   (* SOFT_HLUTNM = "soft_lutpair36" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[29]_i_1 
-       (.I0(desc_low32[29]),
+       (.I0(wdata_hold[29]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[29]),
+        .I2(desc_low32[29]),
         .O(M_AXIS_TDATA_2[29]));
   (* SOFT_HLUTNM = "soft_lutpair23" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[2]_i_1 
-       (.I0(desc_low32[2]),
+       (.I0(wdata_hold[2]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[2]),
+        .I2(desc_low32[2]),
         .O(M_AXIS_TDATA_2[2]));
   (* SOFT_HLUTNM = "soft_lutpair37" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[30]_i_1 
-       (.I0(desc_low32[30]),
+       (.I0(wdata_hold[30]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[30]),
+        .I2(desc_low32[30]),
         .O(M_AXIS_TDATA_2[30]));
   (* SOFT_HLUTNM = "soft_lutpair37" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[31]_i_1 
-       (.I0(desc_low32[31]),
+       (.I0(wdata_hold[31]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[31]),
+        .I2(desc_low32[31]),
         .O(M_AXIS_TDATA_2[31]));
   (* SOFT_HLUTNM = "soft_lutpair23" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[3]_i_1 
-       (.I0(desc_low32[3]),
+       (.I0(wdata_hold[3]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[3]),
+        .I2(desc_low32[3]),
         .O(M_AXIS_TDATA_2[3]));
   (* SOFT_HLUTNM = "soft_lutpair24" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[4]_i_1 
-       (.I0(desc_low32[4]),
+       (.I0(wdata_hold[4]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[4]),
+        .I2(desc_low32[4]),
         .O(M_AXIS_TDATA_2[4]));
   (* SOFT_HLUTNM = "soft_lutpair24" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[5]_i_1 
-       (.I0(desc_low32[5]),
+       (.I0(wdata_hold[5]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[5]),
+        .I2(desc_low32[5]),
         .O(M_AXIS_TDATA_2[5]));
   LUT6 #(
-    .INIT(64'h00000000B000B0B0)) 
+    .INIT(64'h00000000E000E0E0)) 
     \M_AXIS_TDATA[63]_i_1 
        (.I0(net_half_id),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
@@ -746,12 +756,14 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
         .I4(\M_AXIS_TDATA[63]_i_5_n_0 ),
         .I5(\S_AXI_BRESP[1]_i_3_n_0 ),
         .O(\M_AXIS_TDATA[63]_i_1_n_0 ));
-  LUT3 #(
-    .INIT(8'h7F)) 
+  LUT5 #(
+    .INIT(32'h00008000)) 
     \M_AXIS_TDATA[63]_i_2 
-       (.I0(p_0_in[2]),
+       (.I0(p_0_in[1]),
         .I1(p_0_in[3]),
-        .I2(\M_AXIS_TDATA[63]_i_6_n_0 ),
+        .I2(\wstrb_hold_reg_n_0_[2] ),
+        .I3(\wstrb_hold_reg_n_0_[3] ),
+        .I4(\M_AXIS_TDATA[63]_i_6_n_0 ),
         .O(\M_AXIS_TDATA[63]_i_2_n_0 ));
   LUT6 #(
     .INIT(64'h00000200AAAAAAAA)) 
@@ -782,15 +794,13 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
         .I4(\M_AXI_AWADDR_reg[8]_i_1_n_8 ),
         .I5(desc_id[1]),
         .O(\M_AXIS_TDATA[63]_i_5_n_0 ));
-  LUT6 #(
-    .INIT(64'h8000000000000000)) 
+  LUT4 #(
+    .INIT(16'h7FFF)) 
     \M_AXIS_TDATA[63]_i_6 
-       (.I0(\wstrb_hold_reg_n_0_[0] ),
-        .I1(p_0_in[1]),
-        .I2(\wstrb_hold_reg_n_0_[3] ),
-        .I3(p_0_in[0]),
-        .I4(\wstrb_hold_reg_n_0_[1] ),
-        .I5(\wstrb_hold_reg_n_0_[2] ),
+       (.I0(p_0_in[0]),
+        .I1(\wstrb_hold_reg_n_0_[0] ),
+        .I2(p_0_in[2]),
+        .I3(\wstrb_hold_reg_n_0_[1] ),
         .O(\M_AXIS_TDATA[63]_i_6_n_0 ));
   LUT6 #(
     .INIT(64'h0000000000000001)) 
@@ -814,33 +824,33 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[6]_i_1 
-       (.I0(desc_low32[6]),
+       (.I0(wdata_hold[6]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[6]),
+        .I2(desc_low32[6]),
         .O(M_AXIS_TDATA_2[6]));
   (* SOFT_HLUTNM = "soft_lutpair25" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[7]_i_1 
-       (.I0(desc_low32[7]),
+       (.I0(wdata_hold[7]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[7]),
+        .I2(desc_low32[7]),
         .O(M_AXIS_TDATA_2[7]));
   (* SOFT_HLUTNM = "soft_lutpair26" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[8]_i_1 
-       (.I0(desc_low32[8]),
+       (.I0(wdata_hold[8]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[8]),
+        .I2(desc_low32[8]),
         .O(M_AXIS_TDATA_2[8]));
   (* SOFT_HLUTNM = "soft_lutpair26" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     \M_AXIS_TDATA[9]_i_1 
-       (.I0(desc_low32[9]),
+       (.I0(wdata_hold[9]),
         .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(wdata_hold[9]),
+        .I2(desc_low32[9]),
         .O(M_AXIS_TDATA_2[9]));
   FDRE \M_AXIS_TDATA_reg[0] 
        (.C(clk),
@@ -1226,44 +1236,63 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
         .D(M_AXIS_TDATA_2[9]),
         .Q(M_AXIS_TDATA[9]),
         .R(S_AXI_AWREADY_i_1_n_0));
-  LUT6 #(
-    .INIT(64'h000000000022FF0F)) 
-    M_AXIS_TLAST_i_1
-       (.I0(net_half_id),
-        .I1(M_AXIS_TLAST_i_2_n_0),
-        .I2(M_AXIS_TLAST_i_3_n_0),
-        .I3(\M_AXIS_TUSER[16]_i_2_n_0 ),
-        .I4(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I5(M_AXIS_TLAST_i_4_n_0),
-        .O(M_AXIS_TLAST_i_1_n_0));
-  LUT6 #(
-    .INIT(64'h007F000000BFBF00)) 
-    M_AXIS_TLAST_i_2
-       (.I0(hold_word_id[2]),
-        .I1(hold_word_id[0]),
-        .I2(hold_word_id[1]),
-        .I3(hold_cmd_type[2]),
-        .I4(hold_cmd_type[0]),
-        .I5(hold_cmd_type[1]),
-        .O(M_AXIS_TLAST_i_2_n_0));
   LUT5 #(
-    .INIT(32'h04FFFFFF)) 
-    M_AXIS_TLAST_i_3
+    .INIT(32'hB8FFB800)) 
+    \M_AXIS_TDEST[0]_i_1 
        (.I0(\M_AXIS_TDATA[63]_i_4_n_0 ),
-        .I1(\M_AXIS_TUSER[14]_i_2_n_0 ),
-        .I2(desc_id[0]),
-        .I3(desc_word_id[1]),
-        .I4(desc_word_id[0]),
-        .O(M_AXIS_TLAST_i_3_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair0" *) 
-  LUT5 #(
-    .INIT(32'hFFFFAEFF)) 
-    M_AXIS_TLAST_i_4
-       (.I0(\S_AXI_BRESP[1]_i_3_n_0 ),
-        .I1(\M_AXIS_TDATA[63]_i_5_n_0 ),
+        .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I2(\M_AXIS_TDEST[0]_i_2_n_0 ),
+        .I3(\M_AXIS_TDATA[63]_i_1_n_0 ),
+        .I4(M_AXIS_TDEST),
+        .O(\M_AXIS_TDEST[0]_i_1_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair38" *) 
+  LUT3 #(
+    .INIT(8'h04)) 
+    \M_AXIS_TDEST[0]_i_2 
+       (.I0(hold_cmd_type[1]),
+        .I1(hold_cmd_type[2]),
+        .I2(hold_cmd_type[0]),
+        .O(\M_AXIS_TDEST[0]_i_2_n_0 ));
+  FDRE \M_AXIS_TDEST_reg[0] 
+       (.C(clk),
+        .CE(1'b1),
+        .D(\M_AXIS_TDEST[0]_i_1_n_0 ),
+        .Q(M_AXIS_TDEST),
+        .R(S_AXI_AWREADY_i_1_n_0));
+  LUT6 #(
+    .INIT(64'h2222222220222222)) 
+    M_AXIS_TLAST_i_1
+       (.I0(\M_AXIS_TDATA[63]_i_1_n_0 ),
+        .I1(M_AXIS_TLAST_i_2_n_0),
         .I2(\M_AXIS_TDATA[63]_i_4_n_0 ),
-        .I3(\S_AXI_BRESP[1]_i_8_n_0 ),
-        .I4(\S_AXI_BRESP[1]_i_6_n_0 ),
+        .I3(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I4(\M_AXIS_TUSER[14]_i_2_n_0 ),
+        .I5(desc_id[0]),
+        .O(M_AXIS_TLAST_i_1_n_0));
+  LUT5 #(
+    .INIT(32'h0FFF4444)) 
+    M_AXIS_TLAST_i_2
+       (.I0(M_AXIS_TLAST_i_3_n_0),
+        .I1(M_AXIS_TLAST_i_4_n_0),
+        .I2(desc_word_id[0]),
+        .I3(desc_word_id[1]),
+        .I4(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .O(M_AXIS_TLAST_i_2_n_0));
+  LUT4 #(
+    .INIT(16'h8008)) 
+    M_AXIS_TLAST_i_3
+       (.I0(hold_word_id[1]),
+        .I1(hold_word_id[0]),
+        .I2(hold_cmd_type[1]),
+        .I3(hold_word_id[2]),
+        .O(M_AXIS_TLAST_i_3_n_0));
+  (* SOFT_HLUTNM = "soft_lutpair38" *) 
+  LUT3 #(
+    .INIT(8'h34)) 
+    M_AXIS_TLAST_i_4
+       (.I0(hold_cmd_type[1]),
+        .I1(hold_cmd_type[2]),
+        .I2(hold_cmd_type[0]),
         .O(M_AXIS_TLAST_i_4_n_0));
   FDRE M_AXIS_TLAST_reg
        (.C(clk),
@@ -1271,58 +1300,58 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
         .D(M_AXIS_TLAST_i_1_n_0),
         .Q(M_AXIS_TLAST),
         .R(S_AXI_AWREADY_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair8" *) 
+  (* SOFT_HLUTNM = "soft_lutpair10" *) 
   LUT4 #(
-    .INIT(16'h88B8)) 
+    .INIT(16'h2F20)) 
     \M_AXIS_TUSER[0]_i_1 
-       (.I0(hold_socket_id[0]),
-        .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(\M_AXI_AWADDR_reg[15]_i_2_n_12 ),
-        .I3(\M_AXIS_TDATA[63]_i_4_n_0 ),
+       (.I0(\M_AXI_AWADDR_reg[15]_i_2_n_12 ),
+        .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I3(hold_socket_id[0]),
         .O(M_AXIS_TUSER_0[0]));
-  (* SOFT_HLUTNM = "soft_lutpair18" *) 
+  (* SOFT_HLUTNM = "soft_lutpair20" *) 
   LUT4 #(
-    .INIT(16'h88B8)) 
+    .INIT(16'h2F20)) 
     \M_AXIS_TUSER[10]_i_1 
-       (.I0(hold_socket_id[10]),
-        .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(socket_addr[22]),
-        .I3(\M_AXIS_TDATA[63]_i_4_n_0 ),
+       (.I0(socket_addr[22]),
+        .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I3(hold_socket_id[10]),
         .O(M_AXIS_TUSER_0[10]));
-  (* SOFT_HLUTNM = "soft_lutpair19" *) 
+  (* SOFT_HLUTNM = "soft_lutpair21" *) 
   LUT4 #(
-    .INIT(16'h88B8)) 
+    .INIT(16'h2F20)) 
     \M_AXIS_TUSER[11]_i_1 
-       (.I0(hold_socket_id[11]),
-        .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(socket_addr[23]),
-        .I3(\M_AXIS_TDATA[63]_i_4_n_0 ),
+       (.I0(socket_addr[23]),
+        .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I3(hold_socket_id[11]),
         .O(M_AXIS_TUSER_0[11]));
   LUT4 #(
-    .INIT(16'h88B8)) 
+    .INIT(16'h2F20)) 
     \M_AXIS_TUSER[12]_i_1 
-       (.I0(hold_desc_id[0]),
-        .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(desc_id[0]),
-        .I3(\M_AXIS_TUSER[14]_i_2_n_0 ),
+       (.I0(desc_id[0]),
+        .I1(\M_AXIS_TUSER[14]_i_2_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I3(hold_desc_id[0]),
         .O(M_AXIS_TUSER_0[12]));
   LUT4 #(
-    .INIT(16'h88B8)) 
+    .INIT(16'h2F20)) 
     \M_AXIS_TUSER[13]_i_1 
-       (.I0(hold_desc_id[1]),
-        .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(desc_id[1]),
-        .I3(\M_AXIS_TUSER[14]_i_2_n_0 ),
+       (.I0(desc_id[1]),
+        .I1(\M_AXIS_TUSER[14]_i_2_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I3(hold_desc_id[1]),
         .O(M_AXIS_TUSER_0[13]));
   LUT4 #(
-    .INIT(16'h88B8)) 
+    .INIT(16'h2F20)) 
     \M_AXIS_TUSER[14]_i_1 
-       (.I0(hold_desc_id[2]),
-        .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(desc_id[2]),
-        .I3(\M_AXIS_TUSER[14]_i_2_n_0 ),
+       (.I0(desc_id[2]),
+        .I1(\M_AXIS_TUSER[14]_i_2_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I3(hold_desc_id[2]),
         .O(M_AXIS_TUSER_0[14]));
-  (* SOFT_HLUTNM = "soft_lutpair5" *) 
+  (* SOFT_HLUTNM = "soft_lutpair7" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \M_AXIS_TUSER[14]_i_2 
@@ -1331,66 +1360,62 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
         .I2(\M_AXI_AWADDR_reg[15]_i_2_n_14 ),
         .I3(\M_AXI_AWADDR_reg[15]_i_2_n_15 ),
         .O(\M_AXIS_TUSER[14]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair20" *) 
-  LUT4 #(
-    .INIT(16'h88B8)) 
+  (* SOFT_HLUTNM = "soft_lutpair3" *) 
+  LUT5 #(
+    .INIT(32'hD0FFD000)) 
     \M_AXIS_TUSER[15]_i_1 
-       (.I0(hold_word_id[0]),
-        .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(desc_word_id[0]),
-        .I3(\M_AXIS_TUSER[16]_i_2_n_0 ),
-        .O(M_AXIS_TUSER_0[15]));
-  (* SOFT_HLUTNM = "soft_lutpair21" *) 
-  LUT4 #(
-    .INIT(16'h88B8)) 
-    \M_AXIS_TUSER[16]_i_1 
-       (.I0(hold_word_id[1]),
-        .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(desc_word_id[1]),
-        .I3(\M_AXIS_TUSER[16]_i_2_n_0 ),
-        .O(M_AXIS_TUSER_0[16]));
-  LUT2 #(
-    .INIT(4'h2)) 
-    \M_AXIS_TUSER[16]_i_2 
        (.I0(\M_AXIS_TDATA[63]_i_5_n_0 ),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
-        .O(\M_AXIS_TUSER[16]_i_2_n_0 ));
+        .I2(desc_word_id[0]),
+        .I3(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I4(hold_word_id[0]),
+        .O(M_AXIS_TUSER_0[15]));
+  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  LUT5 #(
+    .INIT(32'hD0FFD000)) 
+    \M_AXIS_TUSER[16]_i_1 
+       (.I0(\M_AXIS_TDATA[63]_i_5_n_0 ),
+        .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
+        .I2(desc_word_id[1]),
+        .I3(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I4(hold_word_id[1]),
+        .O(M_AXIS_TUSER_0[16]));
   (* SOFT_HLUTNM = "soft_lutpair1" *) 
   LUT5 #(
-    .INIT(32'hF022F000)) 
+    .INIT(32'h20FF2000)) 
     \M_AXIS_TUSER[17]_i_1 
        (.I0(\M_AXIS_TUSER[21]_i_2_n_0 ),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
-        .I2(hold_word_id[2]),
+        .I2(desc_id[0]),
         .I3(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I4(desc_id[0]),
+        .I4(hold_word_id[2]),
         .O(M_AXIS_TUSER_0[17]));
+  (* SOFT_HLUTNM = "soft_lutpair11" *) 
+  LUT4 #(
+    .INIT(16'h2F20)) 
+    \M_AXIS_TUSER[1]_i_1 
+       (.I0(\M_AXI_AWADDR_reg[15]_i_2_n_11 ),
+        .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I3(hold_socket_id[1]),
+        .O(M_AXIS_TUSER_0[1]));
   (* SOFT_HLUTNM = "soft_lutpair9" *) 
   LUT4 #(
-    .INIT(16'h88B8)) 
-    \M_AXIS_TUSER[1]_i_1 
-       (.I0(hold_socket_id[1]),
-        .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(\M_AXI_AWADDR_reg[15]_i_2_n_11 ),
-        .I3(\M_AXIS_TDATA[63]_i_4_n_0 ),
-        .O(M_AXIS_TUSER_0[1]));
-  (* SOFT_HLUTNM = "soft_lutpair7" *) 
-  LUT4 #(
-    .INIT(16'hF011)) 
+    .INIT(16'h1F10)) 
     \M_AXIS_TUSER[20]_i_1 
        (.I0(\M_AXIS_TDATA[63]_i_5_n_0 ),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
-        .I2(hold_cmd_type[0]),
-        .I3(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I3(hold_cmd_type[0]),
         .O(M_AXIS_TUSER_0[20]));
-  (* SOFT_HLUTNM = "soft_lutpair6" *) 
+  (* SOFT_HLUTNM = "soft_lutpair8" *) 
   LUT4 #(
-    .INIT(16'hF022)) 
+    .INIT(16'h2F20)) 
     \M_AXIS_TUSER[21]_i_1 
        (.I0(\M_AXIS_TUSER[21]_i_2_n_0 ),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
-        .I2(hold_cmd_type[1]),
-        .I3(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I3(hold_cmd_type[1]),
         .O(M_AXIS_TUSER_0[21]));
   LUT6 #(
     .INIT(64'h0000000000000004)) 
@@ -1402,86 +1427,86 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
         .I4(\M_AXI_AWADDR_reg[15]_i_2_n_14 ),
         .I5(\M_AXI_AWADDR_reg[15]_i_2_n_15 ),
         .O(\M_AXIS_TUSER[21]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair7" *) 
+  (* SOFT_HLUTNM = "soft_lutpair9" *) 
   LUT4 #(
-    .INIT(16'hF0EE)) 
+    .INIT(16'hEFE0)) 
     \M_AXIS_TUSER[22]_i_1 
        (.I0(\M_AXIS_TDATA[63]_i_5_n_0 ),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
-        .I2(hold_cmd_type[2]),
-        .I3(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I3(hold_cmd_type[2]),
         .O(M_AXIS_TUSER_0[22]));
-  (* SOFT_HLUTNM = "soft_lutpair10" *) 
-  LUT4 #(
-    .INIT(16'h88B8)) 
-    \M_AXIS_TUSER[2]_i_1 
-       (.I0(hold_socket_id[2]),
-        .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(\M_AXI_AWADDR_reg[15]_i_2_n_10 ),
-        .I3(\M_AXIS_TDATA[63]_i_4_n_0 ),
-        .O(M_AXIS_TUSER_0[2]));
-  (* SOFT_HLUTNM = "soft_lutpair11" *) 
-  LUT4 #(
-    .INIT(16'h88B8)) 
-    \M_AXIS_TUSER[3]_i_1 
-       (.I0(hold_socket_id[3]),
-        .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(socket_addr[15]),
-        .I3(\M_AXIS_TDATA[63]_i_4_n_0 ),
-        .O(M_AXIS_TUSER_0[3]));
   (* SOFT_HLUTNM = "soft_lutpair12" *) 
   LUT4 #(
-    .INIT(16'h88B8)) 
-    \M_AXIS_TUSER[4]_i_1 
-       (.I0(hold_socket_id[4]),
-        .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(socket_addr[16]),
-        .I3(\M_AXIS_TDATA[63]_i_4_n_0 ),
-        .O(M_AXIS_TUSER_0[4]));
+    .INIT(16'h2F20)) 
+    \M_AXIS_TUSER[2]_i_1 
+       (.I0(\M_AXI_AWADDR_reg[15]_i_2_n_10 ),
+        .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I3(hold_socket_id[2]),
+        .O(M_AXIS_TUSER_0[2]));
   (* SOFT_HLUTNM = "soft_lutpair13" *) 
   LUT4 #(
-    .INIT(16'h88B8)) 
-    \M_AXIS_TUSER[5]_i_1 
-       (.I0(hold_socket_id[5]),
-        .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(socket_addr[17]),
-        .I3(\M_AXIS_TDATA[63]_i_4_n_0 ),
-        .O(M_AXIS_TUSER_0[5]));
+    .INIT(16'h2F20)) 
+    \M_AXIS_TUSER[3]_i_1 
+       (.I0(socket_addr[15]),
+        .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I3(hold_socket_id[3]),
+        .O(M_AXIS_TUSER_0[3]));
   (* SOFT_HLUTNM = "soft_lutpair14" *) 
   LUT4 #(
-    .INIT(16'h88B8)) 
-    \M_AXIS_TUSER[6]_i_1 
-       (.I0(hold_socket_id[6]),
-        .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(socket_addr[18]),
-        .I3(\M_AXIS_TDATA[63]_i_4_n_0 ),
-        .O(M_AXIS_TUSER_0[6]));
+    .INIT(16'h2F20)) 
+    \M_AXIS_TUSER[4]_i_1 
+       (.I0(socket_addr[16]),
+        .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I3(hold_socket_id[4]),
+        .O(M_AXIS_TUSER_0[4]));
   (* SOFT_HLUTNM = "soft_lutpair15" *) 
   LUT4 #(
-    .INIT(16'h88B8)) 
-    \M_AXIS_TUSER[7]_i_1 
-       (.I0(hold_socket_id[7]),
-        .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(socket_addr[19]),
-        .I3(\M_AXIS_TDATA[63]_i_4_n_0 ),
-        .O(M_AXIS_TUSER_0[7]));
+    .INIT(16'h2F20)) 
+    \M_AXIS_TUSER[5]_i_1 
+       (.I0(socket_addr[17]),
+        .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I3(hold_socket_id[5]),
+        .O(M_AXIS_TUSER_0[5]));
   (* SOFT_HLUTNM = "soft_lutpair16" *) 
   LUT4 #(
-    .INIT(16'h88B8)) 
-    \M_AXIS_TUSER[8]_i_1 
-       (.I0(hold_socket_id[8]),
-        .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(socket_addr[20]),
-        .I3(\M_AXIS_TDATA[63]_i_4_n_0 ),
-        .O(M_AXIS_TUSER_0[8]));
+    .INIT(16'h2F20)) 
+    \M_AXIS_TUSER[6]_i_1 
+       (.I0(socket_addr[18]),
+        .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I3(hold_socket_id[6]),
+        .O(M_AXIS_TUSER_0[6]));
   (* SOFT_HLUTNM = "soft_lutpair17" *) 
   LUT4 #(
-    .INIT(16'h88B8)) 
+    .INIT(16'h2F20)) 
+    \M_AXIS_TUSER[7]_i_1 
+       (.I0(socket_addr[19]),
+        .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I3(hold_socket_id[7]),
+        .O(M_AXIS_TUSER_0[7]));
+  (* SOFT_HLUTNM = "soft_lutpair18" *) 
+  LUT4 #(
+    .INIT(16'h2F20)) 
+    \M_AXIS_TUSER[8]_i_1 
+       (.I0(socket_addr[20]),
+        .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I3(hold_socket_id[8]),
+        .O(M_AXIS_TUSER_0[8]));
+  (* SOFT_HLUTNM = "soft_lutpair19" *) 
+  LUT4 #(
+    .INIT(16'h2F20)) 
     \M_AXIS_TUSER[9]_i_1 
-       (.I0(hold_socket_id[9]),
-        .I1(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I2(socket_addr[21]),
-        .I3(\M_AXIS_TDATA[63]_i_4_n_0 ),
+       (.I0(socket_addr[21]),
+        .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I3(hold_socket_id[9]),
         .O(M_AXIS_TUSER_0[9]));
   FDRE \M_AXIS_TUSER_reg[0] 
        (.C(clk),
@@ -1782,7 +1807,7 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
         .I4(state_reg[1]),
         .I5(M_AXI_BREADY),
         .O(M_AXI_BREADY_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair38" *) 
+  (* SOFT_HLUTNM = "soft_lutpair39" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     M_AXI_BREADY_i_2
@@ -2308,7 +2333,7 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
         .D(wdata32[9]),
         .Q(M_AXI_WDATA[9]),
         .R(S_AXI_AWREADY_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair3" *) 
+  (* SOFT_HLUTNM = "soft_lutpair5" *) 
   LUT5 #(
     .INIT(32'hCCCDCCCC)) 
     \M_AXI_WSTRB[0]_i_1 
@@ -2401,7 +2426,7 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
     S_AXI_AWREADY_i_1
        (.I0(rstn),
         .O(S_AXI_AWREADY_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  (* SOFT_HLUTNM = "soft_lutpair4" *) 
   LUT4 #(
     .INIT(16'h0010)) 
     S_AXI_AWREADY_i_2
@@ -2430,7 +2455,7 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
         .I2(\S_AXI_BRESP[1]_i_3_n_0 ),
         .I3(\S_AXI_BRESP[1]_i_4_n_0 ),
         .O(\S_AXI_BRESP[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair4" *) 
+  (* SOFT_HLUTNM = "soft_lutpair6" *) 
   LUT5 #(
     .INIT(32'hFFFFF444)) 
     \S_AXI_BRESP[1]_i_2 
@@ -2440,7 +2465,7 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
         .I3(M_AXI_BRESP[1]),
         .I4(state_reg[0]),
         .O(\S_AXI_BRESP[1]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  (* SOFT_HLUTNM = "soft_lutpair4" *) 
   LUT5 #(
     .INIT(32'hFBFFFFFF)) 
     \S_AXI_BRESP[1]_i_3 
@@ -2478,7 +2503,7 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
         .I3(awaddr_hold[14]),
         .I4(awaddr_hold[13]),
         .O(\S_AXI_BRESP[1]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair3" *) 
+  (* SOFT_HLUTNM = "soft_lutpair5" *) 
   LUT4 #(
     .INIT(16'h0001)) 
     \S_AXI_BRESP[1]_i_7 
@@ -2518,14 +2543,14 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
         .I4(S_AXI_BVALID_reg_0),
         .I5(S_AXI_BREADY),
         .O(S_AXI_BVALID_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair38" *) 
+  (* SOFT_HLUTNM = "soft_lutpair39" *) 
   LUT2 #(
     .INIT(4'h8)) 
     S_AXI_BVALID_i_2
        (.I0(M_AXI_BVALID),
         .I1(state_reg[1]),
         .O(S_AXI_BVALID_i_2_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair4" *) 
+  (* SOFT_HLUTNM = "soft_lutpair6" *) 
   LUT3 #(
     .INIT(8'h01)) 
     S_AXI_BVALID_i_3
@@ -2944,21 +2969,21 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
         .D(wdata32[9]),
         .Q(desc_low32[9]),
         .R(S_AXI_AWREADY_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair39" *) 
+  (* SOFT_HLUTNM = "soft_lutpair40" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \hold_cmd_type[0]_i_1 
        (.I0(\M_AXIS_TDATA[63]_i_5_n_0 ),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
         .O(cmd_type[0]));
-  (* SOFT_HLUTNM = "soft_lutpair6" *) 
+  (* SOFT_HLUTNM = "soft_lutpair8" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \hold_cmd_type[1]_i_1 
        (.I0(\M_AXIS_TUSER[21]_i_2_n_0 ),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
         .O(cap_type));
-  (* SOFT_HLUTNM = "soft_lutpair39" *) 
+  (* SOFT_HLUTNM = "soft_lutpair40" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \hold_cmd_type[2]_i_1 
@@ -2983,7 +3008,7 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
         .D(cmd_type[2]),
         .Q(hold_cmd_type[2]),
         .R(S_AXI_AWREADY_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair5" *) 
+  (* SOFT_HLUTNM = "soft_lutpair7" *) 
   LUT5 #(
     .INIT(32'h00000002)) 
     \hold_desc_id[0]_i_1 
@@ -3029,84 +3054,84 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
         .D(desc_sel[2]),
         .Q(hold_desc_id[2]),
         .R(S_AXI_AWREADY_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair8" *) 
+  (* SOFT_HLUTNM = "soft_lutpair10" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \hold_socket_id[0]_i_1 
        (.I0(\M_AXI_AWADDR_reg[15]_i_2_n_12 ),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
         .O(stream_socket_id[0]));
-  (* SOFT_HLUTNM = "soft_lutpair18" *) 
+  (* SOFT_HLUTNM = "soft_lutpair20" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \hold_socket_id[10]_i_1 
        (.I0(socket_addr[22]),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
         .O(stream_socket_id[10]));
-  (* SOFT_HLUTNM = "soft_lutpair19" *) 
+  (* SOFT_HLUTNM = "soft_lutpair21" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \hold_socket_id[11]_i_1 
        (.I0(socket_addr[23]),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
         .O(stream_socket_id[11]));
-  (* SOFT_HLUTNM = "soft_lutpair9" *) 
+  (* SOFT_HLUTNM = "soft_lutpair11" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \hold_socket_id[1]_i_1 
        (.I0(\M_AXI_AWADDR_reg[15]_i_2_n_11 ),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
         .O(stream_socket_id[1]));
-  (* SOFT_HLUTNM = "soft_lutpair10" *) 
+  (* SOFT_HLUTNM = "soft_lutpair12" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \hold_socket_id[2]_i_1 
        (.I0(\M_AXI_AWADDR_reg[15]_i_2_n_10 ),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
         .O(stream_socket_id[2]));
-  (* SOFT_HLUTNM = "soft_lutpair11" *) 
+  (* SOFT_HLUTNM = "soft_lutpair13" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \hold_socket_id[3]_i_1 
        (.I0(socket_addr[15]),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
         .O(stream_socket_id[3]));
-  (* SOFT_HLUTNM = "soft_lutpair12" *) 
+  (* SOFT_HLUTNM = "soft_lutpair14" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \hold_socket_id[4]_i_1 
        (.I0(socket_addr[16]),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
         .O(stream_socket_id[4]));
-  (* SOFT_HLUTNM = "soft_lutpair13" *) 
+  (* SOFT_HLUTNM = "soft_lutpair15" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \hold_socket_id[5]_i_1 
        (.I0(socket_addr[17]),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
         .O(stream_socket_id[5]));
-  (* SOFT_HLUTNM = "soft_lutpair14" *) 
+  (* SOFT_HLUTNM = "soft_lutpair16" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \hold_socket_id[6]_i_1 
        (.I0(socket_addr[18]),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
         .O(stream_socket_id[6]));
-  (* SOFT_HLUTNM = "soft_lutpair15" *) 
+  (* SOFT_HLUTNM = "soft_lutpair17" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \hold_socket_id[7]_i_1 
        (.I0(socket_addr[19]),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
         .O(stream_socket_id[7]));
-  (* SOFT_HLUTNM = "soft_lutpair16" *) 
+  (* SOFT_HLUTNM = "soft_lutpair18" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \hold_socket_id[8]_i_1 
        (.I0(socket_addr[20]),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
         .O(stream_socket_id[8]));
-  (* SOFT_HLUTNM = "soft_lutpair17" *) 
+  (* SOFT_HLUTNM = "soft_lutpair19" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \hold_socket_id[9]_i_1 
@@ -3185,27 +3210,30 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
         .D(stream_socket_id[9]),
         .Q(hold_socket_id[9]),
         .R(S_AXI_AWREADY_i_1_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair20" *) 
-  LUT2 #(
-    .INIT(4'h2)) 
+  (* SOFT_HLUTNM = "soft_lutpair3" *) 
+  LUT3 #(
+    .INIT(8'hD0)) 
     \hold_word_id[0]_i_1 
-       (.I0(desc_word_id[0]),
-        .I1(\M_AXIS_TUSER[16]_i_2_n_0 ),
+       (.I0(\M_AXIS_TDATA[63]_i_5_n_0 ),
+        .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
+        .I2(desc_word_id[0]),
         .O(word_id[0]));
-  (* SOFT_HLUTNM = "soft_lutpair21" *) 
-  LUT2 #(
-    .INIT(4'h2)) 
+  (* SOFT_HLUTNM = "soft_lutpair2" *) 
+  LUT3 #(
+    .INIT(8'hD0)) 
     \hold_word_id[1]_i_1 
-       (.I0(desc_word_id[1]),
-        .I1(\M_AXIS_TUSER[16]_i_2_n_0 ),
+       (.I0(\M_AXIS_TDATA[63]_i_5_n_0 ),
+        .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
+        .I2(desc_word_id[1]),
         .O(word_id[1]));
-  LUT4 #(
-    .INIT(16'h00D0)) 
+  LUT5 #(
+    .INIT(32'h0000002F)) 
     \hold_word_id[2]_i_1 
-       (.I0(net_half_id),
-        .I1(\M_AXIS_TUSER[16]_i_2_n_0 ),
-        .I2(\M_AXIS_TDATA[63]_i_2_n_0 ),
-        .I3(M_AXIS_TLAST_i_4_n_0),
+       (.I0(\M_AXIS_TDATA[63]_i_5_n_0 ),
+        .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
+        .I2(net_half_id),
+        .I3(\M_AXIS_TDATA[63]_i_2_n_0 ),
+        .I4(\hold_word_id[2]_i_3_n_0 ),
         .O(desc_low32_1));
   (* SOFT_HLUTNM = "soft_lutpair1" *) 
   LUT3 #(
@@ -3214,7 +3242,17 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
        (.I0(\M_AXIS_TUSER[21]_i_2_n_0 ),
         .I1(\M_AXIS_TDATA[63]_i_4_n_0 ),
         .I2(desc_id[0]),
-        .O(word_id[2]));
+        .O(\hold_word_id[2]_i_2_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair0" *) 
+  LUT5 #(
+    .INIT(32'hFFFFAEFF)) 
+    \hold_word_id[2]_i_3 
+       (.I0(\S_AXI_BRESP[1]_i_3_n_0 ),
+        .I1(\M_AXIS_TDATA[63]_i_5_n_0 ),
+        .I2(\M_AXIS_TDATA[63]_i_4_n_0 ),
+        .I3(\S_AXI_BRESP[1]_i_8_n_0 ),
+        .I4(\S_AXI_BRESP[1]_i_6_n_0 ),
+        .O(\hold_word_id[2]_i_3_n_0 ));
   FDRE \hold_word_id_reg[0] 
        (.C(clk),
         .CE(desc_low32_1),
@@ -3230,7 +3268,7 @@ module Clean_Imp_CEM_AXI_LITE_FRONTEND_1_0_CEM_AXI_LITE_FRONTEND
   FDRE \hold_word_id_reg[2] 
        (.C(clk),
         .CE(desc_low32_1),
-        .D(word_id[2]),
+        .D(\hold_word_id[2]_i_2_n_0 ),
         .Q(hold_word_id[2]),
         .R(S_AXI_AWREADY_i_1_n_0));
   (* ADDER_THRESHOLD = "35" *) 

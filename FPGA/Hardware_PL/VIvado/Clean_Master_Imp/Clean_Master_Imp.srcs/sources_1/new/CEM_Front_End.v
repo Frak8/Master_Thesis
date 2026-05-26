@@ -44,6 +44,7 @@ module CEM_AXI_LITE_FRONTEND #(
 
     output reg [63:0]        M_AXIS_TDATA,
     output reg [USER_W-1:0]  M_AXIS_TUSER,
+    output reg [0:0]         M_AXIS_TDEST,
     output reg               M_AXIS_TVALID,
     input  wire              M_AXIS_TREADY,
     output reg               M_AXIS_TLAST,
@@ -224,6 +225,7 @@ module CEM_AXI_LITE_FRONTEND #(
 
             M_AXIS_TDATA  <= 64'd0;
             M_AXIS_TUSER  <= {USER_W{1'b0}};
+            M_AXIS_TDEST <= 1'b0;
             M_AXIS_TVALID <= 1'b0;
             M_AXIS_TLAST  <= 1'b0;
 
@@ -318,6 +320,10 @@ module CEM_AXI_LITE_FRONTEND #(
                                                desc_sel, stream_socket_id};
                             M_AXIS_TVALID <= 1'b1;
                             M_AXIS_TLAST  <= stream_last;
+                            /* TA stream -> TDEST=0
+                             * CEMPTA secure command -> TDEST=1
+                             */
+                            M_AXIS_TDEST <= wr_is_sec_cmd ? 1'b1 : 1'b0;
 
                         end else if (half_id == 1'b0) begin
                             desc_low32 <= wdata32;
@@ -335,6 +341,8 @@ module CEM_AXI_LITE_FRONTEND #(
                                               hold_desc_id,
                                               hold_socket_id};
                             M_AXIS_TVALID <= 1'b1;
+                            M_AXIS_TDEST <=
+                            (hold_cmd_type == CEM_CMD_CEMPTA) ? 1'b1 : 1'b0;
 
                             if (hold_cmd_type == CEM_CMD_DESC)
                                 M_AXIS_TLAST <= (hold_word_id == 3'd3);

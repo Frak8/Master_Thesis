@@ -74,7 +74,7 @@ static TEE_Result start_transaction(uint32_t param_types,
 			     i, res);
 			goto out;
 		}
-
+		return res;
 		CEM_LOG(" cem_register_buffers success i=%u fd=%d",
 		     i, fd[i]);
 
