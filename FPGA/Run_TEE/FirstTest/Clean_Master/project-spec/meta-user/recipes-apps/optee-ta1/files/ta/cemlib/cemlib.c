@@ -7,13 +7,16 @@
 #include <stddef.h>
 
 #include "cemlib.h"
+
 #define CEM_DEBUG 1
 #define CEM_MODULE_NAME "CEMLIB"
 #define CEM_DEBUG_WAIT_ENABLE 1
 #include "cemprint.h"
 
-#define MMPTA_CMD_REGISTER_SOCKET 1
-#define MMPTA_CMD_CLOSE_SOCKET    2
+#define MMPTA_CMD_OPEN_SOCKET   1
+#define MMPTA_CMD_CLOSE_SOCKET  2
+#define MMPTA_CMD_REGISTER_MEM  3
+#define MMPTA_CMD_REGISTER_NET  4
 
 static const TEE_UUID mmpta_uuid = {
 	0x7a9f0001, 0x3333, 0x4444,
@@ -27,15 +30,14 @@ struct cem_dev {
 
 	TEE_TASessionHandle mm_sess;
 
-	void *tx_base;
-	void *rx_base;
-
-	size_t tx_size;
-	size_t rx_size;
-
 	uint32_t socket_id;
+	uint32_t net_cap_id;
+	bool has_net_cap;
 
 	volatile uint32_t *mmio32;
+
+	struct cem_mem_handle mem_caps[CEM_MAX_MEM_CAPS];
+	uint32_t mem_cap_count;
 };
 
 static struct cem_dev cem[CEM_MAX_SOCKETS];
@@ -49,15 +51,21 @@ static int cem_find_free_fd(void)
 {
 	for (uint32_t i = 0; i < CEM_MAX_SOCKETS; i++) {
 		if (!cem[i].opened)
-			return i;
+			return (int)i;
 	}
 
 	return -1;
 }
 
-static TEE_Result cem_write32(int fd,
-			      uint32_t off,
-			      uint32_t value)
+static uint32_t cem_round_up_page(uint32_t size)
+{
+	if (!size)
+		return 0;
+
+	return (size + CEM_PAGE_SIZE - 1) & ~(CEM_PAGE_SIZE - 1);
+}
+
+static TEE_Result cem_write32(int fd, uint32_t off, uint32_t value)
 {
 	struct cem_dev *c = NULL;
 
@@ -66,106 +74,89 @@ static TEE_Result cem_write32(int fd,
 
 	c = &cem[fd];
 
-	if (!c->mmio32)
+	if (!c->opened || !c->registered || !c->mmio32)
 		return TEE_ERROR_BAD_STATE;
 
 	c->mmio32[off >> 2] = value;
 
-	CEM_LOG(" fd=%d mmio32 off=0x%03x value=0x%08x",
+	CEM_LOG("fd=%d mmio32 off=0x%03x value=0x%08x",
 		fd, off, value);
 
 	return TEE_SUCCESS;
 }
 
-static TEE_Result cem_alloc_socket_memory(struct cem_dev *c,
-					  int fd)
-{
-	c->tx_size = CEM_TX_SIZE;
-	c->rx_size = CEM_RX_SIZE;
-
-	c->tx_base = tee_map_zi(c->tx_size, 0);
-	c->rx_base = tee_map_zi(c->rx_size, 0);
-
-	if (!c->tx_base || !c->rx_base)
-		return TEE_ERROR_OUT_OF_MEMORY;
-
-	CEM_LOG(" fd=%d TX base=%p size=0x%x",
-		fd, c->tx_base,
-		(uint32_t)c->tx_size);
-
-	CEM_LOG(" fd=%d RX base=%p size=0x%x",
-		fd, c->rx_base,
-		(uint32_t)c->rx_size);
-
-	return TEE_SUCCESS;
-}
-
-static TEE_Result cem_register_socket_with_mmpta(
-	struct cem_dev *c,
-	int fd)
+static TEE_Result cem_open_mmpta_session(struct cem_dev *c, int fd)
 {
 	TEE_Result res = TEE_SUCCESS;
 	uint32_t ret_origin = 0;
 
-	TEE_Param p[TEE_NUM_PARAMS] = { };
+	if (!c)
+		return TEE_ERROR_BAD_PARAMETERS;
 
-	uint32_t ptypes =
-		TEE_PARAM_TYPES(
-			TEE_PARAM_TYPE_MEMREF_INPUT,
-			TEE_PARAM_TYPE_MEMREF_INPUT,
-			TEE_PARAM_TYPE_NONE,
-			TEE_PARAM_TYPE_VALUE_OUTPUT);
+	if (c->mm_sess != TEE_HANDLE_NULL)
+		return TEE_SUCCESS;
 
-	res = TEE_OpenTASession(
-		&mmpta_uuid,
-		TEE_TIMEOUT_INFINITE,
-		0,
-		NULL,
-		&c->mm_sess,
-		&ret_origin);
-
-	if (res)
+	res = TEE_OpenTASession(&mmpta_uuid,
+				TEE_TIMEOUT_INFINITE,
+				0,
+				NULL,
+				&c->mm_sess,
+				&ret_origin);
+	if (res != TEE_SUCCESS) {
+		EMSG("CEMLIB: fd=%d open MMPTA failed res=0x%x origin=0x%x",
+		     fd, res, ret_origin);
 		return res;
-
-	p[0].memref.buffer = c->tx_base;
-	p[0].memref.size   = c->tx_size;
-
-	p[1].memref.buffer = c->rx_base;
-	p[1].memref.size   = c->rx_size;
-
-	res = TEE_InvokeTACommand(
-		c->mm_sess,
-		TEE_TIMEOUT_INFINITE,
-		MMPTA_CMD_REGISTER_SOCKET,
-		ptypes,
-		p,
-		&ret_origin);
-
-	if (res)
-		return res;
-
-	c->socket_id = p[3].value.a;
-
-	c->mmio32 =
-		(volatile uint32_t *)(uintptr_t)p[3].value.b;
-
-	c->registered = true;
-
-	CEM_LOG(" fd=%d registered socket_id=%u mmio=%p",
-		fd,
-		c->socket_id,
-		(void *)c->mmio32);
+	}
 
 	return TEE_SUCCESS;
 }
 
-int cem_socket(int domain,
-	       int type,
-	       int protocol)
+static TEE_Result cem_register_socket_with_mmpta(struct cem_dev *c, int fd)
+{
+	TEE_Result res = TEE_SUCCESS;
+	uint32_t ret_origin = 0;
+	TEE_Param p[TEE_NUM_PARAMS] = { };
+	uint32_t ptypes = 0;
+
+	if (!c)
+		return TEE_ERROR_BAD_PARAMETERS;
+
+	res = cem_open_mmpta_session(c, fd);
+	if (res != TEE_SUCCESS)
+		return res;
+
+	ptypes = TEE_PARAM_TYPES(TEE_PARAM_TYPE_NONE,
+				 TEE_PARAM_TYPE_NONE,
+				 TEE_PARAM_TYPE_NONE,
+				 TEE_PARAM_TYPE_VALUE_OUTPUT);
+
+	res = TEE_InvokeTACommand(c->mm_sess,
+				  TEE_TIMEOUT_INFINITE,
+				  MMPTA_CMD_OPEN_SOCKET,
+				  ptypes,
+				  p,
+				  &ret_origin);
+	if (res != TEE_SUCCESS) {
+		EMSG("CEMLIB: fd=%d MMPTA open socket failed res=0x%x origin=0x%x",
+		     fd, res, ret_origin);
+		return res;
+	}
+
+	c->socket_id = p[3].value.a;
+	c->mmio32 = (volatile uint32_t *)(uintptr_t)p[3].value.b;
+	c->registered = true;
+
+	CEM_LOG("fd=%d registered socket_id=%u mmio=%p",
+		fd, c->socket_id, (void *)c->mmio32);
+
+	return TEE_SUCCESS;
+}
+
+int cem_socket(int domain, int type, int protocol)
 {
 	struct cem_dev *c = NULL;
-
 	int fd = -1;
+	TEE_Result res = TEE_SUCCESS;
 
 	if (domain != CEM_AF_INET)
 		return -1;
@@ -177,281 +168,266 @@ int cem_socket(int domain,
 		return -1;
 
 	fd = cem_find_free_fd();
-
 	if (fd < 0)
 		return -1;
 
 	c = &cem[fd];
-
 	TEE_MemFill(c, 0, sizeof(*c));
-
+	c->mm_sess = TEE_HANDLE_NULL;
 	c->opened = true;
 
-	CEM_LOG(" socket opened fd=%d", fd);
+	res = cem_register_socket_with_mmpta(c, fd);
+	if (res != TEE_SUCCESS) {
+		TEE_MemFill(c, 0, sizeof(*c));
+		return -1;
+	}
+
+	CEM_LOG("socket opened fd=%d socket_id=%u", fd, c->socket_id);
 
 	return fd;
 }
 
-TEE_Result cem_register_buffers(int fd)
+TEE_Result cem_alloc_mem(int fd,
+			 uint8_t direction,
+			 uint32_t size,
+			 struct cem_mem_handle *out)
 {
 	struct cem_dev *c = NULL;
-
+	struct cem_mem_handle h = { };
 	TEE_Result res = TEE_SUCCESS;
+	uint32_t ret_origin = 0;
+	uint32_t alloc_size = 0;
+	TEE_Param p[TEE_NUM_PARAMS] = { };
+	uint32_t ptypes = 0;
+
+	if (!out || !size)
+		return TEE_ERROR_BAD_PARAMETERS;
+
+	if (direction != CEM_DIR_TX && direction != CEM_DIR_RX)
+		return TEE_ERROR_BAD_PARAMETERS;
 
 	if (!cem_valid_fd(fd))
 		return TEE_ERROR_BAD_PARAMETERS;
 
 	c = &cem[fd];
 
-	res = cem_alloc_socket_memory(c, fd);
-	if (res)
-		return res;
+	if (!c->opened || !c->registered || c->mm_sess == TEE_HANDLE_NULL)
+		return TEE_ERROR_BAD_STATE;
 
-	res = cem_register_socket_with_mmpta(c, fd);
-	if (res)
+	if (c->mem_cap_count >= CEM_MAX_MEM_CAPS)
+		return TEE_ERROR_OUT_OF_MEMORY;
+
+	alloc_size = cem_round_up_page(size);
+	if (!alloc_size)
+		return TEE_ERROR_BAD_PARAMETERS;
+
+	h.va = tee_map_zi(alloc_size, 0);
+	if (!h.va)
+		return TEE_ERROR_OUT_OF_MEMORY;
+
+	h.requested_size = size;
+	h.allocated_size = alloc_size;
+	h.direction = direction;
+
+	ptypes = TEE_PARAM_TYPES(TEE_PARAM_TYPE_MEMREF_INPUT,
+				 TEE_PARAM_TYPE_VALUE_INPUT,
+				 TEE_PARAM_TYPE_NONE,
+				 TEE_PARAM_TYPE_VALUE_OUTPUT);
+
+	p[0].memref.buffer = h.va;
+	p[0].memref.size = alloc_size;
+
+	p[1].value.a = c->socket_id;
+	p[1].value.b = direction;
+
+	/*
+	 * p[2] unused.
+	 *
+	 * Output:
+	 * p[3].value.a = mem_cap_id
+	 * p[3].value.b = allowed_size confirmed by CEMPTA/MMPTA
+	 */
+	p[3].value.a = 0;
+	p[3].value.b = 0;
+
+	res = TEE_InvokeTACommand(c->mm_sess,
+				  TEE_TIMEOUT_INFINITE,
+				  MMPTA_CMD_REGISTER_MEM,
+				  ptypes,
+				  p,
+				  &ret_origin);
+	if (res != TEE_SUCCESS) {
+		EMSG("CEMLIB: fd=%d register mem failed res=0x%x origin=0x%x",
+		     fd, res, ret_origin);
+		tee_unmap(h.va, h.allocated_size);
 		return res;
+	}
+
+	h.cap_id = p[3].value.a;
+
+	c->mem_caps[c->mem_cap_count++] = h;
+	*out = h;
+
+	CEM_LOG("fd=%d socket=%u mem_cap=%u dir=%u va=%p req=%u alloc=%u",
+		fd, c->socket_id, h.cap_id, h.direction,
+		h.va, h.requested_size, h.allocated_size);
 
 	return TEE_SUCCESS;
 }
 
-TEE_Result cem_set_net_cap(
-	int fd,
-	const struct cem_cap_net_req *net)
+TEE_Result cem_set_net_cap(int fd,
+			   const struct cem_cap_net_req *net,
+			   uint32_t *net_cap_id)
 {
+	struct cem_dev *c = NULL;
 	TEE_Result res = TEE_SUCCESS;
+	uint32_t ret_origin = 0;
+	TEE_Param p[TEE_NUM_PARAMS] = { };
+	uint32_t ptypes = 0;
 
-	uint32_t mac_lo = 0;
-	uint32_t mac_hi = 0;
-
-	uint32_t ports = 0;
-	uint32_t ctrl  = 0;
-
-	if (!net)
+	if (!net || !net_cap_id)
 		return TEE_ERROR_BAD_PARAMETERS;
 
 	if (!cem_valid_fd(fd))
 		return TEE_ERROR_BAD_PARAMETERS;
 
-	mac_lo = (uint32_t)(net->mac_req & 0xffffffff);
+	c = &cem[fd];
 
-	mac_hi = (uint32_t)(net->mac_req >> 32);
+	if (!c->opened || !c->registered || c->mm_sess == TEE_HANDLE_NULL)
+		return TEE_ERROR_BAD_STATE;
 
-	ports =
-		((uint32_t)net->source_port_req << 16) |
-		net->dest_port_req;
+	ptypes = TEE_PARAM_TYPES(TEE_PARAM_TYPE_MEMREF_INPUT,
+				 TEE_PARAM_TYPE_VALUE_INPUT,
+				 TEE_PARAM_TYPE_NONE,
+				 TEE_PARAM_TYPE_VALUE_OUTPUT);
 
-	ctrl =
-		((uint32_t)net->netmask_req << 24) |
-		((uint32_t)net->protocol_req << 16);
+	p[0].memref.buffer = (void *)net;
+	p[0].memref.size = sizeof(*net);
 
-	res = cem_write32(fd, 0x108, mac_lo);
-	if (res)
+	p[1].value.a = c->socket_id;
+	p[1].value.b = 0;
+
+	/*
+	 * Output:
+	 * p[3].value.a = net_cap_id
+	 */
+	res = TEE_InvokeTACommand(c->mm_sess,
+				  TEE_TIMEOUT_INFINITE,
+				  MMPTA_CMD_REGISTER_NET,
+				  ptypes,
+				  p,
+				  &ret_origin);
+	if (res != TEE_SUCCESS) {
+		EMSG("CEMLIB: fd=%d register net failed res=0x%x origin=0x%x",
+		     fd, res, ret_origin);
 		return res;
+	}
 
-	res = cem_write32(fd, 0x10c, mac_hi);
-	if (res)
-		return res;
+	c->net_cap_id = p[3].value.a;
+	c->has_net_cap = true;
 
-	res = cem_write32(fd, 0x110,
-			  net->dest_ip_req);
-	if (res)
-		return res;
+	*net_cap_id = c->net_cap_id;
 
-	res = cem_write32(fd, 0x114,
-			  net->source_ip_req);
-	if (res)
-		return res;
-
-	res = cem_write32(fd, 0x118, ports);
-	if (res)
-		return res;
-
-	res = cem_write32(fd, 0x11c, ctrl);
-	if (res)
-		return res;
-
-	CEM_LOG(" set_net_cap fd=%d socket=%u",
-		fd,
-		cem[fd].socket_id);
+	CEM_LOG("fd=%d socket=%u net_cap=%u",
+		fd, c->socket_id, c->net_cap_id);
 
 	return TEE_SUCCESS;
 }
 
-void *cem_get_tx_base(int fd,
-		      size_t *size)
-{
-	if (!cem_valid_fd(fd))
-		return NULL;
-
-	if (size)
-		*size = cem[fd].tx_size;
-
-	return cem[fd].tx_base;
-}
-
-void *cem_get_rx_base(int fd,
-		      size_t *size)
-{
-	if (!cem_valid_fd(fd))
-		return NULL;
-
-	if (size)
-		*size = cem[fd].rx_size;
-
-	return cem[fd].rx_base;
-}
-
-void *cem_get_tx_buf(int fd,
-		     uint32_t idx)
-{
-	if (!cem_valid_fd(fd))
-		return NULL;
-
-	if (idx >= CEM_RING_COUNT)
-		return NULL;
-
-	return
-		(void *)((uintptr_t)cem[fd].tx_base +
-			 idx * CEM_PAGE_SIZE);
-}
-
-void *cem_get_rx_buf(int fd,
-		     uint32_t idx)
-{
-	if (!cem_valid_fd(fd))
-		return NULL;
-
-	if (idx >= CEM_RING_COUNT)
-		return NULL;
-
-	return
-		(void *)((uintptr_t)cem[fd].rx_base +
-			 idx * CEM_PAGE_SIZE);
-}
-
-static TEE_Result cem_submit_desc(
-	int fd,
-	const struct cem_desc *d)
+static TEE_Result cem_submit_cmd(int fd, const struct cem_cmd_desc *cmd)
 {
 	uint32_t dw[CEM_DESC_DWORDS] = { };
 
-	if (!d)
+	if (!cmd)
 		return TEE_ERROR_BAD_PARAMETERS;
 
-	TEE_MemMove(dw, d, sizeof(*d));
+	TEE_MemMove(dw, cmd, sizeof(*cmd));
 
-	for (uint32_t i = 0;
-	     i < CEM_DESC_DWORDS;
-	     i++) {
+	for (uint32_t i = 0; i < CEM_DESC_DWORDS; i++) {
+		TEE_Result res = cem_write32(fd, i * 4, dw[i]);
 
-		TEE_Result res =
-			cem_write32(fd,
-				    i * 4,
-				    dw[i]);
-
-		if (res)
+		if (res != TEE_SUCCESS)
 			return res;
 	}
 
 	return TEE_SUCCESS;
 }
 
-TEE_Result cem_send(
-	int fd,
-	uint32_t buf_id,
-	uint32_t offset,
-	uint32_t length)
+static TEE_Result cem_submit_io(int fd,
+				uint32_t cmd_type,
+				uint32_t mem_cap_id,
+				uint32_t net_cap_id,
+				uint32_t offset,
+				uint32_t length)
 {
-	struct cem_desc d = { };
+	struct cem_dev *c = NULL;
+	struct cem_cmd_desc cmd = { };
 
-	void *buf = NULL;
+	if (!length)
+		return TEE_ERROR_BAD_PARAMETERS;
 
 	if (!cem_valid_fd(fd))
 		return TEE_ERROR_BAD_PARAMETERS;
 
-	if (buf_id >= CEM_RING_COUNT)
-		return TEE_ERROR_BAD_PARAMETERS;
+	c = &cem[fd];
 
-	buf =
-		(void *)((uintptr_t)cem[fd].tx_base +
-			 buf_id * CEM_PAGE_SIZE +
-			 offset);
+	if (!c->opened || !c->registered)
+		return TEE_ERROR_BAD_STATE;
 
-	d.tid_req = 0;
+	cmd.cmd = cmd_type;
+	cmd.socket_id = c->socket_id;
+	cmd.mem_cap_id = mem_cap_id;
+	cmd.net_cap_id = net_cap_id;
+	cmd.offset = offset;
+	cmd.length = length;
+	cmd.flags = 0;
+	cmd.reserved = 0;
 
-	d.va = (uint64_t)(uintptr_t)buf;
+	CEM_LOG("fd=%d socket=%u cmd=%u mem_cap=%u net_cap=%u off=%u len=%u",
+		fd, c->socket_id, cmd_type, mem_cap_id,
+		net_cap_id, offset, length);
 
-	d.length_req = length;
-
-	d.socket_id_req =
-		(uint16_t)cem[fd].socket_id;
-
-	d.status_rx = 0;
-
-	d.direction_req = CEM_DIR_TX;
-
-	d.buffer_number_req = buf_id;
-
-	d.hash = 0;
-
-	CEM_LOG(" send fd=%d socket=%u "
-		"buf=%u off=%u len=%u va=%p",
-		fd,
-		cem[fd].socket_id,
-		buf_id,
-		offset,
-		length,
-		buf);
-
-	return cem_submit_desc(fd, &d);
+	return cem_submit_cmd(fd, &cmd);
 }
 
-TEE_Result cem_recv(
-	int fd,
-	uint32_t buf_id,
-	uint32_t offset,
-	uint32_t length)
+TEE_Result cem_send(int fd,
+		    uint32_t mem_cap_id,
+		    uint32_t net_cap_id,
+		    uint32_t offset,
+		    uint32_t length)
 {
-	struct cem_desc d = { };
-
-	void *buf = NULL;
-
-	if (!cem_valid_fd(fd))
-		return TEE_ERROR_BAD_PARAMETERS;
-
-	buf =
-		(void *)((uintptr_t)cem[fd].rx_base +
-			 buf_id * CEM_PAGE_SIZE +
-			 offset);
-
-	d.tid_req = 0;
-
-	d.va = (uint64_t)(uintptr_t)buf;
-
-	d.length_req = length;
-
-	d.socket_id_req =
-		(uint16_t)cem[fd].socket_id;
-
-	d.status_rx = 0;
-
-	d.direction_req = CEM_DIR_RX;
-
-	d.buffer_number_req = buf_id;
-
-	d.hash = 0;
-
-	return cem_submit_desc(fd, &d);
+	return cem_submit_io(fd,
+			     CEM_CMD_SEND,
+			     mem_cap_id,
+			     net_cap_id,
+			     offset,
+			     length);
 }
 
-TEE_Result cem_poll(int fd,
-		    uint32_t *status)
+TEE_Result cem_recv(int fd,
+		    uint32_t mem_cap_id,
+		    uint32_t net_cap_id,
+		    uint32_t offset,
+		    uint32_t length)
+{
+	return cem_submit_io(fd,
+			     CEM_CMD_RECV,
+			     mem_cap_id,
+			     net_cap_id,
+			     offset,
+			     length);
+}
+
+TEE_Result cem_poll(int fd, uint32_t *status)
 {
 	if (!status)
 		return TEE_ERROR_BAD_PARAMETERS;
 
 	if (!cem_valid_fd(fd))
 		return TEE_ERROR_BAD_PARAMETERS;
+
+	if (!cem[fd].opened || !cem[fd].registered || !cem[fd].mmio32)
+		return TEE_ERROR_BAD_STATE;
 
 	*status = cem[fd].mmio32[0];
 
@@ -461,50 +437,45 @@ TEE_Result cem_poll(int fd,
 void cem_close(int fd)
 {
 	struct cem_dev *c = NULL;
-
 	TEE_Param p[TEE_NUM_PARAMS] = { };
-
+	uint32_t ptypes = 0;
 	uint32_t ret_origin = 0;
-
-	uint32_t ptypes =
-		TEE_PARAM_TYPES(
-			TEE_PARAM_TYPE_VALUE_INPUT,
-			TEE_PARAM_TYPE_NONE,
-			TEE_PARAM_TYPE_NONE,
-			TEE_PARAM_TYPE_NONE);
 
 	if (!cem_valid_fd(fd))
 		return;
 
 	c = &cem[fd];
 
-	if (c->registered) {
+	if (!c->opened)
+		return;
+
+	if (c->registered && c->mm_sess != TEE_HANDLE_NULL) {
+		ptypes = TEE_PARAM_TYPES(TEE_PARAM_TYPE_VALUE_INPUT,
+					 TEE_PARAM_TYPE_NONE,
+					 TEE_PARAM_TYPE_NONE,
+					 TEE_PARAM_TYPE_NONE);
 
 		p[0].value.a = c->socket_id;
 
-		TEE_InvokeTACommand(
-			c->mm_sess,
-			TEE_TIMEOUT_INFINITE,
-			MMPTA_CMD_CLOSE_SOCKET,
-			ptypes,
-			p,
-			&ret_origin);
+		TEE_InvokeTACommand(c->mm_sess,
+				    TEE_TIMEOUT_INFINITE,
+				    MMPTA_CMD_CLOSE_SOCKET,
+				    ptypes,
+				    p,
+				    &ret_origin);
+	}
+
+	for (uint32_t i = 0; i < c->mem_cap_count; i++) {
+		if (c->mem_caps[i].va && c->mem_caps[i].allocated_size)
+			tee_unmap(c->mem_caps[i].va,
+				  c->mem_caps[i].allocated_size);
 	}
 
 	if (c->mm_sess != TEE_HANDLE_NULL)
 		TEE_CloseTASession(c->mm_sess);
 
-	if (c->tx_base)
-		tee_unmap(c->tx_base,
-			  c->tx_size);
-
-	if (c->rx_base)
-		tee_unmap(c->rx_base,
-			  c->rx_size);
-
-	CEM_LOG(" socket closed fd=%d socket_id=%u",
-		fd,
-		c->socket_id);
+	CEM_LOG("socket closed fd=%d socket_id=%u",
+		fd, c->socket_id);
 
 	TEE_MemFill(c, 0, sizeof(*c));
 }

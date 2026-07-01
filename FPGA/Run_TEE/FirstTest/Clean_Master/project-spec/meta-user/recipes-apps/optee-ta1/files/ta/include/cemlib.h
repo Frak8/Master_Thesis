@@ -1,5 +1,4 @@
 /* SPDX-License-Identifier: BSD-2-Clause */
-
 #ifndef CEMLIB_H
 #define CEMLIB_H
 
@@ -11,25 +10,26 @@
 #define CEM_SOCK_STREAM   1
 
 #define CEM_MAX_SOCKETS   16
-#define CEM_RING_COUNT    8
+#define CEM_MAX_MEM_CAPS  32
 
 #define CEM_PAGE_SIZE     4096
-
-#define CEM_TX_SIZE \
-	(CEM_RING_COUNT * CEM_PAGE_SIZE)
-
-#define CEM_RX_SIZE \
-	(CEM_RING_COUNT * CEM_PAGE_SIZE)
 
 #define CEM_DIR_TX        1
 #define CEM_DIR_RX        2
 
+#define CEM_CMD_SEND      1
+#define CEM_CMD_RECV      2
+
 #define CEM_DESC_DWORDS   8
 
-/*
- * NET capability request
- * sent once to CEMPTA
- */
+struct cem_mem_handle {
+	uint32_t cap_id;
+	void *va;
+	uint32_t requested_size;
+	uint32_t allocated_size;
+	uint8_t direction;
+};
+
 struct cem_cap_net_req {
 	uint64_t tid_req;
 	uint64_t mac_req;
@@ -46,49 +46,43 @@ struct cem_cap_net_req {
 	uint8_t  reserved[20];
 } __attribute__((packed));
 
-/*
- * 32-byte descriptor
- * sent every TX/RX operation
- */
-struct cem_desc {
-	uint64_t tid_req;
-	uint64_t va;
+struct cem_cmd_desc {
+	uint32_t cmd;
+	uint32_t socket_id;
 
-	uint16_t length_req;
-	uint16_t socket_id_req;
+	uint32_t mem_cap_id;
+	uint32_t net_cap_id;
 
-	uint8_t  status_rx;
-	uint8_t  direction_req;
-	uint8_t  buffer_number_req;
+	uint32_t offset;
+	uint32_t length;
 
-	uint16_t hash;
-
-	uint8_t  reserved[7];
+	uint32_t flags;
+	uint32_t reserved;
 } __attribute__((packed));
 
-_Static_assert(sizeof(struct cem_desc) == 32,
-	       "cem_desc must be 32 bytes");
+_Static_assert(sizeof(struct cem_cmd_desc) == 32,
+	       "cem_cmd_desc must be 32 bytes");
 
 int cem_socket(int domain, int type, int protocol);
 
-TEE_Result cem_register_buffers(int fd);
+TEE_Result cem_alloc_mem(int fd,
+			 uint8_t direction,
+			 uint32_t size,
+			 struct cem_mem_handle *out);
 
 TEE_Result cem_set_net_cap(int fd,
-			   const struct cem_cap_net_req *net);
-
-void *cem_get_tx_base(int fd, size_t *size);
-void *cem_get_rx_base(int fd, size_t *size);
-
-void *cem_get_tx_buf(int fd, uint32_t idx);
-void *cem_get_rx_buf(int fd, uint32_t idx);
+			   const struct cem_cap_net_req *net,
+			   uint32_t *net_cap_id);
 
 TEE_Result cem_send(int fd,
-		    uint32_t buf_id,
+		    uint32_t mem_cap_id,
+		    uint32_t net_cap_id,
 		    uint32_t offset,
 		    uint32_t length);
 
 TEE_Result cem_recv(int fd,
-		    uint32_t buf_id,
+		    uint32_t mem_cap_id,
+		    uint32_t net_cap_id,
 		    uint32_t offset,
 		    uint32_t length);
 
